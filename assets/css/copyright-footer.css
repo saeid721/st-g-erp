@@ -1,0 +1,33 @@
+.copyright-footer {
+  position: fixed;
+  z-index: 899;
+  right: 0;
+  bottom: 0;
+  left: 236px;
+  display: flex;
+  height: 35px;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 0 24px;
+  border-top: 1px solid #e6eaf0;
+  background: #fff;
+  color: #8496aa;
+  font: 9px Inter, system-ui, sans-serif;
+}
+
+body.st-hide .copyright-footer {
+  left: 0;
+}
+
+@media (max-width: 991px) {
+  .copyright-footer {
+    left: 0;
+  }
+}
+
+@media print {
+  .copyright-footer {
+    display: none;
+  }
+}

@@ -1,0 +1,55 @@
+/* ST G-ERP - phone entry by PO, colour and size (size.js, and the size box of the line's hourly page) */
+.ms-c{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 0 0 1px rgba(15,23,42,.04);margin-bottom:10px}
+.ms-l{display:block;font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}
+.ms-row{display:flex;gap:6px;align-items:center}
+.ms-g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ms-in,.ms-sel{width:100%;min-width:0;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:600 15px system-ui;background:#f8fafc;color:var(--ink)}
+.ms-sel{font-size:13.5px;padding:0 6px}
+.ms-qr{flex:none;width:46px;height:42px;border:0;border-radius:10px;background:var(--pri2);color:#fff;font-size:20px}
+.ms-or{font-size:11.5px;color:var(--mut);text-align:center;margin:6px 0}
+.ms-info{font-size:12.5px;color:#1e293b;margin-top:6px;line-height:1.45}
+.ms-chip{display:inline-block;font:700 11px system-ui;padding:2px 7px;border-radius:99px;background:var(--okb);color:var(--ok);margin-left:4px;vertical-align:1px}
+.ms-chip.w{background:var(--warnb);color:var(--warn)}.ms-chip.b{background:var(--nowb);color:var(--now)}.ms-chip.r{background:var(--badb);color:var(--bad)}
+table.ms-sz{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.ms-sz th{font-size:11px;color:var(--mut);font-weight:700;text-align:right;padding:4px;border-bottom:1px solid var(--line)}
+.ms-sz th:first-child,.ms-sz td:first-child{text-align:left}
+.ms-sz td{padding:4px;text-align:right;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+.ms-sz input{width:66px;height:38px;border:1px solid #94a3b8;border-radius:9px;text-align:right;font:700 16px system-ui;padding:0 7px;background:#fff;color:var(--ink)}
+.ms-sz input.over{border-color:var(--warn);background:var(--warnb)}
+.ms-sz input:read-only{background:#f1f5f9;border-color:var(--line)}
+.ms-sz tr.old td{color:var(--warn);font-style:italic}
+.ms-sz tr.tot td{font-weight:800;border-top:1.5px solid #cbd5e1}
+.ms-note{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
+.ms-err{font-size:12.5px;color:var(--bad);font-weight:600;margin-top:6px}
+.ms-warn{font-size:12.5px;color:var(--warn);font-weight:600;margin-top:6px}
+.ms-scan{border:1.5px dashed var(--pri2);background:#eff6ff;border-radius:12px;padding:10px;margin-bottom:10px}
+.ms-scan b{font-size:13px;color:#1e3a8a}
+.ms-scan .ms-row{margin-top:6px}
+.ms-list{margin:6px 0 0;padding:0;list-style:none;font-size:13px}
+.ms-list li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #f1f5f9}
+.ms-list li button{border:0;background:none;color:var(--bad);font-size:18px;line-height:1}
+.ms-steps{display:flex;gap:4px;margin-bottom:10px}
+.ms-steps button{flex:1;height:36px;border:0;border-radius:10px;background:#e2e8f0;font:700 13.5px system-ui;color:#334155}
+.ms-steps button.on{background:var(--pri);color:#fff}
+.ms-steps button:disabled{opacity:.45}
+.ms-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.ms-kv div{background:#f8fafc;border-radius:9px;padding:6px 8px;font-size:11px;color:var(--mut)}
+.ms-kv b{display:block;font-size:15px;color:var(--ink)}
+.ms-roll{display:grid;grid-template-columns:1.25fr .6fr .7fr 1fr 22px;gap:5px;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px solid #f1f5f9}
+.ms-roll.h{font-size:11px;color:var(--mut);font-weight:700}
+.ms-roll input{width:100%;height:36px;border:1px solid #94a3b8;border-radius:8px;text-align:right;font:700 15px system-ui;padding:0 6px}
+.ms-roll select{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;font:600 12px system-ui;background:#fff}
+.ms-roll button{border:0;background:none;color:var(--bad);font-size:18px}
+.ms-done{background:var(--okb);color:#065f46;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-bottom:10px}
+.ms-papers{font-size:12.5px}
+.ms-papers li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f1f5f9}
+.ms-cam{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}
+.ms-cam video{flex:1;width:100%;object-fit:cover}
+.ms-cam button{height:56px;border:0;background:#111;color:#fff;font:700 17px system-ui}
+/* the size box on the line's hourly page */
+.hf-size{margin-top:8px;border:1.5px solid var(--pri2);border-radius:12px;padding:10px;background:#f8fbff}
+.hf-size .ms-steps{margin:6px 0}
+.hf-out-ro{background:#f1f5f9!important;color:var(--ink)}
+/* the Save bar sits above the bottom menu */
+#ms-bar{bottom:calc(58px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(15,23,42,.08)}
+body:has(#ms-bar:not([hidden])){padding-bottom:calc(150px + env(safe-area-inset-bottom))}

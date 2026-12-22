@@ -1,0 +1,57 @@
+/* =====================================================================
+   ST G-ERP - clean data-entry sheets (Cutting / Input / Sewing / Finishing)
+   * saved rows are plain white text (no boxes); click a value or press ✎ to edit that row
+   * the bottom bars (unsaved-changes bar, balance card) never sit on top of the data
+   * columns can be dragged narrower / wider
+   ===================================================================== */
+
+/* the table scrolls inside its card, ending above the fixed bottom bars */
+form[data-grid] .tablewrap { max-height: calc(100vh - 330px); }
+body:has(form[data-grid]) .content { padding-bottom: 96px; }
+
+/* white page: no zebra, no boxes */
+table.grid[data-grid] tbody tr:not(.imp-flag):not(.copyrow):not(.bad-row) > td:not(.calc) { background: #fff !important; }
+table.grid[data-grid] tbody tr:not(.imp-flag):not(.copyrow):not(.bad-row):hover > td:not(.calc) { background: #f6f9ff !important; }
+
+/* view mode: the real controls are hidden, the value is shown as text that wraps (full style names are readable) */
+table.grid[data-grid] td .cv { display: none; }
+table.grid[data-grid] tbody tr:not(.row-editing) td > select,
+table.grid[data-grid] tbody tr:not(.row-editing) td > input { display: none !important; }
+table.grid[data-grid] tbody tr:not(.row-editing) td .cv {
+  display: block; padding: 5px 6px; min-height: 24px; min-width: 40px; border-radius: 6px; cursor: text;
+  white-space: normal; overflow-wrap: break-word; word-break: normal; line-height: 1.28; font-size: 12.5px; color: #1b2a41;
+}
+table.grid[data-grid] tbody tr:not(.row-editing) td .cv:hover { background: #eaf1ff; box-shadow: inset 0 0 0 1px #bcd0f7; }
+table.grid[data-grid] td .cv.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.grid[data-grid] td .cv.qty { font-weight: 800; color: #1d4ed8; }
+table.grid[data-grid] td .cv.empty::before { content: '—'; color: #c0c9d8; }
+table.grid[data-grid] td .cv.ro { cursor: default; }
+table.grid[data-grid] td .cv.ro:hover { background: transparent; box-shadow: none; }
+table.grid[data-grid] td:has(> .cv) { white-space: normal; vertical-align: top; min-width: 74px; }
+
+/* edit mode: the row shows its normal input boxes and a blue bar */
+table.grid[data-grid] tbody tr.row-editing > td:first-child { box-shadow: inset 4px 0 0 #3b5bdb; }
+table.grid[data-grid] tbody tr.row-editing > td:not(.calc) { background: #f3f7ff !important; }
+
+/* per-row edit button */
+button.row-edit { font-size: 13px; padding: 2px 8px; margin-right: 2px; color: #1d4ed8; border: 1px solid #c9d8f5; background: #fff; border-radius: 7px; cursor: pointer; }
+button.row-edit:hover { background: #e3ecff; }
+tr.row-editing button.row-edit { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+/* the two "clear" buttons are told apart by colour */
+[data-clear-copy] { border-color: #f0b429 !important; background: #fff8e1 !important; color: #8a5a00 !important; }
+[data-clear-copy]:hover { background: #ffefb8 !important; }
+
+/* resizable columns */
+table.grid[data-grid] thead th { position: sticky; }
+.col-rs { position: absolute; right: -3px; top: 0; bottom: 0; width: 9px; cursor: col-resize; z-index: 6; user-select: none; }
+.col-rs::after { content: ''; position: absolute; left: 4px; top: 22%; bottom: 22%; width: 2px; border-radius: 2px; background: rgba(120,140,180,.35); }
+.col-rs:hover::after, .col-rs.on::after { background: #3b5bdb; }
+table.grid[data-grid].cols-fixed { table-layout: fixed; width: max-content; min-width: 100%; }
+table.grid[data-grid].cols-fixed th, table.grid[data-grid].cols-fixed td { overflow: hidden; text-overflow: ellipsis; }
+table.grid[data-grid].cols-fixed td > select, table.grid[data-grid].cols-fixed td > input { min-width: 0; }
+.cols-hint { font-size: 11.5px; color: #7a889d; margin-left: 4px; }
+
+/* the saved-data list scrolls sideways inside the pop-up instead of widening it */
+.em-body > .em-right, .em-right, .em-day { min-width: 0; max-width: 100%; }
+.em-day .he-scroll { max-width: 100%; overflow: auto; }

@@ -1,0 +1,22 @@
+/* Mobile fixes. Loaded last; desktop and print are unchanged. */
+@media screen and (max-width:767.98px){
+ img,video,canvas,svg{max-width:100%}
+ .content,.main{min-width:0}
+ .content .g,.content .g[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .content .g>*,.content .g input,.content .g select{min-width:0;max-width:100%}
+ .content .hd,.content .toolbar{flex-wrap:wrap;max-width:100%}
+ .content .toolbar .fld,.content .toolbar input,.content .toolbar select{max-width:100%;min-width:0}
+ .content .q-k,.content .s-k,.content .k-k{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media screen and (max-width:479.98px){
+ .content .q-k,.content .s-k,.content .k-k{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:767.98px){
+ form.hd{flex-wrap:wrap!important;max-width:100%}
+ .login-wrap{max-width:100%;box-sizing:border-box}
+ .login-wrap .login-card{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}
+ .content div[style*="display:flex"]:has(>a.btn){flex-wrap:wrap}
+ .content .card:has(>table){overflow-x:auto}
+}
+@media screen and (max-width:767.98px){.hd>form{flex-wrap:wrap;min-width:0;max-width:100%}}
+@media screen and (max-width:767.98px){html,body{overflow-x:clip}}

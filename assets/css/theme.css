@@ -1,0 +1,26 @@
+/* Page colour picker in the top bar, and what static/theme.js cannot turn by itself: gradients and inline styles.
+   Black & white (data-theme="black") has no rule here: that look is the one of the other style sheets. */
+.th-pick { display: flex; gap: 6px; align-items: center; margin-right: 14px; }
+.th-pick button { width: 18px; height: 18px; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; cursor: pointer; border: 2px solid #fff !important; box-shadow: 0 0 0 1px rgba(148,163,184,.55) !important;
+  background: linear-gradient(135deg, var(--c) 0 50%, #fff 50% 100%) !important; }
+.th-pick button[aria-pressed="true"] { box-shadow: 0 0 0 2.5px #facc15 !important; }
+.th-pick button:focus-visible { outline: 2px solid #facc15; outline-offset: 3px; }
+@media (max-width: 900px) { .th-pick { display: none; } }
+
+html[data-theme]:not([data-theme="black"]) { --side-top: color-mix(in srgb, var(--th) 78%, #000); --side-mid: color-mix(in srgb, var(--th) 62%, #000); }
+html[data-theme]:not([data-theme="black"]) body .sidebar { background: linear-gradient(180deg, var(--side-top), var(--side-mid)) !important; }
+html[data-theme]:not([data-theme="black"]) body[data-sec] .topbar, html[data-theme]:not([data-theme="black"]) body .topbar { background: var(--side-top) !important; box-shadow: none !important; }
+html[data-theme]:not([data-theme="black"]) body .sidebar .nav-item.active, html[data-theme]:not([data-theme="black"]) body .sidebar .nav a.active { background: #fff !important; color: var(--th) !important; box-shadow: none !important; }
+html[data-theme]:not([data-theme="black"]) body .sidebar .nav-item.active .ico { color: var(--th) !important; }
+html[data-theme]:not([data-theme="black"]) [style*="background:#111"], html[data-theme]:not([data-theme="black"]) [style*="background: #111"], html[data-theme]:not([data-theme="black"]) [style*="background-color: rgb(17, 17, 17)"] { background: var(--th) !important; }
+html[data-theme]:not([data-theme="black"]) body .sidebar .ng .ng-h > span, html[data-theme]:not([data-theme="black"]) body .sidebar .ng .ng-h { color: rgba(255,255,255,.78) !important; }
+html[data-theme]:not([data-theme="black"]) body .sidebar .nav-item:not(.active) { color: #fff !important; }
+html[data-theme]:not([data-theme="black"]) body .sidebar .nav-item:not(.active) .ico { color: rgba(255,255,255,.75) !important; }
+html[data-theme]:not([data-theme="black"]) body .sidebar .ng .ng-h > span::before { background: rgba(255,255,255,.6) !important; }
+html[data-theme]:not([data-theme="black"]) body .topbar .sub, html[data-theme]:not([data-theme="black"]) body .topbar .sub * { color: rgba(255,255,255,.8) !important; }
+html[data-theme]:not([data-theme="black"]) body[data-sec] .topbar::before { background: rgba(255,255,255,.25) !important; }
+html[data-theme]:not([data-theme="black"]) body[data-sec] .topbar .pu-tile { background: rgba(255,255,255,.18) !important; box-shadow: none !important; }
+/* pages of the same subject: one menu line, tabs on top */
+.sis{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.sis a{padding:7px 13px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;color:#111;font-size:13px;font-weight:600;text-decoration:none}.sis a:hover{border-color:#111}.content .sis a.on,.content .sis a.on:hover{background:#111!important;border-color:#111!important;color:#fff!important}
+.pu-dlg p{white-space:pre-line;max-height:50vh;overflow:auto}
+.mr tr.mr-late>td{background:#fdecec!important}

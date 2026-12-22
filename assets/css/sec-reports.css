@@ -1,0 +1,83 @@
+/* ST G-ERP - section reports (Cutting / Input / Sewing / Finishing / Style) */
+@page a4l { size: A4 landscape; margin: 7mm; }
+.sec-sheet { page: a4l; }
+.sec-sheet .sec-h { position: relative; text-align: left; }
+.sec-sheet .sec-badge { position: absolute; right: 16px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.sec-sheet .sec-badge span { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: .5px; padding: 3px 10px; border-radius: 999px; max-width: 520px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sec-sheet .sec-badge b { font-size: 15px; color: #ffd166; }
+.sec-title { margin: 14px 0 6px; padding: 7px 12px; border-radius: 7px; color: #fff; font-size: 12px; font-weight: 700;
+  letter-spacing: .4px; text-transform: uppercase; background: linear-gradient(90deg, #0f2747, #1b3d6e); }
+.sec-title.amber { background: linear-gradient(90deg, #b45f00, #f08c00); }
+.sec-title.violet { background: linear-gradient(90deg, #4b2aa8, #7044e0); }
+.sec-title.teal { background: linear-gradient(90deg, #0b6b60, #0e9f8e); }
+.sec-title.rose { background: linear-gradient(90deg, #a81f39, #e0364f); }
+.sec-title.red { background: linear-gradient(90deg, #8f1424, #d02b3c); }
+.sec-sheet table.rep { font-size: 11.5px; }
+.sec-sheet table.rep th { font-size: 10.5px; }
+.sec-sheet table.rep td { padding: 4px 6px; }
+.sec-sheet table.rep tr.grp th { background: #1b3d6e; color: #fff; }
+.sec-sheet td.hi { font-weight: 800; color: #0f2747; background: #eaf1ff !important; }
+.sec-sheet .k em .neg { color: #d02b3c; font-weight: 700; }
+.sec-sheet .kbar { display: block; width: 100%; height: 5px; border-radius: 9px; background: #edf1f7; margin-top: 4px; overflow: hidden; }
+.sec-sheet .kbar i { display: block; height: 100%; border-radius: 9px; background: var(--c); }
+.sec-empty { padding: 50px 20px; text-align: center; color: #51627d; font-size: 14px; background: #f7f9fd; border: 1px dashed #c9d5e6; border-radius: 12px; }
+.sty-card { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; border: 1px solid #d8e1ee; border-radius: 10px; overflow: hidden; margin-bottom: 4px; }
+.sty-card div { padding: 8px 12px; border-right: 1px solid #e6ecf4; background: #fbfcfe; min-width: 0; }
+.sty-card div:last-child { border-right: 0; }
+.sty-card span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .4px; color: #6b7a90; font-weight: 600; }
+.sty-card b { display: block; font-size: 14px; color: #0f2747; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 2px 0 6px; }
+.wip-row .w { display: flex; align-items: baseline; gap: 10px; padding: 8px 14px; border-radius: 10px; background: #fff7e6; border: 1px solid #f6dca8; }
+.wip-row .w span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: #8a5300; }
+.wip-row .w b { font-size: 20px; font-weight: 800; color: #b45f00; }
+.wip-row .w em { font-style: normal; font-size: 11px; color: #8a6a3a; margin-left: auto; }
+.wip-row .w.red { background: #fff1f3; border-color: #f6c9cf; }
+.wip-row .w.red span, .wip-row .w.red b { color: #c0263a; }
+.sec-sheet td.merged { vertical-align: middle; font-size: 15px; font-weight: 800; color: #0f2747; background: #f1f6ff !important; text-align: center; }
+.sec-sheet td.merged small { display: block; font-size: 10px; font-weight: 600; color: #6b7a90; margin-top: 2px; }
+.sec-sheet td.merged.cutc { color: #1f5ad6; } .sec-sheet td.merged.finc { color: #c0263a; background: #fff3f5 !important; }
+.rep-charts.one { grid-template-columns: 1fr; }
+.dw-wrap { max-height: 318px; overflow: auto; }
+.dw-wrap table.dw { font-size: 10.5px; } .dw-wrap table.dw th { position: sticky; top: 0; z-index: 1; }
+.sec-foot { text-align: right; font-size: 10px; color: #8592a6; margin-top: 8px; }
+
+@media print {
+  .sec-sheet { padding: 0; border: 0; }
+  .sec-sheet .sec-h { padding: 8px 12px; border-radius: 0; margin-bottom: 8px; }
+  .sec-sheet .sec-h .co { font-size: 16px; }
+  .sec-sheet .sec-badge { top: 8px; }
+  .sec-sheet .frep-strip.kstrip { padding: 4px 0 6px; gap: 6px; }
+  .sec-sheet .kstrip .k { padding: 4px 8px; box-shadow: none; }
+  .sec-sheet .kstrip .k b { font-size: 14px; }
+  .sec-sheet .kstrip .k span, .sec-sheet .kstrip .k em { font-size: 7.5px; }
+  .sec-title { margin: 8px 0 4px; padding: 4px 8px; font-size: 9px; }
+  .sec-sheet table.rep { font-size: 8.4px; }
+  .sec-sheet table.rep th { font-size: 7.6px; }
+  .sec-sheet table.rep td, .sec-sheet table.rep th { padding: 2px 4px; }
+  .sec-sheet table.rep tr { break-inside: avoid; }
+  .sec-sheet .rep-charts { grid-template-columns: 1fr 1fr; break-inside: avoid; }
+  .sec-sheet .rep-charts.one { grid-template-columns: 1fr; }
+  .sty-card b { font-size: 10.5px; } .sty-card span { font-size: 7px; } .sty-card div { padding: 4px 8px; }
+  .wip-row .w { padding: 4px 10px; } .wip-row .w b { font-size: 13px; } .wip-row .w span, .wip-row .w em { font-size: 7.5px; }
+  .dw-wrap { max-height: none; overflow: visible; }
+  .sec-foot { font-size: 7px; }
+}
+@media print { html, body, .shell, .main, .content { background: #fff !important; } }
+/* while measuring for print the sheet is laid out at paper width */
+.sec-sheet.sec-print { padding: 0; border: 0; box-shadow: none; }
+.sec-sheet.sec-print .rep-charts { grid-template-columns: 1fr 1fr; }
+.sec-sheet.sec-print .rep-charts.one { grid-template-columns: 1fr; }
+
+/* ---------- style wise profit / loss ---------- */
+.premium .k-pro { --c: #15803d; background: #f0fdf4 !important; border-color: #bbf7d0 !important; }
+.pl-kpis .k b { white-space: nowrap; }
+.pl-row .w.red b { color: #dc2626; }
+.rep td.st-red { color: #b91c1c; font-weight: 700; }
+.tag-best { font-size: 9px; font-weight: 800; color: #15803d; background: #dcfce7; border-radius: 4px; padding: 1px 4px; vertical-align: 1px; }
+.pl-row .w { background: #f8fafc; border-color: #dbe3ee; }
+.pl-row .w span { color: #334155; }
+.pl-row .w b { color: #0f2747; }
+.pl-row .w.red { background: #fff1f2; border-color: #fecdd3; }
+.pl-row .w.red span { color: #9f1239; }

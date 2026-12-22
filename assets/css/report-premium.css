@@ -1,0 +1,167 @@
+/* =====================================================================
+   ST G-ERP - premium report skin (Design: Premium).
+   Every rule is scoped to .premium, so Design: Classic stays exactly as before.
+   ===================================================================== */
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('fonts/inter-400.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-display: swap; src: url('fonts/inter-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url('fonts/inter-600.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; font-display: swap; src: url('fonts/inter-700.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 800; font-display: swap; src: url('fonts/inter-800.woff2') format('woff2'); }
+
+.premium {
+  --r-navy: #0f2747; --r-navy-2: #1b3d6e; --r-blue: #2f6fed;
+  --r-head: #eaf0fa; --r-grid: #c9d5e6; --r-zebra: #f7f9fd; --r-tot: #dfe8f7;
+  --r-teal: #0e9f8e; --r-amber: #f08c00; --r-violet: #7044e0; --r-rose: #e0364f; --r-red: #d02b3c;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.premium td, .premium th { font-variant-numeric: tabular-nums; }
+
+/* ---------- header ---------- */
+.frep.premium { border: 1px solid #d8e1ee; box-shadow: 0 6px 24px rgba(15,39,71,.06); border-radius: 12px; padding: 0 14px 16px; }
+.premium .frep-h { position: relative; margin: 0 -14px 12px; padding: 14px 18px 12px;
+  background: linear-gradient(110deg, var(--r-navy) 0%, var(--r-navy-2) 55%, #2a5bb8 100%);
+  color: #fff; border-radius: 12px 12px 0 0; }
+.premium .frep-h .co { font-size: 21px; font-weight: 800; letter-spacing: .2px; color: #fff; }
+.premium .frep-h .ti { font-size: 12px; color: #d6e2f7; font-weight: 500; margin-top: 2px; }
+.premium .frep-h .dept { font-size: 11px; color: #a9bddf; letter-spacing: .3px; text-transform: uppercase; }
+.premium .frep-badge { position: absolute; right: 18px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.premium .frep-badge span { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 3px 10px; border-radius: 999px; }
+.premium .frep-badge b { font-size: 15px; font-weight: 700; color: #ffd166; }
+
+.premium .rh { padding: 14px 16px 12px; border-radius: 10px; margin-bottom: 14px;
+  background: linear-gradient(110deg, var(--r-navy) 0%, var(--r-navy-2) 55%, #2a5bb8 100%); color: #fff; }
+.premium .rh .co { color: #fff; font-weight: 800; font-size: 20px; }
+.premium .rh .ti { color: #d6e2f7; }
+.premium .rh .dept { color: #a9bddf; text-transform: uppercase; letter-spacing: .3px; font-size: 10.5px; }
+.premium .rh .dt { color: #ffd166; font-weight: 700; }
+
+/* ---------- tables ---------- */
+.premium table.rt, .premium table.rep { border-collapse: separate; border-spacing: 0; border: 1px solid var(--r-grid); border-radius: 8px; overflow: hidden; }
+.premium table.rt th, .premium table.rt td, .premium table.rep th, .premium table.rep td { border: 0; border-right: 1px solid #e1e8f2; border-bottom: 1px solid #e1e8f2; }
+.premium table.rt th, .premium table.rep th { background: var(--r-head); color: var(--r-navy); font-weight: 700; }
+.premium table.rt th.ttl { background: linear-gradient(90deg, var(--r-navy) 0%, var(--r-navy-2) 100%); color: #fff;
+  font-size: 12px; letter-spacing: .5px; text-transform: uppercase; }
+.premium table.rt tr.grp th { background: var(--r-navy-2); color: #fff; letter-spacing: .3px; }
+.premium table.rt tr.grp th:nth-child(2) { background: #275a9e; }
+.premium table.rt tr.grp th:nth-child(3) { background: #0e7c6f; }
+.premium table.rt tr.grp th:nth-child(4) { background: #6a3fc9; }
+.premium table.rt tbody tr:nth-child(even) td, .premium table.rep tbody tr:nth-child(even) td { background: var(--r-zebra); }
+.premium table.rt tbody tr:hover td, .premium table.rep tbody tr:hover td { background: #eef4ff; }
+.premium table.rt td.b { color: var(--r-navy); }
+.premium table.rt tr.tot td, .premium table.rep tr.tot td { background: var(--r-tot) !important; color: var(--r-navy);
+  font-weight: 800; border-top: 2px solid var(--r-navy-2); }
+.premium table.rt td.neg, .premium table.rep td.neg { color: var(--r-red) !important; font-weight: 700; }
+.premium .pos { color: #0f9a4a; }
+
+.premium td.bar { background-image: linear-gradient(90deg, rgba(47,111,237,.22) var(--p), transparent var(--p)) !important;
+  background-repeat: no-repeat; font-weight: 600; color: #1b3d6e; }
+.premium td.st-green { color: #0b7a3d !important; background: #e3f6ea !important; font-weight: 700; }
+.premium td.st-amber { color: #9a5b00 !important; background: #fff1d6 !important; font-weight: 700; }
+.premium td.st-red   { color: #b4232f !important; background: #fde6e8 !important; font-weight: 700; }
+.premium table.rep th.cen { background: #e0f4f1; color: #0b6b60; }
+.premium table.rep td.cen { color: #0b6b60; font-weight: 600; }
+.premium table.rep th small { font-weight: 500; font-size: 8.5px; opacity: .8; }
+
+/* ---------- today strip as KPI cards ---------- */
+.premium .frep-strip.kstrip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 12px 0; }
+.premium .kstrip .k { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 12px 9px 14px;
+  background: #fff; border: 1px solid #e1e8f2; border-radius: 10px; position: relative; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15,39,71,.05); }
+.premium .kstrip .k::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+.premium .kstrip .k::after { content: ""; position: absolute; right: -18px; top: -18px; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--c); opacity: .08; }
+.premium .kstrip .k span { margin: 0; font-size: 10.5px; font-weight: 600; color: #51627d; text-transform: uppercase; letter-spacing: .4px; }
+.premium .kstrip .k b { font-size: 22px; font-weight: 800; color: var(--c); line-height: 1.15; }
+.premium .kstrip .k em { font-style: normal; font-size: 10.5px; color: #6b7a90; }
+.premium .k-cut { --c: var(--r-blue); } .premium .k-inp { --c: var(--r-violet); }
+.premium .k-blg { --c: var(--r-red); background: #fff5f6 !important; border-color: #f6c9cf !important; }
+.premium .k-sew { --c: var(--r-teal); } .premium .k-fin { --c: var(--r-amber); }
+
+/* ---------- charts ---------- */
+.premium .frep-charts { gap: 14px; margin-top: 12px; }
+.premium .frep-charts .ch, .premium .rep-charts .report-chart { background: #fff; border: 1px solid #e1e8f2; border-radius: 12px;
+  padding: 10px 10px 4px; box-shadow: 0 2px 10px rgba(15,39,71,.05); margin-top: 0; }
+.premium .frep-charts .ch-t { font-size: 13px; font-weight: 700; color: var(--r-navy); text-align: left; padding: 2px 6px 0; }
+.premium .frep-charts .ch-t small { font-weight: 500; color: #7a889d; margin-left: 6px; font-size: 11px; }
+.premium .rep-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.premium .rep-charts .section-title { margin: 0 0 4px; border-radius: 6px; color: #fff; background: linear-gradient(90deg, var(--r-navy), var(--r-navy-2)); }
+.echart { width: 100%; }
+@media screen and (max-width: 1100px) { .premium .frep-strip.kstrip { grid-template-columns: repeat(2, 1fr); } .premium .rep-charts { grid-template-columns: 1fr; } }
+
+/* ---------- PRINT: A3 landscape, one sheet per floor (fitted by report-print.js) ---------- */
+@page { size: 420mm 297mm; margin: 4mm; }
+@media print {
+  .frep.premium { box-shadow: none; border: 0; border-radius: 0; padding: 0; margin: 0; overflow: hidden;
+    break-after: page; page-break-after: always; break-inside: avoid; }
+  .frep.premium:last-of-type { break-after: auto; page-break-after: auto; }
+  .premium .frep-h { margin: 0 0 6px; border-radius: 0; padding: 8px 14px; }
+  .premium .frep-h .co { font-size: 18px; }
+  .premium .frep-badge { top: 8px; }
+  .premium .frep-strip.kstrip { padding: 6px 0; gap: 8px; }
+  .premium .kstrip .k { padding: 4px 10px; box-shadow: none; }
+  .premium .kstrip .k b { font-size: 16px; }
+  .premium .kstrip .k span, .premium .kstrip .k em { font-size: 9px; }
+  .premium .frep-charts { margin-top: 6px; }
+  .premium .frep-charts .ch, .premium .rep-charts .report-chart { box-shadow: none; break-inside: avoid; }
+  .premium table.rt tbody tr:hover td, .premium table.rep tbody tr:hover td { background: inherit; }
+  .premium .echart svg { max-width: 100%; }
+}
+
+/* ---------- print-measure mode (html.pfit) = the same rules as @media print, so
+   report-print.js can measure the real printed height before the dialog opens ---------- */
+html.pfit body { background: #fff; }
+html.pfit .sidebar, html.pfit .topbar, html.pfit .toolbar, html.pfit .no-print, html.pfit .flash { display: none !important; }
+html.pfit .shell { display: block; } html.pfit .content { padding: 0; }
+html.pfit .frep { padding: 0; overflow: visible; }
+html.pfit .frep-h .co { font-size: 19px; }
+html.pfit .frep-h .ti, html.pfit .frep-h .dept { font-size: 10.5px; }
+html.pfit .frep-date { font-size: 10.5px; margin-top: 4px; }
+html.pfit .frep-strip { font-size: 11px; padding: 7px 22px 8px; }
+html.pfit .frep-strip b { font-size: 13px; }
+html.pfit .frep-strip .stack span { font-size: 9.2px; }
+html.pfit .frep table.rt { font-size: 11.2px; }
+html.pfit .frep table.rt th { font-size: 9.6px; }
+html.pfit .frep table.rt th.ttl { font-size: 11.4px; padding: 4px; }
+html.pfit .frep table.rt th, html.pfit .frep table.rt td { padding: 2.8px 4px; line-height: 1.24; }
+html.pfit .frep table.rt td.cause { font-size: 9.2px; }
+html.pfit .frep table.rt.detail { font-size: 11px; margin-top: 3px; }
+html.pfit .frep table.rt.detail th { font-size: 9.4px; }
+html.pfit .frep table.rt.detail tbody td { height: 23px; }
+html.pfit .frep table.rt tr.tot td { font-size: 11.4px; }
+html.pfit .frep-charts { margin-top: 4px; }
+html.pfit .frep-charts .ch-t { font-size: 12px; }
+html.pfit .frep.premium { box-shadow: none; border: 0; border-radius: 0; padding: 0; margin: 0; overflow: hidden;
+    break-after: page; page-break-after: always; break-inside: avoid; }
+html.pfit .frep.premium:last-of-type { break-after: auto; page-break-after: auto; }
+html.pfit .premium .frep-h { margin: 0 0 6px; border-radius: 0; padding: 8px 14px; }
+html.pfit .premium .frep-h .co { font-size: 18px; }
+html.pfit .premium .frep-badge { top: 8px; }
+html.pfit .premium .frep-strip.kstrip { padding: 6px 0; gap: 8px; }
+html.pfit .premium .kstrip .k { padding: 4px 10px; box-shadow: none; }
+html.pfit .premium .kstrip .k b { font-size: 16px; }
+html.pfit .premium .kstrip .k span, html.pfit .premium .kstrip .k em { font-size: 9px; }
+html.pfit .premium .frep-charts { margin-top: 6px; }
+html.pfit .premium .frep-charts .ch, html.pfit .premium .rep-charts .report-chart { box-shadow: none; break-inside: avoid; }
+html.pfit .premium table.rt tbody tr:hover td, html.pfit .premium table.rep tbody tr:hover td { background: inherit; }
+html.pfit .premium .echart svg { max-width: 100%; }
+
+/* ---------- today strip: crisp "HD" cards (sharper text, higher contrast, no blurred blob) ---------- */
+.premium .frep-strip.kstrip { gap: 12px; padding: 14px 0; }
+.premium .kstrip .k { padding: 11px 14px 11px 16px; gap: 3px; border: 1px solid #d5deea; border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15,39,71,.06), 0 4px 14px rgba(15,39,71,.05);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision; }
+.premium .kstrip .k::before { width: 5px; }
+.premium .kstrip .k::after { display: none; }
+.premium .kstrip .k span { font-size: 11.5px; font-weight: 700; color: #1e293b; letter-spacing: .07em; }
+.premium .kstrip .k b { font-size: 28px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums; color: color-mix(in srgb, var(--c) 82%, #000); }
+.premium .kstrip .k em { font-size: 12px; font-weight: 600; color: #334155; font-variant-numeric: tabular-nums; }
+.premium .k-blg { background: #fff1f2 !important; border-color: #fbc8cf !important; }
+@media print {
+  .premium .kstrip .k b { font-size: 18px; }
+  .premium .kstrip .k span, .premium .kstrip .k em { font-size: 9.5px; color: #111827; }
+}
+html.pfit .premium .kstrip .k b { font-size: 18px; }
+html.pfit .premium .kstrip .k span, html.pfit .premium .kstrip .k em { font-size: 9.5px; color: #111827; }

@@ -1,0 +1,61 @@
+/* ST G-ERP — ‹ › stepper that sits beside every date / month box.
+   Adds two small buttons (previous / next) around each <input type="date"> and
+   <input type="month"> so the date can be moved without opening the calendar.
+   Keeps the native value format (yyyy-mm-dd / yyyy-mm) and fires the same
+   input + change events as typing, so existing page logic keeps working. */
+
+.dn-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+.dn-wrap > input[type="date"],
+.dn-wrap > input[type="month"] {
+  min-width: 0;
+}
+
+.dn-btn {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d5dce8;
+  border-radius: 6px;
+  background: #fff;
+  color: #64748b;
+  font: 600 15px/1 system-ui, "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+
+.dn-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #93b4f5;
+  color: #2563eb;
+}
+
+.dn-btn:active:not(:disabled) {
+  background: #dbeafe;
+}
+
+.dn-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .18);
+}
+
+.dn-btn:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+@media print {
+  .dn-btn { display: none !important; }
+}

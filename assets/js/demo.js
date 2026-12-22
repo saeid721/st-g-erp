@@ -1,0 +1,3 @@
+document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();demo()},true);
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"],main button:not([data-mode]):not([type=button])');if(a){e.preventDefault();demo()}},true);
+function demo(){var d=document.createElement('div');d.textContent='Demo mode: static UI, data save hoy na';d.style.cssText='position:fixed;right:16px;bottom:16px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;z-index:9999';document.body.appendChild(d);setTimeout(function(){d.remove()},2000)}

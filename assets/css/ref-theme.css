@@ -1,0 +1,26 @@
+
+.sidebar,.sidebar .nav{background:#0c5a52!important}.sidebar{background-image:linear-gradient(180deg,#0f6258,#084a43)!important}
+.nav-item,.ng-h{color:#e6fffa!important}.nav-item.active{background:#fff!important;color:#0c5a52!important;box-shadow:none!important}.nav-item.active .ico{color:#0c5a52!important}
+.topbar{background:#0c5a52!important;border-bottom:0!important;color:#fff}.topbar h1,.topbar .sub,.topbar .userchip,.topbar .userchip .small{color:#fff!important}
+body,main.content{background:#f4f5f7!important}
+.b,.btn-primary,main .btn{background:#0f766e!important;border:1px solid #0f766e!important;color:#fff!important;border-radius:8px;padding:6px 14px;font:700 12px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;margin:1px}
+.box,main .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px #0000000a}
+.scroll{padding:0;overflow:auto;min-width:0}table.rt{width:100%;border-collapse:collapse;font-size:12px}
+.rt th,main table th{border-top:3px solid #0f766e!important;text-transform:uppercase;font-size:11px;color:#475569;text-align:left;padding:10px 8px;background:#fff!important}
+.rt td{padding:8px;border-bottom:1px solid #eef0f3}.rt .flt td{background:#eef2ff;padding:4px}.rt input,.rt select{width:100%;min-width:52px}
+.rt.mini td{padding:4px 6px;font-size:11px;white-space:nowrap}.rt.navy th{background:#0f2747!important;color:#fff}
+main input:not([type=checkbox]),main select{border:1px solid #d8dde5;border-radius:8px;padding:6px 8px;background:#fff}
+.form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.form label,.stack label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#64748b;flex:1;min-width:130px}
+.pill{background:#dcfce7;color:#166534;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700}.pill.amber{background:#fef3c7;color:#92400e}.tag{background:#0f766e;color:#fff;border-radius:5px;padding:1px 5px}
+.tabs2{display:flex;gap:6px;overflow:auto;align-items:center}.tabs2 a{display:flex;gap:8px;align-items:center;white-space:nowrap;padding:7px 10px;border-radius:9px;color:#0f172a;text-decoration:none;font-size:12px}
+.tabs2 small,.card2 small,.side small{display:block;opacity:.65}.tabs2 i{background:#dcfce7;color:#166534;border-radius:50%;padding:2px 6px;font-style:normal}.tabs2 a.on{background:#4f46e5;color:#fff}
+.step{display:flex;gap:14px;align-items:center}.step>div{flex:1}.step p{margin:3px 0;font-size:12px;color:#64748b}.step em{background:#2563eb;color:#fff;border-radius:12px;padding:12px 16px}.chip{background:#eef2ff;color:#4338ca;border-radius:12px;padding:2px 9px;font-size:11px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stats .box{flex:1;min-width:130px}.stats b{display:block;font-size:22px}.stats small{color:#64748b}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.card2{display:block;color:inherit;text-decoration:none}
+.split{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start}.stack{display:flex;flex-direction:column;gap:9px}.side a{display:block;padding:8px 10px;border-radius:8px;font-size:12px}.side a.on{background:#4f46e5;color:#fff}
+.sw{width:34px;height:18px;accent-color:#16a34a}.g{color:#15803d;font-weight:700}.r{color:#dc2626;font-weight:700}.note{background:#eff6ff;font-size:12px}.pb{height:4px;background:#eee}.pb i{display:block;height:4px;background:#7c3aed}
+.gantt{overflow:auto;padding:0}.gr{display:flex;min-width:900px;border-bottom:1px solid #eee}.gr>b{width:60px;padding:5px 8px;font-size:11px}.gr>div{flex:1;position:relative;height:26px;display:flex}.gr i{position:absolute;top:4px;height:18px;border-radius:3px;color:#fff;font:600 10px/18px Inter;overflow:hidden;white-space:nowrap;padding-left:5px}.head span{flex:1;font-size:11px}
+.qr{text-align:center}.qr svg{width:100%;max-width:190px;height:auto}.qr h2{margin:4px}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+html:root body div.shell div.main header.topbar.topbar{background:#0c5a52!important;background-image:none!important}
+html:root body .rt th,html:root body .rt td{border-left:0!important;border-right:0!important;text-align:left!important}
