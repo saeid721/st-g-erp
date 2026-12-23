@@ -77,6 +77,9 @@
 <link href="../assets/css/responsive.css" rel="stylesheet"/>
 <link href="../assets/css/planning-board.css" rel="stylesheet"/>
 <link href="../assets/css/pending-po.css" rel="stylesheet"/>
+<link href="../assets/css/production-calendar.css" rel="stylesheet"/>
+<link href="../assets/css/planning-reports.css" rel="stylesheet"/>
+<link href="../assets/css/datepicker.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -110,12 +113,12 @@
     {"line":"2F-12","style":"MCW012-2SL","buyer":"PEPCO","s":0,"d":29,"pct":0,"run":0,"ship":-1}
   ],
   "pending": [
-    {"style":"FS 07245PA","buyer":"MARALD","item":"Mens Pant","qty":12674,"ship":112},
-    {"style":"21477","buyer":"SCAN","item":"Boys L/S Shirt","qty":1020,"ship":143},
-    {"style":"SS27LO70-GRANADA SKY","buyer":"PEPCO","item":"Ladies Pants","qty":78061,"ship":-23},
-    {"style":"SS27LO70-WINETESTING","buyer":"PEPCO","item":"Ladies Pants","qty":60046,"ship":-23},
-    {"style":"84884","buyer":"PIAZZA","item":"Not set","qty":10219,"ship":7},
-    {"style":"86559","buyer":"PIAZZA","item":"Not set","qty":20555,"ship":7}
+    {"style":"SS27LO70-GRANADA SKY","buyer":"PEPCO","full":"PEPCO (POLAND)","item":"Ladies Pants","qty":78061,"order":103061,"ship":-23,"smv":13.54,"cm":0.94,"tna":"2026-10-31","card":"piece"},
+    {"style":"SS27LO70-WINETESTING","buyer":"PEPCO","full":"PEPCO (POLAND)","item":"Ladies Pants","qty":60046,"order":90046,"ship":-23,"smv":13.54,"cm":0.94,"tna":"2026-11-03","card":"piece"},
+    {"style":"86559","buyer":"PIAZZA","full":"PIAZZA ITALIA S.P.A","item":"Not set","qty":20555,"order":20555,"ship":7,"cm":0,"tna":"2026-12-10"},
+    {"style":"84884","buyer":"PIAZZA","full":"PIAZZA ITALIA S.P.A","item":"Not set","qty":20437,"order":20437,"ship":7,"cm":0,"tna":"2026-12-10"},
+    {"style":"FS 07245PA","buyer":"MARALD","full":"MARALD SPA","item":"Mens Pant","qty":12674,"order":12674,"ship":-253,"smv":23.41,"cm":2,"tna":"2026-03-30","done":[12659,12659,12639,12639,0]},
+    {"style":"21477","buyer":"SCAN","item":"Boys L/S Shirt","qty":1020,"order":1020,"ship":-222,"smv":15.46,"cm":1.62,"tna":"2026-04-09"}
   ],
   "materials": [["Fabric","Main fabric","kg"],["Trims","Sewing thread","cone"],["Trims","Labels / tags","pcs"],["Trims","Poly bag / carton","pcs"]],
   "material": {},
@@ -169,7 +172,9 @@
 <script src="../assets/js/app.js"></script>
 <script src="../assets/js/premium-ui.js"></script>
 <script src="../assets/js/head-colors.js"></script>
-<script src="../assets/js/demo.js"></script><script src="../assets/js/chrome.js"></script><script src="../assets/js/pending-po.js"></script><script src="../assets/js/planning-board.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
+<script src="../assets/js/demo.js"></script><script src="../assets/js/chrome.js"></script><script src="../assets/js/pending-po.js"></script><script src="../assets/js/production-calendar.js"></script>
+<script src="../assets/js/planning-reports.js"></script>
+<script src="../assets/js/planning-board.js"></script><script src="../assets/js/datepicker.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 </html>

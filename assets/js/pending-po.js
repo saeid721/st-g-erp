@@ -36,21 +36,21 @@ function shutSheet(){
   const ov=root.querySelector('.os-ov');if(!ov)return;
   ov.remove();if(back&&back.isConnected)back.focus();
 }
-function openSheet(id){
-  const r=rows().find(x=>x.id===id);if(!r)return;
+function openSheet(id,order,extra){
+  const r=order||rows().find(x=>x.id===id);if(!r)return;
   shutSheet();back=document.activeElement;
-  const x=DATA.sheet[id]||{},pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+const x=extra||DATA.sheet[id]||{},pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
   const planned=pct(r.planned,r.plus),bar=v=>`<span class="os-bar"><i style="width:${v}%"></i></span>`;
-  const info=[['Buyer',`<span class="pb-tag" style="--c:${DATA.colors[r.key]||'#475467'}">${esc(r.buyer)}</span>`],['Style',`<b>${esc(r.style)}</b>`],['Color',esc(r.color||'—')],['Item',esc(r.item)],['Season',esc(r.season||'—')],['PO',esc(r.po||'—')],['Merchandiser',esc(x.merch||'—')],['SMV',r.smv.toFixed(2)],['CM / FOB',`${x.cm?'$'+x.cm.toFixed(3):'—'} / ${x.fob?'$'+x.fob.toFixed(2):'—'}`],['Ship date',esc(r.ship||'—')],['Status',esc(x.status||DATA.status)]];
+  const info=[['Buyer',`<span class="pb-tag" style="--c:${DATA.colors[r.key]||'#475467'}">${esc(r.buyer)}</span>`],['Style',`<b>${esc(r.style)}</b>`],['Color',esc(r.color||'—')],['Item',esc(r.item)],['Season',esc(r.season||'—')],['PO',esc(r.po||'—')],['Merchandiser',esc(x.merch||'—')],['SMV',r.smv?r.smv.toFixed(2):'—'],['CM / FOB',`${x.cm?'$'+x.cm.toFixed(3):'—'} / ${x.fob?'$'+x.fob.toFixed(2):'—'}`],['Ship date',r.late?`<b class="late">${esc(r.ship)}</b>`:esc(r.ship||'—')],['Status',esc(x.status||DATA.status)]];
   const stages=DATA.stages.map(([name,color,onOrder],i)=>{
-    const base=onOrder?r.qty:r.plus,done=(x.done||[])[i]||0,p=pct(done,base);
+    const base=onOrder?r.qty:i?(x.done||[])[i-1]||0:r.plus,done=(x.done||[])[i]||0,p=pct(done,base);
     return `<tr style="--c:${color}"><td>${esc(name)}</td><td class="n">${n(base)}</td><td class="n">${n(done)}</td><td class="n">${n(Math.max(0,base-done))}</td><td>${bar(p)} ${p}%</td></tr>`;
   }).join('');
   root.insertAdjacentHTML('beforeend',`<div class="os-ov"><div class="os" role="dialog" aria-modal="true" aria-labelledby="os-title">
   <header><span class="os-ic">📄</span><div><h2 id="os-title">Order Sheet</h2><small>${esc(r.buyer)} · ${esc(r.style)}</small></div>${btn('shut','✕','x','aria-label="Close"')}</header>
   <div class="os-body"><div class="os-top"><section class="os-card"><h3>Order details</h3><dl>${info.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
   <div class="os-side"><section class="os-card"><h3>Order qty + ${DATA.extraPct}%</h3><strong>${n(r.plus)}</strong><small>order ${n(r.qty)} pcs</small></section>
-  <section class="os-card"><h3>Planned</h3><strong class="pc">${planned}%</strong>${bar(planned)}<small>${n(r.bal)} still to plan</small></section></div></div>
+  <section class="os-card"><h3>Planned</h3><strong class="os-pct-done">>${planned}%</strong>${bar(planned)}<small>${n(r.bal)} still to plan</small></section></div></div>
   <h3>Production status (live ERP)</h3><table><thead><tr><th>Stage</th><th class="n">Base</th><th class="n">Done</th><th class="n">Balance</th><th>%</th></tr></thead><tbody>${stages}</tbody></table></div>
   <footer>${btn('shut','Close')}</footer></div></div>`);
   const ov=root.querySelector('.os-ov'),box=root.getBoundingClientRect();
@@ -168,5 +168,5 @@ root.addEventListener('change',e=>{
   else if(t.type==='checkbox'){const id=+t.dataset.id;t.checked?f.sel.add(id):f.sel.delete(id);paint()}
 });
 addEventListener('resize',place);
-return {view};
+return {sheet:(order,extra)=>openSheet(null,order,extra),view};
 };
