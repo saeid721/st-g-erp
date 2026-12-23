@@ -42,3 +42,10 @@ html body main table.rt td .ap-step small{text-transform:none}
   html body main table.rt td:first-child{grid-column:1/-1;width:auto}
   html body main table.rt td[data-label]::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;color:#94a3b8;margin-bottom:2px}
 }
+
+/* clickable steps and job numbers */
+html body main.content .rt a.ap-link { display: inline-block; max-width: 100%; color: inherit; text-decoration: none; border-radius: 4px; cursor: pointer; }
+html body main.content .rt a.ap-link:hover { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
+html body main.content .rt a.ap-link:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.ap-step > a.ap-link { display: block; }
+@media (max-width: 767px) { html body main.content .rt a.ap-link { padding: 4px 0; } }

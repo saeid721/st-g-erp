@@ -13,12 +13,26 @@
     if (/Estimation/.test(text)) return 'Submission (' + (n || 1) + ')';
     return step === 'Booking' ? '' : 'Submit';
   }
+  var PAGES = {
+    'Order': 'merch-page.html', 'TNA': 'mbudget-tna-list.html', 'BOM': 'merch-page.html',
+    'Budget': 'mbudget-budget-list.html', 'Fabric Est.': 'mbudget-est-list.html',
+    'Acc. Est.': 'mbudget-acc-list.html', 'Booking': 'merch-m-booking.html'
+  };
+  function jobUrl(page, row) { return page + '?job=' + encodeURIComponent(row.cells[0].querySelector('b').textContent.trim()); }
+  function pageFor(step, text) {
+    if (/^not made$/i.test(text)) return PAGES['Booking'];
+    if (/^not filled$/i.test(text)) return PAGES['Order'];
+    return PAGES[step] || PAGES['Order'];
+  }
   function draw(cell, step, text) {
     var state = /approved/i.test(text) ? 'done' : /^(not made|no lines)$/i.test(text) ? 'none' : 'wait';
     var label = state === 'done' ? 'Approved' : text;
     cell.dataset.state = state;
-    cell.innerHTML = '<div class="ap-step ' + state + '"><span></span></div>';
+    cell.innerHTML = '<div class="ap-step ' + state + '"><a class="ap-link"><span></span></a></div>';
     cell.querySelector('span').textContent = label;
+    var a = cell.querySelector('a');
+    a.href = jobUrl(pageFor(step, text), cell.parentNode);
+    a.title = 'Open ' + step + ' · ' + label;
     var name = state === 'wait' && button(step, text);
     if (name) cell.firstChild.insertAdjacentHTML('beforeend', '<button type="button">✓ ' + name + '</button><small>normally: Merchant</small>');
   }
@@ -44,6 +58,11 @@
   }
 
   rows.forEach(function (r) {
+    var job = r.cells[0].querySelector('b'), link = document.createElement('a');
+    link.className = 'ap-link';
+    link.href = jobUrl(PAGES['Order'], r);
+    job.parentNode.insertBefore(link, job);
+    link.appendChild(job);
     for (var i = 1; i < r.cells.length; i++) {
       r.cells[i].dataset.label = steps[i - 1];
       draw(r.cells[i], steps[i - 1], r.cells[i].textContent.trim());
