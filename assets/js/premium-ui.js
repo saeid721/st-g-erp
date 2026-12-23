@@ -177,7 +177,6 @@
   document.addEventListener('keydown', function (e) {
     var k = (e.key || '').toLowerCase();
     if ((e.ctrlKey || e.metaKey) && k === 's' && gridForm) { e.preventDefault(); save(); }
-    if ((e.ctrlKey || e.metaKey) && k === 'k') { e.preventDefault(); palette(); }
   });
 
   /* ---------------- command palette ---------------- */
