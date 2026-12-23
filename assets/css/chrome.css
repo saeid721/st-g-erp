@@ -83,3 +83,8 @@ body.st-open .st-scrim{opacity:1;visibility:visible}
 }
 @media(prefers-reduced-motion:reduce){.st-head #stMenu,.st-head #stMenu *,.st-head #stMenu::before,.st-head #stMenu::after,.st-side,.st-scrim{transition:none!important}}
 @media print{.st-scrim{display:none}}
+
+/* active menu icon in header badge: all screens */
+.st-head .st-badge{color:#fff;font-size:15px}
+@media(max-width:767px){.st-head .st-badge{display:grid!important;width:32px;height:32px;font-size:14px}}
+@media(max-width:399px){.st-head .st-badge{width:28px;height:28px;border-radius:8px;font-size:12px}.st-head h1{font-size:12.5px}.st-head .st-title small{font-size:9.5px;line-height:1.25;white-space:normal}}

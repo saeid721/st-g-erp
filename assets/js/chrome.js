@@ -4,6 +4,10 @@ function theme(t){b.setAttribute('data-st',t);all('.st-dots button').forEach(fun
 theme(get('st-theme')||'indigo');all('.st-dots button').forEach(function(x){x.onclick=function(){theme(x.dataset.t);set('st-theme',x.dataset.t)}});
 all('.st-g>button').forEach(function(x){x.onclick=function(){var g=x.parentNode,o=!g.classList.contains('open');all('.st-g').forEach(function(y){y.classList.remove('open')});if(o)g.classList.add('open')}});
 var nav=$('.st-side nav'),on=$('.st-side a.on');if(on)nav.scrollTop=Math.max(0,on.offsetTop-nav.clientHeight/2);
+(function(){var badge=$('.st-badge');if(!badge||!on)return;
+var g=on.closest('.st-g'),icon=on.querySelector('em i')||(g&&g.querySelector('button em i'));
+if(!icon)return;var c=icon.cloneNode(true);c.setAttribute('aria-hidden','true');
+badge.replaceChildren(c);badge.title=on.textContent.trim()})();
 (function(){var btn=$('#stMenu'),side=$('.st-side'),mq=matchMedia('(max-width:991px)'),scrim=document.createElement('div');
 scrim.className='st-scrim';b.appendChild(scrim);side.id=side.id||'stSide';
 btn.setAttribute('aria-controls',side.id);btn.title='Toggle menu (Ctrl+B)';
