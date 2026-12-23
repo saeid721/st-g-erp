@@ -1,0 +1,47 @@
+main.content#pb{background:#fff!important;padding:0!important;min-width:0;font-size:12px;color:#101828}
+#pb button{font:600 12px/1 inherit;font-family:inherit;border:1px solid #e4e7ec;background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;color:#344054;white-space:nowrap}
+#pb button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+#pb button.p{background:#4f46e5;color:#fff;border-color:#4f46e5}
+#pb button.g{background:#0f766e;color:#fff;border-color:#0f766e}
+#pb :focus-visible{outline:2px solid #4f46e5;outline-offset:2px}
+#pb select,#pb input:not([type=checkbox]){height:32px;padding:0 10px;font-size:12px;width:auto;max-width:100%}
+.pb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #eef0f4}
+.pb-sp{margin-left:auto}
+.pb-leg{background:#fff8f1;color:#98a2b3}.pb-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.pb-gantt{overflow:auto;max-height:max(320px,calc(100dvh - 330px))}
+.pb-row{display:grid;grid-template-columns:170px var(--w);width:max-content}
+.pb-row>b{position:sticky;left:0;z-index:3;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 10px;height:22px;border:solid #eef0f4;border-width:0 1px 1px 0;font-size:11px}
+.pb-row>b em{font-style:normal;color:#059669}.pb-row>b em.hot{color:#dc2626}
+.pb-track{position:relative;background:repeating-linear-gradient(90deg,transparent 0 43px,#eef0f4 43px 44px);border-bottom:1px solid #eef0f4;height:22px}
+.pb-head{position:sticky;top:0;z-index:5}.pb-head>b,.pb-head .pb-track{height:40px;background:#fff}
+.pb-day{position:absolute;top:0;width:44px;height:40px;text-align:center;padding-top:5px}.pb-day small{display:block;color:#98a2b3;font-size:9px}
+.pb-day.off{color:#ea580c;background:#fff7ed}
+.pb-off{position:absolute;top:0;bottom:0;width:43px;background:#fff7ed}
+.pb-now{position:absolute;top:0;bottom:0;left:22px;width:2px;background:#2563eb}
+.pb-plan{position:absolute;top:2px;height:17px;border-radius:4px;color:#fff;font:700 10px/17px inherit;padding:0 6px;overflow:hidden;white-space:nowrap;background:#dc2626;z-index:1}
+.pb-plan.run{background:#2563eb}.pb-plan.ok{background:#059669}
+.pb-wip button{border:0!important;padding:4px 8px!important}
+.pb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:10px 12px}
+.pb-card{border:1px solid #e4e7ec;border-top:3px solid var(--c);border-radius:12px;padding:10px;cursor:grab;display:block}
+.pb-card.sel{box-shadow:0 0 0 2px #4f46e5}
+.pb-tag{display:inline-block;background:var(--c);color:#fff;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:700}
+.pb-scroll{overflow:auto}
+#pb table{width:100%;border-collapse:collapse;white-space:nowrap}
+#pb th,#pb td{padding:8px 10px;border-bottom:1px solid #eef0f4;text-align:left;font-size:12px}
+#pb th{background:#122647;color:#fff;position:sticky;top:0;text-transform:none}
+#pb .n{text-align:right;font-variant-numeric:tabular-nums}
+#pb tfoot td{background:#122647;color:#fff;font-weight:700}
+.pb-ov{position:fixed;inset:0;z-index:2000;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.pb-modal{background:#fff;border-radius:16px;width:min(1400px,100%);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden}
+.pb-modal.sm{width:min(1000px,100%)}
+.pb-mh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px;color:#fff;background:linear-gradient(110deg,#122647,var(--c,#1e3a5f))}
+.pb-mh h2{font-size:17px;margin:0;color:#fff}
+.pb-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:12px}
+.pb-kpi div{border:1px solid #e4e7ec;border-left:4px solid var(--c);border-radius:10px;padding:8px 12px}.pb-kpi b{display:block;font-size:18px}
+@media(max-width:767px){
+.pb-row{grid-template-columns:84px var(--w)}
+.pb-bar>select,.pb-bar>input[type=search]{flex:1 1 140px}
+.pb-sp{margin-left:0}
+.pb-gantt{max-height:55dvh}
+.pb-ov{padding:0}.pb-modal,.pb-modal.sm{width:100%;height:100dvh;max-height:none;border-radius:0}
+}
