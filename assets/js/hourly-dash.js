@@ -29,12 +29,27 @@ HD.plSt = function (v) {
 
 HD.load = async function () {
   const d = $h('#hd-date').value, f = $h('#hd-floor').value;
+  const seq = (HD.seq = (HD.seq || 0) + 1);   // only the newest request may draw
+  let j;
   try {
-    const j = await fetch('/api/dashboard/hourly?date=' + encodeURIComponent(d) + (f ? '&floor=' + f : ''), { credentials: 'same-origin' }).then((r) => r.json());
-    HD.d = j;
-    HD.render();
-  } catch (e) { $h('#hd-note').textContent = 'Could not load the data — check the server.'; }
+    const r = await fetch('/api/dashboard/hourly?date=' + encodeURIComponent(d) + (f ? '&floor=' + f : ''), { credentials: 'same-origin' });
+    if (!r.ok) throw new Error(r.status);
+    j = await r.json();
+  } catch (e) {
+    if (!window.HD_DEMO) { $h('#hd-note').textContent = 'Could not load the data — check the server.'; return; }
+    j = window.HD_DEMO(d, f);
+  }
+  if (seq !== HD.seq) return;
+  HD.d = j;
+  HD.render();
 };
+
+/* local yyyy-mm-dd, moved by n days */
+HD.iso = function (d, n) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (n || 0));
+  return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+};
+HD.setDate = function (v) { $h('#hd-date').value = v; HD.load(); };
 
 HD.render = function () {
   const j = HD.d;
@@ -118,7 +133,8 @@ HD.grid = function (j) {
   if (!j.floors.length) h += '<tr><td colspan="' + (6 + S.length + 7) + '" class="empty">No sewing entry for this date yet.</td></tr>';
   h += '</tbody>';
   if (j.floors.length) h += '<tfoot><tr><td class="sl">Total</td><td class="sl2">Factory</td><td></td><td class="r">' + j.kpi.mp + '</td><td></td><td class="r">' + pct(j.kpi.teff) + '</td>' + HD.sumCols(j.kpi) + HD.hourTot(j.hours, '') + '</tr></tfoot>';
-  $h('#hd-t').innerHTML = h;
+  /* ref-theme.css styles .r as red text and .b as a button, so the cells use .num / .bd */
+  $h('#hd-t').innerHTML = h.replace(/class="([^"]*)"/g, (m, c) => 'class="' + c.replace(/(^| )r(?= |$)/g, '$1num').replace(/(^| )b(?= |$)/g, '$1bd') + '"');
 };
 
 HD.legend = function () {
@@ -130,6 +146,14 @@ HD.legend = function () {
 
 /* ---------- wiring ---------- */
 document.addEventListener('DOMContentLoaded', () => {
+  const date = $h('#hd-date');
+  date.value = date.value || window.HD_DEMO_DATE || HD.iso(new Date());
+  document.querySelectorAll('.hd-step button').forEach((b) => b.addEventListener('click', () => {
+    HD.setDate(HD.iso(new Date((date.value || HD.iso(new Date())) + 'T00:00'), +b.dataset.step));
+  }));
+  $h('#hd-today').addEventListener('click', () => HD.setDate(HD.iso(new Date())));
+  $h('#hd-refresh').addEventListener('click', HD.load);
+  $h('#hd-print').addEventListener('click', () => window.print());
   $h('#hd-date').addEventListener('change', HD.load);
   $h('#hd-floor').addEventListener('change', HD.load);
   document.querySelectorAll('#hd-metric button').forEach((b) => b.addEventListener('click', () => {

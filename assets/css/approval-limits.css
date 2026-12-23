@@ -1,0 +1,49 @@
+/* Approval limits: content area only */
+main.content#alPage{background:#fff!important;padding:12px 16px 32px!important;container-type:inline-size;color:#111827}
+#alPage .al-intro{margin:0 0 16px;font-size:13px;line-height:1.5;color:#4b5563}
+#alPage .al-intro a{color:#111827;font-weight:500;margin-left:2px}
+#alPage .al-intro a:hover{text-decoration:underline}
+#alPage .al-table{width:100%;border-collapse:collapse;font-size:13px;background:none}
+#alPage .al-table th,#alPage .al-table td{padding:8px;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #eceef2;background:none}
+#alPage .al-table thead th{font-size:12px;font-weight:700;color:#475569;text-transform:none;letter-spacing:0;border-top:0!important;border-bottom:2px solid var(--th,#111)!important;white-space:nowrap}
+#alPage .al-table tbody tr:hover{background:#fafbfc}
+#alPage .al-doc{width:120px;font-weight:700}
+#alPage .al-name{width:24%}
+#alPage .al-help{font-size:12px;line-height:1.25;color:#4b5563}
+#alPage .al-def{width:80px;white-space:nowrap}
+#alPage .al-val{width:152px}
+#alPage .al-table input{width:90px;max-width:100%;height:32px;padding:4px 9px;font-size:13px;text-align:right;border-radius:7px!important}
+#alPage .al-table input.is-changed{background:#fffbeb!important;border-color:#f59e0b!important}
+#alPage .al-table input[aria-invalid="true"]{background:#fef2f2!important;border-color:#dc2626!important}
+#alPage .al-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+#alPage .al-btn{height:32px;padding:0 15px;border-radius:8px;border:1px solid var(--th,#111);background:var(--th,#111);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;transition:filter .15s}
+#alPage .al-btn:hover{filter:brightness(1.25)}
+#alPage .al-btn.ghost{background:#fff;color:#374151;border-color:#d1d5db}
+#alPage .al-btn.ghost:hover{filter:none;background:#f3f4f6}
+#alPage .al-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#alPage .al-btn[hidden]{display:none}
+#alPage .al-status{font-size:12.5px;color:#6b7280}
+#alPage .al-status.error{color:#b91c1c}
+#alPage .al-status.ok{color:#15803d}
+
+/* Narrow content (phone, tablet, laptop with sidebar): each row becomes a card */
+@container (max-width:900px){
+  #alPage .al-table,#alPage .al-table tbody{display:block}
+  #alPage .al-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #alPage .al-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:14px;margin-bottom:12px;border:1px solid #e5e7eb;border-radius:12px}
+  #alPage .al-table td{display:block;width:auto;padding:0;border:0}
+  #alPage .al-table .al-doc,#alPage .al-table .al-name,#alPage .al-table .al-help,#alPage .al-table .al-def{grid-column:1/-1}
+  #alPage .al-doc{font-size:15px}
+  #alPage .al-def::before{content:"Default: ";color:#6b7280}
+  #alPage .al-val::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:11.5px;font-weight:700;color:#475569}
+  #alPage .al-table input{width:100%;height:42px;font-size:16px}
+}
+@container (max-width:290px){
+  #alPage .al-table tr{grid-template-columns:1fr}
+}
+@media (max-width:575px){
+  #alPage .al-btn{flex:1;height:44px}
+  #alPage .al-status{flex-basis:100%}
+}
+@media print{#alPage .al-bar{display:none}}
+.main:has(>#alPage){background:#fff!important}
