@@ -26,12 +26,13 @@
   };
   B.gauge = function (el) {
     var v = +el.dataset.v, c = el.dataset.c, mx = +el.dataset.max;
+    var sm = window.matchMedia('(max-width: 767px)').matches, ring = sm ? 10 : 14;
     return dash({ series: [{ type: 'gauge', min: 0, max: mx, startAngle: 210, endAngle: -30, radius: '96%', center: ['50%', '58%'],
-      progress: { show: true, width: 14, roundCap: true, itemStyle: { color: grad(c + '99', c, true) } },
-      axisLine: { roundCap: true, lineStyle: { width: 14, color: [[1, '#edf1f7']] } },
+      progress: { show: true, width: ring, roundCap: true, itemStyle: { color: grad(c + '99', c, true) } },
+      axisLine: { roundCap: true, lineStyle: { width: ring, color: [[1, '#edf1f7']] } },
       axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false }, pointer: { show: false },
       anchor: { show: false }, title: { show: false },
-      detail: { valueAnimation: true, offsetCenter: [0, '5%'], fontSize: 30, fontWeight: 800, color: '#0f172a', formatter: '{value}%' },
+      detail: { valueAnimation: true, offsetCenter: [0, '5%'], fontSize: sm ? 19 : 30, fontWeight: 800, color: '#0f172a', formatter: '{value}%' },
       data: [{ value: Math.round(v * 10) / 10 }] }] });
   };
   B.combo = function () {
@@ -191,4 +192,59 @@
       f.submit();
     });
   });
+})();
+
+/* ---------- phones: collapsible hero filters ---------- */
+(function () {
+  var box = document.querySelector('.dp-filters'), row = box && box.querySelector('.presets');
+  if (!row) return;
+  var btn = document.createElement('button'), open = false;
+  btn.type = 'button';
+  btn.className = 'dp-ftoggle';
+  try { open = sessionStorage.getItem('dp-filters') === '1'; } catch (e) { /* private mode */ }
+  var paint = function () {
+    box.classList.toggle('closed', !open);
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? '✕ Close' : '⚙ Filters';
+  };
+  btn.addEventListener('click', function () {
+    open = !open;
+    try { sessionStorage.setItem('dp-filters', open ? '1' : '0'); } catch (e) { /* private mode */ }
+    paint();
+  });
+  row.prepend(btn);
+  paint();
+})();
+
+/* ---------- Top 5 lines colours + alert text ---------- */
+(function () {
+  var data = document.getElementById('dashData');
+  if (!data) return;
+  var rank = JSON.parse(data.textContent).rank || [];
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+
+  document.querySelectorAll('.dp-lines .dp-tbl tbody td:nth-child(2)').forEach(function (td) {
+    var v = parseFloat(td.textContent);
+    if (!isNaN(v)) td.classList.add(v >= 60 ? 'e-good' : v >= 40 ? 'e-mid' : 'e-low');
+  });
+
+  document.querySelectorAll('.dp-live .dp-alert').forEach(function (el) {
+    var m = el.textContent.trim().match(/^Line ([\w-]+): achievement ([\d.]+)% \(output ([\d,]+)\)$/);
+    if (!m || !+m[2]) return;
+    var row = rank.filter(function (r) { return r.line === m[1]; })[0];
+    var out = +m[3].replace(/,/g, '');
+    var target = row && row.target ? fmt(row.target) : '≈' + fmt(out / (m[2] / 100));
+    el.innerHTML = '<i aria-hidden="true"></i><span><b>Line ' + m[1] + ':</b> achievement ' + m[2] + '% (target ' + target + ' / output ' + m[3] + ')</span>';
+  });
+})();
+
+
+/* ---------- keep the hourly chart fitted to its card ---------- */
+(function () {
+  var el = document.querySelector('.r-3 .ec[data-k="hourly"]');
+  if (!el || !window.ResizeObserver || !window.echarts) return;
+  new ResizeObserver(function () {
+    var chart = echarts.getInstanceByDom(el);
+    if (chart) chart.resize();
+  }).observe(el);
 })();
