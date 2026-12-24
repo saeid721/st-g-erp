@@ -1,0 +1,70 @@
+/* ---------- Admin Panel — Users ---------- */
+.ux-badge{background:#e11d48!important;color:#fff!important}
+.ux-crumb{display:block;font-size:10px;font-weight:800;letter-spacing:.6px;color:#fb3d6c}
+#ux{--line:#e8ebf0;--ink:#0f1f3d;--mut:#667085;color:var(--ink)}
+#ux *{box-sizing:border-box}
+#ux .ux-note{margin-bottom:16px;padding:13px 18px;border:1px solid var(--line);border-left:4px solid #4f46e5;border-radius:12px;background:#fff;font-size:12.5px;line-height:1.55;color:#475467;box-shadow:0 6px 20px -16px #10182866}
+#ux .ux-note b{color:var(--ink)}#ux .ux-note a{color:#1d2939;text-decoration:underline}
+#ux .ux-grid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:16px;align-items:start}
+#ux .ux-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px -22px #10182880;scroll-margin-top:80px}
+#ux .ux-card h2{margin:0;font-size:14px;font-weight:800;color:var(--ink)}
+#ux .ux-form>h2,#ux .ux-card>header{padding:14px 16px;border-bottom:1px solid var(--line)}
+#ux .ux-card>header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+#ux .ux-card>header span{margin-left:auto;font-size:11.5px;color:#98a2b3}
+#ux .ux-body{display:flex;flex-direction:column;padding:14px 16px 16px}
+#ux .ux-body>label{margin:10px 0 5px;text-align:center;font-size:12px;font-weight:700;color:#475467}
+#ux label em{font-style:normal;font-weight:600;font-size:10.5px;color:#98a2b3}
+#ux input:not([type=checkbox]),#ux select{width:100%;height:38px;margin:0;padding:0 11px;border:1px solid #dfe3ea;border-radius:10px;background-color:#fff;color:var(--ink);font:500 13px inherit;font-family:inherit}
+#ux input:focus-visible,#ux select:focus-visible,#ux button:focus-visible{outline:2px solid #4f46e5;outline-offset:1px}
+#ux input:disabled,#ux select:disabled{background:#f2f4f7;color:#98a2b3}
+#ux #ux-q{width:220px}
+#ux .ux-body small{margin-top:5px;text-align:center;font-size:11px;line-height:1.4;color:var(--mut)}#ux .ux-body small.l{text-align:left}
+#ux .ux-lines{max-height:190px;overflow:auto;padding:4px 10px 8px;border:1px solid #dfe3ea;border-radius:10px}
+#ux .ux-lines fieldset{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0 0 6px;border:0;min-width:0}
+#ux .ux-lines fieldset[hidden]{display:none}
+#ux .ux-lines legend{float:left;width:100%;margin:6px 0 2px;padding:0;font-size:11px;font-weight:800;color:#475467}
+#ux .ux-lines label{display:inline-flex;align-items:center;gap:5px;min-height:26px;margin:0;font-size:12px;cursor:pointer}
+#ux .ux-lines input{width:14px;height:14px;margin:0}
+#ux .ux-err{margin:8px 0 0;font-size:12px;font-weight:600;color:#dc2626}#ux .ux-err:empty{display:none}
+#ux .ux-actions{display:flex;gap:8px;margin-top:14px}
+#ux .ux-btn{min-height:34px;padding:0 14px;border:1px solid #111;border-radius:9px;background:#111;color:#fff;font:700 12px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+#ux .ux-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 16px -8px #0008}
+#ux .ux-btn.ghost{background:#fff;color:#111;border-color:#d0d5dd}#ux .ux-btn[hidden]{display:none}
+#ux .ux-btn.sm{min-height:28px;padding:0 10px;font-size:11.5px}#ux .ux-btn.del:hover:not(:disabled){background:#be123c;border-color:#be123c}
+#ux .ux-btn:disabled{opacity:.35;cursor:not-allowed}
+#ux .ux-scroll{overflow-x:auto;padding-top:12px}
+#ux table{width:100%;margin:0;border-collapse:collapse}
+#ux table th{padding:10px 8px!important;border:0!important;border-top:2px solid #111!important;border-bottom:1px solid var(--line)!important;background:#fff!important;text-align:left;font-size:11px;text-transform:uppercase;color:var(--mut)!important;white-space:nowrap}
+#ux table td{padding:6px 8px;border:0;border-bottom:1px solid #f0f2f5;font-size:12px;white-space:nowrap;vertical-align:middle}
+#ux tbody tr:hover{background:#f8faff}#ux tbody tr.editing{background:#eef2ff}
+#ux td.nm{white-space:normal;min-width:170px}
+#ux td.nm i{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:8px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font:800 10px inherit;font-style:normal;vertical-align:middle}
+#ux td.mut{color:#98a2b3}#ux td.wrap{white-space:normal;max-width:160px}
+#ux td.act{text-align:right}#ux td.act .ux-btn+.ux-btn{margin-left:4px}
+#ux td.none{padding:28px;text-align:center;color:var(--mut)}
+#ux .ux-pill{display:inline-block;padding:2px 9px;border-radius:20px;background:#f1f3f7;color:#475467;font-size:10.5px;font-weight:700}
+#ux .ux-pill.ie{background:#eef2ff;color:#4f46e5}#ux .ux-pill.adm,#ux .ux-pill.on{background:#e7f8ef;color:#067647}#ux .ux-pill.off{background:#fef3f2;color:#b42318}
+#ux .ux-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ux .ux-toast{position:fixed;right:16px;bottom:48px;z-index:3000;padding:11px 16px;border-radius:10px;background:#0f172a;color:#fff;font-size:13px;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
+#ux .ux-toast.show{opacity:1;transform:none}
+main.content#ux{padding-bottom:52px!important}
+/* narrow table area: each user becomes a card */
+@media(max-width:1399px){
+#ux .ux-scroll{overflow:visible;padding:10px}
+#ux table,#ux tbody{display:block}#ux thead{display:none}
+#ux tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}
+#ux tbody tr{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+#ux table td{display:block;min-width:0;max-width:none;padding:0;border:0;white-space:normal}
+#ux td[data-l]::before{content:attr(data-l);display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;color:#98a2b3}
+#ux td.nm,#ux td.act,#ux td.none{grid-column:1/-1}
+#ux td.act{display:flex;gap:6px;text-align:left}#ux td.act .ux-btn{flex:1;min-height:36px}#ux td.act .ux-btn+.ux-btn{margin:0}
+}
+@media(max-width:900px){
+#ux .ux-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+#ux .ux-card>header span{display:none}#ux #ux-q{width:100%}
+#ux input:not([type=checkbox]),#ux select{height:44px;font-size:16px}
+#ux .ux-actions .ux-btn{flex:1;min-height:44px}
+#ux .ux-lines label{min-height:34px}
+}
