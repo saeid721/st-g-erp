@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning Reports · 01-Dec-26 – 31-May-27</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5e9f1;color:#0f172a;font:12px Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#102a50;color:#fff}
+.bar a,.bar button{min-height:36px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #ffffff40;border-radius:10px;background:#ffffff12;color:#fff;font:700 12px Arial;text-decoration:none;cursor:pointer}
+.bar .p{margin-left:auto;background:#0ea5e9;border-color:#0ea5e9}
+.sheet{max-width:1120px;margin:20px auto;padding:28px;background:#fff;box-shadow:0 8px 30px -14px #0f172a66;scroll-margin-top:70px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:12px}
+h1{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0;font-size:20px}h1 img{height:44px;width:auto;max-width:100%}h2{margin:0 0 8px;font-size:17px;text-align:right}header p{margin:0;text-align:right;line-height:1.7}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.kpi div{border:1px solid #111;padding:8px 10px}.kpi b{display:block;font-size:17px;margin:3px 0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{border:1px solid #333;padding:4px 6px;text-align:right;white-space:nowrap}th{background:#e5e7eb}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0}td:first-child{background:#fff}
+.g td{background:#f1f5f9;font-weight:700}.r td,.n{color:#b91c1c}.t td{font-weight:700}
+.sign{display:flex;justify-content:space-between;gap:16px;margin-top:40px}.sign span{flex:0 1 160px;border-top:1px solid #000;text-align:center;padding-top:5px}
+footer{margin-top:14px;border:1px solid #000;padding:5px;text-align:center}
+@media(max-width:700px){.sheet{margin:10px 6px;padding:14px}h2,header p{text-align:left}.bar .p{margin-left:0}}
+@page{size:A4 landscape;margin:8mm}
+@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;padding:0;max-width:none;box-shadow:none;break-after:page}.scroll{overflow:visible}table{font-size:8px}th,td{padding:2px 3px;position:static!important}}
+</style></head><body>
+<nav class="bar"><b>Planning Reports</b><a href="#s0">Capacity vs Load</a><a href="#s1">Capacity by Item Group</a><a href="#s2">Merchant Wise</a><button class="p" onclick="print()">Print / Save as PDF</button><button onclick="close()">Close</button></nav>
+<main id="out"></main>
+<script>
+/* STATIC DATA: cells split by |, one row per line. "#" = group row, "!" = red row, "=" = total row */
+var SHEETS = [
+{title:'Capacity vs Load - Month by Month',code:'PLN_11',
+kpi:'Capacity pcs|6,514,138|6 month(s);Booking + projection|4,096,793|pcs;Load|66%|booking min ÷ capacity min;Profit / loss|$ 6,928|earn CM − total cost',
+head:'Month|Working day|Line|Line needed|Manpower|Capacity min|Booking min|Load|Capacity pcs|Booking + projection|Shortfall|Salary Tk|Total cost $|Earn CM $|Profit / loss $|P/L within capacity $',
+rows:`#FKCL
+!Dec 2026|26|25|41.5|1,134|12,507,113|21,501,250|172%|782,088|1,313,192|531,104|39,032,912|$ 591,408|$ 1,517,720|$ 926,312|$ 291,438
+!Jan 2027|26|25|33.3|1,134|12,507,113|16,469,211|132%|792,366|1,077,556|285,190|39,032,912|$ 591,408|$ 1,228,037|$ 636,630|$ 341,193
+Feb 2027|24|25|15.1|1,134|11,545,027|6,868,401|59%|728,956|451,581|-277,375|36,030,381|$ 545,915|$ 521,950|$(23,964)|$(23,964)
+Mar 2027|27|25|23.0|1,134|12,988,156|11,894,169|92%|825,699|674,877|-150,822|40,534,178|$ 614,154|$ 794,298|$ 180,144|$ 180,144
+Apr 2027|25|25|0.8|1,134|12,026,070|330,830|3%|764,536|22,202|-742,334|37,531,646|$ 568,661|$ 25,492|$(543,169)|$(543,169)
+May 2027|27|25||1,134|12,988,156|||825,699||-825,699|40,534,178|$ 614,154||$(614,154)|$(614,154)
+#VAL
+Dec 2026|26|7|5.1|385|4,204,200|3,046,242|72%|301,062|212,072|-88,990|13,120,708|$ 198,799|$ 247,047|$ 48,248|$ 48,248
+Jan 2027|26|7|0.0|385|4,204,200|17,881|0%|301,062|1,200|-299,862|13,120,708|$ 198,799|$ 1,378|$(197,421)|$(197,421)
+Feb 2027|24|7|2.3|385|3,880,800|1,270,558|33%|277,904|71,890|-206,014|12,111,422|$ 183,506|$ 83,571|$(99,936)|$(99,936)
+Mar 2027|27|7|2.8|385|4,365,900|1,734,523|40%|312,642|98,469|-214,173|13,625,350|$ 206,445|$ 108,180|$(98,265)|$(98,265)
+Apr 2027|25|7|4.0|385|4,042,500|2,295,652|57%|289,483|130,339|-159,144|12,616,065|$ 191,152|$ 148,242|$(42,911)|$(42,911)
+May 2027|27|7||385|4,365,900|||312,642||-312,642|13,625,350|$ 206,445||$(206,445)|$(206,445)
+#Unit not written
+Dec 2026|26||||||||||||||
+Jan 2027|26||||||||||||||
+Feb 2027|24|||||190,305|||10,365|10,365|||$ 9,993|$ 9,993|$ 9,993
+Mar 2027|27|||||606,809|||33,050|33,050|||$ 31,865|$ 31,865|$ 31,865
+Apr 2027|25||||||||||||||
+May 2027|27||||||||||||||`},
+{title:'Capacity by Item Group',code:'PLN_12',
+kpi:'Months|6|Dec 2026 – May 2027;Item groups over capacity|7|booking min above capacity min',
+head:'Item|Line|Req line|Total M/P|Work hour|Eff|SMV|Capacity min|Booking min|Balance min|Capacity pcs|Booking order|Order shortfall|Cap / hr|Total cost $|Earn CM $|Profit / loss $',
+rows:`#Dec 2026 · FKCL · 26 working days
+!Mens Shirt / Ladies Shirt|8|9.4|329|10.1|70%|15.39 B|3,628,607|4,244,862~|616,255|235,746|275,783|40,037|112|$ 171,581|$ 312,494|$ 140,913
+Ladies Dress|5|3.7|210|10.1|70%|12.07 B|2,316,132|1,701,961~|-614,171|191,914|141,024|-50,890|146|$ 109,520|$ 174,367|$ 64,847
+Jacket / Sherpa|2||124|10.1|70%|30.21 E|1,367,621||-1,367,621|45,276||-45,276|86|$ 64,669||$(64,669)
+!Pant|7|11.8|313|10.1|70%|16.34 B|3,452,140|5,796,883~|2,344,744|211,256|354,744|143,488|115|$ 163,237|$ 367,196|$ 203,959
+!Sewing Short|2|16.2|106|10.1|70%|18.04 B|1,169,095|9,451,990~|8,282,894|64,814|524,016|459,202|123|$ 55,282|$ 645,832|$ 590,551
+Other items|1|0.5|52|10.1|70%|17.34 B|573,518|305,554~|-267,964|33,082|17,625|-15,457|126|$ 27,119|$ 17,831|$(9,288)
+=Total|25|41.5|1,134|10.1|70%|16.37|12,507,113|21,501,250~|8,994,138|782,088|1,313,192|531,104|119|$ 591,408|$ 1,517,720|$ 926,312
+#Jan 2027 · FKCL · 26 working days
+!Mens Shirt / Ladies Shirt|8|13.5|329|10.1|70%|15.07 B|3,628,607|6,132,770~|2,504,163|240,764|406,920|166,155|115|$ 171,581|$ 471,180|$ 299,598
+!Ladies Dress|5|7.1|210|10.1|70%|12.07 B|2,316,132|3,275,416~|959,284|191,914|271,400|79,486|146|$ 109,520|$ 335,569|$ 226,049
+Jacket / Sherpa|2||124|10.1|70%|30.21 E|1,367,621||-1,367,621|45,276||-45,276|86|$ 64,669||$(64,669)
+Pant|7|3.2|313|10.1|70%|15.73 B|3,452,140|1,596,960~|-1,855,180|219,455|101,520|-117,935|119|$ 163,237|$ 100,815|$(62,422)
+!Sewing Short|2|5.2|106|10.1|70%|18.35 B|1,169,095|3,029,487~|1,860,392|63,719|165,116|101,397|121|$ 55,282|$ 192,630|$ 137,348
+!Other items|1|4.2|52|10.1|70%|18.36 B|573,518|2,434,579~|1,861,061|31,237|132,600|101,363|119|$ 27,119|$ 127,844|$ 100,725
+=Total|25|33.3|1,134|10.1|70%|15.28|12,507,113|16,469,211~|3,962,098|792,366|1,077,556|285,190|121|$ 591,408|$ 1,228,037|$ 636,630`},
+{title:'Merchant Wise Confirm & Projection',code:'PLN_13',
+kpi:'Confirmed pcs|3,059,793|all merchants;Projected pcs|1,037,000|all merchants;Grand total|4,096,793|confirm + projection;Total capacity|6,514,138|FKCL + VAL;Short / access|2,417,345|plus = spare, minus = short',
+head:"Merchant / Qty|Dec'26|Jan'27|Feb'27|Mar'27|Apr'27|May'27|Total",
+rows:`Mr. Emran · Confirm|265,076|431,058|162,410||30,339||888,883
+!Mr. Emran · Projection|||200,000|150,000|||350,000
+Mr. Fazlu · Confirm|552,356|279,275|71,220||||902,851
+!Mr. Fazlu · Projection||||100,000|||100,000
+Mr. Mahbub · Confirm|268,134|81,226|25,190|5,370|||379,920
+!Mr. Mahbub · Projection|||||||
+Mr. Ratan · Confirm|185,523|248,857|25,016|73,096|20,002||552,494
+!Mr. Ratan · Projection|||50,000|67,000|100,000||217,000
+Mr. Rupan · Confirm|132,600|38,340||40,930|||211,870
+!Mr. Rupan · Projection|||||||
+Arif Sir · Confirm|117,500||||||117,500
+!Arif Sir · Projection||||370,000|||370,000
+Others · Confirm|4,075||||2,200||6,275
+!Others · Projection|||||||
+!Projection total|0|0|250,000|687,000|100,000|0|1,037,000
+=Confirm total|1,525,264|1,078,756|283,836|119,396|52,541|0|3,059,793
+=Grand total|1,525,264|1,078,756|533,836|806,396|152,541|0|4,096,793
+#Group capacity - FKCL + VAL
+Working day|26|26|24|27|25|27|155
+FKCL capacity|782,088|792,366|728,956|825,699|764,536|825,699|4,719,343
+VAL capacity|301,062|301,062|277,904|312,642|289,483|312,642|1,794,795
+Total capacity|1,083,150|1,093,428|1,006,859|1,138,340|1,054,019|1,138,340|6,514,138
+=Capacity short / access|-442,114|14,673|473,023|331,944|901,478|1,138,340|2,417,345`}];
+
+var pick = new URLSearchParams(location.search).get('s');
+document.getElementById('out').innerHTML = SHEETS.map(function (s, i) {
+  if (pick && pick.split(',').indexOf(String(i)) < 0) return '';
+  var n = s.head.split('|').length;
+  var rows = s.rows.split('\n').map(function (l) {
+    var f = l[0], c = { '#': 'g', '!': 'r', '=': 't' }[f] || '';
+    var v = (c ? l.slice(1) : l).split('|');
+    if (c === 'g') return '<tr class="g"><td colspan="' + n + '">' + v[0] + '</td></tr>';
+    return '<tr class="' + c + '">' + v.map(function (x) { return '<td' + (/^(-|\$\()/.test(x) ? ' class="n"' : '') + '>' + x + '</td>'; }).join('') + '</tr>';
+  }).join('');
+  return '<section class="sheet" id="s' + i + '"><header><h1><img src="../assets/images/brand/logo.png" alt="">ST G-ERP (FKCL + VAL)</h1><div><h2>' + s.title + '</h2><p>Period <b>01-Dec-26 – 31-May-27</b><br>Efficiency target · production month · all orders and projections<br>All factories / All floors · Printed 24-Dec-26</p></div></header><div class="kpi">' +
+    s.kpi.split(';').map(function (k) { var a = k.split('|'); return '<div>' + a[0] + '<b>' + a[1] + '</b>' + a[2] + '</div>'; }).join('') +
+    '</div><div class="scroll"><table><thead><tr><th>' + s.head.split('|').join('</th><th>') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="sign"><span>Prepared by</span><span>Planning Manager</span><span>Approved by</span></div><footer>ST G-ERP · Garments ERP Suite · Developed by STIT BD<br>' + s.code + ' · ST G-ERP</footer></section>';
+}).join('');
+</script></body></html>
