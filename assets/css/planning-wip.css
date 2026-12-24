@@ -1,0 +1,68 @@
+/* ---------- Master WIP popup ---------- */
+#pb .mw-ov{position:fixed;inset:0;z-index:2100;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:28px 20px;background:rgba(15,23,42,.55);backdrop-filter:blur(5px)}
+#pb .mw{display:flex;flex-direction:column;width:min(1400px,100%);height:100%;min-height:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(15,23,42,.45);color:#101828}
+#pb .mw h2,#pb .mw h3,#pb .mw p{margin:0}
+#pb .mw header{display:flex;align-items:center;gap:14px;padding:13px 18px;background:linear-gradient(105deg,#0f1f3d,#0b4a55 60%,#0f766e);color:#fff}
+#pb .mw-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#ffffff1f}
+#pb .mw-t{flex:1;min-width:0}#pb .mw-t h2{font-size:16px;color:#fff}#pb .mw-t p{font-size:11.5px;color:#c6dbe0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pb .mw nav{display:flex;gap:2px;max-width:100%;overflow-x:auto;padding:3px;border-radius:11px;background:#ffffff14}
+#pb .mw nav button,#pb .mw button.mw-x{flex:none;border:0;background:none;color:#dcebee;font-weight:700;font-size:11.5px}
+#pb .mw nav button.on{background:#fff;color:#0f766e}#pb .mw button.mw-x{width:34px;height:34px;padding:0;background:#ffffff1f}
+#pb .mw-kpi{display:grid;grid-template-columns:repeat(7,minmax(128px,1fr));gap:10px;overflow-x:auto;padding:12px 18px 6px;flex:none}
+#pb .mw-kpi div{padding:8px 14px;border:1px solid #e4e7ec;border-left:3px solid var(--k);border-radius:10px;background:#fcfcfd;white-space:nowrap}
+#pb .mw-kpi span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:#667085}
+#pb .mw-kpi b{font-size:18px;font-weight:800}#pb .mw-kpi small{margin-left:6px;color:#667085;font-weight:700}
+#pb .mw-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 18px 8px;color:#667085;font-size:11.5px}
+#pb .mw-tools b{color:#101828}#pb .mw-tools label{display:flex;align-items:center;gap:6px;margin:0;color:#344054}
+#pb .mw-count{margin-left:auto}#pb .mw button.mw-csv{background:#ecfdf3;border-color:#a7f3d0;color:#047857;font-weight:700}
+#pb .mw-wrap{position:relative;display:flex;gap:10px;flex:1;min-height:0;padding:0 18px 14px}
+#pb .mw-scroll{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;border:1px solid #e4e7ec;border-radius:10px 10px 0 0}
+#pb .mw table{width:100%;height:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}
+#pb .mw th,#pb .mw td{height:30px;padding:3px 8px!important;border-bottom:1px solid #eef0f4;text-align:left;font-size:11.5px}
+#pb .mw thead th{position:sticky;top:0;z-index:2;background:#122647!important;border:0!important;color:#fff!important;text-transform:none!important}
+#pb .mw thead tr+tr th{top:30px;background:#eef2f7!important;height:34px}
+#pb .mw th.n,#pb .mw td.n{text-align:right;font-variant-numeric:tabular-nums}
+#pb .mw th button{width:100%;padding:0;border:0;background:none;color:inherit;font-size:11px;font-weight:700;text-align:inherit}
+#pb .mw input.mw-f{width:100%!important;min-width:64px;height:26px;margin:0;padding:2px 7px;font-size:11px}
+#pb .mw td{max-width:220px;overflow:hidden;text-overflow:ellipsis;background:#fff}
+#pb .mw tbody tr:hover td{background:#f0f9ff}#pb .mw td.n[data-id]{cursor:pointer}
+#pb .mw td.k-style,#pb .mw td.k-planbal,#pb .mw td.k-wip{font-weight:800}
+#pb .mw tr.mw-fill{height:100%}#pb .mw tr.mw-fill td{height:auto;padding:0!important;border:0;background:#fff!important;cursor:default}
+#pb .mw tfoot td{position:sticky;bottom:0;z-index:2;background:#122647;color:#fff;font-weight:800;border:0}
+#pb .mw td.mw-none{text-align:center;color:#667085;max-width:none}
+#pb .mw button.mw-side{flex:none;width:30px;padding:8px 0;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;color:#0f4c6e}
+#pb .mw-panel{position:absolute;right:56px;top:0;bottom:14px;z-index:5;width:180px;overflow:auto;padding:10px 12px;border:1px solid #e4e7ec;border-radius:12px;background:#fff;box-shadow:0 14px 40px #10182833}
+#pb .mw-panel label{display:flex;align-items:center;gap:8px;margin:0;padding:4px 0;font-size:12px}
+#pb .mw-detail{position:absolute;left:18px;right:18px;bottom:14px;z-index:4;max-height:80%;overflow:auto;padding:12px 16px;border:1px solid #99f6e4;border-radius:14px;background:#fff;box-shadow:0 -10px 40px #10182833}
+#pb .mw-detail h3{font-size:13px;padding-right:40px}#pb .mw button.mw-shut{position:absolute;right:10px;top:8px}
+#pb .mw-detail p{display:grid;grid-template-columns:50px 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:11.5px}
+#pb .mw-detail span{height:6px;border-radius:6px;background:#e4e7ec;overflow:hidden}#pb .mw-detail i{display:block;height:100%;background:#0f766e}#pb .mw-detail em{font-style:normal}
+@media(max-width:1023px){
+#pb .mw header{flex-wrap:wrap}#pb .mw nav{order:3;width:100%}
+}
+@media(max-width:767px),(max-height:560px){
+#pb .mw-ov{left:0!important;top:0!important;padding:0}
+#pb .mw{height:100dvh;border-radius:0}
+#pb .mw header{padding:8px 10px;gap:8px}#pb .mw-ic,#pb .mw-t p,#pb .mw-help{display:none}
+#pb .mw-kpi{display:flex;padding:8px 10px 2px;gap:8px}#pb .mw-kpi div{flex:none;padding:4px 10px}#pb .mw-kpi b{font-size:14px}
+#pb .mw-tools{padding:6px 10px}
+#pb .mw-wrap{padding:0 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+#pb .mw td.k-buyer,#pb .mw th:first-child{position:sticky;left:0;max-width:110px;box-shadow:2px 0 4px #1018281a}
+#pb .mw td.k-buyer{z-index:1}#pb .mw thead th:first-child{z-index:3}
+#pb .mw input.mw-f{font-size:16px}
+}
+@media(max-height:560px){
+#pb .mw nav{order:0;width:auto}#pb .mw header{flex-wrap:nowrap}#pb .mw-kpi{display:none}
+}
+/* ---------- per-tab theme ---------- */
+#pb .mw header{background:linear-gradient(105deg,#0f1f3d 15%,var(--c))}
+#pb .mw nav button.on{color:var(--c)}
+#pb .mw-kpi div{border-left-color:var(--c)}
+#pb .mw:not(.mw-t0) .mw-kpi{grid-template-columns:repeat(5,minmax(150px,1fr))}
+#pb .mw-kpi div.warn{border-left-color:#f59e0b;background:#fffbeb}
+#pb .mw-side em{font-style:normal;color:var(--c)}
+#pb .mw:not(.mw-t0) thead tr:first-child th.k-wip,#pb .mw:not(.mw-t0) tfoot td.k-wip{background:var(--c)!important;color:#fff!important}
+#pb .mw:not(.mw-t0) tbody td.k-wip{background:color-mix(in srgb,var(--c) 9%,#fff);color:var(--c)}
+#pb .mw td.k-line{font-weight:800}
+#pb .mw td.dt{color:#667085;font-family:ui-monospace,Consolas,monospace}
+#pb .mw tbody td.neg{color:#dc2626}

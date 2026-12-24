@@ -21,6 +21,7 @@ const B=(act,label,cls,extra)=>`<button type="button" data-a="${act}" class="${c
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({raw,st}))}catch(e){}};
 const snap=()=>ui.undo.push(JSON.stringify(st));
 const state=p=>p.shipped?'shipped':p.run?'run':p.ship==null?'noship':p.s+p.d>p.ship?'miss':p.ship-(p.s+p.d)>=14?'ahead':'ok';
+const MW=window.PlanningWIP({root,DATA,esc,iso,tabs:TABS,state:()=>st});
 const PR=window.PlanningReports({root,DATA,esc,iso,lines,state:()=>st});
 const PC=window.ProductionCalendar({root,DATA,esc,iso,idx,lines,state:()=>st,snap,save,render:()=>render(),close:()=>{ui.modal=null;render()}});
 
@@ -128,7 +129,7 @@ const acts={
 };
 root.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
-  if(b){const a=b.dataset.a;if(a==='rep')return PR.open();if(a==='bulk'){const v=root.querySelector('#pb-bulk').value;root.querySelectorAll('tr.cal input[type=number]').forEach(i=>{if(i.closest('tr').querySelector('select').value==='Working Day')i.value=v});return}acts[a](+b.dataset.i);return render()}
+  if(b){const a=b.dataset.a;if(a==='rep')return PR.open();if(a==='wipat')return MW.open(+b.dataset.i);if(a==='bulk'){const v=root.querySelector('#pb-bulk').value;root.querySelectorAll('tr.cal input[type=number]').forEach(i=>{if(i.closest('tr').querySelector('select').value==='Working Day')i.value=v});return}acts[a](+b.dataset.i);return render()}
   if(e.target.classList.contains('pb-ov')){ui.modal=null;return render()}
   const o=e.target.closest('[data-o]');if(o){const i=+o.dataset.o;if(!e.target.matches('input[type=checkbox]'))return sheet(i);ui.sel=ui.sel===i?null:i;return render()}
   const t=e.target.closest('[data-line]');if(t&&ui.sel!==null)place(t.dataset.line,ui.off+Math.floor((e.clientX-t.getBoundingClientRect().left)/W));
