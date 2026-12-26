@@ -1,0 +1,35 @@
+
+/* Sewing Lines */
+.mf-import{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;font-size:12px;color:#8a94a8}
+.mf-import small{margin-left:auto}
+.mf .mf-form.mf-8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mf .mf-8 .mf-act{grid-column:1/-1}
+.mf .mf-check{display:flex;align-items:center;gap:6px;height:34px}
+.mf .mf-check input{width:16px;height:16px}
+@container (min-width:1200px){
+ .mf .mf-form.mf-8{grid-template-columns:repeat(8,minmax(0,1fr)) auto}
+ .mf .mf-8 .mf-act{grid-column:auto}
+}
+@container (max-width:1000px){
+ .mf .mf-form.mf-8{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mf .mf-8 .mf-act{grid-column:auto}
+}
+@container (max-width:640px){
+ .mf .mf-form.mf-8{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mf .mf-8 .mf-act{grid-column:1/-1}
+}
+@container (max-width:420px){
+ .mf .mf-form.mf-8{grid-template-columns:minmax(0,1fr)}
+}
+.mf-scroll{max-height:520px;overflow:auto;border-radius:inherit}
+.mf-scroll thead{position:sticky;top:0;z-index:1;background:#fff}
+.mf-yes,.mf-no{display:inline-block;padding:2px 9px;border-radius:20px;background:#e8f7ee;color:#047857;font-size:11px;font-weight:700}
+.mf-no{background:#fdecec;color:#b91c1c}
+@container (min-width:761px){
+ .mf .mf-wide{min-width:1080px}
+}
+@container (max-width:760px){
+ .mf-scroll{max-height:70vh}
+ .mf-scroll thead{position:static}
+ .mf-import small{margin-left:0;width:100%}
+}

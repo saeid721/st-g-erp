@@ -1,0 +1,145 @@
+<main class="content">
+<div class="mf">
+  <nav class="mf-tabs" aria-label="Setup steps">
+    <a class="mf-guide" href="masters-setup.html">☰ Setup guide</a>
+    <a href="masters-kind-factory.html"><i>✓</i><span><b>1 · Company / Factory</b><small>2 records</small></span></a>
+    <a href="masters-kind-floor.html" class="on" aria-current="step"><i>✓</i><span><b>2 · Floors</b><small>4 records</small></span></a>
+    <a href="masters-kind-pm.html"><i>✓</i><span><b>3 · PM / Supervisor</b><small>4 records</small></span></a>
+    <a href="masters-kind-line.html"><i>✓</i><span><b>4 · Sewing Lines</b><small>37 records</small></span></a>
+    <a href="masters-kind-buyer.html"><i>✓</i><span><b>5 · Buyers</b><small>293 records</small></span></a>
+    <a href="masters-kind-item.html"><i>✓</i><span><b>6 · Items</b><small>72 records</small></span></a>
+    <a href="masters-kind-merchandiser.html"><i>✓</i><span><b>7 · Merchandisers</b><small>75 records</small></span></a>
+    <a href="masters-kind-cost.html"><i>✓</i><span><b>8 · CPM &amp; Working Hour</b><small>1 record</small></span></a>
+    <a href="masters-kind-defaults.html"><i>✓</i><span><b>9 · Production Defaults</b><small>1 record</small></span></a>
+  </nav>
+
+  <section class="mf-box mf-step">
+    <em>▤</em>
+    <div>
+      <h2>Step 2 of 9 — Floors</h2>
+      <p>Production floors of a factory (1st, 2nd, 3rd …). Lines belong to a floor; the dashboard and the Input / Sewing reports can be filtered by floor, and Line-entry users are limited to their floor.</p>
+      <div class="mf-used"><b>Used in:</b><span>Dashboard floor filter</span><span>Input &amp; Sewing report floor filter</span><span>User floor scope</span></div>
+    </div>
+    <a class="mf-btn" href="masters-kind-pm.html">Next: PM / Supervisor →</a>
+  </section>
+
+  <section class="mf-box">
+    <h3 id="mfTitle">Add Floor</h3>
+    <div class="mf-form mf-4" id="mfForm">
+      <label>Factory<select><option>Farseeing Knit Composite Ltd.</option><option>Voyager Apparels Ltd</option></select></label>
+      <label>Code<input maxlength="10"></label>
+      <label>Name<input></label>
+      <label>Sort<input type="number" min="1" step="1"></label>
+      <div class="mf-act"><button type="button" class="mf-btn" id="mfSave">Add</button><button type="button" class="mf-btn mf-alt" id="mfCancel" hidden>Cancel</button></div>
+    </div>
+    <p class="mf-msg" id="mfMsg" role="status"></p>
+  </section>
+
+  <section class="mf-box">
+    <table class="mf-tbl">
+      <thead>
+        <tr><th>ID</th><th>Factory</th><th>Code</th><th>Name</th><th>Sort</th><th></th></tr>
+        <tr class="mf-total"><th colspan="6">Total</th></tr>
+        <tr class="mf-flt"><th><input placeholder="filter" aria-label="Filter ID"></th><th><input placeholder="filter" aria-label="Filter Factory"></th><th><input placeholder="filter" aria-label="Filter Code"></th><th><input placeholder="filter" aria-label="Filter Name"></th><th><input placeholder="filter" aria-label="Filter Sort"></th><th></th></tr>
+      </thead>
+      <tbody id="mfBody">
+        <tr><td data-l="ID">11</td><td data-l="Factory">Farseeing Knit Composite Ltd.</td><td data-l="Code">1F</td><td data-l="Name">1st Floor</td><td data-l="Sort">1</td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">12</td><td data-l="Factory">Farseeing Knit Composite Ltd.</td><td data-l="Code">2F</td><td data-l="Name">2nd Floor</td><td data-l="Sort">2</td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">13</td><td data-l="Factory">Farseeing Knit Composite Ltd.</td><td data-l="Code">3F</td><td data-l="Name">3rd Floor (Hanger)</td><td data-l="Sort">3</td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">15</td><td data-l="Factory">Voyager Apparels Ltd</td><td data-l="Code">VAL</td><td data-l="Name">VAL</td><td data-l="Sort">9</td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+      </tbody>
+    </table>
+    <p class="mf-empty" id="mfEmpty" hidden>No floor to show. Clear the filters or add a new one.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var body = $('#mfBody'), msg = $('#mfMsg'), save = $('#mfSave'), cancel = $('#mfCancel');
+  var fields = [].slice.call(document.querySelectorAll('#mfForm select, #mfForm input'));
+  var filters = [].slice.call(document.querySelectorAll('.mf-flt input'));
+  var heads = ['ID', 'Factory', 'Code', 'Name', 'Sort'];
+  var editing = null;
+
+  function rows() { return [].slice.call(body.rows); }
+
+  function filter() {
+    var shown = 0;
+    rows().forEach(function (tr) {
+      var ok = filters.every(function (f, i) {
+        return tr.cells[i].textContent.toLowerCase().indexOf(f.value.trim().toLowerCase()) > -1;
+      });
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    $('#mfEmpty').hidden = shown > 0;
+  }
+
+  function refresh() {
+    var list = rows();
+    list.sort(function (a, b) { return a.cells[4].textContent - b.cells[4].textContent; });
+    list.forEach(function (tr) { body.appendChild(tr); });
+    $('.mf-tabs a.on small').textContent = list.length + (list.length === 1 ? ' record' : ' records');
+    filter();
+  }
+
+  function reset() {
+    editing = null;
+    fields.forEach(function (f, i) { if (i) f.value = ''; else f.selectedIndex = 0; });
+    save.textContent = 'Add';
+    $('#mfTitle').textContent = 'Add Floor';
+    cancel.hidden = true;
+    msg.textContent = '';
+  }
+
+  function newRow() {
+    var tr = body.insertRow();
+    var id = Math.max.apply(null, [0].concat(rows().map(function (r) { return +r.cells[0]?.textContent || 0; }))) + 1;
+    heads.forEach(function (h) { tr.insertCell().dataset.l = h; });
+    tr.cells[0].textContent = id;
+    tr.insertCell().innerHTML = '<button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button>';
+    return tr;
+  }
+
+  save.onclick = function () {
+    var v = fields.map(function (f) { return f.value.trim(); });
+    if (!v[1] || !v[2]) { msg.textContent = 'Enter both Code and Name.'; return; }
+    var duplicate = rows().some(function (tr) {
+      return tr !== editing && tr.cells[1].textContent === v[0] && tr.cells[2].textContent.toLowerCase() === v[1].toLowerCase();
+    });
+    if (duplicate) { msg.textContent = 'Code ' + v[1] + ' is already used in this factory.'; return; }
+    if (!v[3]) v[3] = Math.max.apply(null, [0].concat(rows().map(function (r) { return +r.cells[4].textContent; }))) + 1;
+    var tr = editing || newRow();
+    v.forEach(function (x, i) { tr.cells[i + 1].textContent = x; });
+    reset();
+    refresh();
+  };
+
+  cancel.onclick = reset;
+  filters.forEach(function (f) { f.oninput = filter; });
+
+  body.onclick = function (e) {
+    var b = e.target.closest('button[data-a]');
+    if (!b) return;
+    var tr = b.closest('tr');
+    if (b.dataset.a === 'del') {
+      if (!window.confirm('Delete ' + tr.cells[3].textContent + '?')) return;
+      tr.remove();
+      reset();
+      refresh();
+      return;
+    }
+    reset();
+    editing = tr;
+    fields.forEach(function (f, i) { f.value = tr.cells[i + 1].textContent; });
+    save.textContent = 'Update';
+    $('#mfTitle').textContent = 'Edit Floor';
+    cancel.hidden = false;
+    fields[1].focus();
+  };
+
+  refresh();
+})();
+</script>
+</main>

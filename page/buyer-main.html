@@ -1,0 +1,155 @@
+<main class="content">
+<div class="mf">
+  <nav class="mf-tabs" aria-label="Setup steps">
+    <a class="mf-guide" href="masters-setup.html">☰ Setup guide</a>
+    <a href="masters-kind-factory.html"><i>✓</i><span><b>1 · Company / Factory</b><small>2 records</small></span></a>
+    <a href="masters-kind-floor.html"><i>✓</i><span><b>2 · Floors</b><small>4 records</small></span></a>
+    <a href="masters-kind-pm.html"><i>✓</i><span><b>3 · PM / Supervisor</b><small>4 records</small></span></a>
+    <a href="masters-kind-line.html"><i>✓</i><span><b>4 · Sewing Lines</b><small>37 records</small></span></a>
+    <a href="masters-kind-buyer.html" class="on" aria-current="step"><i>✓</i><span><b>5 · Buyers</b><small>293 records</small></span></a>
+    <a href="masters-kind-item.html"><i>✓</i><span><b>6 · Items</b><small>72 records</small></span></a>
+    <a href="masters-kind-merchandiser.html"><i>✓</i><span><b>7 · Merchandisers</b><small>75 records</small></span></a>
+    <a href="masters-kind-cost.html"><i>✓</i><span><b>8 · CPM &amp; Working Hour</b><small>1 record</small></span></a>
+    <a href="masters-kind-defaults.html"><i>✓</i><span><b>9 · Production Defaults</b><small>1 record</small></span></a>
+  </nav>
+
+  <section class="mf-box mf-step">
+    <em>◎</em>
+    <div>
+      <h2>Step 5 of 9 — Buyers</h2>
+      <p>Customers. A buyer is chosen for every style in the Order Sheet, and all entry screens filter styles by buyer.</p>
+      <div class="mf-used"><b>Used in:</b><span>Order Sheet</span><span>All entry screens</span><span>Style-wise &amp; buyer reports</span></div>
+    </div>
+    <a class="mf-btn" href="masters-kind-item.html">Next: Items →</a>
+  </section>
+
+  <section class="mf-box">
+    <h3 id="mfTitle">Add Buyer</h3>
+    <div class="mf-form mf-4" id="mfForm">
+      <label>Name<input maxlength="80"></label>
+      <label>Short Name<input maxlength="40"></label>
+      <label>Master Buyer<select><option value="">—</option><option>PIAZZA (TAG) · 6760634</option><option>(YOUCOM) · 6760841</option><option>A.M. LONDON FASHION LTD · 6760742</option><option>ACOOLA · 6760699</option><option>AEON · 6760820</option><option>AEQUO- TEX S.L · 6760490</option><option>AEROPOSTALE · 6760603</option><option>AEROPOSTALE FS · 6760875</option><option>AL DAFFAH COMPANY · 6760911</option><option>ALCOTT · 6760683</option><option>ARCADIA FASHION S.P.A. · 6760928</option></select></label>
+      <label>Active<span class="mf-check"><input type="checkbox" id="mfActive" checked> Yes</span></label>
+      <div class="mf-act"><button type="button" class="mf-btn" id="mfSave">Add</button><button type="button" class="mf-btn mf-alt" id="mfCancel" hidden>Cancel</button></div>
+    </div>
+    <p class="mf-msg" id="mfMsg" role="status"></p>
+  </section>
+
+  <section class="mf-box">
+    <div class="mf-scroll">
+    <table class="mf-tbl">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Short Name</th><th>Master Buyer</th><th>Active</th><th></th></tr>
+        <tr class="mf-total"><th colspan="6">Total</th></tr>
+        <tr class="mf-flt"><th><input placeholder="filter" aria-label="Filter ID"></th><th><input placeholder="filter" aria-label="Filter Name"></th><th><input placeholder="filter" aria-label="Filter Short Name"></th><th><input placeholder="filter" aria-label="Filter Master Buyer"></th><th><input placeholder="filter" aria-label="Filter Active"></th><th></th></tr>
+      </thead>
+      <tbody id="mfBody">
+        <tr><td data-l="ID">169</td><td data-l="Name">(TAG) PIAZZA ITALIA S.P.A</td><td data-l="Short Name">(TAG) PIAZZA I</td><td data-l="Master Buyer">PIAZZA (TAG) · 6760634</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">382</td><td data-l="Name">(YOUCOM) FASHION BUSINESS COMÉRCIO DE ROUPAS LTDA</td><td data-l="Short Name">(YOUCOM) FASHION BUSINESS COMÉRCIO DE RO</td><td data-l="Master Buyer">(YOUCOM) · 6760841</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">357</td><td data-l="Name">A.M. LONDON FASHION LTD</td><td data-l="Short Name">A.M. LONDON FASHION LTD</td><td data-l="Master Buyer">A.M. LONDON FASHION LTD · 6760742</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">342</td><td data-l="Name">ACOOLA</td><td data-l="Short Name">ACOOLA</td><td data-l="Master Buyer">ACOOLA · 6760699</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">378</td><td data-l="Name">AEON</td><td data-l="Short Name">AEON</td><td data-l="Master Buyer">AEON · 6760820</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">170</td><td data-l="Name">AEQUO- TEX S.L</td><td data-l="Short Name">AEQUO- TEX S.L</td><td data-l="Master Buyer">AEQUO- TEX S.L · 6760490</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">171</td><td data-l="Name">AEROPOSTALE</td><td data-l="Short Name">AEROPOSTALE</td><td data-l="Master Buyer">AEROPOSTALE · 6760603</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">428</td><td data-l="Name">AEROPOSTALE FS</td><td data-l="Short Name">—</td><td data-l="Master Buyer">AEROPOSTALE FS · 6760875</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">390</td><td data-l="Name">AL DAFFAH COMPANY</td><td data-l="Short Name">AL DAFFAH COMPANY</td><td data-l="Master Buyer">AL DAFFAH COMPANY · 6760911</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">336</td><td data-l="Name">ALCOTT</td><td data-l="Short Name">ALCOTT</td><td data-l="Master Buyer">ALCOTT · 6760683</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">173</td><td data-l="Name">ARCADIA FASHION S.P.A.</td><td data-l="Short Name">ARCADIA FASHIO</td><td data-l="Master Buyer">ARCADIA FASHION S.P.A. · 6760928</td><td data-l="Active"><span class="mf-yes">Yes</span></td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="mf-empty" id="mfEmpty" hidden>No buyer to show. Clear the filters or add a new one.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var body = $('#mfBody'), msg = $('#mfMsg'), save = $('#mfSave'), cancel = $('#mfCancel'), active = $('#mfActive');
+  var fields = [].slice.call(document.querySelectorAll('#mfForm input:not([type=checkbox]), #mfForm select'));
+  var filters = [].slice.call(document.querySelectorAll('.mf-flt input'));
+  var editing = null;
+  var extra = 293 - body.rows.length; // records not listed in this static page
+
+  function rows() { return [].slice.call(body.rows); }
+  function text(tr, i) { return tr.cells[i].textContent; }
+
+  function filter() {
+    var shown = 0;
+    rows().forEach(function (tr) {
+      var ok = filters.every(function (f, i) {
+        return text(tr, i).toLowerCase().indexOf(f.value.trim().toLowerCase()) > -1;
+      });
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    $('#mfEmpty').hidden = shown > 0;
+  }
+
+  function refresh() {
+    rows().sort(function (a, b) { return text(a, 1).localeCompare(text(b, 1)); })
+      .forEach(function (tr) { body.appendChild(tr); });
+    $('.mf-tabs a.on small').textContent = (extra + body.rows.length) + ' records';
+    filter();
+  }
+
+  function reset() {
+    editing = null;
+    fields.forEach(function (f) { f.value = ''; });
+    active.checked = true;
+    save.textContent = 'Add';
+    $('#mfTitle').textContent = 'Add Buyer';
+    cancel.hidden = true;
+    msg.textContent = '';
+  }
+
+  function newRow() {
+    var id = Math.max.apply(null, [0].concat(rows().map(function (r) { return +text(r, 0); }))) + 1;
+    var tr = body.insertRow();
+    ['ID', 'Name', 'Short Name', 'Master Buyer', 'Active'].forEach(function (h) { tr.insertCell().dataset.l = h; });
+    tr.cells[0].textContent = id;
+    tr.insertCell().innerHTML = '<button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button>';
+    return tr;
+  }
+
+  save.onclick = function () {
+    var v = fields.map(function (f) { return f.value.trim(); });
+    if (!v[0]) { msg.textContent = 'Enter the buyer name.'; return; }
+    var duplicate = rows().some(function (tr) { return tr !== editing && text(tr, 1).toLowerCase() === v[0].toLowerCase(); });
+    if (duplicate) { msg.textContent = v[0] + ' is already in the list.'; return; }
+    var tr = editing || newRow();
+    v.forEach(function (x, i) { tr.cells[i + 1].textContent = x || '—'; });
+    tr.cells[4].innerHTML = active.checked ? '<span class="mf-yes">Yes</span>' : '<span class="mf-no">No</span>';
+    filters.forEach(function (f) { f.value = ''; });
+    reset();
+    refresh();
+  };
+
+  cancel.onclick = reset;
+  filters.forEach(function (f) { f.oninput = filter; });
+
+  body.onclick = function (e) {
+    var b = e.target.closest('button[data-a]');
+    if (!b) return;
+    var tr = b.closest('tr');
+    if (b.dataset.a === 'del') {
+      if (!window.confirm('Delete ' + text(tr, 1) + '?')) return;
+      tr.remove();
+      reset();
+      refresh();
+      return;
+    }
+    reset();
+    editing = tr;
+    fields.forEach(function (f, i) { f.value = text(tr, i + 1) === '—' ? '' : text(tr, i + 1); });
+    active.checked = text(tr, 4) === 'Yes';
+    save.textContent = 'Update';
+    $('#mfTitle').textContent = 'Edit Buyer';
+    cancel.hidden = false;
+    fields[0].focus();
+  };
+
+  refresh();
+})();
+</script>
+</main>
