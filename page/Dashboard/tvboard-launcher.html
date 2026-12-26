@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="../../assets/images/brand/favicon.png">
+
+
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>TV Dashboard · ST G-ERP</title>
+<link href="../../assets/vendor/bootstrap/bootstrap-grid.min.css" rel="stylesheet"/>
+<link href="../../assets/vendor/bootstrap/bootstrap-utilities.min.css" rel="stylesheet"/>
+<link href="../../assets/css/app.css" rel="stylesheet"/>
+<link href="../../assets/css/report-premium.css" rel="stylesheet"/>
+<link href="../../assets/css/sec-reports.css" rel="stylesheet"/>
+<link href="../../assets/css/dash-pro.css" rel="stylesheet"/>
+<link href="../../assets/css/premium-ui.css" rel="stylesheet"/>
+<link href="../../assets/css/apple.css" rel="stylesheet"/>
+<link href="../../assets/css/studio.css" rel="stylesheet"/>
+<link href="../../assets/css/entry-clean.css" rel="stylesheet"/>
+<link href="../../assets/css/entry-pop.css" rel="stylesheet"/>
+<link href="../../assets/css/date-nav.css" rel="stylesheet"/>
+<link href="../../assets/css/theme.css" rel="stylesheet"/>
+<script src="../../assets/js/theme.js"></script>
+<script>
+/* Filters stay put: a report / list opened again (reload, menu, back) shows the last filter, search and date range used on
+   it, until Clear is pressed or the filter is changed. Data-entry pages are left out so an entry never lands on an old date. */
+(function () {
+  var P = location.pathname, K = 'flt:' + P, C = 'fltclr:' + P;
+  if (/^\/(production|m|login|logout|api)(\/|$)/.test(P)) return;
+  var skip = { _: 1, csrf_token: 1, page: 1 };
+  try {
+    if (!location.search) {
+      var sv = localStorage.getItem(K);
+      if (sv && !sessionStorage.getItem(C)) { location.replace(P + sv + location.hash); return; }
+      sessionStorage.removeItem(C);
+    }
+  } catch (e) { /* storage blocked */ }
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var names = {};
+      Array.prototype.forEach.call(document.querySelectorAll('form'), function (f) {
+        if ((f.getAttribute('method') || 'get').toLowerCase() !== 'get') return;
+        Array.prototype.forEach.call(f.elements, function (e) { if (e.name && !skip[e.name]) names[e.name] = 1; });
+      });
+      if (!Object.keys(names).length) return;
+      var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+      q.forEach(function (v, k) { if (names[k]) keep.append(k, v); });
+      if (location.search) {
+        if (keep.toString()) localStorage.setItem(K, '?' + keep.toString()); else localStorage.removeItem(K);
+      }
+      if (localStorage.getItem(K)) {
+        var bar = document.querySelector('form.toolbar, .toolbar form, form[method=get]');
+        if (bar && !bar.querySelector('.flt-kept')) {
+          var a = document.createElement('a');
+          a.className = 'flt-kept no-print'; a.href = P; a.title = 'This page keeps your last filter. Click to clear it.';
+          a.textContent = '📌 Filter kept · Clear';
+          a.style.cssText = 'align-self:center;font-size:12px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:3px 10px;text-decoration:none;white-space:nowrap';
+          bar.appendChild(a);
+        }
+      }
+    } catch (e) { /* storage blocked */ }
+  });
+  document.addEventListener('click', function (e) {          // Clear / Reset (a link to this page with no filter)
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.origin === location.origin && u.pathname === P && !u.search) { localStorage.removeItem(K); sessionStorage.setItem(C, '1'); }
+    } catch (x) { /* old browser */ }
+  }, true);
+})();
+</script>
+<link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/tv-dash.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+</head>
+<body>
+<script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
+<div class="shell">
+<aside class="st-side no-print"><div class="st-logo"><img alt="ST G-ERP" src="../../assets/images/brand/logo.png"/></div><nav><a class="st-top-link" href="dashboard.html" style="--d:#818cf8"><em><i class="fa-solid fa-gauge-high"></i></em><span>Dashboard</span></a><a class="st-top-link" href="hourly-page.html" style="--d:#38bdf8"><em><i class="fa-solid fa-clock"></i></em><span>Hourly Dashboard</span></a><a class="st-top-link on" href="tvboard-launcher.html" style="--d:#a78bfa"><em><i class="fa-solid fa-tv"></i></em><span>TV Dashboard</span></a><a class="st-top-link" href="approvals.html" style="--d:#34d399"><em><i class="fa-solid fa-circle-check"></i></em><span>Approval Center</span></a><a class="st-top-link" href="planning-page.html" style="--d:#fbbf24"><em><i class="fa-solid fa-calendar-days"></i></em><span>Production Planning</span></a><section class="st-g" style="--d:#818cf8"><button type="button"><em><i class="fa-solid fa-calendar-days"></i></em><span>Planning</span><b></b></button><div><a class="" href="../Planning/planning-order-status.html"><em><i class="fa-solid fa-table-list"></i></em><span>Order Status</span></a><a class="" href="../Planning/planning-capacity-orders.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Production Month &amp; Unit</span></a><a class="" href="../Planning/planning-capacity-setup.html"><em><i class="fa-solid fa-swatchbook"></i></em><span>Capacity Setup</span></a></div></section><section class="st-g" style="--d:#f472b6"><button type="button"><em><i class="fa-solid fa-scissors"></i></em><span>Cutting</span><b></b></button><div><a class="" href="../Cutting/production-cutting-entry.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cut Entry</span></a><a class="" href="../Cutting/production-cutting-register.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cutting Register</span></a><a class="" href="../Cutting/production-cutting-bundles.html"><em><i class="fa-solid fa-scissors"></i></em><span>Bundle Cards</span></a><a class="" href="../Cutting/production-cutting-register-bundle.html"><em><i class="fa-solid fa-scissors"></i></em><span>Bundle Register</span></a><a class="" href="../Cutting/production-cutting-outside.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Print &amp; Embroidery</span></a><a class="" href="../Cutting/production-cutting-line.html"><em><i class="fa-solid fa-scissors"></i></em><span>Bundle to Line</span></a><a class="" href="../Cutting/production-cutting-plan.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cut Plan (optional)</span></a><a class="" href="../Cutting/production-cutting-markers.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Markers</span></a><a class="" href="../Cutting/production-cutting-plan-approval.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Plan Approval</span></a><a class="" href="../Cutting/production-cutting-reports.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cutting Reports</span></a><a class="" href="../Cutting/production-cutting-remnants.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Remnants</span></a><a class="" href="../Cutting/production-cutting-closing.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cutting Closing</span></a><a class="" href="../Cutting/fabric-status.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric Status</span></a></div></section><section class="st-g" style="--d:#a78bfa"><button type="button"><em><i class="fa-solid fa-shirt"></i></em><span>Merchandising</span><b></b></button><div><a class="" href="../Merchandising/merch-page.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Order Entry</span></a><a class="" href="../Merchandising/merch-quotation-new.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Quotation Entry</span></a><a class="" href="../Merchandising/merch-quotation.html"><em><i class="fa-solid fa-table-list"></i></em><span>Quotation Register</span></a><a class="" href="../Merchandising/merch-m-quotation-items.html"><em><i class="fa-solid fa-scissors"></i></em><span>Quotation Fabric &amp; Acc.</span></a><a class="" href="../Merchandising/projection-page.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Order Projection</span></a><a class="" href="../Merchandising/mbudget-orders.html"><em><i class="fa-solid fa-table-list"></i></em><span>Order Register (Job No)</span></a><a class="" href="../Merchandising/mbudget-budget-list.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Budget</span></a><a class="" href="../Merchandising/merch-budget-amendment.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Budget Amendment</span></a><a class="" href="../Merchandising/merch-budget-approval-approval.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Budget Approval Register</span></a><a class="" href="../Merchandising/merch-budget-approval-final.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Budget Final Approval</span></a><a class="" href="../Merchandising/merch-budget-recon.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Budget Reconciliation</span></a><a class="" href="../Merchandising/merch-m-target.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Financial Target</span></a><a class="" href="../Merchandising/mbudget-tna-list.html"><em><i class="fa-solid fa-table-list"></i></em><span>TNA Register</span></a><a class="" href="../Merchandising/merch-tna-details.html"><em><i class="fa-solid fa-table-list"></i></em><span>TnA Details Register</span></a><a class="" href="../Merchandising/merch-plan-status.html"><em><i class="fa-solid fa-table-list"></i></em><span>Plan Status Register</span></a><a class="" href="../Merchandising/mbudget-est-list.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric Estimation</span></a><a class="" href="../Merchandising/mbudget-acc-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Accessories Estimation</span></a><a class="" href="../Merchandising/merch-estimation-approve-fabric.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Fabric Est. Approve Register</span></a><a class="" href="../Merchandising/merch-estimation-approve-acc.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Acc. Est. Approve Register</span></a><a class="" href="../Merchandising/merch-booking-item-F.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric Booking</span></a><a class="" href="../Merchandising/merch-booking-item-A.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Accessories Booking</span></a><a class="" href="../Merchandising/merch-m-booking.html"><em><i class="fa-solid fa-table-list"></i></em><span>Booking Register</span></a><a class="" href="../Merchandising/merch-m-booking-schedule.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Booking Schedule</span></a><a class="" href="../Merchandising/merch-m-booking-country.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Country-wise Booking</span></a><a class="" href="../Merchandising/merch-pi-desk.html"><em><i class="fa-solid fa-folder-open"></i></em><span>PI Desk</span></a><a class="" href="../Merchandising/mbudget-pi-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>PI</span></a><a class="" href="../Merchandising/merch-pi-approval.html"><em><i class="fa-solid fa-circle-check"></i></em><span>PI Approval</span></a><a class="" href="../Merchandising/merch-m-service-bill.html"><em><i class="fa-solid fa-calculator"></i></em><span>Service Bill</span></a><a class="" href="../Merchandising/merch-m-internal-pi.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Internal PI</span></a><a class="" href="../Merchandising/merch-m-local-doc.html"><em><i class="fa-solid fa-calculator"></i></em><span>Local Document / Bill</span></a><a class="" href="../Merchandising/mbudget-ph-register.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Purchase History</span></a><a class="" href="../Merchandising/settings-approval-ladders.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Approval Steps</span></a></div></section><section class="st-g" style="--d:#2dd4bf"><button type="button"><em><i class="fa-solid fa-flask"></i></em><span>Sample &amp; Setup</span><b></b></button><div><a class="" href="../Sample-Setup/merch-m-sample.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Sample Requisition</span></a><a class="" href="../Sample-Setup/merch-m-sample-receive-new.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Sample Receive</span></a><a class="" href="../Sample-Setup/merch-m-sample-production.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Sample Production</span></a><a class="" href="../Sample-Setup/merch-m-sample-qc.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Sample QC</span></a><a class="" href="../Sample-Setup/merch-m-sample-status.html"><em><i class="fa-solid fa-table-list"></i></em><span>Sample Status</span></a><a class="" href="../Sample-Setup/merch-m-sample-buyer.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Buyer Approval Result</span></a><a class="" href="../Sample-Setup/merch-m-mini-marker.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Mini Marker</span></a><a class="" href="../Sample-Setup/merch-m-sample-history.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Sample History</span></a><a class="" href="../Sample-Setup/merch-m-sample-daily.html"><em><i class="fa-solid fa-table-list"></i></em><span>Daily Sample Report</span></a><a class="" href="../Sample-Setup/merch-m-sample-monthly.html"><em><i class="fa-solid fa-table-list"></i></em><span>Monthly Sample Report</span></a><a class="" href="../Sample-Setup/merch-m-buyers.html"><em><i class="fa-solid fa-swatchbook"></i></em><span>Merchandising Setup</span></a></div></section><section class="st-g" style="--d:#fbbf24"><button type="button"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Material Procurement</span><b></b></button><div><a class="" href="../Material-Procurement/procurement-board.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Procurement Board</span></a><a class="" href="../Material-Procurement/procurement-status.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Booking to Receive</span></a><a class="" href="../Material-Procurement/procurement-material.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Material Requirement</span></a><a class="" href="../Material-Procurement/procurement-supplier.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Supplier-wise Pending</span></a><a class="" href="../Material-Procurement/merch-m-purchase-req.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Purchase Requisition</span></a><a class="" href="../Material-Procurement/merch-m-work-order.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Work Order</span></a><a class="" href="../Material-Procurement/merch-m-purchase-bill.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Purchase Bill</span></a></div></section><section class="st-g" style="--d:#f87171"><button type="button"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Audit</span><b></b></button><div><a class="" href="../Audit/merch-m-budget-audit.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Budget Audit Register</span></a><a class="" href="../Audit/merch-m-quotation-audit.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Quotation Audit</span></a><a class="" href="../Audit/merch-m-bill-audit.html"><em><i class="fa-solid fa-table-list"></i></em><span>PI / Bill Register</span></a><a class="" href="../Audit/merch-m-pi-budget.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>PI vs Budget</span></a><a class="" href="../Audit/merch-m-bblc-match.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>BBLC, Receive &amp; Bill Match</span></a><a class="" href="../Audit/merch-m-wo-match.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Work Order &amp; Bill Match</span></a></div></section><section class="st-g" style="--d:#60a5fa"><button type="button"><em><i class="fa-solid fa-chart-line"></i></em><span>Management &amp; MIS</span><b></b></button><div><a class="" href="../Management-MIS/mis-dashboard.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Management Dashboard</span></a><a class="" href="../Management-MIS/approvals-limits.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Approval Limits</span></a><a class="" href="../Management-MIS/mis-balance.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Job / Style Balance</span></a><a class="" href="../Management-MIS/mis-recon.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Order Reconciliation</span></a><a class="" href="../Management-MIS/mis-joblink.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Job No on Production</span></a><a class="" href="../Management-MIS/mis-report-btb.html"><em><i class="fa-solid fa-folder-open"></i></em><span>BTB Use by File</span></a><a class="" href="../Management-MIS/mis-report-payable.html"><em><i class="fa-solid fa-truck-fast"></i></em><span>BBLC Payable</span></a><a class="" href="../Management-MIS/mis-report-export.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Export vs Realisation</span></a><a class="" href="../Management-MIS/mis-report-exceptions.html"><em><i class="fa-solid fa-table-list"></i></em><span>Exception Report</span></a><a class="" href="../Management-MIS/mis-report-merch.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Budget vs Booking</span></a><a class="" href="../Management-MIS/mis-report-production.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Production MIS</span></a></div></section><section class="st-g" style="--d:#34d399"><button type="button"><em><i class="fa-solid fa-calculator"></i></em><span>Accounts</span><b></b></button><div><a class="" href="../Accounts/accounts.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Vouchers</span></a><a class="" href="../Accounts/accounts-autopost.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Auto Vouchers</span></a><a class="" href="../Accounts/accounts-opening.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Opening Balance (Excel)</span></a><a class="" href="../Accounts/accounts-pride-tb.html"><em><i class="fa-solid fa-calculator"></i></em><span>Trial Balance &amp; Ledger</span></a><a class="" href="../Accounts/accounts-is.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Profit &amp; Loss</span></a><a class="" href="../Accounts/accounts-cashflow.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Cash Flow</span></a><a class="" href="../Accounts/accounts-payment-advice.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Payment Advice</span></a><a class="" href="../Accounts/accounts-bs.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Balance Sheet</span></a><a class="" href="../Accounts/accounts-chart.html"><em><i class="fa-solid fa-calculator"></i></em><span>Chart of Accounts</span></a><a class="" href="../Accounts/accounts-periods.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Periods &amp; Lock</span></a></div></section><section class="st-g" style="--d:#38bdf8"><button type="button"><em><i class="fa-solid fa-ship"></i></em><span>Commercial</span><b></b></button><div><a class="" href="../Commercial/commercial-desk.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Commercial Desk</span></a><a class="" href="../Commercial/commercial-file-status.html"><em><i class="fa-solid fa-table-list"></i></em><span>LC File Status</span></a><a class="" href="../Commercial/commercial-lc-list.html"><em><i class="fa-solid fa-truck-fast"></i></em><span>Export LC / SC</span></a><a class="" href="../Commercial/commercial-bblc-list.html"><em><i class="fa-solid fa-truck-fast"></i></em><span>BBLC (Back-to-Back LC)</span></a><a class="" href="../Merchandising/merch-m-local-doc.html"><em><i class="fa-solid fa-calculator"></i></em><span>Local Document / Bill</span></a><a class="" href="../Commercial/commercial-shipment-register.html"><em><i class="fa-solid fa-table-list"></i></em><span>Shipment Register (FOB / CM)</span></a><a class="" href="../Commercial/commercial-maturity.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Maturity Calendar</span></a><a class="" href="../Commercial/commercial-inv-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Export Invoice</span></a><a class="" href="../Commercial/commercial-sub-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Bank Submission</span></a><a class="" href="../Commercial/commercial-real-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Realisation</span></a><a class="" href="../Commercial/commercial-outstanding.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Outstanding Realisation</span></a><a class="" href="../Commercial/commercial-file-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Export Files &amp; BTB Limit</span></a><a class="" href="../Commercial/commercial-settings.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Commercial Settings</span></a><a class="" href="../Commercial/masters-setup-cm.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Commercial Masters</span></a></div></section><section class="st-g" style="--d:#fb923c"><button type="button"><em><i class="fa-solid fa-warehouse"></i></em><span>Store</span><b></b></button><div><a class="" href="../Store/store-desk.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Store Desk</span></a><a class="" href="../Store/store-receive-list.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Receive (MRR)</span></a><a class="" href="../Store/fabroll-receive.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric Rolls &amp; Stickers</span></a><a class="" href="../Store/fabroll-inventory.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Roll Inventory &amp; QC</span></a><a class="" href="../Cutting/fabric-status.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric Status</span></a><a class="" href="../Cutting/production-cutting-outside.html"><em><i class="fa-solid fa-scissors"></i></em><span>Bundles to Print &amp; Embroidery</span></a><a class="" href="../Cutting/production-cutting-closing.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cutting Closing (Store check)</span></a><a class="" href="../Store/merch-m-qc-pending.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric Waiting for QC</span></a><a class="" href="../Store/merch-m-fabric-qc.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric QC</span></a><a class="" href="../Store/merch-m-purchase-return.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Purchase Return</span></a><a class="" href="../Store/merch-m-delivery-challan.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Delivery Challan</span></a><a class="" href="../Store/merch-m-fg-receive.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Finished Goods Receive</span></a><a class="" href="../Store/store-shipment-challan.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Shipment by Store</span></a><a class="" href="../Store/store-shipment-register.html"><em><i class="fa-solid fa-table-list"></i></em><span>Shipment Register</span></a><a class="" href="../Store/merch-m-opening-balance.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Opening Balance</span></a><a class="" href="../Store/store-req-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Requisition</span></a><a class="" href="../Store/store-issue-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Issue</span></a><a class="" href="../Store/merch-m-stock-adjust.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Stock Adjustment</span></a><a class="" href="../Store/merch-m-store-transfer.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Store Transfer</span></a><a class="" href="../Store/merch-m-inter-company.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Inter-Company Transfer</span></a><a class="" href="../Store/merch-m-floor-return.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Return from Floor</span></a><a class="" href="../Store/merch-m-material-loan.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Material Loan</span></a><a class="" href="../Store/merch-m-loan-return.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Loan Return</span></a><a class="" href="../Store/merch-m-loan-opening.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Loan Opening Balance</span></a><a class="" href="../Store/merch-m-item-conversion.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Item Conversion</span></a><a class="" href="../Store/merch-m-req-pending.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Requisitions Still to Issue</span></a><a class="" href="../Store/merch-m-stock-negative.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Negative Stock</span></a><a class="" href="../Store/merch-m-zero-rate.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Received Without a Rate</span></a><a class="" href="../Store/merch-m-rate-change.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Rate Changed After Receive</span></a><a class="" href="../Store/merch-m-rate-correction.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Rate Correction</span></a><a class="" href="../Store/merch-m-store-location.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Store Location</span></a><a class="" href="../Store/merch-m-item-location.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Item Location</span></a><a class="" href="../Store/store-movement-report.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Movement</span></a><a class="" href="../Store/store-stock.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Stock</span></a><a class="" href="../Store/store-req-by-kind-fabric.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric Requisition</span></a><a class="" href="../Store/store-req-by-kind-accessories.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Accessories Requisition</span></a><a class="" href="../Store/store-req-by-kind-approval.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Requisition Approval</span></a><a class="" href="../Store/store-req-qc.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Requisition Register (QC)</span></a><a class="" href="../Store/store-control.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Inventory Control</span></a><a class="" href="../Store/store-items-master.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Item Master</span></a><a class="" href="../Store/store-stores.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Stores</span></a></div></section><section class="st-g" style="--d:#4ade80"><button type="button"><em><i class="fa-solid fa-award"></i></em><span>Quality</span><b></b></button><div><a class="" href="../Quality/quality.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Quality Desk</span></a><a class="" href="../Quality/quality-register.html"><em><i class="fa-solid fa-table-list"></i></em><span>Final Inspection Register</span></a><a class="" href="../Quality/quality-analysis.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Defect Analysis</span></a><a class="" href="../Quality/quality-defects.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Defect List</span></a><a class="" href="../Quality/quality-aql.html"><em><i class="fa-solid fa-swatchbook"></i></em><span>AQL Setup</span></a><a class="" href="../Quality/quality-page.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Line QC Report</span></a><a class="" href="../Store/merch-m-fabric-qc.html"><em><i class="fa-solid fa-scissors"></i></em><span>Fabric QC</span></a><a class="" href="../Sample-Setup/merch-m-sample-qc.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Sample QC</span></a></div></section><section class="st-g" style="--d:#e879f9"><button type="button"><em><i class="fa-solid fa-users"></i></em><span>HR &amp; Payroll</span><b></b></button><div><a class="" href="../HR-Payroll/hr-setup.html"><em><i class="fa-solid fa-swatchbook"></i></em><span>HR Setup</span></a><a class="" href="../HR-Payroll/hr-salary-rules.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Salary Rules</span></a><a class="" href="../HR-Payroll/hr-mp-list.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Manpower Budget</span></a><a class="" href="../HR-Payroll/hr-mp-status.html"><em><i class="fa-solid fa-table-list"></i></em><span>Manpower Status</span></a><a class="" href="../HR-Payroll/hr-register.html"><em><i class="fa-solid fa-users"></i></em><span>Employees</span></a></div></section><section class="st-g" style="--d:#facc15"><button type="button"><em><i class="fa-solid fa-ticket"></i></em><span>Gate Pass</span><b></b></button><div><a class="" href="../Gate-Pass/gatepass-scan.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Gate Scan</span></a><a class="" href="../Gate-Pass/merch-m-gate-in.html"><em><i class="fa-solid fa-boxes-stacked"></i></em><span>Gate Pass Receive</span></a><a class="" href="../Gate-Pass/merch-m-gate-return.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Goods Out (Return)</span></a><a class="" href="../Gate-Pass/gatepass-register.html"><em><i class="fa-solid fa-table-list"></i></em><span>Gate Pass Register</span></a><a class="" href="../Gate-Pass/gatepass-approval.html"><em><i class="fa-solid fa-circle-check"></i></em><span>Gate Pass Approval</span></a><a class="" href="../Gate-Pass/gatepass-returnable.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Returnable / Overdue</span></a><a class="" href="../Gate-Pass/gatepass-types.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Gate Pass Types</span></a></div></section><section class="st-g" style="--d:#22d3ee"><button type="button"><em><i class="fa-solid fa-keyboard"></i></em><span>Data Entry</span><b></b></button><div><a class="" href="../Data-Entry/orders-index.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>Order Sheet</span></a><a class="" href="../Data-Entry/production-cutting.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cutting</span></a><a class="" href="../Data-Entry/production-line-input.html"><em><i class="fa-solid fa-scissors"></i></em><span>Sewing Input</span></a><a class="" href="../Data-Entry/production-input-entry.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Input</span></a><a class="" href="../Data-Entry/production-line-output.html"><em><i class="fa-solid fa-scissors"></i></em><span>Sewing Output</span></a><a class="" href="../Data-Entry/production-sewing.html"><em><i class="fa-solid fa-scissors"></i></em><span>Sewing</span></a><a class="" href="../Data-Entry/production-hourly-entry.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Hourly Entry</span></a><a class="" href="../Data-Entry/dailyplan-manpower-page.html"><em><i class="fa-solid fa-users"></i></em><span>Daily Manpower</span></a><a class="" href="../Data-Entry/dailyplan-target-page.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Daily Target</span></a><a class="" href="../Data-Entry/production-fin-size.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Finishing by Size</span></a><a class="" href="../Data-Entry/production-packing-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Final Packing List</span></a><a class="" href="../Data-Entry/production-packing-register.html"><em><i class="fa-solid fa-table-list"></i></em><span>Packing List Register</span></a><a class="" href="../Data-Entry/production-finishing.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Finishing</span></a><a class="" href="../Data-Entry/outsource-page.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Outsourcing Work</span></a></div></section><section class="st-g" style="--d:#a3e635"><button type="button"><em><i class="fa-solid fa-book"></i></em><span>Registers</span><b></b></button><div><a class="" href="../Registers/registers-register-cutting.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cutting Register</span></a><a class="" href="../Registers/registers-register-input.html"><em><i class="fa-solid fa-table-list"></i></em><span>Input Register</span></a><a class="" href="../Registers/registers-register-sewing.html"><em><i class="fa-solid fa-scissors"></i></em><span>Sewing Register</span></a><a class="" href="../Registers/registers-register-finishing.html"><em><i class="fa-solid fa-table-list"></i></em><span>Finishing Register</span></a><a class="" href="../Registers/production-wip.html"><em><i class="fa-solid fa-table-list"></i></em><span>WIP / Balance Register</span></a></div></section><section class="st-g" style="--d:#c084fc"><button type="button"><em><i class="fa-solid fa-chart-column"></i></em><span>Reports</span><b></b></button><div><a class="" href="../Reports/reports-floor-report.html"><em><i class="fa-solid fa-table-list"></i></em><span>Efficiency Report</span></a><a class="" href="../Reports/dailyplan-target-report.html"><em><i class="fa-solid fa-table-list"></i></em><span>Daily Target Report</span></a><a class="" href="../Reports/preports-cutting.html"><em><i class="fa-solid fa-scissors"></i></em><span>Cutting Report</span></a><a class="" href="../Reports/preports-input-report.html"><em><i class="fa-solid fa-table-list"></i></em><span>Input Report</span></a><a class="" href="../Reports/preports-sewing-report.html"><em><i class="fa-solid fa-scissors"></i></em><span>Sewing Report</span></a><a class="" href="../Reports/preports-finishing-report.html"><em><i class="fa-solid fa-table-list"></i></em><span>Finishing Report</span></a><a class="" href="../Reports/preports-style-report.html"><em><i class="fa-solid fa-table-list"></i></em><span>Style Wise Report</span></a><a class="" href="../Reports/preports-style-pl-report.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Style Wise Profit / Loss</span></a><a class="" href="../Reports/reports-style-summary.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Style Summary</span></a><a class="" href="../Reports/reports-monthly.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Monthly Summary</span></a><a class="" href="../Reports/buyermonth-page.html"><em><i class="fa-solid fa-scissors"></i></em><span>Buyer-wise Sewing</span></a><a class="" href="../Reports/reports-yearly.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Yearly Summary</span></a><a class="" href="../Reports/reports-hourly.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Hourly Production</span></a><a class="" href="../Quality/quality-page.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Quality Report (QC)</span></a><a class="" href="../Reports/orderdocs-quality-page.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Tech Pack &amp; Measurement</span></a><a class="" href="../Reports/shipment-web.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Shipment Alert</span></a><a class="" href="../Reports/mechanic-report.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Mechanic Calls</span></a><a class="" href="../Reports/capacity-web-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Capacity Study (IE)</span></a><a class="" href="../Reports/pstudy-web-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Production Study (IE)</span></a><a class="" href="../Reports/opassess-web-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Operator Assessment (IE)</span></a><a class="" href="../Reports/reports-profit-loss.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Profit / Loss</span></a><a class="" href="../Reports/reports-style-line.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Style &amp; Line P/L</span></a><a class="" href="../Reports/datafix-page.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Data Check &amp; Fix</span></a></div></section><section class="st-g" style="--d:#fb7185"><button type="button"><em><i class="fa-solid fa-bullseye"></i></em><span>Efficiency</span><b></b></button><div><a class="" href="../Efficiency/ie-efficiency-line.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Line-wise</span></a><a class="" href="../Efficiency/ie-efficiency-floor.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Floor-wise</span></a><a class="" href="../Efficiency/ie-efficiency-rank.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Line Ranking</span></a></div></section><section class="st-g" style="--d:#5eead4"><button type="button"><em><i class="fa-solid fa-stopwatch"></i></em><span>IE &amp; SAM</span><b></b></button><div><a class="" href="../IE-SAM/ietools-home.html"><em><i class="fa-solid fa-folder-open"></i></em><span>IE Home</span></a><a class="" href="../IE-SAM/ob-library.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Operation Bulletin</span></a><a class="" href="../IE-SAM/ietools-tools.html"><em><i class="fa-solid fa-folder-open"></i></em><span>SMV &amp; Bulletin Builder</span></a><a class="" href="../IE-SAM/ietools-machines.html"><em><i class="fa-solid fa-table-list"></i></em><span>Machine Register</span></a><a class="" href="../IE-SAM/thread-library.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Thread Consumption</span></a><a class="" href="../IE-SAM/ie-critical.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Critical Operation</span></a><a class="" href="../IE-SAM/ie-layout.html"><em><i class="fa-solid fa-users"></i></em><span>Layout Manpower</span></a><a class="" href="../Reports/capacity-web-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Capacity Study</span></a><a class="" href="../Reports/pstudy-web-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Production Study</span></a><a class="" href="../Reports/opassess-web-list.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Operator Assessment</span></a><a class="" href="../IE-SAM/capacity-web-skills.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Skill Matrix</span></a></div></section><section class="st-g" style="--d:#fdba74"><button type="button"><em><i class="fa-solid fa-sliders"></i></em><span>Master Data Setup</span><b></b></button><div><a class="" href="../Master-Data-Setup/masters-setup.html"><em><i class="fa-solid fa-swatchbook"></i></em><span>Setup Guide</span></a><a class="" href="../Master-Data-Setup/masters-kind-factory.html"><em><i class="fa-solid fa-folder-open"></i></em><span>1 · Company / Factory</span></a><a class="" href="../Master-Data-Setup/masters-kind-floor.html"><em><i class="fa-solid fa-folder-open"></i></em><span>2 · Floors</span></a><a class="" href="../Master-Data-Setup/masters-kind-pm.html"><em><i class="fa-solid fa-folder-open"></i></em><span>3 · PM / Supervisor</span></a><a class="" href="../Master-Data-Setup/masters-kind-line.html"><em><i class="fa-solid fa-scissors"></i></em><span>4 · Sewing Lines</span></a><a class="" href="../Master-Data-Setup/masters-kind-buyer.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>5 · Buyers</span></a><a class="" href="../Master-Data-Setup/masters-kind-item.html"><em><i class="fa-solid fa-folder-open"></i></em><span>6 · Items</span></a><a class="" href="../Master-Data-Setup/masters-kind-merchandiser.html"><em><i class="fa-solid fa-folder-open"></i></em><span>7 · Merchandisers</span></a><a class="" href="../Master-Data-Setup/masters-kind-cost.html"><em><i class="fa-solid fa-folder-open"></i></em><span>8 · CPM &amp; Working Hour</span></a><a class="" href="../Master-Data-Setup/masters-kind-defaults.html"><em><i class="fa-solid fa-folder-open"></i></em><span>9 · Production Defaults</span></a><a class="" href="../Master-Data-Setup/capacity-employees.html"><em><i class="fa-solid fa-users"></i></em><span>10 · Manpower (Employees)</span></a><a class="" href="../Master-Data-Setup/lineqr-sheet.html"><em><i class="fa-solid fa-folder-open"></i></em><span>11 · Line QR Codes</span></a></div></section><section class="st-g" style="--d:#d8b4fe"><button type="button"><em><i class="fa-solid fa-layer-group"></i></em><span>Merchandising Masters</span><b></b></button><div><a class="" href="../Merchandising-Masters/masters-kind-company.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M1 · Company</span></a><a class="" href="../Merchandising-Masters/masters-kind-pbuyer.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>M2 · Buyer List (Master)</span></a><a class="" href="../Merchandising-Masters/masters-kind-buyerdept.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>M3 · Buyer Dept.</span></a><a class="" href="../Merchandising-Masters/masters-kind-season.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M4 · Season</span></a><a class="" href="../Merchandising-Masters/masters-kind-seasonyear.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M5 · Season Year</span></a><a class="" href="../Merchandising-Masters/masters-kind-accholder.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M6 · A/C Holder</span></a><a class="" href="../Merchandising-Masters/masters-kind-gmtitem.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M7 · GMT Item</span></a><a class="" href="../Merchandising-Masters/masters-kind-payterm.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M8 · Pay Term</span></a><a class="" href="../Merchandising-Masters/masters-kind-pack.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M9 · Pack Type</span></a><a class="" href="../Merchandising-Masters/masters-kind-uom.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M10 · Unit (UOM)</span></a><a class="" href="../Merchandising-Masters/masters-kind-currency.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M11 · Currency</span></a><a class="" href="../Merchandising-Masters/masters-kind-localagent.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M12 · Local Agent</span></a><a class="" href="../Merchandising-Masters/masters-kind-ordertype.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>M13 · Order Type</span></a><a class="" href="../Merchandising-Masters/masters-kind-orderprocess.html"><em><i class="fa-solid fa-file-invoice"></i></em><span>M14 · Order Process</span></a><a class="" href="../Merchandising-Masters/masters-kind-washprocess.html"><em><i class="fa-solid fa-folder-open"></i></em><span>M15 · Wash Process</span></a></div></section><section class="st-g" style="--d:#fda4af"><button type="button"><em><i class="fa-solid fa-user-shield"></i></em><span>Admin Panel</span><b></b></button><div><a class="" href="../Admin-Panel/settings-index.html"><em><i class="fa-solid fa-user-shield"></i></em><span>Users</span></a><a class="" href="../Admin-Panel/settings-roles-page.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Roles &amp; Access</span></a><a class="" href="../Admin-Panel/settings-system.html"><em><i class="fa-solid fa-clipboard-check"></i></em><span>Company, Backup &amp; Audit</span></a><a class="" href="../Admin-Panel/settings-verification.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Formula Check</span></a><a class="" href="../Admin-Panel/databank-index.html"><em><i class="fa-solid fa-folder-open"></i></em><span>Data Archive</span></a></div></section></nav></aside>
+<div class="main">
+<header class="st-head no-print">
+
+
+
+<button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>TV Dashboard</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
+<main class="content"><div id="tv"><aside class="tv-aside"><nav class="tv-card tv-tree" aria-label="Factory and floor"><div><button type="button" data-f="0" data-l="-1" class="tv-fac on">Farseeing</button><button type="button" data-f="0" data-l="0" class="">1st Floor</button><button type="button" data-f="0" data-l="1" class="">2nd Floor</button><button type="button" data-f="0" data-l="2" class="">3rd Floor (Hanger)</button></div>
+<div><button type="button" data-f="1" data-l="-1" class="tv-fac">Voyager</button><button type="button" data-f="1" data-l="0" class="">VAL</button></div></nav><details class="tv-card tv-cal" open=""><summary>Calendar</summary><div><div class="tv-month"><button type="button" data-m="-1" aria-label="Previous month">‹</button><strong>November 2026</strong><button type="button" data-m="1" aria-label="Next month">›</button></div>
+<div class="tv-days"></div><p class="tv-key"><i></i>data ache · <u>aj</u></p></div></details></aside>
+    <section class="tv-main"><div class="tv-tools"><h3>Farseeing · All floors</h3><button type="button" class="tv-btn" data-s="-1">‹ Back</button><input type="date" class="tv-date" value="2026-11-16" data-today-btn="1" aria-label="Date"><button type="button" class="tv-today" data-a="today">Today</button><button type="button" class="tv-btn" data-s="1">Next ›</button><button type="button" class="tv-btn" data-a="today">Today</button>
+      <span class="tv-badge">Past date · 16-11-2026</span>
+      <span class="tv-gap"></span><button type="button" class="tv-btn" data-a="copy">Copy TV link</button><button type="button" class="tv-btn" data-a="full">Open full screen</button></div>
+<div class="tv-screen"><div class="tv-board"><header class="tv-top"><div class="tv-co"><h2>Farseeing Knit Composite Ltd.</h2><small>Hourly Production Dashboard · 2026-11-16 · WIP = line input − line output of its style</small></div>
+      <div class="tv-kpis" data-kpi="-1"><div><span>Lines</span><strong class="">27</strong></div>
+<div><span>Manpower</span><strong class="">1,160</strong></div>
+<div><span>Output</span><strong class="">33,011</strong></div>
+<div><span>Target till now</span><strong class="">53,581</strong></div>
+<div><span>Day target</span><strong class="">—</strong></div>
+<div><span>Ach% now</span><strong class="tv-low">61.6%</strong></div>
+<div><span>Efficiency</span><strong class="">64.6%</strong></div>
+<div><span>Profit / Loss ($)</span><strong class="tv-ok">9,803</strong></div>
+<div><span>Lines behind (&lt;90%)</span><strong class="tv-low">24</strong></div>
+<div><span>Line WIP</span><strong class="">93,495</strong></div></div>
+<div class="tv-kpis" data-kpi="0" hidden=""><div><span>Lines</span><strong class="">10</strong></div>
+<div><span>Manpower</span><strong class="">481</strong></div>
+<div><span>Output</span><strong class="">11,900</strong></div>
+<div><span>Target till now</span><strong class="">15,065</strong></div>
+<div><span>Day target</span><strong class="">—</strong></div>
+<div><span>Ach% now</span><strong class="tv-low">79.0%</strong></div>
+<div><span>Efficiency</span><strong class="">55.9%</strong></div>
+<div><span>Profit / Loss ($)</span><strong class="tv-ok">2,175</strong></div>
+<div><span>Lines behind (&lt;90%)</span><strong class="tv-low">7</strong></div>
+<div><span>Line WIP</span><strong class="">28,957</strong></div></div>
+<div class="tv-kpis" data-kpi="1" hidden=""><div><span>Lines</span><strong class="">15</strong></div>
+<div><span>Manpower</span><strong class="">612</strong></div>
+<div><span>Output</span><strong class="">18,651</strong></div>
+<div><span>Target till now</span><strong class="">34,337</strong></div>
+<div><span>Day target</span><strong class="">—</strong></div>
+<div><span>Ach% now</span><strong class="tv-low">54.3%</strong></div>
+<div><span>Efficiency</span><strong class="">72.8%</strong></div>
+<div><span>Profit / Loss ($)</span><strong class="tv-ok">6,208</strong></div>
+<div><span>Lines behind (&lt;90%)</span><strong class="tv-low">15</strong></div>
+<div><span>Line WIP</span><strong class="">59,158</strong></div></div>
+<div class="tv-kpis" data-kpi="2" hidden=""><div><span>Lines</span><strong class="">2</strong></div>
+<div><span>Manpower</span><strong class="">67</strong></div>
+<div><span>Output</span><strong class="">2,460</strong></div>
+<div><span>Target till now</span><strong class="">4,179</strong></div>
+<div><span>Day target</span><strong class="">—</strong></div>
+<div><span>Ach% now</span><strong class="tv-low">58.9%</strong></div>
+<div><span>Efficiency</span><strong class="">51.3%</strong></div>
+<div><span>Profit / Loss ($)</span><strong class="tv-ok">1,420</strong></div>
+<div><span>Lines behind (&lt;90%)</span><strong class="tv-low">2</strong></div>
+<div><span>Line WIP</span><strong class="">5,380</strong></div></div>
+      <div class="tv-clock"><time>05:18</time><small>Updated 05:18</small></div></header>
+<div class="tv-scroll"><table class="tv-t"><thead><tr><th>Line</th><th>Buyer / Style</th><th>SMV</th><th>MP</th><th>Tgt/hr</th><th>8-9</th><th>9-10</th><th>10-11</th><th>11-12</th><th>12-1</th><th>2-3</th><th>3-4</th><th>4-5</th><th>5-6</th><th>6-7</th><th>Output</th><th>Target</th><th>Ach%</th><th>Eff%</th><th>P/L $</th><th>WIP</th></tr>
+</thead>
+<tbody data-floor="0">
+<tr class="tv-floor"><td colspan="21">1st Floor</td></tr>
+<tr class="tv-idle"><td>1F-1</td><td colspan="20"></td></tr>
+<tr class="tv-idle"><td>1F-2</td><td colspan="20"></td></tr>
+<tr><td>1F-3</td><td>PEPCO (POLAND) · SS27LO089-SL</td><td>8.88</td><td>27</td><td>100</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">825</td><td>1,111</td>
+      <td class="tv-low">74.3</td><td>40.7</td><td class="tv-ok">345</td><td class="tv-strong">694</td></tr>
+<tr><td>1F-4</td><td>PIAZZA ITALIA S.P.A · 69122</td><td>9.50</td><td>46</td><td>120</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">925</td><td>1,369</td>
+      <td class="tv-low">67.6</td><td>27.9</td><td class="tv-ok">67</td><td class="tv-strong">7,745</td></tr>
+<tr><td>1F-5</td><td>PEPCO (POLAND) · SS27LO70-WINETESTING</td><td>13.54</td><td>51</td><td>210</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,925</td><td>2,409</td>
+      <td class="tv-low">79.9</td><td>74.3</td><td class="tv-ok">648</td><td class="tv-strong">9,041</td></tr>
+<tr><td>1F-6</td><td>DELTEX · 32774 _AV_L-DENIM PANTS (TENCIL)</td><td>11.08</td><td>45</td><td>150</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,525</td><td>1,683</td>
+      <td class="tv-mid">90.6</td><td>55.8</td><td class="tv-ok">293</td><td class="tv-strong">215</td></tr>
+<tr><td>1F-7</td><td>WEATHERPROOF · S27 70466</td><td>21.20</td><td>50</td><td>50</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">225</td><td>570</td>
+      <td class="tv-low">39.5</td><td>13.9</td><td class="tv-low">-795</td><td class="tv-strong">1,179</td></tr>
+<tr><td>1F-8</td><td>(TAG) PIAZZA ITALIA S.P.A · SH040</td><td>23.68</td><td>51</td><td>100</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,025</td><td>1,137</td>
+      <td class="tv-mid">90.1</td><td>69.7</td><td class="tv-low">-117</td><td class="tv-strong">5,333</td></tr>
+<tr><td>1F-9</td><td>UCM SPORTSWEAR SRL · PA054 SHORT PANT</td><td>22.09</td><td>54</td><td>140</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,275</td><td>1,564</td>
+      <td class="tv-low">81.5</td><td>77.8</td><td class="tv-ok">766</td><td class="tv-strong">1,436</td></tr>
+<tr><td>1F-10</td><td>PULL&amp;BEAR · 3660/518</td><td>16.00</td><td>54</td><td>120</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,225</td><td>1,640</td>
+      <td class="tv-low">74.7</td><td>44.3</td><td class="tv-low">-241</td><td class="tv-strong">843</td></tr>
+<tr><td>1F-11</td><td>UCM SPORTSWEAR SRL · PA054 SHORT PANT</td><td>22.09</td><td>53</td><td>130</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,025</td><td>1,444</td>
+      <td class="tv-low">71.0</td><td>64.1</td><td class="tv-ok">409</td><td class="tv-strong">1,822</td></tr>
+<tr><td>1F-12</td><td>PEPCO (POLAND) · SS27LO70-WINETESTING</td><td>13.54</td><td>50</td><td>210</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,925</td><td>2,138</td>
+      <td class="tv-mid">90.0</td><td>85.3</td><td class="tv-ok">799</td><td class="tv-strong">649</td></tr>
+<tr class="tv-sub"><td colspan="2">1st Floor total</td><td>16.16</td><td>481</td><td>1,330</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>11,900</td><td>15,065</td><td>79.0</td><td>55.9</td><td>2,175</td><td>28,957</td></tr>
+</tbody>
+<tbody data-floor="1">
+<tr class="tv-floor"><td colspan="21">2nd Floor</td></tr>
+<tr><td>2F-1</td><td>(TAG) PIAZZA ITALIA S.P.A · 69118</td><td>16.06</td><td>30</td><td>100</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">725</td><td>1,067</td>
+      <td class="tv-low">67.9</td><td>60.6</td><td class="tv-ok">176</td><td class="tv-strong">2,735</td></tr>
+<tr><td>2F-2</td><td>PEPCO (POLAND) · SS27LO388-GRANADA SKY</td><td>17.72</td><td>38</td><td>180</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,325</td><td>2,122</td>
+      <td class="tv-low">62.4</td><td>87.3</td><td class="tv-ok">396</td><td class="tv-strong">4,450</td></tr>
+<tr><td>2F-3</td><td>FASHION LINQ · CX80200R3</td><td>16.77</td><td>56</td><td>300</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">2,275</td><td>3,756</td>
+      <td class="tv-low">60.6</td><td>90.7</td><td class="tv-ok">1,474</td><td class="tv-strong">3,519</td></tr>
+<tr><td>2F-4</td><td>PULL&amp;BEAR · 3462/509</td><td>16.84</td><td>34</td><td>150</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,125</td><td>1,677</td>
+      <td class="tv-low">67.1</td><td>83.1</td><td class="tv-ok">314</td><td class="tv-strong">5,555</td></tr>
+<tr><td>2F-5</td><td>PEPCO (POLAND) · SS27LO386-SL</td><td>13.27</td><td>42</td><td>220</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,675</td><td>2,629</td>
+      <td class="tv-low">63.7</td><td>73.8</td><td class="tv-ok">896</td><td class="tv-strong">3,683</td></tr>
+<tr><td>2F-6</td><td>PETROL INDUSTRIES B.V. · M-1070-SIS419</td><td>18.00</td><td>29</td><td>100</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">725</td><td>1,103</td>
+      <td class="tv-low">65.7</td><td>68.0</td><td class="tv-ok">169</td><td class="tv-strong">684</td></tr>
+<tr><td>2F-7</td><td>PEPCO (POLAND) · SS27LO388-WINETESTING</td><td>17.72</td><td>45</td><td>200</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,570</td><td>2,378</td>
+      <td class="tv-low">66.0</td><td>86.7</td><td class="tv-ok">460</td><td class="tv-strong">16,430</td></tr>
+<tr><td>2F-8</td><td>FASHION LINQ · GTSK8048</td><td>16.23</td><td>38</td><td>140</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">330</td><td>1,231</td>
+      <td class="tv-low">26.8</td><td>26.7</td><td class="tv-low">-333</td><td class="tv-strong">898</td></tr>
+<tr><td>2F-9</td><td>FASHION LINQ · CX80200R3</td><td>16.77</td><td>55</td><td>300</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">2,275</td><td>3,681</td>
+      <td class="tv-low">61.8</td><td>94.2</td><td class="tv-ok">1,526</td><td class="tv-strong">3,922</td></tr>
+<tr><td>2F-10</td><td>SOL CO. · 816-00 / 817-04</td><td>21.00</td><td>33</td><td>280</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1</td><td>2,579</td>
+      <td class="tv-low">0.0</td><td>0.1</td><td class="tv-low">-602</td><td class="tv-strong">611</td></tr>
+<tr><td>2F-11</td><td>(TAG) PIAZZA ITALIA S.P.A · 69118</td><td>16.06</td><td>44</td><td>150</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,125</td><td>1,688</td>
+      <td class="tv-low">66.6</td><td>60.8</td><td class="tv-ok">277</td><td class="tv-strong">1,465</td></tr>
+<tr><td>2F-12</td><td>PEPCO (POLAND) · SS27LO388-GRANADA SKY</td><td>17.72</td><td>46</td><td>250</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,625</td><td>2,870</td>
+      <td class="tv-low">56.6</td><td>90.9</td><td class="tv-ok">528</td><td class="tv-strong">6,275</td></tr>
+<tr><td>2F-13</td><td>(TAG) PIAZZA ITALIA S.P.A · 70248</td><td>10.77</td><td>30</td><td>220</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,025</td><td>2,493</td>
+      <td class="tv-low">41.1</td><td>54.1</td><td class="tv-ok">94</td><td class="tv-strong">3,925</td></tr>
+<tr><td>2F-14</td><td>PEPCO (POLAND) · SS27LO388-GRANADA SKY</td><td>17.72</td><td>48</td><td>220</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,625</td><td>2,559</td>
+      <td class="tv-low">63.5</td><td>86.0</td><td class="tv-ok">468</td><td class="tv-strong">2,616</td></tr>
+<tr><td>2F-15</td><td>PULL&amp;BEAR · 3463/500</td><td>18.38</td><td>44</td><td>180</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,225</td><td>2,504</td>
+      <td class="tv-low">48.9</td><td>61.3</td><td class="tv-ok">365</td><td class="tv-strong">2,390</td></tr>
+<tr class="tv-sub"><td colspan="2">2nd Floor total</td><td>16.74</td><td>612</td><td>2,990</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>18,651</td><td>34,337</td><td>54.3</td><td>72.8</td><td>6,208</td><td>59,158</td></tr>
+</tbody>
+<tbody data-floor="2">
+<tr class="tv-floor"><td colspan="21">3rd Floor (Hanger)</td></tr>
+<tr><td>3F-1</td><td>PIAZZA ITALIA S.P.A · 69122</td><td>9.50</td><td>32</td><td>180</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,325</td><td>1,951</td>
+      <td class="tv-low">67.9</td><td>60.5</td><td class="tv-ok">901</td><td class="tv-strong">2,265</td></tr>
+<tr><td>3F-2</td><td>PEPCO (POLAND) · SS27LO089-SL</td><td>8.88</td><td>35</td><td>200</td>
+      <td class="tv-none" colspan="10">hourly not entered</td><td class="tv-strong">1,135</td><td>2,228</td>
+      <td class="tv-low">50.9</td><td>43.1</td><td class="tv-ok">519</td><td class="tv-strong">3,115</td></tr>
+<tr class="tv-idle"><td>3F-3</td><td colspan="20"></td></tr>
+<tr class="tv-sub"><td colspan="2">3rd Floor (Hanger) total</td><td>9.19</td><td>67</td><td>380</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2,460</td><td>4,179</td><td>58.9</td><td>51.3</td><td>1,420</td><td>5,380</td></tr>
+</tbody>
+<tbody data-floor="all">
+<tr class="tv-grand"><td colspan="2">Factory total</td><td>15.96</td><td>1,160</td><td>4,700</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>33,011</td><td>53,581</td><td>61.6</td><td>64.6</td><td>9,803</td><td>93,495</td></tr>
+</tbody>
+</table></div><p class="tv-empty" hidden=""><b>No data for this date</b>Pick a date with a green dot in the calendar.</p></div>
+<div class="tv-dock"><button type="button" class="tv-btn" data-s="-1">‹ Back</button><input type="date" class="tv-date" value="2026-11-16" data-today-btn="1" data-dn-ready="1" aria-label="Date"><button type="button" class="tv-btn" data-s="1">Next ›</button><button type="button" class="tv-btn tv-accent" data-a="dock"><span class="tv-go">⛶ Full screen</span><span class="tv-ex">Exit full screen</span></button></div></div></section></div></main>
+</div>
+</div>
+<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/premium-ui.js"></script>
+<script src="../../assets/js/head-colors.js"></script>
+
+<script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+/* TV Dashboard: behaviour only, the data is in the HTML above */
+(function () {
+  var root = document.getElementById('tv'), $ = function (s) { return root.querySelector(s); }, all = function (s) { return root.querySelectorAll(s); };
+  var DATA = '2026-11-16', q = new URLSearchParams(location.hash.slice(1));
+  var S = { d: q.get('d') || DATA, f: q.get('f') || '0', l: q.get('l') || '-1' }, month;
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function calendar() {
+    var y = month.getFullYear(), m = month.getMonth(), h = '', i;
+    ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(function (d) { h += '<b>' + d + '</b>'; });
+    for (i = 0; i < (new Date(y, m, 1).getDay() + 6) % 7; i++) h += '<span></span>';
+    for (i = 1; i <= new Date(y, m + 1, 0).getDate(); i++) {
+      var d = iso(new Date(y, m, i));
+      h += '<button type="button" data-d="' + d + '" class="' + (d === S.d ? 'on ' : '') + (d === iso(new Date()) ? 'now ' : '') + (d === DATA ? 'has' : '') + '">' + i + '</button>';
+    }
+    $('.tv-days').innerHTML = h;
+    $('.tv-month strong').textContent = month.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  }
+  function show() {
+    var has = S.d === DATA && S.f === '0', today = iso(new Date()), tree = $('[data-f="' + S.f + '"][data-l="' + S.l + '"]');
+    if (!tree) { S.f = '0'; S.l = '-1'; return show(); }
+    all('.tv-tree button').forEach(function (x) { x.classList.toggle('on', x === tree); });
+    $('.tv-tools h3').textContent = (S.f === '0' ? 'Farseeing' : 'Voyager') + ' · ' + (S.l === '-1' ? 'All floors' : tree.textContent);
+    $('.tv-co h2').textContent = S.f === '0' ? 'Farseeing Knit Composite Ltd.' : 'Voyager';
+    all('.tv-date').forEach(function (x) { x.value = S.d; });
+    all('[data-kpi]').forEach(function (x) { x.hidden = !has || x.dataset.kpi !== S.l; });
+    all('.tv-t tbody').forEach(function (x) { x.hidden = S.l !== '-1' && x.dataset.floor !== S.l; });
+    $('.tv-scroll').hidden = !has; $('.tv-empty').hidden = has;
+    var b = $('.tv-badge');
+    b.classList.toggle('live', S.d === today);
+    b.textContent = S.d === today ? 'Live · today' : (S.d < today ? 'Past' : 'Future') + ' date · ' + S.d.split('-').reverse().join('-');
+    calendar();
+  }
+  function go(v) { S.d = v; month = new Date(v + 'T00:00'); show(); }
+  function full(on) {
+    $('.tv-screen').classList.toggle('full', on);
+    var d = document, p = on ? !d.fullscreenElement && d.documentElement.requestFullscreen && d.documentElement.requestFullscreen() : d.fullscreenElement && d.exitFullscreen();
+    if (p) p.catch(function () {});
+  }
+  function tick() { var n = new Date(), t = pad(n.getHours()) + ':' + pad(n.getMinutes()); $('.tv-clock time').textContent = t; $('.tv-clock small').textContent = 'Updated ' + t; }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.dataset;
+    if (k.f) { S.f = k.f; S.l = k.l; show(); }
+    else if (k.d) go(k.d);
+    else if (k.m) { month = new Date(month.getFullYear(), month.getMonth() + +k.m, 1); calendar(); }
+    else if (k.s) { var d = new Date(S.d + 'T00:00'); d.setDate(d.getDate() + +k.s); go(iso(d)); }
+    else if (k.a === 'today') go(iso(new Date()));
+    else if (k.a === 'full') full(true);
+    else if (k.a === 'dock') full(!$('.tv-screen').classList.contains('full'));
+    else if (k.a === 'copy') {
+      var url = location.href.split('#')[0] + '#d=' + S.d + '&f=' + S.f + '&l=' + S.l + '&tv=1';
+      var done = function () { b.textContent = 'Link copied ✓'; setTimeout(function () { b.textContent = 'Copy TV link'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link', url); }); else prompt('Copy this link', url);
+    }
+  });
+  root.addEventListener('change', function (e) { if (e.target.matches('.tv-date') && e.target.value) go(e.target.value); });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) $('.tv-screen').classList.remove('full'); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') full(false); });
+  if (window.matchMedia('(max-width:991px)').matches) $('.tv-cal').open = false;
+  if (q.get('tv')) $('.tv-screen').classList.add('full');
+  /* search + "behind only" filter, and labels for the phone card view */
+  var find = document.createElement('div'), behind = false;
+  find.className = 'tv-find';
+  find.innerHTML = '<input type="search" placeholder="Line, buyer or style" aria-label="Search lines"><button type="button" aria-pressed="false">Behind only (&lt;90%)</button>';
+  $('.tv-tools').insertBefore(find, $('.tv-gap'));
+  var heads = all('.tv-t thead th');
+  all('.tv-t tbody tr').forEach(function (r) {
+    var col = 0;
+    Array.prototype.forEach.call(r.cells, function (c) {
+      c.classList.add('c' + col);
+      if (col >= 5 && col < heads.length - 6 && c.colSpan === 1) c.classList.add('hr');
+      if (col > 1 && c.colSpan === 1 && !r.matches('.tv-idle')) c.dataset.label = heads[col].textContent;
+      col += c.colSpan;
+    });
+  });
+  function filter() {
+    var q = find.firstChild.value.trim().toLowerCase(), on = !!q || behind;
+    $('.tv-t').classList.toggle('tv-filtering', on);
+    all('.tv-t tbody[data-floor]').forEach(function (body) {
+      var found = 0;
+      Array.prototype.forEach.call(body.rows, function (r) {
+        if (r.matches('.tv-floor,.tv-sub,.tv-grand')) return;
+        var ach = r.querySelector('.c' + (heads.length - 4));
+        var ok = !on || (!r.matches('.tv-idle') && (r.cells[0].textContent + ' ' + r.cells[1].textContent).toLowerCase().indexOf(q) > -1 && (!behind || (ach && parseFloat(ach.textContent) < 90)));
+        r.hidden = !ok; if (ok) found++;
+      });
+      var title = body.querySelector('.tv-floor');
+      if (title) title.hidden = on && !found;
+    });
+  }
+  find.firstChild.addEventListener('input', filter);
+  find.lastChild.addEventListener('click', function () { behind = !behind; this.setAttribute('aria-pressed', behind); filter(); });
+  go(S.d); tick(); setInterval(tick, 15000);
+})();
+</script>
+<footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
+<script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

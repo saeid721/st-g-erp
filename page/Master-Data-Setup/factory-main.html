@@ -1,0 +1,176 @@
+<main class="content">
+<div class="mf">
+  <nav class="mf-tabs" aria-label="Setup steps">
+    <a class="mf-guide" href="masters-setup.html">☰ Setup guide</a>
+    <a href="masters-kind-factory.html" class="on" aria-current="step"><i>✓</i><span><b>1 · Company / Factory</b><small>2 records</small></span></a>
+    <a href="masters-kind-floor.html"><i>✓</i><span><b>2 · Floors</b><small>4 records</small></span></a>
+    <a href="masters-kind-pm.html"><i>✓</i><span><b>3 · PM / Supervisor</b><small>4 records</small></span></a>
+    <a href="masters-kind-line.html"><i>✓</i><span><b>4 · Sewing Lines</b><small>37 records</small></span></a>
+    <a href="masters-kind-buyer.html"><i>✓</i><span><b>5 · Buyers</b><small>293 records</small></span></a>
+    <a href="masters-kind-item.html"><i>✓</i><span><b>6 · Items</b><small>72 records</small></span></a>
+    <a href="masters-kind-merchandiser.html"><i>✓</i><span><b>7 · Merchandisers</b><small>75 records</small></span></a>
+    <a href="masters-kind-cost.html"><i>✓</i><span><b>8 · CPM &amp; Working Hour</b><small>1 record</small></span></a>
+    <a href="masters-kind-defaults.html"><i>✓</i><span><b>9 · Production Defaults</b><small>1 record</small></span></a>
+  </nav>
+
+  <section class="mf-box mf-step">
+    <em>◆</em>
+    <div>
+      <h2>Step 1 of 9 — Company / Factory</h2>
+      <p>The company (group) and its factories. The first factory's name and short code appear in the sidebar, login screen and every report header. CPM settings are stored per factory.</p>
+      <div class="mf-used"><b>Used in:</b><span>Sidebar &amp; login brand</span><span>Report headers</span><span>CPM &amp; Working Hour</span></div>
+    </div>
+    <a class="mf-btn" href="masters-kind-floor.html">Next: Floors →</a>
+  </section>
+
+  <section class="mf-box">
+    <h3 id="mfTitle">Add Factory</h3>
+    <div class="mf-form" id="mfForm">
+      <label>Code<input maxlength="10"></label>
+      <label>Name<input></label>
+      <label>Company No<select><option value="">—</option><option>FKCL · Farseeing Knit Composite Ltd.</option><option>VAL · Voyager Apparels Ltd.</option></select></label>
+      <label>Day starts<select><option value="">—</option><option>7:00 AM</option><option>8:00 AM</option><option>9:00 AM</option></select></label>
+      <label>Lunch break<select><option value="">—</option><option>12-1 PM</option><option>1-2 PM</option><option>2-3 PM</option></select></label>
+      <div class="mf-act"><button type="button" class="mf-btn" id="mfSave">Add</button><button type="button" class="mf-btn mf-alt" id="mfCancel" hidden>Cancel</button></div>
+    </div>
+    <p class="mf-msg" id="mfMsg" role="status"></p>
+  </section>
+
+  <section class="mf-box">
+    <h3>Logo <small>shown in the sidebar, login screen and report headers · PNG / JPG / SVG / WEBP, up to 3 MB</small></h3>
+    <div class="mf-logos" id="mfLogos"></div>
+  </section>
+
+  <section class="mf-box">
+    <table class="mf-tbl">
+      <thead>
+        <tr><th>ID</th><th>Code</th><th>Name</th><th>Company No</th><th>Day starts</th><th>Lunch break</th><th></th></tr>
+        <tr class="mf-total"><th colspan="7">Total</th></tr>
+        <tr class="mf-flt"><th><input placeholder="filter" aria-label="Filter ID"></th><th><input placeholder="filter" aria-label="Filter Code"></th><th><input placeholder="filter" aria-label="Filter Name"></th><th><input placeholder="filter" aria-label="Filter Company No"></th><th><input placeholder="filter" aria-label="Filter Day starts"></th><th><input placeholder="filter" aria-label="Filter Lunch break"></th><th></th></tr>
+      </thead>
+      <tbody id="mfBody">
+        <tr><td data-l="ID">1</td><td data-l="Code">FKCL</td><td data-l="Name">Farseeing Knit Composite Ltd.</td><td data-l="Company No">FKCL · Farseeing Knit Composite Ltd.</td><td data-l="Day starts">8:00 AM</td><td data-l="Lunch break">1-2 PM</td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+        <tr><td data-l="ID">5</td><td data-l="Code">VAL</td><td data-l="Name">Voyager Apparels Ltd</td><td data-l="Company No">VAL · Voyager Apparels Ltd.</td><td data-l="Day starts">8:00 AM</td><td data-l="Lunch break">1-2 PM</td><td><button type="button" data-a="edit">Edit</button> <button type="button" data-a="del">Del</button></td></tr>
+      </tbody>
+    </table>
+    <p class="mf-empty" id="mfEmpty" hidden>No factory matches. Clear the filters or add a new one.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var body = $('#mfBody'), msg = $('#mfMsg'), save = $('#mfSave'), cancel = $('#mfCancel');
+  var fields = [].slice.call(document.querySelectorAll('#mfForm input, #mfForm select'));
+  var filters = [].slice.call(document.querySelectorAll('.mf-flt input'));
+  var editing = null, logos = {};
+
+  function cards() {
+    var box = $('#mfLogos');
+    box.textContent = '';
+    [].forEach.call(body.rows, function (tr) {
+      var code = tr.cells[1].textContent, card = document.createElement('div');
+      card.className = 'mf-logo';
+      card.innerHTML = '<figure><img alt=""></figure><div><b></b><small></small><label class="mf-btn">Upload own logo<input type="file" accept=".png,.jpg,.jpeg,.svg,.webp"></label></div>';
+      card.querySelector('img').src = logos[code] || '../../assets/images/brand/logo.png';
+      card.querySelector('b').textContent = tr.cells[2].textContent;
+      card.querySelector('small').textContent = code + (logos[code] ? ' · own logo' : ' · group logo (default)');
+      card.querySelector('input').onchange = function () {
+        var f = this.files[0];
+        if (!f) return;
+        if (!/\.(png|jpe?g|svg|webp)$/i.test(f.name) || f.size > 3 * 1024 * 1024) {
+          msg.textContent = 'Use a PNG, JPG, SVG or WEBP file up to 3 MB.';
+          return;
+        }
+        msg.textContent = '';
+        logos[code] = URL.createObjectURL(f);
+        cards();
+      };
+      box.appendChild(card);
+    });
+  }
+
+  function filter() {
+    var shown = 0;
+    [].forEach.call(body.rows, function (tr) {
+      var ok = filters.every(function (f, i) {
+        return tr.cells[i].textContent.toLowerCase().indexOf(f.value.trim().toLowerCase()) > -1;
+      });
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    $('#mfEmpty').hidden = shown > 0;
+  }
+
+  function refresh() {
+    var n = body.rows.length;
+    $('.mf-tabs a.on small').textContent = n + (n === 1 ? ' record' : ' records');
+    cards();
+    filter();
+  }
+
+  function reset() {
+    editing = null;
+    fields.forEach(function (f) { f.value = ''; });
+    save.textContent = 'Add';
+    $('#mfTitle').textContent = 'Add Factory';
+    cancel.hidden = true;
+    msg.textContent = '';
+  }
+
+  save.onclick = function () {
+    var v = fields.map(function (f) { return f.value.trim(); });
+    if (!v[0] || !v[1]) { msg.textContent = 'Enter both Code and Name.'; return; }
+    var duplicate = [].some.call(body.rows, function (tr) {
+      return tr !== editing && tr.cells[1].textContent.toLowerCase() === v[0].toLowerCase();
+    });
+    if (duplicate) { msg.textContent = 'Code ' + v[0] + ' is already used.'; return; }
+    var tr = editing;
+    if (!tr) {
+      var id = Math.max.apply(null, [0].concat([].map.call(body.rows, function (r) { return +r.cells[0].textContent; }))) + 1;
+      tr = body.rows[0] ? body.rows[0].cloneNode(true) : null;
+      if (!tr) { location.reload(); return; }
+      tr.hidden = false;
+      tr.cells[0].textContent = id;
+      body.appendChild(tr);
+    } else {
+      var old = tr.cells[1].textContent;
+      if (old !== v[0] && logos[old]) { logos[v[0]] = logos[old]; delete logos[old]; }
+    }
+    v.forEach(function (x, i) { tr.cells[i + 1].textContent = x || '—'; });
+    reset();
+    refresh();
+  };
+
+  cancel.onclick = reset;
+  filters.forEach(function (f) { f.oninput = filter; });
+
+  body.onclick = function (e) {
+    var b = e.target.closest('button[data-a]');
+    if (!b) return;
+    var tr = b.closest('tr');
+    if (b.dataset.a === 'del') {
+      if (body.rows.length === 1) { msg.textContent = 'At least one factory is required.'; return; }
+      if (!window.confirm('Delete ' + tr.cells[2].textContent + '?')) return;
+      delete logos[tr.cells[1].textContent];
+      tr.remove();
+      reset();
+      refresh();
+      return;
+    }
+    reset();
+    editing = tr;
+    fields.forEach(function (f, i) {
+      var x = tr.cells[i + 1].textContent;
+      f.value = x === '—' ? '' : x;
+    });
+    save.textContent = 'Update';
+    $('#mfTitle').textContent = 'Edit Factory';
+    cancel.hidden = false;
+    fields[0].focus();
+  };
+
+  refresh();
+})();
+</script>
+</main>

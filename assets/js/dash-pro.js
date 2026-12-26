@@ -147,9 +147,9 @@
   document.querySelectorAll('.dp-spark').forEach(function (el) { el.dataset.k = 'spark'; draw(el); });
   document.querySelectorAll('.ec[data-k]').forEach(function (el) {
     var c = draw(el); if (!c) return;
-    if (el.dataset.k === 'combo') c.on('click', function (p) { var dt = D.daily.dates[p.dataIndex]; if (dt) location.href = 'reports-floor-report.html?type=premium&floor=ALL&date=' + dt; });
+    if (el.dataset.k === 'combo') c.on('click', function (p) { var dt = D.daily.dates[p.dataIndex]; if (dt) location.href = '../Reports/reports-floor-report.html?type=premium&floor=ALL&date=' + dt; });
     if (el.dataset.k === 'rank') c.on('click', function (p) { var x = D.rank.slice().reverse()[p.dataIndex]; if (x && x.id) go({ line: x.id }); });
-    if (el.dataset.k === 'heat') c.on('click', function (p) { var dt = D.heat.iso[p.value[0]]; if (dt) location.href = 'reports-floor-report.html?type=premium&floor=ALL&date=' + dt; });
+    if (el.dataset.k === 'heat') c.on('click', function (p) { var dt = D.heat.iso[p.value[0]]; if (dt) location.href = '../Reports/reports-floor-report.html?type=premium&floor=ALL&date=' + dt; });
   });
   document.querySelectorAll('.dp-seg').forEach(function (seg) {
     seg.addEventListener('click', function (e) {
