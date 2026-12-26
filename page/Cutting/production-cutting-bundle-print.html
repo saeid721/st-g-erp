@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bundle Cards · ST G-ERP</title>
+<link rel="icon" type="image/png" href="../../assets/images/brand/favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;background:#fff;border-bottom:1px solid #ddd;font-size:14px}
+header button,header a{min-height:34px;padding:0 18px;border:1px solid #111;border-radius:8px;font:700 13px/32px Arial;cursor:pointer;text-decoration:none;color:#111;background:#fff}
+header button{background:#111;color:#fff}header a{margin-left:auto}
+main{display:grid;grid-template-columns:repeat(auto-fill,183px);gap:6px;justify-content:center;max-width:774px;margin:0 auto;padding:12px}
+.pg{display:contents}
+.c{display:flex;width:183px;height:129px;border:1px solid #000;overflow:hidden;break-inside:avoid}
+.l{width:51px;flex:none;border-right:1px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 3px 3px}
+.l i{width:19px;height:19px;border:1px solid #555;border-radius:50%}.l svg{width:44px;height:44px;display:block}.l small{font-size:7px}
+.r{flex:1;min-width:0;padding:3px 4px;font-size:8.5px;line-height:1.18}
+.r div{display:flex;justify-content:space-between;gap:4px;white-space:nowrap}.r div.w{white-space:normal}
+.r b{font-size:10.5px}
+@page{size:A4 portrait;margin:5mm}
+@media print{
+header{display:none}main{display:block;max-width:none;padding:0;margin:0}
+.pg{display:grid;grid-template-columns:repeat(4,183px);grid-auto-rows:129px;gap:6px;justify-content:center;break-after:page}.pg:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<header>
+<button type="button" id="print">Print</button>
+<b id="title"></b><span id="info"></span>
+<a href="production-cutting-entry.html" id="back">Back to Cut Entry</a>
+</header>
+<main id="cards"></main>
+<script src="../../assets/js/vendor/qrcode.js"></script>
+<script>
+(function(){
+/* Static data. Without a link from Cut Entry it shows Cut 1. */
+var q=new URLSearchParams(location.search),get=function(k,d){return q.get(k)||d},num=function(k,d){var v=parseInt(q.get(k),10);return v>0?v:d};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+var job=get('job','25168024'),cut=num('cut',1),qty=num('qty',20),min=num('min',5),max=num('max',24),layers=Math.min(num('layers',200),2000),shade=get('shade','A');
+var parts=get('parts','Front,Back,Sleeve').split(',').map(function(s){return s.trim()}).filter(Boolean).slice(0,12);
+var ratio=get('ratio','2,4,4,4,2').split(',').map(Number),sizes=['XS','S','M','L','XL'];
+
+/* bundles: one group per ratio unit; a small remainder joins the last bundle if it fits */
+var list=[],no=1;
+ratio.forEach(function(r,s){
+  var sl=1;
+  for(var u=0;u<r&&u<8;u++){
+    var n=Math.floor(layers/qty),rem=layers%qty,k=n+(rem&&!(n&&rem<min&&qty+rem<=max)?1:0),left=layers;
+    for(var i=0;i<k;i++){
+      var c=i===k-1?left:qty;left-=c;
+      list.push({size:sizes[s]+' ('+'ABCDEFGH'[u]+')',qty:c,from:sl,to:sl+c-1,no:no++});sl+=c;
+    }
+  }
+});
+
+function card(b,part){
+  var code='B1-'+cut+'-'+b.no,qr=qrcode(0,'M');
+  qr.addData((code+'|'+part).replace(/[^\x20-\x7e]/g,'?'));qr.make();
+  return '<div class="c"><div class="l"><i></i>'+qr.createSvgTag({cellSize:2,margin:0,scalable:true})+'<small>'+code+'</small></div><div class="r">'+
+  '<div><span>Factory: FKCL</span><b>Size: '+b.size+'</b></div>'+
+  '<div>Style: SS27LO386-SL</div><div>Buyer: PEPCO (POLAND)</div><div>PO: SS27LO386-SL</div>'+
+  '<div class="w">Color: MD PINK (14-3205) TCX</div>'+
+  '<div><span>Part: '+esc(part)+'</span><span>Shade: '+esc(shade)+'</span></div>'+
+  '<div><b>Qty: '+b.qty+'</b><b>SL: '+b.from+'-'+b.to+'</b></div>'+
+  '<div><span>Bundle No: '+b.no+'</span><span>Cut: '+cut+'</span></div></div></div>';
+}
+var all=[];parts.forEach(function(p){list.forEach(function(b){all.push(card(b,p))})});
+var html='';for(var i=0;i<all.length;i+=32)html+='<div class="pg">'+all.slice(i,i+32).join('')+'</div>';
+document.getElementById('cards').innerHTML=html;
+document.getElementById('title').textContent='Job '+job+', Cut '+cut;
+document.getElementById('info').textContent=all.length.toLocaleString('en-US')+' cards, '+Math.ceil(all.length/32)+' pages. Print at 100%.';
+document.title='Bundle Cards, Job '+job+', Cut '+cut;
+document.getElementById('print').onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>

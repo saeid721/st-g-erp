@@ -86,126 +86,273 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Cut Entry</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">724</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">54</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">13</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">65,917</b></div></div>
+<main class="content">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
+.ce{--a:#111;--n:#0b1f5c;--l:#e6e8ee;--m:#667085;--s:#f5f6f9;display:grid;gap:14px;color:#111;font-size:13px;min-width:0}
+[data-st]:not([data-st=indigo]) .ce{--a:var(--ac);--n:var(--ac)}
+.ce *{box-sizing:border-box}.ce h2{font-size:17px;font-weight:700;margin:0}
+.ce-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;border-bottom:1px solid var(--l);scrollbar-width:none}
+.ce-tabs a,.ce .ce-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border:1px solid var(--a);border-radius:9px;background:#fff;color:#111!important;font:600 13px inherit;font-family:inherit;text-decoration:none!important;white-space:nowrap;cursor:pointer}
+.ce-tabs a.on,.ce .ce-btn.p{background:var(--a);color:#fff!important}
+.ce a:focus-visible,.ce button:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.ce-box{background:#fff;border:1px solid var(--l);border-radius:12px;padding:16px;min-width:0}
+.ce-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ce-h>div{display:flex;gap:8px}
+.ce-f{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}.ce-f.m{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ce label{display:grid;gap:4px;margin:0;font-size:11.5px;font-weight:600;color:var(--m);min-width:0}
+.ce input,.ce select{width:100%;min-width:0;height:36px;padding:0 10px;background:#fff;color:#111;font-size:13px;font-weight:500}
+.ce label{align-content:start}
+.ce .today-btn{display:none!important}.ce .dn-wrap{display:flex}.ce .dn-wrap input{flex:1;width:0;min-width:0!important;padding:0 6px}.ce .dn-btn{height:36px}
+.ce .w{grid-column:1/-1}
+.ce-2{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.ce-x{overflow-x:auto}
+.ce table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ce th,.ce td{border:1px solid var(--l);padding:6px 9px;text-align:right;white-space:nowrap}
+.ce th{text-transform:none!important;letter-spacing:0!important}.ce tbody th{border:1px solid var(--l)!important;background:#fff;color:#111;font-size:13px}
+.ce thead th{border:1px solid var(--l)!important;background:var(--s);text-align:center;font-size:12px;color:#344054;position:static}
+.ce .lf td,.ce td.lf,.ce tbody th{text-align:left;font-weight:500}
+.ce tfoot td,.ce tr.tot td{background:var(--n)!important;color:#fff;font-weight:700}
+.ce td input{height:31px;text-align:right}.ce td.lf input,.ce td.lf select{text-align:left}
+.ce #ceCuts td:nth-child(-n+7){text-align:left}
+.ce .neg{color:#b42318!important;font-weight:700}.ce .pos{color:#067647;font-weight:700}
+.ce input.err{border-color:#d92d20!important;background:#fef3f2!important}
+.ce-scan{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 13px;margin-bottom:14px;border:2px solid #2563eb;border-radius:10px;background:#eff6ff}
+.ce-scan input{max-width:240px}.ce small{color:var(--m);font-size:12px}
+.ce p{margin:8px 0 0;color:var(--m);font-size:12px}
+.ce-toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);width:max-content;max-width:92vw;background:#0f172a;color:#fff;padding:11px 18px;border-radius:10px;z-index:9999}
+.ce-toast[hidden]{display:none}
+.ce [hidden]{display:none!important}
+.ce-lock{padding:13px 15px;border:1px solid #a6f4c5;border-radius:10px;background:#ecfdf3;color:#067647;font-weight:600}
+.ce-bar{display:flex;height:26px;margin:12px 0 0;border-radius:7px;overflow:hidden;background:#b42318;color:#fff;font:700 12px/26px inherit;text-align:center}.ce-bar span{white-space:nowrap;overflow:hidden}
+.ce-h>#ceBunBtns{display:flex;flex-wrap:wrap;align-items:center}.ce .ce-btn.d{border-color:#d92d20;color:#b42318!important}
+.ce-bf{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.ce .bt th:first-child{position:sticky;left:0;background:#fff;text-align:left;z-index:1}
+@media(max-width:767px){.ce-bf{grid-template-columns:repeat(3,minmax(0,1fr))}.ce-bf label:first-child{grid-column:1/-1}}
+@media(max-width:1399px){.ce-f{grid-template-columns:repeat(4,minmax(0,1fr))}.ce-2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){
+.ce-f,.ce-f.m{grid-template-columns:repeat(2,minmax(0,1fr))}.ce-box{padding:12px}.ce input,.ce select{height:40px;font-size:16px}
+.ce-h>div{width:100%}.ce-h>div .ce-btn{flex:1}
+.ce table.st thead{display:none}.ce table.st,.ce table.st tbody,.ce table.st tfoot{display:block}
+.ce table.st tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--l);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.ce table.st td{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;white-space:normal}
+.ce table.st td::before{content:attr(data-l);font-size:11px;font-weight:600;opacity:.65}
+.ce #ceTot td:nth-child(2),.ce #ceTot td:last-child{display:none}.ce-toast{bottom:96px}
+.ce table.st td input{text-align:left;height:38px}
 }
+@media print{.ce-tabs,.ce .ce-btn,.ce-scan,.ce-toast{display:none!important}.ce-box{break-inside:avoid}}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<div class="ce" id="ce">
+<nav class="ce-tabs no-print">
+<a class="on" href="production-cutting-entry.html">Cut Entry</a><a href="production-cutting-register.html">Cutting Register</a><a href="production-cutting-bundles.html">Bundle Cards</a><a href="production-cutting-register-bundle.html">Bundle Register</a><a href="production-cutting-line.html">Bundle to Line</a>
+</nav>
+
+<section class="ce-box">
+<div class="ce-h"><h2 id="ceTitle">Cut Entry</h2><div><button type="button" class="ce-btn" id="ceNew" hidden>New cut</button><button type="button" class="ce-btn" id="ceCopy">Copy last cut</button><button type="button" class="ce-btn p" id="ceSave">Save</button></div></div>
+<div class="ce-f">
+<label>Job No<input id="ceJob" value="25168024" inputmode="numeric"></label>
+<label>Buyer<input value="PEPCO (POLAND)" readonly></label>
+<label>Style<input value="SS27LO386-SL" readonly></label>
+<label>Colour<select><option>MD PINK (14-3205) TCX</option></select></label>
+<label>PO<select><option>SS27LO386-SL</option></select></label>
+<label>Fabric<select><option>Shell, 80% VISCOSE 20% NYLON</option></select></label>
+<label>Budget<input value="14.40 yds/dz" readonly></label>
+<label>Fabric price<input value="$1.25 / yd" readonly></label>
+<label>Cut Date<input type="date" id="ceDate" value="2026-12-26" max="2026-12-26"><input id="ceDateTxt" readonly hidden></label>
+<label>Cutting Floor<input id="ceFloor" value="1"></label>
+<label>Table No<input id="ceTable"></label>
+<label>Cut Mode<select><option>Manual</option><option>Auto cutter</option></select></label>
+<label>Cut Type<select id="ceType"><option>Bulk</option><option>Sample</option><option>Short cut</option></select></label>
+<label>Start Time<input type="time"></label>
+<label>End Time<input type="time"></label>
+<label>Pattern No<input></label>
+<label class="w">Remarks<input></label>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Supervisor / In-charge</div><div>Production Manager</div><div>Approved by</div></div></template>
-<form class="toolbar no-print" method="get">
-<div class="fld"><label>From</label><input name="from" type="date" value="2026-12-22"/></div>
-<div class="fld"><label>To</label><input max="" name="to" type="date" value="2026-12-22"/></div>
-<div class="fld"><label>Factory</label>
-<select name="factory" onchange="this.form.querySelector('[name=floor]').value=''; this.form.submit()">
-<option>Shangu Apparels</option><option>Shangu Knit</option></select>
+</section>
+<div class="ce-lock" id="ceLock" role="status" hidden>The bundles of this cut are created, so the cut is locked. To change it, delete its bundles first.</div>
+
+<div class="ce-2">
+<section class="ce-box">
+<div class="ce-h"><h2>Marker</h2></div>
+<div class="ce-f m">
+<label>Marker No<select id="ceMarker"><option value="0">M-01 (2-4-4-4-2)</option><option value="1">M-02 (1-2-2-2-1)</option></select></label>
+<label>Length, yards<input id="mY" readonly></label><label>Length, inches<input id="mI" readonly></label><label>End loss per layer, yd<input id="mE" readonly></label>
+<label>Cuttable width, in<input value="53" readonly></label><label>Efficiency, %<input id="mF" readonly></label><label>One layer<input id="mL" readonly></label><label>Fabric width<input value="53 in" readonly></label>
 </div>
-<div class="fld"><label>Floor</label>
-<select name="floor" onchange="this.form.submit()">
-<option value="">All floors</option>
-<option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option></select>
+</section>
+<section class="ce-box">
+<div class="ce-h"><h2>Size ratio</h2></div>
+<div class="ce-x"><table><thead><tr><th></th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>Total</th></tr></thead><tbody id="ceSize"></tbody></table></div>
+</section>
 </div>
-<div class="fld"><label>Buyer</label>
-<select name="buyer" onchange="this.form.submit()">
-<option value="">All buyers</option>
-<option>PEPCO</option><option>Fashion Linq</option><option>Deltex</option><option>UCM Sportswear</option><option>Pearltex</option><option>Piazza Italia</option><option>Reliance</option><option>Pull&amp;Bear</option></select>
+
+<section class="ce-box">
+<div class="ce-h"><h2>Fabric rolls on the table</h2><button type="button" class="ce-btn" id="ceAdd">+ Roll</button></div>
+<div class="ce-scan"><b>Scan roll</b><input id="ceScan" placeholder="Roll ID from the sticker" aria-label="Scan roll"><small>Enter চাপুন। Demo ID: FR-1001, FR-1002, FR-1003</small></div>
+<div class="ce-x"><table class="st"><thead><tr><th>Roll</th><th>Shade</th><th>Yards</th><th>Layers</th><th>In marker</th><th>End loss</th><th>Fault cut out</th><th>Remnant</th><th>Left goes</th></tr></thead>
+<tbody id="ceRolls"></tbody><tfoot><tr id="ceTot"></tr></tfoot></table></div>
+<p>A sticker roll (ERP Roll ID) leaves the store as it is cut: its layers, end loss and fault, and what is left if you write it off as waste. A remnant stays on the roll for the next lay or the short cut plan.</p>
+</section>
+
+<div class="ce-2">
+<section class="ce-box"><div class="ce-h"><h2>Result of this cut</h2></div>
+<div class="ce-x"><table><thead><tr><th></th><th>Budget</th><th>This cut</th><th>Saved</th></tr></thead><tbody id="ceRes"></tbody></table></div><div id="ceWaste"></div></section>
+<section class="ce-box"><div class="ce-h"><h2>Fabric, live (yds)</h2><a href="fabric-status.html">Fabric Status</a></div>
+<table><tbody id="ceLive"></tbody></table></section>
 </div>
-<div class="fld"><label>Search</label>
-<input autocomplete="off" data-search="" name="q" placeholder="Buyer or style…" type="search" value=""/>
+
+<section class="ce-box"><div class="ce-h"><h2>Bundles</h2><div id="ceBunBtns"></div></div><div id="ceBun"><small>Save the cut first. Its bundles are created here after that.</small></div></section>
+
+<section class="ce-box"><div class="ce-h"><h2>Cuts of this colour</h2></div>
+<div class="ce-x"><table class="st"><thead><tr><th>Cut No</th><th>Date</th><th>PO</th><th>Fabric</th><th>Type</th><th>Table</th><th>Marker</th><th>Layers</th><th>Pieces</th><th>Fabric (yds)</th><th>Yds/dz</th><th>Saved $</th><th>Bundles</th><th>Status</th><th></th></tr></thead><tbody id="ceCuts"></tbody></table></div></section>
+<div class="ce-toast" id="ceToast" role="status" hidden></div>
 </div>
-<button class="btn btn-primary" type="submit">Load</button>
-<div class="sep"></div>
-<span class="small muted">Today: <b data-total="today"></b> pcs
-    · Cumulative: <b data-total="cum">—</b></span>
-<div class="spacer"></div>
-<span class="small muted">Only styles from the Order Sheet can be selected.</span>
-</form>
-<form action="#" data-grid="cutting" method="post">
-<input name="factory" type="hidden" value=""/><input name="floor" type="hidden" value=""/>
-<input name="payload" type="hidden"/>
-<div class="toolbar no-print">
-<span class="small bad">Read-only for your role.</span>
-</div>
-<div class="card"><div class="tablewrap">
-<table class="grid" data-filterable="" data-grid="cutting" data-stage="cutting">
-<thead><tr>
-<th style="width:36px">#</th>
-<th class="w110">Buyer</th>
-<th class="w150">Style</th>
-<th class="w100">Item</th>
-<th class="w80">Lot</th>
-<th class="w80">PO</th>
-<th class="w110">Cut Start</th>
-<th class="w80 r" data-sum="sum">Today Cut</th>
-<th class="w80 r" data-sum="sum">Total Cut</th>
-<th class="w80 r" data-sum="sum">Order +2%</th>
-<th class="w80 r">Balance</th>
-<th class="w150">Remarks</th>
-<th style="width:40px"></th>
-</tr></thead>
-<tbody><tr><td>1</td><td>Pearltex</td><td>ST-4100</td><td>Sewing Thread</td><td>276</td><td>SG-26-1200</td><td>1,922</td><td>11,435</td><td>18,039.00</td><td>SG-26-1200</td><td>14,603.00</td><td>—</td><td></td></tr><tr><td>2</td><td>Pull&amp;Bear</td><td>ST-4107</td><td>Main Label</td><td>518</td><td>SG-26-1213</td><td>6,829</td><td>11,919</td><td>39,563.00</td><td>SG-26-1213</td><td>29,743.00</td><td>—</td><td></td></tr><tr><td>3</td><td>PEPCO</td><td>ST-4114</td><td>Zipper</td><td>411</td><td>SG-26-1226</td><td>10,327</td><td>2,624</td><td>20,742.00</td><td>SG-26-1226</td><td>24,888.00</td><td>—</td><td></td></tr><tr><td>4</td><td>Deltex</td><td>ST-4121</td><td>Zipper</td><td>625</td><td>SG-26-1239</td><td>9,262</td><td>3,937</td><td>3,365.00</td><td>SG-26-1239</td><td>38,805.00</td><td>—</td><td></td></tr><tr><td>5</td><td>Pull&amp;Bear</td><td>ST-4128</td><td>Rib 1x1</td><td>180</td><td>SG-26-1252</td><td>6,534</td><td>1,049</td><td>25,272.00</td><td>SG-26-1252</td><td>14,666.00</td><td>—</td><td></td></tr><tr><td>6</td><td>UCM Sportswear</td><td>ST-4135</td><td>Sewing Thread</td><td>856</td><td>SG-26-1265</td><td>5,068</td><td>9,749</td><td>4,554.00</td><td>SG-26-1265</td><td>17,108.00</td><td>—</td><td></td></tr><tr><td>7</td><td>PEPCO</td><td>ST-4142</td><td>Single Jersey 160 GSM</td><td>618</td><td>SG-26-1278</td><td>7,484</td><td>715</td><td>35,220.00</td><td>SG-26-1278</td><td>23,079.00</td><td>—</td><td></td></tr><tr><td>8</td><td>Deltex</td><td>ST-4149</td><td>Sewing Thread</td><td>457</td><td>SG-26-1291</td><td>8,116</td><td>9,365</td><td>11,081.00</td><td>SG-26-1291</td><td>45,744.00</td><td>—</td><td></td></tr><tr><td>9</td><td>UCM Sportswear</td><td>ST-4156</td><td>Zipper</td><td>635</td><td>SG-26-1304</td><td>6,985</td><td>3,342</td><td>11,178.00</td><td>SG-26-1304</td><td>33,995.00</td><td>—</td><td></td></tr><tr><td>10</td><td>UCM Sportswear</td><td>ST-4163</td><td>Poly Bag</td><td>800</td><td>SG-26-1317</td><td>677</td><td>2,324</td><td>5,413.00</td><td>SG-26-1317</td><td>38,754.00</td><td>—</td><td></td></tr><tr><td>11</td><td>Deltex</td><td>ST-4170</td><td>Zipper</td><td>386</td><td>SG-26-1330</td><td>1,005</td><td>4,617</td><td>12,960.00</td><td>SG-26-1330</td><td>43,825.00</td><td>—</td><td></td></tr><tr><td>12</td><td>PEPCO</td><td>ST-4177</td><td>Single Jersey 160 GSM</td><td>480</td><td>SG-26-1343</td><td>5,178</td><td>5,534</td><td>23,992.00</td><td>SG-26-1343</td><td>44,285.00</td><td>—</td><td></td></tr></tbody>
-</table>
-</div></div>
-</form>
-<template data-row-for="cutting">
-<tr data-order-id="" data-orig="0" data-text="">
-<td class="rowno c muted"></td>
-<td><select data-role="buyer">
-<option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><select data-field="order_id" data-role="style">
-<option value="">— select style —</option>
-<option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><input data-role="item" readonly=""/></td>
-<td><input data-field="lot"/></td>
-<td><input data-field="po"/></td>
-<td class="calc">auto</td>
-<td><input class="num" data-field="today_cut" data-role="qty"/></td>
-<td class="calc r" data-cell="total">—</td>
-<td class="calc r" data-cell="cap">—</td>
-<td class="calc r" data-cell="balance">—</td>
-<td><input data-field="remarks"/></td>
-<td class="c"><button class="btn btn-sm btn-ghost" data-del-row="" type="button">✕</button></td>
-</tr>
-</template>
-<script id="balance-data" type="application/json"></script>
-<div class="bal" hidden="" id="bal">
-<div class="bal-h">
-<b data-bal-title="">Balance</b>
-<button aria-label="Close" class="bal-x" data-bal-close="" type="button">×</button>
-</div>
-<div class="bal-b" data-bal-body=""></div>
-</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},root=$('ce');
+var S=['XS','S','M','L','XL'],ORDER=[10620,10620,21240,21240,21240],MAX=[10938,10938,21877,21877,21877],BEFORE=[400,800,800,800,400];
+var MK=[{n:'M-01',r:[2,4,4,4,2],y:20,i:4,e:.06,f:86},{n:'M-02',r:[1,2,2,2,1],y:10,i:6,e:.06,f:84}];
+var STOCK={'FR-1001':['A',122],'FR-1002':['A',105.5],'FR-1003':['B',98]};
+var HEAD=['Cut No','Date','PO','Fabric','Type','Table','Marker','Layers','Pieces','Fabric (yds)','Yds/dz','Saved $','Bundles','Status',''];
+var BUD=14.4,PRICE=1.25,STORE=23916.2,BASE=4956,state,saved=false;
+function f(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function num(el){return Math.max(0,parseFloat(el.value)||0)}
+function toast(t){var x=$('ceToast');x.textContent=t;x.hidden=false;clearTimeout(x.t);x.t=setTimeout(function(){x.hidden=true},3000)}
+function mk(){return MK[$('ceMarker').value]}
+function addRoll(){
+ var n=$('ceRolls').rows.length+1,tr=$('ceRolls').insertRow();
+ function c(l,h,cls){return '<td data-l="'+l+'"'+(cls?' class="'+cls+'"':'')+'>'+h+'</td>'}
+ function inp(k,l,ph){return c(l,'<input data-k="'+k+'" aria-label="'+l+'" '+(ph?'placeholder="'+ph+'"':'inputmode="decimal"')+'>','lf')}
+ tr.innerHTML=inp('id','Roll','R-'+('0'+n).slice(-2))+inp('sh','Shade',' ')+inp('yd','Yards')+inp('ly','Layers')+c('In marker','')+c('End loss','')+inp('ft','Fault cut out')+c('Remnant','')+c('Left goes','—');
+}
+function calc(){
+ var m=mk(),len=m.y+m.i/36,T={y:0,l:0,in:0,e:0,f:0,r:0,w:0},bad='';
+ [].forEach.call($('ceRolls').rows,function(tr){
+  var q=function(k){return tr.querySelector('[data-k='+k+']')};
+  var y=num(q('yd')),l=Math.floor(num(q('ly'))),ft=num(q('ft')),a=l*len,e=l*m.e,r=y-a-e-ft;if(Math.abs(r)<.01)r=0;var used=l||ft||y,c=tr.cells;
+  var short=used&&r<-.001;q('yd').classList.toggle('err',!!short);if(short)bad='A roll has fewer yards than its layers need.';
+  c[4].textContent=l?f(a,1):'';c[5].textContent=l?f(e,2):'';c[7].textContent=used?f(r,1):'';c[7].className=short?'neg':'';
+  if(used&&r>.001){if(!c[8].firstElementChild)c[8].innerHTML='<select aria-label="Left goes"><option value="r">Remnant</option><option value="w">Waste</option></select>';
+   if(c[8].firstElementChild.value==='w')T.w+=r;else T.r+=r}else c[8].textContent='—';
+  T.y+=y;T.l+=l;T.in+=a;T.e+=e;T.f+=ft;
+ });
+ $('ceTot').innerHTML=[['Total','lf'],['',''],[f(T.y,1)],[f(T.l)],[f(T.in,1)],[f(T.e,2)],[f(T.f,1)],[T.r?f(T.r,1):'—'],['']].map(function(v,i){return '<td data-l="'+['','Shade','Yards','Layers','In marker','End loss','Fault','Remnant',''][i]+'" class="'+(v[1]||'')+'">'+v[0]+'</td>'}).join('');
+ var cut=m.r.map(function(r){return r*T.l}),pcs=cut.reduce(sum,0),take=Math.round((T.in+T.e+T.f+T.w)*100)/100,left=ORDER.map(function(o,i){return o-BEFORE[i]-cut[i]});
+ if(cut.some(function(v,i){return v+BEFORE[i]>MAX[i]}))bad='This cut is over the most allowed quantity.';
+ function sum(a,b){return a+b}
+ function row(label,vals,bold){var t=vals.reduce(sum,0);return '<tr><th>'+label+'</th>'+vals.map(function(v){return '<td>'+f(v)+'</td>'}).join('')+'<td><b>'+f(t)+'</b></td></tr>'}
+ $('ceSize').innerHTML='<tr><th>Ratio</th>'+m.r.map(function(r){return '<td><input readonly value="'+r+'" aria-label="Ratio" style="min-width:42px"></td>'}).join('')+'<td><b>'+m.r.reduce(sum,0)+'</b></td></tr>'+row('This cut ('+T.l+' layers)',cut)+row('Order',ORDER)+row('Most allowed',MAX)+row('Cut before',BEFORE)+row('<b>Still to cut after this</b>',left);
+ var bf=pcs*BUD/12,dz=pcs?take*12/pcs:0;
+ function res(l,b,t,d,pre,dp){var x=function(v){return pcs?(v<0?'-':'')+(pre||'')+f(Math.abs(v),dp||2):'—'};return '<tr><th>'+l+'</th><td>'+(b===BUD?'14.40':x(b))+'</td><td>'+x(t)+'</td><td class="'+(pcs?(d<0?'neg':'pos'):'')+'">'+x(d)+'</td></tr>'}
+ $('ceRes').innerHTML=res('Yards per dozen',BUD,dz,BUD-dz)+res('Fabric, '+f(pcs)+' pcs (yds)',bf,take,bf-take,'',1)+res('Value',bf*PRICE,take*PRICE,(bf-take)*PRICE,'$');
+ var still=Math.max(0,BASE-pcs);
+ $('ceLive').innerHTML=[['Booked','101,704'],['Booking yds/dz','<b>14.40</b>'],['Received','102,932.5'],['In store now',f(STORE,1)],['This cut takes',take?'− '+f(take,1):'—'],['In store after',f(STORE-take,1),'tot'],['Still to cut after',f(still)+' pcs · needs '+f(still*BUD/12)+' yds']].map(function(r){return '<tr class="'+(r[2]||'')+'"><td class="lf">'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
+ waste(T,pcs,take,m);
+ state={cut:cut,pcs:pcs,l:T.l,take:take,bad:bad};
+}
+function marker(){var m=mk();$('mY').value=m.y;$('mI').value=m.i;$('mE').value=m.e;$('mF').value=m.f;$('mL').value=(m.y+m.i/36+m.e).toFixed(3)+' yds';calc()}
+$('ceMarker').onchange=marker;
+$('ceAdd').onclick=function(){addRoll();calc()};
+root.addEventListener('input',calc);root.addEventListener('change',calc);
+$('ceScan').onkeydown=function(e){
+ if(e.key!=='Enter')return;e.preventDefault();var id=this.value.trim().toUpperCase(),d=STOCK[id];
+ if(!d)return toast('Roll '+id+' not found.');
+ var ids=[].slice.call(root.querySelectorAll('[data-k=id]'));
+ if(ids.some(function(x){return x.value===id}))return toast(id+' is already on the table.');
+ var free=ids.filter(function(x){var r=x.closest('tr');return !x.value&&!r.querySelector('[data-k=yd]').value&&!r.querySelector('[data-k=ly]').value})[0];
+ if(!free){addRoll();free=$('ceRolls').lastChild.querySelector('input')}
+ var tr=free.closest('tr');free.value=id;tr.querySelector('[data-k=sh]').value=d[0];tr.querySelector('[data-k=yd]').value=d[1];this.value='';tr.querySelector('[data-k=ly]').focus();calc();
+};
+$('ceCopy').onclick=function(){$('ceFloor').value=1;$('ceTable').value=5;$('ceType').value='Bulk';$('ceMarker').value=0;marker();toast('Cut 1 setup copied. Add the rolls.')};
+function waste(T,pcs,take,m){
+ if(!pcs){$('ceWaste').innerHTML='';return}
+ var inside=T.in*(100-m.f)/100,all=take+T.r,g=(T.in-inside)/all*100,w=inside/all*100,red=Math.max(0,100-g-w);
+ $('ceWaste').innerHTML='<div class="ce-bar"><span style="width:'+g+'%;background:#067647">In garment '+g.toFixed(1)+'%</span><span style="width:'+w+'%;background:#b54708">'+w.toFixed(1)+'%</span></div><p>Green: in the garment. Brown: waste inside the marker. Red: end loss, fault and remnant '+red.toFixed(1)+'%.</p><div class="ce-x" style="margin-top:8px"><table><thead><tr><th>Waste</th><th>Inside marker</th><th>End loss</th><th>Fault</th><th>Remnant</th><th>Total</th></tr></thead><tbody><tr><th>Yards</th>'+[inside,T.e,T.f,T.r+T.w].map(function(v){return '<td>'+f(v,1)+'</td>'}).join('')+'<td><b>'+f(inside+T.e+T.f+T.r+T.w,1)+'</b></td></tr></tbody></table></div>';
+}
+var cuts=[],cur=null,blank,draft={before:BEFORE.slice(),store:STORE,base:BASE};
+var F=[].slice.call(root.querySelector('.ce-f').querySelectorAll('input:not([readonly]),select'));
+function rollEls(){return [].slice.call($('ceRolls').querySelectorAll('input,select'))}
+function snap(){return {v:F.map(function(e){return e.value}),m:$('ceMarker').value,rolls:[].map.call($('ceRolls').rows,function(r){var s=r.querySelector('select');return ['id','sh','yd','ly','ft'].map(function(k){return r.querySelector('[data-k='+k+']').value}).concat(s?s.value:'r')})}}
+function load(s){
+ F.forEach(function(e,i){e.value=s.v[i]});$('ceMarker').value=s.m;$('ceRolls').innerHTML='';
+ s.rolls.forEach(function(d){addRoll();var r=$('ceRolls').lastChild;['id','sh','yd','ly','ft'].forEach(function(k,i){r.querySelector('[data-k='+k+']').value=d[i]})});
+ marker();s.rolls.forEach(function(d,i){var x=$('ceRolls').rows[i].querySelector('select');if(x)x.value=d[5]});calc();
+ F[4].dispatchEvent(new Event('change',{bubbles:true}));
+}
+function nice(d){var p=d.split('-');return p[2]+'-'+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1]-1]+'-'+p[0]}
+/* one bundle column per ratio unit; a small remainder joins the last bundle if it fits */
+function plan(c){
+ var m=MK[c.snap.m],L=c.layers,n=Math.floor(L/c.qty),rem=L%c.qty,k=n+(rem&&!(n&&rem<c.min&&c.qty+rem<=c.max)?1:0),next=1,cols=[];
+ m.r.forEach(function(r,i){for(var j=0;j<r;j++){cols.push({size:S[i],lot:'ABCDEFGH'[j],from:next,to:next+k-1,n:k,pcs:L});next+=k}});return cols;
+}
+function list(){
+ $('ceCuts').innerHTML='';
+ cuts.forEach(function(c,i){
+  var tr=$('ceCuts').insertRow(0),v=c.row.concat(c.locked?plan(c).reduce(function(a,x){return a+x.n},0):0,'<b class="pos">'+(c.locked?'Locked':'Saved')+'</b>','<button type="button" class="ce-btn">Open</button>');
+  tr.innerHTML=v.map(function(x,j){return '<td data-l="'+HEAD[j]+'">'+x+'</td>'}).join('');
+  tr.querySelector('button').onclick=function(){open(i);$('ceTitle').scrollIntoView({behavior:'smooth',block:'center'})};
+ });
+}
+function bundles(){
+ var box=$('ceBun'),btn=$('ceBunBtns');btn.innerHTML='';
+ if(cur===null){box.innerHTML='<small>Save the cut first. Its bundles are created here after that.</small>';return}
+ var c=cuts[cur],lk=c.locked,cols=lk?plan(c):[],total=cols.reduce(function(a,x){return a+x.n},0),parts=c.parts.split(',').map(function(x){return x.trim()}).filter(Boolean),cards=total*parts.length;
+ function b(t,cls,fn){var x=document.createElement('button');x.type='button';x.className='ce-btn '+cls;x.textContent=t;x.onclick=fn;btn.appendChild(x);return x}
+ function fld(l,k,v){return '<label>'+l+'<input data-b="'+k+'" value="'+v.toString().replace(/[<>"&]/g,'')+'"'+(lk?' disabled':'')+'></label>'}
+ var html='<div class="ce-bf">'+fld('Parts, with a comma between them','parts',c.parts)+fld('Bundle Qty','qty',c.qty)+fld('Minimum','min',c.min)+fld('Maximum','max',c.max)+'</div>';
+ if(lk){
+  btn.innerHTML='<small>'+f(cards)+' cards '+(c.printed?'printed':'ready')+'</small>';
+  b('Delete Bundles','d',function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Click again to delete';return}c.locked=false;c.printed=false;list();open(cur);toast('Bundles deleted. The cut can be changed now.')});
+  b('All Bundles','',function(){location.href='production-cutting-register-bundle.html'});
+  b('Print Cards','p',function(){printCards(c,cols,parts)});
+  var row=function(l,fn,t){return '<tr><th>'+l+'</th>'+cols.map(function(x){return '<td>'+fn(x)+'</td>'}).join('')+'<td><b>'+t+'</b></td></tr>'};
+  html+='<div class="ce-x"><table class="bt"><thead><tr><th>Size</th>'+cols.map(function(x){return '<th>'+x.size+' ('+x.lot+')</th>'}).join('')+'<th>Total</th></tr></thead><tbody>'+row('Bundle No of '+(parts[0]||'').replace(/</g,''),function(x){return x.from+' - '+x.to},'')+row('Bundles',function(x){return x.n},f(total))+row('Pieces',function(x){return f(x.pcs)},f(c.layers*cols.length))+row('On a line',function(){return 0},0)+'</tbody></table></div><p>Each bundle has '+parts.length+' cards, one for each part: '+f(cards)+' cards in all.</p>';
+ }else b('Create Bundles','p',function(){
+  var g=function(k){return box.querySelector('[data-b='+k+']').value},q=+g('qty'),mn=+g('min'),mx=+g('max');
+  if(!g('parts').replace(/[, ]/g,''))return toast('Enter at least one part.');
+  if(!(Number.isInteger(q)&&mn>0&&mn<=q&&q<=mx))return toast('Use Minimum ≤ Bundle Qty ≤ Maximum.');
+  c.parts=g('parts');c.qty=q;c.min=mn;c.max=mx;c.locked=true;list();open(cur);toast('Bundles created. The cut is locked.');
+ });
+ box.innerHTML=html;
+}
+function printCards(c,cols,parts){
+ var q=new URLSearchParams({job:c.snap.v[0],cut:c.row[0],parts:parts.join(','),qty:c.qty,min:c.min,max:c.max,layers:c.layers,ratio:MK[c.snap.m].r.join(','),
+  shade:c.snap.rolls.filter(function(r){return +r[3]}).map(function(r){return r[1].trim()}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).join('/')||'-'});
+ window.open('production-cutting-bundle-print.html?'+q,'_blank');c.printed=true;bundles();
+}
+function open(i){
+ cur=i;var c=i===null?null:cuts[i],x=c||draft,lk=!!(c&&c.locked);
+ BEFORE=x.before;STORE=x.store;BASE=x.base;
+ rollEls().concat(F,$('ceMarker')).forEach(function(e){e.disabled=false});
+ load(c?c.snap:blank);
+ $('ceTitle').textContent=c?'Cut No '+c.row[0]:'Cut Entry';
+ $('ceNew').hidden=!c;$('ceCopy').hidden=!!c;$('ceSave').hidden=lk;$('ceLock').hidden=!lk;$('ceAdd').hidden=lk;root.querySelector('.ce-scan').hidden=lk;
+ (F[4].closest('.dn-wrap')||F[4]).hidden=lk;$('ceDateTxt').hidden=!lk;$('ceDateTxt').value=nice(F[4].value);
+ if(lk)rollEls().concat(F.slice(4),$('ceMarker')).forEach(function(e){e.disabled=true;e.removeAttribute('placeholder')});
+ bundles();
+}
+$('ceNew').onclick=function(){open(null)};
+$('ceSave').onclick=function(){
+ calc();var s=state;
+ if(!$('ceJob').value.trim())return toast('Enter the Job No.');
+ if(!$('ceTable').value.trim())return toast('Enter the Table No.');
+ if(!s.l)return toast('Enter layers for at least one roll.');
+ if(s.bad)return toast(s.bad);
+ var i=cur===null?cuts.length:cur,old=cuts[i]||{before:draft.before,store:draft.store,base:draft.base,parts:'Front, Back, Sleeve',qty:20,min:5,max:24},val=(s.pcs*BUD/12-s.take)*PRICE;
+ var diff=s.pcs-(old.pcs||0),took=s.take-(old.take||0);
+ draft={before:draft.before.map(function(v,k){return v+s.cut[k]-(old.cut?old.cut[k]:0)}),store:draft.store-took,base:draft.base-diff};
+ cuts[i]=Object.assign(old,{snap:snap(),layers:s.l,cut:s.cut,pcs:s.pcs,take:s.take,locked:false,row:[i+1,nice(F[4].value),'SS27LO386-SL','Shell',$('ceType').value,$('ceTable').value.replace(/</g,''),mk().n,f(s.l),'<b>'+f(s.pcs)+'</b>',f(s.take,1),(s.take*12/s.pcs).toFixed(2),'<span class="'+(val<0?'neg':'pos')+'">'+(val<0?'-':'')+'$'+f(Math.abs(val),2)+'</span>']});
+ list();open(i);toast('Cut '+(i+1)+' saved (demo). Now create its bundles.');
+};
+addRoll();addRoll();addRoll();marker();blank=snap();
+cuts.push({before:[0,0,0,0,0],store:23916.2,base:4956,parts:'Front, Back, Sleeve',qty:20,min:5,max:24,locked:true,printed:true,layers:200,cut:[400,800,800,800,400],pcs:3200,take:4034.22,
+ row:[1,'17-Dec-2026','SS27LO386-SL','Shell','Bulk','5','M-01','200','<b>3,200</b>','4,034.2','15.13','<span class="neg">-$242.77</span>'],
+ snap:{v:['25168024',F[1].value,F[2].value,F[3].value,'2026-12-17','1','5','Manual','Bulk','','','1','test'],m:'0',rolls:[['1','A','4034.22','200','0','r']]}});
+list();
+if(location.hash==='#cut-1')open(0);
+})();
+</script>
+<link href="../../assets/css/datepicker.css" rel="stylesheet">
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
 </main>
 </div>
 </div>
