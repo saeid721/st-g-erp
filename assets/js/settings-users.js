@@ -37,7 +37,7 @@ function header(){
   const t=document.querySelector('.st-title'),badge=document.querySelector('.st-badge');if(!t)return;
   t.querySelector('h1').textContent='Admin Panel — Users';
   const s=t.querySelector('small');if(s)s.textContent=`${users.length} user(s) · who can sign in, with which role and floor`;
-  if(!t.querySelector('.ux-crumb'))t.insertAdjacentHTML('afterbegin','<span class="ux-crumb">ADMIN PANEL ›</span>');
+  
   if(badge){badge.classList.add('ux-badge');badge.innerHTML='<i class="fa-solid fa-user"></i>'}
 }
 function list(){

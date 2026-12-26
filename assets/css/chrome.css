@@ -116,3 +116,18 @@ html body .st-cmd button{display:none;flex:0 0 40px;height:40px;margin:0 8px 0 0
   .st-cmd-ft{display:none}
   html body .st-cmd input::placeholder{font-size:14px}
 }
+/* breadcrumb: main menu name above the title */
+.st-head .st-crumb{display:flex;align-items:center;gap:4px;max-width:100%;margin:0!important;padding:0;border:0;background:none;cursor:pointer;color:var(--crumb);font-size:10px;font-weight:800;line-height:1.2;letter-spacing:.09em;text-transform:uppercase}
+.st-head .st-crumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.st-head .st-crumb i{font-style:normal;font-size:13px;line-height:.9}
+.st-head .st-crumb:hover span{text-decoration:underline;text-underline-offset:2px}
+.st-head .st-title h1,.st-head .st-title small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:575px){.st-head .st-crumb{font-size:9px;letter-spacing:.06em}.st-head .st-title small{white-space:nowrap}}
+
+/* theme colours inside the drawer: only where the header dots are hidden (below 992px) */
+.st-side .st-side-dots{display:none}
+@media screen and (max-width:991px){
+.st-side .st-side-dots{display:flex!important;flex-shrink:0;justify-content:space-between;gap:2px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #ffffff1f}
+.st-side .st-side-dots button{flex:0 0 28px;width:28px;height:28px;margin:0;touch-action:manipulation}
+.st-side .st-side-dots button:focus-visible{outline:2px solid #facc15;outline-offset:2px}
+}

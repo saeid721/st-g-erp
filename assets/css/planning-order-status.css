@@ -1,4 +1,4 @@
-.st-title::before{content:"Planning ›";display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:#818cf8}
+
 .os{--ink:#0f1d3a;--mut:#667085;--line:#e6e9ef;color:var(--ink);display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .os-card{background:#fff;border:1px solid var(--line);border-radius:12px}
 .os-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:7px 12px}

@@ -1,4 +1,4 @@
-.st-title::before{content:"Admin Panel ›";display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:#fb4b6e}
+
 .da{--ink:#12213f;--mut:#667085;--line:#e6e9ef;color:var(--ink);display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .da-card{background:#fff;border:1px solid var(--line);border-radius:12px}
 .da-top{padding:16px;display:grid;gap:14px}

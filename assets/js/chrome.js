@@ -1,6 +1,10 @@
 (function(){var b=document.body,$=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function theme(t){b.setAttribute('data-st',t);all('.st-dots button').forEach(function(x){x.classList.toggle('on',x.dataset.t===t)})}
+function theme(t){b.setAttribute('data-st',t);all('.st-dots button').forEach(function(x){x.classList.toggle('on',x.dataset.t===t);x.setAttribute('aria-pressed',x.dataset.t===t)})}
+/* small screens hide the header colour dots, so the drawer gets its own copy */
+(function(){var src=$('.st-head .st-dots'),side=$('.st-side');if(!src||!side||side.querySelector('.st-side-dots'))return;
+var d=src.cloneNode(true);d.classList.add('st-side-dots');d.setAttribute('role','group');d.setAttribute('aria-label','Theme colour');
+[].forEach.call(d.children,function(x){x.setAttribute('aria-label',x.title+' theme')});side.appendChild(d)})();
 theme(get('st-theme')||'indigo');all('.st-dots button').forEach(function(x){x.onclick=function(){theme(x.dataset.t);set('st-theme',x.dataset.t)}});
 all('.st-g>button').forEach(function(x){x.onclick=function(){var g=x.parentNode,o=!g.classList.contains('open');all('.st-g').forEach(function(y){y.classList.remove('open')});if(o)g.classList.add('open')}});
 var nav=$('.st-side nav'),on=$('.st-side a.on');if(on)nav.scrollTop=Math.max(0,on.offsetTop-nav.clientHeight/2);
@@ -8,6 +12,18 @@ var nav=$('.st-side nav'),on=$('.st-side a.on');if(on)nav.scrollTop=Math.max(0,o
 var g=on.closest('.st-g'),icon=on.querySelector('em i')||(g&&g.querySelector('button em i'));
 if(!icon)return;var c=icon.cloneNode(true);c.setAttribute('aria-hidden','true');
 badge.replaceChildren(c);badge.title=on.textContent.trim()})();
+/* main menu name above the page title */
+(function(){var title=$('.st-title');if(!title||title.querySelector('.st-crumb'))return;
+var dir=decodeURIComponent(location.pathname).split('/').slice(-2)[0]||'';
+var link=all('.st-side a.on').filter(function(x){return x.closest('.st-g')})[0],g=link&&link.closest('.st-g'),best=0;
+/* page not listed in the menu: use the group that holds most links of the same folder */
+if(!g)all('.st-side .st-g').forEach(function(y){var n=y.querySelectorAll('a[href*="/'+dir+'/"]').length;if(n>best){best=n;g=y}});
+var name=g?g.querySelector('button span').textContent.trim():dir.replace(/-/g,' '),c=document.createElement('button');
+c.type='button';c.className='st-crumb';c.title='Open '+name+' menu';c.style.setProperty('--crumb',(g&&g.style.getPropertyValue('--d'))||'#fbbf24');
+c.innerHTML='<span></span><i aria-hidden="true">\u203a</i>';c.firstChild.textContent=name;
+c.onclick=function(){if(g)all('.st-g').forEach(function(y){y.classList.toggle('open',y===g)});
+var m=$('#stMenu');if(m.getAttribute('aria-expanded')!=='true')m.click();if(g)g.scrollIntoView({block:'nearest'})};
+title.insertBefore(c,title.firstChild)})();
 (function(){var btn=$('#stMenu'),side=$('.st-side'),mq=matchMedia('(max-width:991px)'),scrim=document.createElement('div');
 scrim.className='st-scrim';b.appendChild(scrim);side.id=side.id||'stSide';
 btn.setAttribute('aria-controls',side.id);btn.title='Toggle menu (Ctrl+B)';
