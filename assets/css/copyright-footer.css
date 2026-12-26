@@ -31,3 +31,9 @@ body.st-hide .copyright-footer {
     display: none;
   }
 }
+
+/* no separate footer background or divider */
+.copyright-footer {
+  border-top: 0;
+  background: var(--page-bg, transparent);
+}

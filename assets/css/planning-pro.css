@@ -1,0 +1,20 @@
+.pbp-nav{display:none}
+@media screen and (max-width:1023.98px){
+  .pbp-nav{display:block;position:sticky;top:64px;z-index:40;margin-bottom:10px}
+  .pbp-nav div{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#e2e8f0}
+  html body .pbp-nav button{height:40px;border:0;border-radius:11px;background:none;color:#475569;font-size:13px;font-weight:700}
+  html body .pbp-nav button.on{background:#0f172a;color:#fff}
+  .pbp-nav p{margin:0 0 6px;padding:9px 12px;border-radius:12px;background:#fef3c7;color:#92400e;font-size:12.5px;font-weight:700}
+  .pbp-nav p[hidden]{display:none}
+  html body #pb[data-view=board] .pb-po,html body #pb[data-view=board] .pb-po~*:not(.pb-ov){display:none!important}
+  html body #pb[data-view=orders] :is(.pb-gantt,.pb-hol,.pb-wip){display:none!important}
+  html body #pb .pb-gantt{max-height:62dvh;border-radius:14px}
+  html body #pb .pb-wip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:8px 0;background:none;border:0}
+  html body #pb .pb-wip button{min-height:48px;padding:8px 12px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;text-align:left}
+  html body #pb .pb-wip .pb-sp{grid-column:1/-1;margin:0}
+  html body #pb .pb-tool{border-radius:16px}
+  html body #pb .pb-tool :is(select,input,button){min-height:42px;border-radius:12px}
+  html body #pb .pb-cards{gap:10px}
+  html body #pb .pb-card{border-radius:16px}
+  html body #pb .pb-card input[type=checkbox]{width:22px;height:22px}
+}

@@ -63,3 +63,32 @@ html body main table.rt tbody tr:hover td{background:#fafbfc}
   html body main table.rt th:nth-child(6){width:14%}
   html body main table.rt th:nth-child(7){width:16.5%}
 }
+/* ===== Pro responsive layer ===== */
+html body main .ap-bar [hidden]{display:none!important}
+.ap-pg{display:block;margin-top:6px;padding-top:8px;font-size:11px;color:#64748b;background:linear-gradient(90deg,#16a34a var(--p),#e2e8f0 var(--p)) top/100% 5px no-repeat}
+html body main .ap-step .ap-act{height:36px;width:100%;margin-top:4px;border-radius:10px;background:#0f172a;font-size:12.5px}
+.ap-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1500;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:14px;background:#0f172a;color:#fff;font-size:13px;box-shadow:0 12px 30px #0f172a55}
+.ap-toast[hidden]{display:none}
+.ap-toast button{border:0;background:none;color:#fbbf24;font-weight:800;padding:6px}
+@media(max-width:767px){.ap-toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+@media screen and (max-width:1199.98px){
+  html body main .box.scroll{max-height:none;overflow:visible}
+  .ap-legend{margin-left:0;width:100%}
+  html body main .ap-bar select,html body main .ap-bar input{flex:1 1 200px;width:auto;height:44px;font-size:16px;border-radius:12px}
+  html body main .ap-bar .ap-btn{flex:1 1 140px;height:44px;border-radius:12px}
+  .ap-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  html body main .ap-chips button{flex:none;border-radius:99px;padding:7px 13px}
+  html body main .ap-chips button.on{background:#0f172a;border-color:#0f172a;color:#fff}
+  html body main .ap-chips button.on b{color:#fff}
+  html body main table.rt{display:block;width:100%;min-width:0}
+  html body main table.rt thead{display:none}
+  html body main table.rt tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;align-items:start}
+  html body main table.rt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 4px 14px #0f172a0a}
+  html body main table.rt tr[hidden]{display:none}
+  html body main table.rt td{display:block;width:auto;border:0;padding:0;white-space:normal}
+  html body main table.rt td:first-child{grid-column:1/-1;width:auto}
+  html body main table.rt td:has(.now){grid-column:1/-1;order:-1}
+  html body main table.rt td:first-child{order:-2}
+  html body main table.rt td::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:700;color:#94a3b8;margin-bottom:2px}
+  .ap-step.now{border-radius:0 10px 10px 0;padding:9px 10px}
+}

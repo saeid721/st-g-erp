@@ -14,10 +14,6 @@
     cell.dataset.state = state;
     cell.innerHTML = '<div class="ap-step ' + state + '"><span></span></div>';
     cell.querySelector('span').textContent = label;
-    if (state !== 'wait' || !name) return;
-    cell.firstChild.insertAdjacentHTML('beforeend', '<button type="button"></button><small></small>');
-    cell.querySelector('button').textContent = '✓ ' + name;
-    cell.querySelector('small').textContent = 'normally: ' + table.dataset.role;
   }
   function current(r) {                       // first step that is not approved yet
     for (var i = 1; i < r.cells.length; i++) if (r.cells[i].dataset.state !== 'done') return i - 1;
@@ -28,7 +24,15 @@
     rows.forEach(function (r) {
       var now = current(r);
       for (var i = 1; i < r.cells.length; i++) r.cells[i].firstChild.classList.toggle('now', i - 1 === now);
-      var match = r.cells[0].textContent.toLowerCase().indexOf(text) > -1;
+      var old = r.querySelector('.ap-act'); if (old) old.remove();
+      if (now > -1 && r.cells[now + 1].dataset.state === 'wait') {
+        var act = document.createElement('button'); act.type = 'button'; act.className = 'ap-act';
+        act.textContent = '✓ Approve ' + steps[now]; r.cells[now + 1].firstChild.appendChild(act);
+      }
+      var done = [].filter.call(r.cells, function (c) { return c.dataset.state === 'done'; }).length;
+      var pg = r.cells[0].querySelector('.ap-pg');
+      pg.style.setProperty('--p', done / steps.length * 100 + '%'); pg.textContent = done + ' of ' + steps.length + ' approved';
+      var match = r.dataset.find.indexOf(text) > -1;
       if (match && now > -1) count[now]++;
       r.hidden = !(match && (at.value === '' || +at.value === now));
       if (!r.hidden) shown++;
@@ -41,13 +45,19 @@
   }
 
   rows.forEach(function (r) {
+    r.dataset.find = r.cells[0].textContent.toLowerCase();
+    r.cells[0].insertAdjacentHTML('beforeend', '<span class="ap-pg"></span>');
     for (var i = 1; i < r.cells.length; i++) {
-      var cell = r.cells[i], btn = cell.querySelector('button'), name = btn ? btn.textContent.trim() : '';
-      if (btn) btn.remove();
+      var cell = r.cells[i];
       cell.dataset.label = steps[i - 1];
-      draw(cell, cell.textContent.trim(), name);
+      draw(cell, cell.textContent.trim());
     }
   });
+  var note = main.querySelector('.ap-note');
+  note.textContent = 'Tap “Approve” on the current step. Demo data: approvals reset when the page reloads.';
+  var toast = document.createElement('div'), undo, timer; toast.className = 'ap-toast'; toast.hidden = true;
+  toast.setAttribute('role', 'status'); toast.innerHTML = '<span></span><button type="button">Undo</button>'; document.body.appendChild(toast);
+  toast.querySelector('button').onclick = function () { if (undo) undo(); toast.hidden = true; };
   steps.forEach(function (s, i) { at.add(new Option('At ' + s, i)); });
   q.addEventListener('input', refresh);
   at.addEventListener('change', refresh);
@@ -58,8 +68,12 @@
     at.value = at.value === b.dataset.i ? '' : b.dataset.i; refresh();
   });
   table.addEventListener('click', function (e) {      // demo only: nothing is saved
-    var b = e.target.closest('.ap-step button'); if (!b) return;
-    draw(b.closest('td'), 'Approved'); refresh();
+    var b = e.target.closest('.ap-act'); if (!b) return;
+    var td = b.closest('td'), was = td.querySelector('span').textContent, job = td.parentNode.cells[0].querySelector('b').textContent;
+    draw(td, 'Approved'); refresh();
+    undo = function () { draw(td, was); refresh(); };
+    toast.querySelector('span').textContent = job + ': ' + td.dataset.label + ' approved'; toast.hidden = false;
+    clearTimeout(timer); timer = setTimeout(function () { toast.hidden = true; }, 6000);
   });
   refresh();
 })();

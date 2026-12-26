@@ -37,29 +37,55 @@ mq.addEventListener('change',function(){b.classList.remove('st-open');sync()});
 addEventListener('pageshow',function(){b.classList.remove('st-open')});
 if(get('st-menu')==='0'){b.classList.add('st-noanim','st-hide');setTimeout(function(){b.classList.remove('st-noanim')},60)}
 new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['class']});sync()})();
+/* phone-only bottom navigation */
+(function(){if($('.st-tabbar'))return;var menu=$('#stMenu'),search=$('#stSearch');if(!menu||!search)return;
+var nav=document.createElement('nav');nav.className='st-tabbar no-print';nav.setAttribute('aria-label','Quick navigation');
+function item(el,icon,label){el.innerHTML='<i class="fa-solid fa-'+icon+'" aria-hidden="true"></i><span>'+label+'</span>';nav.appendChild(el);return el}
+function link(file,icon,label){var src=all('.st-side nav a').filter(function(a){return a.getAttribute('href').split('/').pop()===file})[0];if(!src)return;var x=document.createElement('a');x.href=src.getAttribute('href');
+if(src.classList.contains('on')){x.className='on';x.setAttribute('aria-current','page')}item(x,icon,label)}
+function button(icon,label,cls,fn){var x=document.createElement('button');x.type='button';x.className=cls;x.onclick=fn;item(x,icon,label)}
+link('dashboard.html','house','Home');link('hourly-page.html','clock','Hourly');
+button('magnifying-glass','Search','st-tab-search',function(){search.click()});
+link('approvals.html','circle-check','Approvals');
+button('bars','Menu','st-tab-menu',function(){menu.click()});
+b.appendChild(nav)})();
 $('#stFull').onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()};
 document.addEventListener('fullscreenchange',function(){b.classList.toggle('st-fullscreen',!!document.fullscreenElement)});
 $('#stPrint').onclick=function(){print()};
 $('#stExport').onclick=function(){var t=$('main table');if(!t)return alert('Export korar moto table nei');var c=[].map.call(t.rows,function(r){return [].map.call(r.cells,function(d){return '"'+(d.querySelector('input')?d.querySelector('input').value:d.innerText).trim().replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='ShanguERP.csv';a.click()};
 function find(){if($('.st-cmd'))return;
-var items=all('.st-side nav a').map(function(a){var g=a.closest('.st-g'),s=g&&g.querySelector('button span'),i=a.querySelector('em i');
-return{t:a.textContent.trim(),g:s?s.textContent.trim():'',h:a.getAttribute('href'),i:i?i.className:'fa-solid fa-file'}});
-var prev=document.activeElement,d=document.createElement('div'),shown=[],sel=0;d.className='st-cmd no-print';
-d.innerHTML='<div class="st-cmd-box" role="dialog" aria-modal="true" aria-label="Search screens"><div class="st-cmd-top"><input type="text" placeholder="Jump to… (type a screen or report name)" aria-label="Search screens" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" aria-label="Close search">✕</button></div><ul role="listbox"></ul><div class="st-cmd-ft"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div>';
-b.appendChild(d);var inp=d.querySelector('input'),ul=d.querySelector('ul'),oldFlow=b.style.overflow;b.style.overflow='hidden';
-function el(tag,cls,text){var n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n}
-function mark(n,scroll){sel=n;[].forEach.call(ul.children,function(li,k){li.classList.toggle('sel',k===sel);li.setAttribute('aria-selected',k===sel)});if(scroll&&ul.children[sel])ul.children[sel].scrollIntoView({block:'nearest'})}
-function draw(){var q=inp.value.toLowerCase().trim();shown=items.filter(function(x){return(x.t+' '+x.g).toLowerCase().indexOf(q)>=0});ul.innerHTML='';
-shown.forEach(function(x,k){var li=el('li','');li.setAttribute('role','option');li.appendChild(el('i',x.i));li.appendChild(el('span','',x.t));li.appendChild(el('small','',x.g));li.onmousemove=function(){if(sel!==k)mark(k)};li.onclick=function(){go(k)};ul.appendChild(li)});
-if(!shown.length)ul.appendChild(el('li','st-cmd-none','No screen found. Try another name.'));ul.scrollTop=0;mark(0)}
-function go(k){if(shown[k])location.href=shown[k].h}
+function key(h){return new URL(h,location.href).pathname.split('/').slice(-2).join('/')}
+var items=all('.st-side nav a').map(function(a){var g=a.closest('.st-g'),s=g&&g.querySelector('button span'),i=a.querySelector('em i'),h=a.getAttribute('href');
+return{t:a.textContent.trim(),g:s?s.textContent.trim():'Main',h:h,k:key(h),on:a.classList.contains('on'),i:i?i.className:'fa-solid fa-file'}});
+var recent=[];try{recent=JSON.parse(get('st-recent'))||[]}catch(e){}
+var prev=document.activeElement,d=document.createElement('div'),shown=[],sel=0,cat='';d.className='st-cmd no-print';
+d.innerHTML='<div class="st-cmd-box" role="dialog" aria-modal="true" aria-label="Search screens"><div class="st-cmd-top"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Search screens and reports" aria-label="Search screens" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" aria-label="Close search">✕</button></div><div class="st-cmd-cats"></div><ul role="listbox"></ul><div class="st-cmd-ft"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div>';
+b.appendChild(d);var inp=d.querySelector('input'),ul=d.querySelector('ul'),cats=d.querySelector('.st-cmd-cats'),x0=d.querySelector('button'),oldFlow=b.style.overflow;b.style.overflow='hidden';
+function el(tag,cls,text){var n=document.createElement(tag);n.className=cls||'';if(text)n.textContent=text;return n}
+[''].concat(items.map(function(x){return x.g}).filter(function(g,i,a){return a.indexOf(g)===i})).forEach(function(g){var c=el('button',g===''?'on':'',g||'All');c.type='button';c.onclick=function(){cat=g;[].forEach.call(cats.children,function(y){y.classList.toggle('on',y===c)});draw()};cats.appendChild(c)});
+function mark(n,scroll){sel=n;[].forEach.call(ul.querySelectorAll('[role=option]'),function(li,k){li.classList.toggle('sel',k===sel);li.setAttribute('aria-selected',k===sel);if(scroll&&k===sel)li.scrollIntoView({block:'nearest'})})}
+function title(text,words){var s=el('span'),low=text.toLowerCase(),w=words.filter(function(w){return low.indexOf(w)>=0})[0];if(!w){s.textContent=text;return s}var at=low.indexOf(w);s.appendChild(document.createTextNode(text.slice(0,at)));s.appendChild(el('mark','',text.substr(at,w.length)));s.appendChild(document.createTextNode(text.slice(at+w.length)));return s}
+function draw(){var q=inp.value.toLowerCase().trim(),words=q?q.split(/\s+/):[];
+function rank(x){var t=x.t.toLowerCase();return t.indexOf(q)===0?0:t.indexOf(q)>0?1:2}
+var list=items.filter(function(x){var h=(x.t+' '+x.g).toLowerCase();return(!cat||x.g===cat)&&words.every(function(w){return h.indexOf(w)>=0})});
+var top=[];if(q)list.sort(function(a,c){return rank(a)-rank(c)});else if(!cat){top=recent.map(function(k){return list.filter(function(x){return x.k===k&&!x.on})[0]}).filter(Boolean).slice(0,4);list=list.filter(function(x){return top.indexOf(x)<0})}
+shown=[];ul.innerHTML='';
+function add(head,arr){if(!arr.length)return;var h=el('li','st-cmd-h',head);h.setAttribute('role','presentation');ul.appendChild(h);
+arr.forEach(function(x){var k=shown.push(x)-1,li=el('li'),sm=el('small','',x.on?'You are here':x.g);li.setAttribute('role','option');li.appendChild(el('i',x.i));li.appendChild(title(x.t,words));li.appendChild(sm);li.onmousemove=function(){if(sel!==k)mark(k)};li.onclick=function(){go(k)};ul.appendChild(li)})}
+add('Recent',top);add(q?list.length+' result'+(list.length===1?'':'s'):cat||'All screens',list);
+if(!shown.length)ul.appendChild(el('li','st-cmd-none','No screen found. Try another name or choose All.'));ul.scrollTop=0;mark(0)}
+function go(k){var x=shown[k];if(!x)return;set('st-recent',JSON.stringify([x.k].concat(recent.filter(function(r){return r!==x.k})).slice(0,6)));location.href=x.h}
 var vv=window.visualViewport;function fit(){d.style.height=vv.height+'px';d.style.bottom='auto'}
 if(vv){vv.addEventListener('resize',fit);fit()}
 function close(){if(vv)vv.removeEventListener('resize',fit);d.remove();b.style.overflow=oldFlow;if(prev&&prev.focus)prev.focus()}
-d.close=close;inp.oninput=draw;d.querySelector('button').onclick=close;d.onclick=function(e){if(e.target===d)close()};
+d.close=close;inp.oninput=draw;x0.onclick=close;d.onclick=function(e){if(e.target===d)close()};
 d.onkeydown=function(e){var n=shown.length;
 if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(n)mark((sel+(e.key==='ArrowDown'?1:n-1))%n,true)}
-else if(e.key==='Enter'&&e.target===inp){e.preventDefault();go(sel)}
-else if(e.key==='Tab'){e.preventDefault();(e.target===inp?d.querySelector('button'):inp).focus()}};
-draw();inp.focus()}
+else if(e.key==='Enter'&&e.target===inp){e.preventDefault();go(sel)}};
+draw();if(matchMedia('(pointer:fine)').matches)inp.focus();else x0.focus()}
 $('#stSearch').onclick=find;addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find()}if(e.key==='Escape'){var d=$('.st-cmd');if(d)d.close();b.classList.remove('st-open')}})})();
+/* footer has no background of its own: the whole page takes the content colour */
+(function(){var m=document.querySelector('main.content'),w=document.querySelector('.shell>.main');if(!m)return;
+function paint(){var c=getComputedStyle(m).backgroundColor;if(c==='rgba(0, 0, 0, 0)'||c==='transparent')c=w?getComputedStyle(w).backgroundColor:c;
+document.body.style.setProperty('background-color',c,'important');if(w)w.style.setProperty('background-color',c,'important');document.body.style.setProperty('--page-bg',c)}
+paint();addEventListener('load',paint)})();
