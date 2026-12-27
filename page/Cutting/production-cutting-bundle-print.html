@@ -55,6 +55,9 @@ ratio.forEach(function(r,s){
   }
 });
 
+/* reprint: only=5,17,40 */
+var only=get('only','');if(only){var pick=only.split(',').map(Number);list=list.filter(function(b){return pick.indexOf(b.no)>-1})}
+
 function card(b,part){
   var code='B1-'+cut+'-'+b.no,qr=qrcode(0,'M');
   qr.addData((code+'|'+part).replace(/[^\x20-\x7e]/g,'?'));qr.make();

@@ -86,60 +86,132 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Cutting Closing</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">711</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">72</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">40</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">60,276</b></div></div>
+<main class="content">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
+.mp{--a:#111;--l:#e6e8ee;--m:#667085;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;color:#111;font-size:13px}
+[data-st]:not([data-st=indigo]) .mp{--a:var(--ac)}
+.mp *{box-sizing:border-box}.mp h2{margin:0;font-size:17px;font-weight:700}.mp [hidden]{display:none!important}
+.mp-tabs{display:flex;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--l)}
+.mp .b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 16px;border:1px solid var(--a)!important;border-radius:9px;background:#fff!important;color:#111!important;font:600 13px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:box-shadow .15s}
+.mp .b.on{background:var(--a)!important;color:#fff!important}.mp .b:hover{box-shadow:0 6px 14px -8px rgba(16,24,40,.5)}
+.mp .b:focus-visible,.mp .o:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.mp-box{min-width:0;padding:16px;background:#fff;border:1px solid var(--l);border-radius:14px;box-shadow:0 6px 20px -14px rgba(16,24,40,.18)}
+.mp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.mp-f{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.mp label{display:grid;gap:4px;margin:0;min-width:0;font-size:11.5px;font-weight:600;color:var(--m)}
+.mp input,.mp select{width:100%;min-width:0;height:36px;padding:0 10px;border:1px solid #d5d9e2;border-radius:9px;background:#fff;color:#111;font-size:13px}
+.mp input:focus,.mp select:focus{outline:0;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.mp input[readonly],.mp input:disabled{background:#f5f6f9;color:#475467}
+.mp-cb{position:relative;min-width:0}.mp-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:max-content;min-width:max(100%,520px);max-width:calc(100vw - 56px);max-height:340px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #98a2b3;border-radius:11px;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.mp .o{display:block;width:100%;padding:8px 12px;border:0;border-bottom:1px solid var(--l);background:#fff;text-align:left;font-family:inherit;font-size:12.5px;line-height:1.45;color:var(--m);cursor:pointer}
+.mp .o:hover,.mp .o:focus-visible{background:#ecfdf3}.mp .o b{display:block;font-size:14px;color:#067647}
+@media(max-width:575px){.mp-pop{min-width:100%;width:100%}}
+.mp-f{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.mp-f>.mp-cb{flex:0 1 530px}.mp-f>div{min-width:0}
+.mp .lb{display:block;margin-bottom:4px;font-size:11.5px;font-weight:600;color:var(--m)}
+.mp .cc-chip{display:inline-block;padding:3px 11px;border-radius:999px;background:#e9ebf1;font-size:12px;font-weight:700;color:#344054}.mp .cc-chip.on{background:var(--a);color:#fff}
+.mp .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.mp .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.mp .sc{overflow-x:auto;margin-bottom:12px}
+.mp table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mp th,.mp td{padding:6px 10px;border:1px solid var(--l);text-align:right;white-space:nowrap;text-transform:none;letter-spacing:0}
+.mp th{background:#f5f6f9;color:#344054;font-size:12px}.mp th:first-child,.mp td:first-child{text-align:left;white-space:normal}
+.mp .tot td{background:#002060;color:#fff;font-weight:700}.mp .neg{color:#b42318;font-weight:700}.mp .pos{color:#067647;font-weight:700}
+.mp p{margin:8px 0 0;font-size:12px;color:var(--m)}
+.mp .rm{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:6px}.mp .rm label{flex:1 1 340px}.mp .rm .b{flex:0 1 390px;min-height:38px}
+.mp .err{padding:12px 15px;border:1px solid #fecaca;border-radius:10px;background:#fef2f2;color:#b42318;font-weight:600}
+@media(max-width:1199px){.mp .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){.mp-box{padding:12px}.mp-tabs .b{flex:1 1 auto}.mp-f>.mp-cb{flex:1 1 100%}.mp input{height:40px;font-size:16px}.mp th,.mp td{padding:6px 7px;font-size:12px}.mp .rm .b,.mp .acts .b{flex:1 1 100%}}
+.rv{position:fixed;inset:0;z-index:100000;overflow:auto;padding:12px;background:#eef0f4;color:#111;font:13px/1.4 system-ui,sans-serif}.rv[hidden]{display:none}
+.rv *{box-sizing:border-box}.rv .bar{display:flex;justify-content:flex-end;gap:10px;max-width:1122px;margin:0 auto 12px}
+.rv .bar button{min-height:38px;padding:0 18px;border:1px solid #111;border-radius:9px;background:#fff;color:#111;font-weight:600;cursor:pointer}.rv .bar .k{background:#111;color:#fff}
+.rv .pg{max-width:1122px;margin:auto;padding:30px 38px;background:#fff;box-shadow:0 8px 28px -12px rgba(16,24,40,.25)}
+.rv .hd{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding-bottom:10px;border-bottom:2px solid #111}.rv .hd img{width:90px}.rv .hd>div{text-align:center}.rv .hd>div:last-child{text-align:right}.rv .hd b.n{display:block;font-size:20px}
+.rv h1{margin:12px 0 0;text-align:center;font-size:17px;font-weight:800;text-transform:uppercase}.rv .sub{text-align:center;color:#475467;margin-bottom:10px}
+.rv .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-bottom:12px;border:1px solid #111;background:#9aa0aa}.rv .kv div{padding:5px 9px;background:#fff;color:#475467;font-size:11px}.rv .kv b{display:block;color:#111;font-size:14px}.rv .kv.c{text-align:center}
+.rv .sc{overflow-x:auto}.rv table{width:100%;border-collapse:collapse}.rv th,.rv td{padding:2px 7px;border:1px solid #555;text-align:right;white-space:nowrap}.rv th{background:#e6e7ea;text-align:center}.rv td.l{text-align:left;vertical-align:top;font-weight:600}.rv .neg{color:#b00000;font-weight:700}
+.rv .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:58px;text-align:center}.rv .sg div{border-top:1px solid #111;padding-top:5px}.rv .sg small{display:block;color:#475467}
+.rv .ft{margin-top:12px;padding-top:5px;border-top:1px solid #999;font-size:10px;color:#475467}
+@media(max-width:767px){.rv .pg{padding:14px}.rv .hd{grid-template-columns:1fr;justify-items:center}.rv .hd>div:last-child{text-align:center}.rv .sg{grid-template-columns:repeat(2,1fr)}}
+@media print{body.rv-on>*:not(.rv){display:none!important}body.rv-on .rv{position:static;padding:0;background:#fff;overflow:visible}.rv .bar{display:none}.rv .pg{padding:0;box-shadow:none;max-width:none}.rv .sc{overflow:visible}.rv th,.rv td{font-size:10px;padding:2px 4px}@page{size:A4 landscape;margin:10mm}}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<div class="mp">
+<nav class="mp-tabs no-print"><a class="b" href="production-cutting-plan.html">Cut Plan</a><a class="b" href="production-cutting-entry.html">Cut Entry</a><a class="b" href="production-cutting-remnants.html">Remnants</a><a class="b on" href="production-cutting-closing.html">Cutting Closing</a><a class="b" href="production-cutting-reports.html">Cutting Reports</a></nav>
+<section class="mp-box">
+<div class="mp-h"><h2>Cutting Closing</h2><small>Job and colour. Store Manager checks the fabric; the COO only when the real consumption is above booking.</small></div>
+<div class="mp-f"><div class="mp-cb" id="cb"><label>Job<input id="job" placeholder="Job No, style or buyer" autocomplete="off"></label><div class="mp-pop" id="pop" hidden></div></div><div id="col" hidden></div></div>
+</section>
+<div class="err" id="err" role="alert" hidden></div>
+<div id="body"><p>Choose a job.</p></div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Supervisor / In-charge</div><div>Production Manager</div><div>Approved by</div></div></template>
-<style>
-.ck{color:#111;font-size:14px}.ck *{box-sizing:border-box}.ck .bx{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:15px 17px;margin-bottom:13px}.ck .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ck h3{font-size:16.5px;font-weight:700;margin:0 auto 0 0}
-.ck .b{background:#fff;color:#111;border:1px solid #111;border-radius:8px;padding:8px 15px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.ck .b.k,.ck a.b.k{background:#111!important;color:#fff!important}.ck td.w{white-space:normal;text-align:left}.ck td.w .b{margin:1px 0}.ck .b:disabled{opacity:.45;cursor:default}.ck .b.sm{padding:4px 10px;font-size:13px}
-.ck .g{display:grid;gap:11px 14px;margin-top:12px;grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}.ck label{display:block;font-size:12px;font-weight:600;color:#4b5563}.ck input,.ck select{width:100%;border:1px solid #9ca3af;border-radius:7px;padding:7px 9px;font-size:14px;font-weight:600;color:#111;background:#fff;height:37px;margin-top:4px}.ck input:disabled,.ck select:disabled,.ck .ro{background:#f3f4f6;border-color:#e5e7eb;font-weight:500}
-.ck .ro{border:1px solid #e5e7eb;border-radius:7px;padding:8px 10px;height:37px;margin-top:4px;color:#111;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:13px}.ck .kp>div{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:11px 15px}.ck .kp b{display:block;font-size:22px;margin:2px 0}.ck .kp span{color:#6b7280;font-size:12.5px}
-.ck .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ck .two.w{grid-template-columns:5fr 4fr}.ck .sc{overflow-x:auto}
-.ck table{border-collapse:collapse;width:100%;margin-top:11px}.ck th,.ck td{border:1px solid #e5e7eb;padding:7px 9px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ck th{background:#f3f4f6;color:#374151;font-size:12.5px;text-align:center;position:static}.ck td.a{text-align:left}.ck td input{margin:0;height:32px;text-align:right;min-width:52px;padding:5px 7px}.ck td.a input{text-align:left}.ck tr.tt td{background:#002060;color:#fff;font-weight:700}
-.ck .ok{color:#047857;font-weight:700}.ck .bad{color:#b91c1c;font-weight:700}.ck .s{color:#6b7280;font-size:12.5px}.ck .pk{position:relative}.ck .dd{position:absolute;z-index:60;top:64px;left:0;width:520px;max-height:340px;overflow:auto;background:#fff;border:1px solid #9ca3af;border-radius:9px;box-shadow:0 10px 28px rgba(0,0,0,.16)}.ck .dd div{padding:8px 12px;cursor:pointer;border-bottom:1px solid #f1f3f5}.ck .dd div:hover{background:#f3f4f6}
-.ck .bar{height:26px;display:flex;border-radius:7px;overflow:hidden;margin:12px 0 5px;font-size:12px;font-weight:700;color:#fff}.ck .bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}.ck .msg{padding:10px 14px;border-radius:9px;margin-bottom:12px;font-weight:600;border:1px solid}.ck .msg.e{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.ck .msg.g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-.ck .msg.g{display:block;margin-top:0}.ck .kp b span{font-size:inherit;color:inherit}.ck .kp b span.ok{color:#047857}.ck .kp b span.bad{color:#b91c1c}
-.ck .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
-@media(max-width:1100px){.ck .two,.ck .two.w{grid-template-columns:1fr}.ck .g{grid-template-columns:repeat(3,minmax(0,1fr))}.ck .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ck .dd{width:90vw;max-width:520px}}
-</style>
-<div class="ck" id="ck"></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Cutting Closing — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>03-Dec-2026</td><td>SG-26-1200</td><td>Piazza Italia</td><td>ST-4100</td><td>Zipper</td><td>1,667</td><td>12,978.00</td><td>Pending</td></tr><tr><td>2</td><td>12-Dec-2026</td><td>SG-26-1213</td><td>Reliance</td><td>ST-4107</td><td>Rib 1x1</td><td>10,807</td><td>39,108.00</td><td>Running</td></tr><tr><td>3</td><td>08-Dec-2026</td><td>SG-26-1226</td><td>Piazza Italia</td><td>ST-4114</td><td>Poly Bag</td><td>5,807</td><td>41,811.00</td><td>Completed</td></tr><tr><td>4</td><td>15-Dec-2026</td><td>SG-26-1239</td><td>Deltex</td><td>ST-4121</td><td>Zipper</td><td>3,047</td><td>22,040.00</td><td>Approved</td></tr><tr><td>5</td><td>21-Dec-2026</td><td>SG-26-1252</td><td>Piazza Italia</td><td>ST-4128</td><td>Single Jersey 160 GSM</td><td>3,498</td><td>13,877.00</td><td>Running</td></tr><tr><td>6</td><td>18-Dec-2026</td><td>SG-26-1265</td><td>Fashion Linq</td><td>ST-4135</td><td>Main Label</td><td>4,244</td><td>27,278.00</td><td>Approved</td></tr><tr><td>7</td><td>04-Dec-2026</td><td>SG-26-1278</td><td>Deltex</td><td>ST-4142</td><td>Poly Bag</td><td>9,942</td><td>40,342.00</td><td>Completed</td></tr><tr><td>8</td><td>05-Dec-2026</td><td>SG-26-1291</td><td>Piazza Italia</td><td>ST-4149</td><td>Sewing Thread</td><td>4,092</td><td>30,698.00</td><td>Approved</td></tr><tr><td>9</td><td>10-Dec-2026</td><td>SG-26-1304</td><td>Deltex</td><td>ST-4156</td><td>Zipper</td><td>4,939</td><td>13,601.00</td><td>Completed</td></tr><tr><td>10</td><td>09-Dec-2026</td><td>SG-26-1317</td><td>Reliance</td><td>ST-4163</td><td>Sewing Thread</td><td>2,555</td><td>3,914.00</td><td>Running</td></tr><tr><td>11</td><td>12-Dec-2026</td><td>SG-26-1330</td><td>PEPCO</td><td>ST-4170</td><td>Single Jersey 160 GSM</td><td>6,063</td><td>21,515.00</td><td>Completed</td></tr><tr><td>12</td><td>03-Dec-2026</td><td>SG-26-1343</td><td>PEPCO</td><td>ST-4177</td><td>Rib 1x1</td><td>8,128</td><td>7,208.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<div class="rv" id="rv" hidden></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},S=['XS','S','M','L','XL'];
+var P='PEPCO (POLAND)';
+var JOBS=[['25168024','SS27LO386-SL',P,84960],['26390002','3668/500','PULL&BEAR',457980],['26168001','SS27LO70- GRANADA SKY',P,101040],['26168004','SS27LO388-GRANADA SKY',P,92000],['25168025','SS27LO089-SL',P,97040],['26168002','SS27LO70-WINETESTING',P,88280],['26168003','SS27LO388-WINETESTING',P,72040]];
+var job=null,state={},rv=$('rv'),STEPS=['Open','With Store Manager','With COO','Closed'];
+document.body.appendChild(rv);
+function f(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function sum(a){return a.reduce(function(t,x){return t+x},0)}
+function data(){
+ var main=job===JOBS[0],u=Math.floor(job[3]/8);
+ return{main:main,colour:main?'MD PINK (14-3205) TCX':'All colours',order:main?[10620,10620,21240,21240,21240]:[u,u,2*u,2*u,job[3]-6*u],cut:main?[400,800,800,800,400]:[0,0,0,0,0]};
+}
+function tbl(head,rows){return '<div class="sc"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){var t=r[0]==='tot';if(t)r=r.slice(1);return '<tr'+(t?' class="tot"':'')+'>'+r.map(function(v){return '<td>'+v+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function draw(){
+ var d=data(),st=state[job[0]]||0,o=sum(d.order),c=sum(d.cut),z='0.00';
+ $('col').hidden=false;$('col').innerHTML='<span class="lb">Colour</span><span class="cc-chip on">'+d.colour+'</span>';
+ var btn=['Close cutting of this colour','Store Manager: fabric checked','COO: approve','Cutting is closed'][st];
+ $('body').innerHTML='<section class="mp-box"><div class="mp-h"><h2>'+job[0]+' · '+d.colour+'</h2><div class="acts" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="b" data-rep="colour">Print: size wise, colour wise</button><button type="button" class="b" data-rep="job">Whole job</button><span class="cc-chip">'+STEPS[st]+'</span></div></div>'+
+ '<div class="flow">'+['Cutting closes','Store Manager checks fabric','COO (above booking)','Closed'].map(function(x,i){return '<span class="cc-chip'+(st&&i<st||st===3?' on':'')+'">'+x+'</span>'}).join('<span aria-hidden="true">→</span>')+'</div>'+
+ '<div class="cols"><div>'+tbl(['Fabric','Yds'],[['Received on rolls (0 rolls)',z],['− Cut (layers × marker + end loss)',z],['− Fault cut out',z],['− Waste (at the cut and written off)',z],['− Remnant on QC-passed rolls',z],['− Not cut: rolls on hold / pending',z],['tot','Rolls check (always 0)',z],['Received in store, MRR',z],['<b>Not on rolls</b> (MRR − rolls)','<span class="pos">0.00</span>']])+'</div><div>'+
+ tbl(['Pieces (main fabric)','Pcs'],[['Order',f(o)],['Most allowed (+ extra %)',f(sum(d.order.map(function(q){return Math.floor(q*1.03)})))],['Cut',f(c)],['Given to lines (bundles)','0'],['Short against order','<span class="neg">'+f(Math.max(0,o-c))+'</span>']])+
+ tbl(['Consumption yds/dz','Pcs','Booking','Marker','Actual','Over'],[d.main?['Shell',f(c),'14.40','15.13','<span class="neg">15.13</span>','<span class="neg">+5.07%</span>']:['Shell','0','—','—','—','—']])+
+ '<p>Actual = fabric used by the cuts (+ remnants written off later) ÷ pieces × 12. Above booking by any amount → the COO approves.</p></div></div>'+
+ '<div class="rm"><label>Remarks (needed when pieces are short or fabric is not on rolls)<input id="rem"'+(st?' disabled':'')+'></label><button type="button" class="b on" id="close"'+(st===3?' disabled':'')+'>'+btn+'</button></div><p>After closing: no new cut, recut or write-off for this Job and colour. The 0.00 yds of remnant become Left-over stock that any job may cut.</p></section>';
+ if(st)$('rem').value=state['r'+job[0]]||'';
+}
+function report(whole){
+ var d=data(),o=sum(d.order),c=sum(d.cut),now=new Date(),date=now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'2-digit'}).replace(/ /g,'-');
+ function row(l,v,t,cls){return '<td>'+l+'</td>'+v.concat(t).map(function(x){return '<td'+(cls&&parseFloat(x)!==0&&String(x)[0]==='-'?' class="neg"':'')+'>'+(typeof x==='number'?f(x):x)+'</td>'}).join('')}
+ var diff=d.cut.map(function(x,i){return x-d.order[i]}),less=sum(diff.filter(function(x){return x<0})),more=sum(diff.filter(function(x){return x>0}));
+ var pct=d.cut.map(function(x,i){return (x/d.order[i]*100).toFixed(1)});
+ function kv(a,cls){return '<div class="kv'+cls+'">'+a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')+'</div>'}
+ function red(x){return x<0?'<span class="neg">'+x+'</span>':x}
+ rv.innerHTML='<div class="bar"><button type="button" data-x="back">Back</button><button type="button" data-x="xls">Excel</button><button type="button" class="k" data-x="print">Print / PDF</button></div><div class="pg">'+
+ '<div class="hd"><span><img src="../../assets/images/brand/shangu-report.jpg" alt="Shangu Group"></span><div><b class="n">Farseeing Knit Composite Ltd.</b>A concern of Shangu Group · Cutting Department</div><div>Closing No —<br>Status: <b>'+STEPS[state[job[0]]||0]+'</b><br>Report date: '+date+'</div></div>'+
+ '<h1>Cutting closing report — size wise, colour wise</h1><div class="sub">Order quantity against cut quantity of the main fabric'+(whole?'':' · '+d.colour)+'</div>'+
+ kv([['Buyer',job[2]],['Job No · Style',job[0]+' · '+job[1]],['Fabric · Item',d.main?'Shell · LADIES S/S SHIRT':'Shell'],['Ship date · Extra cut allowed',(d.main?'30-Nov-26':'—')+' · 3.0%']],'')+
+ kv([['Order qty',f(o)],['Cut qty',f(c)],['Cut + / −',red(f(c-o)+' ('+((c-o)/o*100).toFixed(2)+'%)')],['Sizes cut less',red(f(less))],['Sizes cut more',f(more)]],' c')+
+ '<div class="sc"><table id="rt"><tr><th>Colour</th><th>PO</th><th></th>'+S.concat('Total').map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr><tr><td class="l" rowspan="4">'+d.colour+'</td><td class="l" rowspan="4">'+job[1]+'</td>'+row('Order',d.order,o)+'</tr><tr>'+row('Cut',d.cut,c)+'</tr><tr>'+row('+ / −',diff.map(function(x){return f(x)}),f(c-o),1)+'</tr><tr>'+row('Cut %',pct,(c/o*100).toFixed(1))+'</tr></table></div>'+
+ '<p>Cut = Cut Entry of the main fabric; a recut replaces damaged pieces and is not added. + = cut more than order, − = cut less (red). Sizes are in the order’s sequence.'+(d.main?' 73,604 pcs were typed earlier on the Cutting page without size; they are not in this report.':'')+'</p>'+
+ '<div class="sg">'+[['Prepared by','Cutting In-charge'],['Checked by','Cutting Manager'],['Fabric checked','Store Manager'],['Approved by','COO']].map(function(x){return '<div>'+x[0]+'<small>'+x[1]+'</small></div>'}).join('')+'</div><div class="ft">ST G-ERP · Cutting Closing '+job[0]+' · printed '+date+' '+now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})+' by admin</div></div>';
+ rv.hidden=false;document.body.classList.add('rv-on');rv.scrollTop=0;rv.querySelector('button').focus();
+}
+function back(){rv.hidden=true;document.body.classList.remove('rv-on')}
+function show(q){
+ $('pop').innerHTML=JOBS.map(function(j,i){return j.join(' ').toLowerCase().indexOf(q)<0?'':'<button type="button" class="o" data-j="'+i+'"><b>'+j[0]+' &nbsp;'+j[1]+'</b>'+j[2]+', '+f(j[3])+' pcs</button>'}).join('')||'<span class="o">No job found</span>';$('pop').hidden=false;
+}
+function label(){$('job').value=job?job[0]+', '+job[1]:''}
+$('job').onfocus=$('job').onclick=function(){this.select();show('')};
+$('job').oninput=function(){show(this.value.trim().toLowerCase())};
+$('pop').onclick=function(e){var b=e.target.closest('[data-j]');if(!b)return;job=JOBS[b.dataset.j];$('pop').hidden=true;$('err').hidden=true;label();draw()};
+$('cb').addEventListener('focusout',function(e){if(!this.contains(e.relatedTarget)){$('pop').hidden=true;label()}});
+$('body').onclick=function(e){
+ var r=e.target.closest('[data-rep]');if(r)return report(r.dataset.rep==='job');
+ if(!e.target.closest('#close'))return;
+ var d=data(),st=state[job[0]]||0,o=sum(d.order),c=sum(d.cut),rem=$('rem').value.trim();
+ if(!st&&c<o&&!rem){$('err').textContent='Only '+f(c)+' of '+f(o)+' pcs are cut. Write why it is closed short in Remarks.';$('err').hidden=false;$('rem').focus();return}
+ $('err').hidden=true;if(!st)state['r'+job[0]]=rem;
+ state[job[0]]=st===1&&!d.main?3:st+1;draw();
+};
+rv.onclick=function(e){
+ var x=e.target.dataset.x;if(x==='back')back();if(x==='print')window.print();
+ if(x==='xls'){var csv=[].map.call($('rt').rows,function(r){return [].map.call(r.cells,function(c){return '"'+c.textContent+'"'}).join(',')}).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='Cutting-Closing-'+job[0]+'.csv';a.click()}
+};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rv.hidden)back()});
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

@@ -86,56 +86,158 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Cutting Reports</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">451</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">60</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">22</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">83,003</b></div></div>
+<main class="content">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
+.cr{display:grid;gap:22px}.cr h2{margin:0 0 9px;font-size:15px;font-weight:600;color:#344054}
+.cr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.cr a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:13px 18px;background:#fff!important;border:1px solid #d5d9e2;border-radius:12px;color:#111!important;text-decoration:none!important;transition:transform .15s,box-shadow .15s,border-color .15s}
+.cr a:hover{transform:translateY(-2px);border-color:var(--ac,#6366f1);box-shadow:0 12px 24px -16px rgba(16,24,40,.45)}
+.cr a:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.cr a span{min-width:0}.cr b{display:block;font-size:16px;line-height:1.35}.cr small{display:block;font-size:13px;font-weight:500;line-height:1.4;color:#475467}
+.cr i{flex:none;font-size:12px;color:#111;transition:transform .15s}.cr a:hover i{transform:translateX(3px)}
+@media(max-width:1199px){.cr-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.cr{gap:18px}.cr-g{grid-template-columns:minmax(0,1fr);gap:10px}.cr a{padding:12px 14px}.cr b{font-size:15px}.cr small{font-size:12.5px}}
+@media print{.cr a{break-inside:avoid}.cr i{display:none}}
+</style>
+<div class="cr">
+<section><h2>Every day</h2><div class="cr-g">
+<a href="../Reports/preports-cutting.html"><span><b>Daily Cutting Report</b><small>What was cut today, what is ready for the lines</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="../Reports/reports-monthly.html"><span><b>Monthly Cutting Report</b><small>Cutting day by day and by buyer</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="production-cutting-plan.html"><span><b>Cut Order Sheet</b><small>What the table has to cut, lay by lay</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+</div></section>
+<section><h2>Style</h2><div class="cr-g">
+<a href="../Reports/reports-style-summary.html"><span><b>Style Cutting Summary</b><small>Order, cut, fabric and saving of one style</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="production-cutting-plan.html"><span><b>Size Shortage &amp; Recut</b><small>Which size is short and the marker that fills it</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="../Management-MIS/mis-recon.html"><span><b>Cut to Ship</b><small>Where pieces were lost after cutting</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="../Registers/registers-register-cutting.html"><span><b>Cutting Summary</b><small>Every cut of one style, size by size</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+</div></section>
+<section><h2>Fabric</h2><div class="cr-g">
+<a href="fabric-status.html"><span><b>Consumption Report</b><small>Budget, marker and real use</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="fabric-status.html"><span><b>Fabric Reconciliation</b><small>Where every yard went</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="production-cutting-remnants.html"><span><b>Remnant Register</b><small>Every roll with fabric left after a cut, and Left-over rolls</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="production-cutting-closing.html"><span><b>Cutting Closing — Size wise, Colour wise</b><small>Order against cut, sizes left to right, by colour and PO; printable</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="production-cutting-closing.html"><span><b>Cutting Closing Register</b><small>Closed Job and colour: yards, pieces, consumption, waste %</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+</div></section>
+<section><h2>One cut</h2><div class="cr-g">
+<a href="production-cutting-register.html"><span><b>Layer Statement</b><small>Rolls, shades and layers of one cut</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="production-cutting-bundle-print.html"><span><b>Numbering List</b><small>Numbers of every bundle of one cut</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="production-cutting-bundles.html"><span><b>Bundle Report</b><small>Bundles by size and shade, and the lines that have them</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+</div></section>
+<section><h2>Registers</h2><div class="cr-g">
+<a href="production-cutting-register.html"><span><b>Cutting Register</b><small>All cuts: total, PO, colour, size, country</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+<a href="production-cutting-register-bundle.html"><span><b>Bundle Register</b><small>All bundles and where they are now</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+</div></section>
+</div>
+<style>
+.rp{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - max(12px,5vh) - 12px);margin:max(12px,5vh) auto auto;padding:0;border:0;border-radius:16px;background:#fff;color:#111;box-shadow:0 30px 70px -20px rgba(16,24,40,.45)}
+.rp[open]{display:flex;flex-direction:column}.rp::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(2px)}
+.rp *{box-sizing:border-box}.rp header,.rp footer{display:flex;align-items:center;gap:10px;padding:16px 22px;flex:none}
+.rp header{justify-content:space-between;border-bottom:1px solid #e6e8ee}.rp h3{margin:0;font-size:19px;font-weight:700}
+.rp footer{justify-content:flex-end;flex-wrap:wrap;border-top:1px solid #e6e8ee}
+.rp-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;align-content:start;padding:20px 22px;overflow:auto;min-height:0}
+.rp-i{min-width:0}.rp-i.w{grid-column:1/-1}.rp label{display:block;margin:0 0 5px;font-size:13px;color:#667085}
+.rp input,.rp select{width:100%;min-width:0;height:40px;padding:0 12px;border:1px solid #d5d9e2;border-radius:10px;background:#fff;color:#111;font-size:14px}
+.rp input:focus,.rp select:focus{outline:0;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.rp .bad{border-color:#b42318!important}
+.rp-d{display:flex;gap:4px;max-width:250px}.rp .rp-d button{flex:none;width:32px;height:40px;border:1px solid #d5d9e2;border-radius:9px;background:#fff!important;color:#111!important;cursor:pointer}.rp button:disabled{opacity:.35;cursor:default}
+.rp .b{min-height:38px;padding:0 20px;border:1px solid #111;border-radius:9px;background:#fff!important;color:#111!important;font-size:14px;cursor:pointer}.rp .b.on{background:#111!important;color:#fff!important}
+.rp .x{border:0;background:none!important;color:#111!important;font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
+.rp-job{position:relative}.rp-pop{position:static;max-height:190px;overflow:auto;margin-top:6px;border:1px solid #98a2b3;border-radius:10px}
+.rp .o{display:block;width:100%;padding:8px 12px;border:0;border-bottom:1px solid #e6e8ee;background:#fff!important;text-align:left;font-size:12.5px;color:#667085!important;cursor:pointer}.rp .o:hover{background:#ecfdf3!important}.rp .o b{display:block;font-size:14px;color:#067647}
+.rp [hidden]{display:none!important}.rp-msg{margin-right:auto;font-size:13px;color:#b42318}
+@media(max-width:575px){.rp header,.rp-f,.rp footer{padding-left:14px;padding-right:14px}.rp-f{grid-template-columns:minmax(0,1fr)}.rp-d{max-width:none}.rp input,.rp select{font-size:16px}.rp footer .b{flex:1 1 40%}.rp-msg{width:100%}}
+#rpPrint{display:none}
+@media print{body.rp-print>*:not(#rpPrint){display:none!important}body.rp-print #rpPrint{display:block;color:#111;font:13px Arial}#rpPrint td{padding:4px 12px;border:1px solid #999}}
+</style>
+<dialog class="rp" id="rp" aria-labelledby="rpT">
+<header><h3 id="rpT"></h3><button type="button" class="x" data-close aria-label="Close">×</button></header>
+<div class="rp-f" id="rpF"></div>
+<footer><span class="rp-msg" id="rpM" role="alert"></span><button type="button" class="b" data-close>Cancel</button><button type="button" class="b" data-do="excel">Excel</button><button type="button" class="b" data-do="print">Print</button><button type="button" class="b on" data-do="show">Show Report</button></footer>
+</dialog>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},dlg=$('rp'),box=$('rpF');
+var P='PEPCO (POLAND)';
+var JOBS=[['25168024','SS27LO386-SL',P,84960],['26390002','3668/500','PULL&BEAR',457980],['26168001','SS27LO70- GRANADA SKY',P,101040],['26168004','SS27LO388-GRANADA SKY',P,92000],['25168025','SS27LO089-SL',P,97040],['26168002','SS27LO70-WINETESTING',P,88280],['26168003','SS27LO388-WINETESTING',P,72040]];
+var JF='job po colour fabric ',CF=JF+'from to paper';
+var R={'Daily Cutting Report':'date factory last','Monthly Cutting Report':'month factory buyer paper','Cut Order Sheet':JF+'paper','Style Cutting Summary':'job po colour size fabric from to paper','Size Shortage & Recut':JF+'paper','Cut to Ship':'factory buyer orders from to paper','Cutting Summary':CF,'Consumption Report':CF,'Fabric Reconciliation':'job colour fabric paper','Remnant Register':'buyer paper','Cutting Closing — Size wise, Colour wise':'job po colour paper','Cutting Closing Register':'buyer from to paper','Layer Statement':'job cut paper','Numbering List':'job cut paper','Bundle Report':'job cut paper','Cutting Register':'by search from to'};
+var buyers=['All'].concat(JOBS.map(function(j){return j[2]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var F={date:['Report date'],month:['Month'],from:['Cut from'],to:['Cut to'],factory:['Factory',['Farseeing Knit Composite Ltd.']],last:['Styles running in line, last',['7 days','15 days','30 days']],buyer:['Buyer',buyers],paper:['Paper',['A4 Landscape','A4 Portrait']],job:['Job No, style or buyer'],po:['PO',['All (0)']],colour:['Colour',['All (0)']],size:['Size',['All (0)']],fabric:['Fabric',['']],cut:['Cut No',['Choose the cut']],orders:['Orders',['Finished (poly is 95% of the order or more)','All orders']],by:['Show by',['Every cut','Total','PO','Colour','Size','Country']],search:['Search']};
+var name,url,job;
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var today=iso(new Date());
+function opts(a){return a.map(function(v){return '<option>'+v+'</option>'}).join('')}
+function field(k){
+ var f=F[k],id='f_'+k,c='';
+ if(k==='date'||k==='from'||k==='to'||k==='month'){
+  var v=k==='date'?today:k==='month'?today.slice(0,7):name==='Cutting Register'?(k==='from'?today.slice(0,8)+'01':today):'';
+  c='<div class="rp-d"><button type="button" data-step="-1" aria-label="Previous">‹</button><input type="'+(k==='month'?'month':'date')+'" data-nonav id="'+id+'" value="'+v+'"><button type="button" data-step="1" aria-label="Next">›</button></div>';
+ }else if(k==='job')c='<input id="'+id+'" placeholder="Type and choose" autocomplete="off"><div class="rp-pop" id="rpP" hidden></div>';
+ else if(k==='search')c='<input id="'+id+'">';
+ else c='<select id="'+id+'">'+opts(k==='colour'&&name==='Cut Order Sheet'?['Choose the colour']:f[1])+'</select>';
+ return '<div class="rp-i'+(k==='job'||k==='cut'?' w':'')+'"><label for="'+id+'">'+f[0]+'</label>'+c+'</div>';
 }
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
-</div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Supervisor / In-charge</div><div>Production Manager</div><div>Approved by</div></div></template>
-<style>
-.crl h3{font-size:15px;margin:22px 0 8px;color:#374151}.crl h3:first-child{margin-top:4px}.crl .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.crl .c{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:15px 18px;cursor:pointer;font:inherit;color:#111}.crl .c:hover,.crl .c:focus-visible{border-color:#111;outline:none;box-shadow:0 0 0 1px #111}
-.crl .c span{flex:1}.crl .c b{display:block;font-size:16px}.crl .c em{font-style:normal;font-size:13px;color:#4b5563}.crl .c i{font-style:normal;font-size:20px}
-.crd{border:0;border-radius:14px;padding:0;width:760px;max-width:94vw;color:#111;background:#fff;overflow:visible}.crd::backdrop{background:rgba(17,24,39,.5)}.crd .h{display:flex;align-items:center;padding:16px 22px;border-bottom:1px solid #e5e7eb}.crd .h b{flex:1;font-size:19px}.crd .h button{border:0;background:none;font-size:20px;cursor:pointer;color:#111}
-.crd .f{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding:18px 22px}.crd label{display:block;font-size:13px;color:#374151}.crd .w{grid-column:1/-1}.crd .d{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.crd .d>span:first-child{flex:0 0 100%}.crd .d input{margin:0;flex:1}.crd input,.crd select{display:block;width:100%;height:40px;margin-top:4px;border:1px solid #9ca3af;border-radius:8px;padding:0 11px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-sizing:border-box}
-.crd .e{grid-column:1/-1;color:#b91c1c;font-size:13.5px;font-weight:600}.crd .b{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid #e5e7eb}.crd .b button{border:1px solid #111;background:#fff;color:#111;border-radius:8px;padding:9px 18px;font:600 14px inherit;font-family:inherit;cursor:pointer}.crd .b .k{background:#111;color:#fff}
-.crd .p{position:relative}.crd ul{position:absolute;left:0;right:0;top:100%;z-index:5;margin:2px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid #9ca3af;border-radius:8px;max-height:250px;overflow:auto;box-shadow:0 10px 24px rgba(0,0,0,.16)}.crd li{padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13.5px;color:#111}.crd li:hover,.crd li.on{background:#f3f4f6}
-</style>
-<div class="crl">
-</div>
-<dialog class="crd" id="crd"><div class="h"><b></b><button aria-label="Close" data-a="x" type="button">✕</button></div><div class="f"></div><div class="b"><button data-a="x" type="button">Cancel</button><button data-a="xls" type="button">Excel</button><button data-a="print" type="button">Print</button><button class="k" data-a="show" type="button">Show Report</button></div></dialog>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Cutting Reports — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>04-Dec-2026</td><td>SG-26-1200</td><td>Pearltex</td><td>ST-4100</td><td>Zipper</td><td>3,981</td><td>40,939.00</td><td>Pending</td></tr><tr><td>2</td><td>11-Dec-2026</td><td>SG-26-1213</td><td>UCM Sportswear</td><td>ST-4107</td><td>Zipper</td><td>784</td><td>20,539.00</td><td>Running</td></tr><tr><td>3</td><td>19-Dec-2026</td><td>SG-26-1226</td><td>Pearltex</td><td>ST-4114</td><td>Single Jersey 160 GSM</td><td>8,299</td><td>33,755.00</td><td>Running</td></tr><tr><td>4</td><td>09-Dec-2026</td><td>SG-26-1239</td><td>Fashion Linq</td><td>ST-4121</td><td>Rib 1x1</td><td>6,761</td><td>32,644.00</td><td>Completed</td></tr><tr><td>5</td><td>20-Dec-2026</td><td>SG-26-1252</td><td>Pearltex</td><td>ST-4128</td><td>Single Jersey 160 GSM</td><td>4,246</td><td>9,639.00</td><td>Completed</td></tr><tr><td>6</td><td>01-Dec-2026</td><td>SG-26-1265</td><td>Fashion Linq</td><td>ST-4135</td><td>Zipper</td><td>3,265</td><td>28,757.00</td><td>Running</td></tr><tr><td>7</td><td>06-Dec-2026</td><td>SG-26-1278</td><td>UCM Sportswear</td><td>ST-4142</td><td>Single Jersey 160 GSM</td><td>11,562</td><td>33,757.00</td><td>Pending</td></tr><tr><td>8</td><td>22-Dec-2026</td><td>SG-26-1291</td><td>Pull&amp;Bear</td><td>ST-4149</td><td>Zipper</td><td>615</td><td>25,145.00</td><td>Approved</td></tr><tr><td>9</td><td>03-Dec-2026</td><td>SG-26-1304</td><td>Piazza Italia</td><td>ST-4156</td><td>Sewing Thread</td><td>8,052</td><td>14,346.00</td><td>Pending</td></tr><tr><td>10</td><td>09-Dec-2026</td><td>SG-26-1317</td><td>Pearltex</td><td>ST-4163</td><td>Rib 1x1</td><td>5,750</td><td>9,667.00</td><td>Approved</td></tr><tr><td>11</td><td>02-Dec-2026</td><td>SG-26-1330</td><td>Pull&amp;Bear</td><td>ST-4170</td><td>Single Jersey 160 GSM</td><td>2,925</td><td>24,509.00</td><td>Running</td></tr><tr><td>12</td><td>12-Dec-2026</td><td>SG-26-1343</td><td>PEPCO</td><td>ST-4177</td><td>Zipper</td><td>8,653</td><td>34,160.00</td><td>Running</td></tr></tbody></table></div></div></main>
+function steps(){[].forEach.call(box.querySelectorAll('.rp-d'),function(d){var i=d.querySelector('input'),b=d.querySelectorAll('button');b[1].disabled=!i.value||i.value>=today.slice(0,i.value.length)})}
+function list(q){
+ var h=JOBS.map(function(j,i){return j.join(' ').toLowerCase().indexOf(q)<0?'':'<button type="button" class="o" data-j="'+i+'"><b>'+j[0]+' &nbsp;'+j[1]+'</b>'+j[2]+', '+j[3].toLocaleString('en-US')+' pcs</button>'}).join('');
+ $('rpP').innerHTML=h||'<span class="o">No job found</span>';$('rpP').hidden=false;
+}
+function pick(j){
+ job=j;var main=j===JOBS[0];$('f_job').value=j?j[0]+'  '+j[1]:$('f_job').value;
+ var set={po:j?[j[1]]:[],colour:main?['MD PINK (14-3205) TCX']:[],size:main?['XS','S','M','L','XL']:[],fabric:main?['Shell, 80% VISCOSE 20% NYLON']:[],cut:main?['Cut 1']:[]};
+ Object.keys(set).forEach(function(k){var e=$('f_'+k);if(!e)return;var a=set[k];
+  e.innerHTML=opts(k==='fabric'?(a.length?a:['']):k==='cut'?['Choose the cut'].concat(a):k==='colour'&&name==='Cut Order Sheet'?['Choose the colour'].concat(a):['All ('+a.length+')'].concat(a))});
+}
+document.querySelector('.cr').addEventListener('click',function(e){
+ var a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ var t=a.querySelector('b').textContent;if(!R[t])return;
+ e.preventDefault();name=t;url=a.getAttribute('href');job=null;$('rpT').textContent=t;$('rpM').textContent='';
+ box.innerHTML=R[t].split(' ').map(field).join('');steps();dlg.showModal();
+});
+box.addEventListener('focusin',function(e){if(e.target.id==='f_job'){e.target.select();list('')}});
+box.addEventListener('input',function(e){e.target.classList.remove('bad');$('rpM').textContent='';if(e.target.id==='f_job'){if(job)pick(null);list(e.target.value.trim().toLowerCase())}steps()});
+box.addEventListener('click',function(e){
+ var o=e.target.closest('[data-j]'),s=e.target.closest('[data-step]');
+ if(o){pick(JOBS[o.dataset.j]);$('rpP').hidden=true;$('f_job').classList.remove('bad');$('rpM').textContent=''}
+ else if(e.target.id==='f_job')list('');
+ else if($('rpP'))$('rpP').hidden=true;
+ if(s){var i=s.parentNode.querySelector('input'),m=i.type==='month',d=i.value?new Date(i.value+(m?'-01':'')+'T00:00'):new Date();
+  if(m)d.setMonth(d.getMonth()+ +s.dataset.step);else d.setDate(d.getDate()+ +s.dataset.step);
+  i.value=iso(d).slice(0,m?7:10);steps()}
+});
+function check(){
+ var bad=null,msg='';
+ if($('f_job')&&!job){bad=$('f_job');msg='Choose a job.'}
+ else if($('f_cut')&&!$('f_cut').selectedIndex){bad=$('f_cut');msg='Choose the cut.'}
+ else if(name==='Cut Order Sheet'&&!$('f_colour').selectedIndex){bad=$('f_colour');msg='Choose the colour.'}
+ else if($('f_from')&&$('f_from').value&&$('f_to').value&&$('f_from').value>$('f_to').value){bad=$('f_to');msg='Cut to is before Cut from.'}
+ $('rpM').textContent=msg;if(bad){bad.classList.add('bad');bad.focus()}return !bad;
+}
+function rows(){return [['Report',name]].concat(R[name].split(' ').map(function(k){return [F[k][0],$('f_'+k).value||'All']}))}
+dlg.addEventListener('click',function(e){
+ if(e.target===dlg||e.target.closest('[data-close]'))return dlg.close();
+ var b=e.target.closest('[data-do]');if(!b||!check())return;var d=b.dataset.do;
+ if(d==='show')return void(location.href=url);
+ if(d==='excel'){var l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+rows().map(function(r){return r.map(function(v){return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n')],{type:'text/csv'}));l.download=name.replace(/[^\w]+/g,'-')+'.csv';l.click();return}
+ var p=$('rpPrint')||document.body.appendChild(document.createElement('div'));p.id='rpPrint';p.textContent='';
+ var t=p.appendChild(document.createElement('table'));rows().forEach(function(r){var tr=t.insertRow();r.forEach(function(v){tr.insertCell().textContent=v})});
+ document.body.classList.add('rp-print');dlg.close();window.print();document.body.classList.remove('rp-print');
+});
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/datepicker.css">
+<script src="../../assets/js/datepicker.js"></script>
+<script>
+/* the calendar is added to <body>; move it into the popup so it shows above the modal */
+(function(){
+var dlg=document.getElementById('rp'),pop=function(){return document.querySelector('.dp-pop')};
+new MutationObserver(function(){var p=pop();if(p&&p.parentNode!==dlg)dlg.appendChild(p)}).observe(document.body,{childList:true});
+function hide(){var p=pop();if(p)p.classList.remove('on')}
+dlg.addEventListener('close',hide);
+window.addEventListener('keydown',function(e){var p=pop();if(e.key==='Escape'&&p&&p.classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();hide()}},true);
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

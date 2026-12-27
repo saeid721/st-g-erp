@@ -86,60 +86,158 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Bundle Cards</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">243</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">68</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">6</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">28,571</b></div></div>
+<main class="content">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
+.bc{--a:#111;--n:#0b1f5c;--l:#e6e8ee;--m:#667085;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;color:#111;font-size:13px}
+[data-st]:not([data-st=indigo]) .bc{--a:var(--ac);--n:var(--ac)}
+.bc *{box-sizing:border-box}.bc h2{margin:0;font-size:17px;font-weight:700}.bc [hidden]{display:none!important}
+.bc-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;border-bottom:1px solid var(--l)}
+.bc-tabs a,.bc .b{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border:1px solid var(--a)!important;border-radius:9px;background:#fff!important;color:#111!important;font-family:inherit;font-size:13px;font-weight:600;text-decoration:none!important;white-space:nowrap;cursor:pointer}
+.bc .bc-tabs a.on,.bc .b.p{background:var(--a)!important;color:#fff!important}.bc .b.d{border-color:#d92d20!important;color:#b42318!important}
+.bc a:focus-visible,.bc button:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.bc-box{min-width:0;padding:16px;background:#fff;border:1px solid var(--l);border-radius:12px}
+.bc-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.bc-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bc small,.bc p{color:var(--m);font-size:12px}.bc p{margin:0 0 12px}
+.bc-f{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.bc label{display:grid;gap:4px;align-content:start;margin:0;min-width:0;font-size:11.5px;font-weight:600;color:var(--m)}
+.bc input,.bc select{width:100%;min-width:0;height:36px;padding:0 10px;background:#fff;color:#111;font-size:13px;font-weight:500}
+.bc .s3{grid-column:span 3}.bc .s2{grid-column:span 2}
+.bc-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.bc-x{overflow:auto}.bc-x.sc{max-height:640px}
+.bc table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.bc th,.bc td{padding:7px 10px;border:0!important;border-right:1px solid var(--l)!important;border-bottom:1px solid var(--l)!important;text-align:left;white-space:nowrap;text-transform:none!important;letter-spacing:0!important}
+.bc tr>:first-child{border-left:1px solid var(--l)!important}
+.bc thead th{position:sticky;top:0;background:#f5f6f9;color:#344054;text-align:center;font-size:12px;border-top:1px solid var(--l)!important}
+.bc .num{text-align:right}.bc tfoot td{background:var(--n)!important;color:#fff;font-weight:700}
+.bc-toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);width:max-content;max-width:92vw;padding:11px 18px;border-radius:10px;background:#0f172a;color:#fff;z-index:9999}
+.bc .cb{position:relative;min-width:0}.bc .cb>label{margin:0}
+.bc .cb-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:max-content;min-width:100%;max-width:min(520px,calc(100vw - 56px));padding:4px;background:#fff;border:1px solid #98a2b3;border-radius:11px;box-shadow:0 14px 34px rgba(16,24,40,.18)}
+.bc .cb-o{display:block;width:100%;padding:7px 9px;border:0;border-radius:8px;background:transparent;text-align:left;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.45;color:#667085;cursor:pointer}
+.bc .cb-o:hover,.bc .cb-o:focus-visible{background:#ecfdf3}.bc .cb-o b{display:block;font-size:14px;color:#067647}.bc .cb-o b span{margin-left:8px;font-weight:600}
+@media(max-width:1399px){.bc-f{grid-template-columns:repeat(4,minmax(0,1fr))}.bc .s3{grid-column:span 4}.bc .s2{grid-column:span 4}}
+@media(max-width:1199px){.bc-2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){
+.bc-f{grid-template-columns:repeat(2,minmax(0,1fr))}.bc .s3,.bc .s2,.bc .cb,.bc-f>label:nth-child(4){grid-column:1/-1}.bc-box{padding:12px}
+.bc input,.bc select{height:40px;font-size:16px}.bc-btns{width:100%}.bc-btns .b{flex:1}.bc-btns small{width:100%}
+.bc th,.bc td{padding:6px;font-size:12px}.bc-toast{bottom:96px}
 }
+@media print{.bc-tabs,.bc .b,.bc-toast{display:none!important}.bc-x.sc{max-height:none;overflow:visible}.bc thead th{position:static}.bc-2{grid-template-columns:minmax(0,1fr)}body.bc-sum .bc-g{display:none!important}}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<div class="bc" id="bc">
+<nav class="bc-tabs no-print"><a class="on" href="production-cutting-bundles.html">Bundle Cards</a><a href="production-cutting-register-bundle.html">Bundle Register</a><a href="production-cutting-outside.html">Print &amp; Embroidery</a><a href="production-cutting-line.html">Bundle to Line</a></nav>
+<section class="bc-box">
+<div class="bc-h"><h2>Bundle Cards</h2><div class="bc-btns"><small id="printed"></small>
+<button type="button" class="b" id="del">Delete Bundles</button><button type="button" class="b" id="sum">Print Summary</button><button type="button" class="b p" id="cards">Print Cards</button><button type="button" class="b p" id="make" hidden>Create Bundles</button></div></div>
+<div class="bc-f">
+<div class="cb" id="cb"><label>Cut<input id="cut" value="25168024, Cut 1" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cutPop"></label>
+<div class="cb-pop" id="cutPop" hidden></div></div>
+<label>Buyer<input value="PEPCO (POLAND)" readonly></label><label>Style<input value="SS27LO386-SL" readonly></label><label>Colour<input value="MD PINK (14-3205) TCX" readonly></label><label>PO<input value="SS27LO386-SL" readonly></label><label>Cut Date<input value="17-Dec-2026" readonly></label><label>Layers<input value="200" readonly></label><label>Pieces<input value="3,200" readonly></label>
+<label class="s3">Parts<input id="parts" value="Front, Back, Sleeve" disabled></label>
+<label>Bundle Qty<input id="qty" inputmode="numeric" value="20" disabled></label><label>Minimum<input id="min" inputmode="numeric" value="5" disabled></label><label>Maximum<input id="max" inputmode="numeric" value="24" disabled></label>
+<label class="s2">Reprint bundle no<input id="re" placeholder="5, 17, 40-44"></label>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Supervisor / In-charge</div><div>Production Manager</div><div>Approved by</div></div></template>
-<style>
-.ck{color:#111;font-size:14px}.ck *{box-sizing:border-box}.ck .bx{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:15px 17px;margin-bottom:13px}.ck .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ck h3{font-size:16.5px;font-weight:700;margin:0 auto 0 0}
-.ck .b{background:#fff;color:#111;border:1px solid #111;border-radius:8px;padding:8px 15px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.ck .b.k,.ck a.b.k{background:#111!important;color:#fff!important}.ck td.w{white-space:normal;text-align:left}.ck td.w .b{margin:1px 0}.ck .b:disabled{opacity:.45;cursor:default}.ck .b.sm{padding:4px 10px;font-size:13px}
-.ck .g{display:grid;gap:11px 14px;margin-top:12px;grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}.ck label{display:block;font-size:12px;font-weight:600;color:#4b5563}.ck input,.ck select{width:100%;border:1px solid #9ca3af;border-radius:7px;padding:7px 9px;font-size:14px;font-weight:600;color:#111;background:#fff;height:37px;margin-top:4px}.ck input:disabled,.ck select:disabled,.ck .ro{background:#f3f4f6;border-color:#e5e7eb;font-weight:500}
-.ck .ro{border:1px solid #e5e7eb;border-radius:7px;padding:8px 10px;height:37px;margin-top:4px;color:#111;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:13px}.ck .kp>div{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:11px 15px}.ck .kp b{display:block;font-size:22px;margin:2px 0}.ck .kp span{color:#6b7280;font-size:12.5px}
-.ck .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ck .two.w{grid-template-columns:5fr 4fr}.ck .sc{overflow-x:auto}
-.ck table{border-collapse:collapse;width:100%;margin-top:11px}.ck th,.ck td{border:1px solid #e5e7eb;padding:7px 9px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ck th{background:#f3f4f6;color:#374151;font-size:12.5px;text-align:center;position:static}.ck td.a{text-align:left}.ck td input{margin:0;height:32px;text-align:right;min-width:52px;padding:5px 7px}.ck td.a input{text-align:left}.ck tr.tt td{background:#002060;color:#fff;font-weight:700}
-.ck .ok{color:#047857;font-weight:700}.ck .bad{color:#b91c1c;font-weight:700}.ck .s{color:#6b7280;font-size:12.5px}.ck .pk{position:relative}.ck .dd{position:absolute;z-index:60;top:64px;left:0;width:520px;max-height:340px;overflow:auto;background:#fff;border:1px solid #9ca3af;border-radius:9px;box-shadow:0 10px 28px rgba(0,0,0,.16)}.ck .dd div{padding:8px 12px;cursor:pointer;border-bottom:1px solid #f1f3f5}.ck .dd div:hover{background:#f3f4f6}
-.ck .bar{height:26px;display:flex;border-radius:7px;overflow:hidden;margin:12px 0 5px;font-size:12px;font-weight:700;color:#fff}.ck .bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}.ck .msg{padding:10px 14px;border-radius:9px;margin-bottom:12px;font-weight:600;border:1px solid}.ck .msg.e{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.ck .msg.g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-.ck .msg.g{display:block;margin-top:0}.ck .kp b span{font-size:inherit;color:inherit}.ck .kp b span.ok{color:#047857}.ck .kp b span.bad{color:#b91c1c}
-.ck .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
-@media(max-width:1100px){.ck .two,.ck .two.w{grid-template-columns:1fr}.ck .g{grid-template-columns:repeat(3,minmax(0,1fr))}.ck .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ck .dd{width:90vw;max-width:520px}}
-</style>
-<div class="ck" id="ck"></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Bundle Cards — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>16-Dec-2026</td><td>SG-26-1200</td><td>Deltex</td><td>ST-4100</td><td>Sewing Thread</td><td>5,836</td><td>21,966.00</td><td>Approved</td></tr><tr><td>2</td><td>15-Dec-2026</td><td>SG-26-1213</td><td>UCM Sportswear</td><td>ST-4107</td><td>Poly Bag</td><td>5,739</td><td>22,694.00</td><td>Approved</td></tr><tr><td>3</td><td>04-Dec-2026</td><td>SG-26-1226</td><td>PEPCO</td><td>ST-4114</td><td>Rib 1x1</td><td>7,263</td><td>46,125.00</td><td>Running</td></tr><tr><td>4</td><td>08-Dec-2026</td><td>SG-26-1239</td><td>PEPCO</td><td>ST-4121</td><td>Main Label</td><td>5,346</td><td>30,107.00</td><td>Completed</td></tr><tr><td>5</td><td>06-Dec-2026</td><td>SG-26-1252</td><td>Pearltex</td><td>ST-4128</td><td>Rib 1x1</td><td>6,715</td><td>22,172.00</td><td>Approved</td></tr><tr><td>6</td><td>21-Dec-2026</td><td>SG-26-1265</td><td>Fashion Linq</td><td>ST-4135</td><td>Zipper</td><td>5,752</td><td>15,105.00</td><td>Running</td></tr><tr><td>7</td><td>20-Dec-2026</td><td>SG-26-1278</td><td>UCM Sportswear</td><td>ST-4142</td><td>Zipper</td><td>8,420</td><td>25,706.00</td><td>Completed</td></tr><tr><td>8</td><td>01-Dec-2026</td><td>SG-26-1291</td><td>Fashion Linq</td><td>ST-4149</td><td>Rib 1x1</td><td>9,268</td><td>16,971.00</td><td>Pending</td></tr><tr><td>9</td><td>20-Dec-2026</td><td>SG-26-1304</td><td>Piazza Italia</td><td>ST-4156</td><td>Single Jersey 160 GSM</td><td>5,436</td><td>15,933.00</td><td>Pending</td></tr><tr><td>10</td><td>15-Dec-2026</td><td>SG-26-1317</td><td>Pearltex</td><td>ST-4163</td><td>Poly Bag</td><td>5,607</td><td>35,520.00</td><td>Completed</td></tr><tr><td>11</td><td>16-Dec-2026</td><td>SG-26-1330</td><td>Reliance</td><td>ST-4170</td><td>Main Label</td><td>1,498</td><td>32,282.00</td><td>Pending</td></tr><tr><td>12</td><td>19-Dec-2026</td><td>SG-26-1343</td><td>Pearltex</td><td>ST-4177</td><td>Sewing Thread</td><td>2,999</td><td>11,356.00</td><td>Pending</td></tr></tbody></table></div></div></main>
+</section>
+<div class="bc-2" id="body">
+<section class="bc-box"><div class="bc-h"><h2>Bundle summary</h2></div><div class="bc-x" id="summary"></div></section>
+<section class="bc-box bc-g"><div class="bc-h"><h2>Bundles of garments</h2></div><p id="note"></p><div class="bc-x sc" id="list"></div></section>
+</div>
+<section class="bc-box" id="empty" hidden><small>This cut has no bundles. Set the parts and bundle size, then press Create Bundles.</small></section>
+<div class="bc-toast" id="toast" role="status" hidden></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* static data: Cut 1, 200 layers, ratio 2-4-4-4-2 */
+var LAYERS=200,SIZES=['XS','S','M','L','XL'],RATIO=[2,4,4,4,2],printed=960,live=true,list=[],parts=[],qty,min,max;
+function f(n){return n.toLocaleString('en-US')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function toast(t){var x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(x.t);x.t=setTimeout(function(){x.hidden=true},3000)}
+function read(){
+ var p=$('parts').value.split(',').map(function(s){return s.trim()}).filter(Boolean),q=+$('qty').value,a=+$('min').value,b=+$('max').value;
+ if(!p.length||p.length>12){toast('Enter 1 to 12 parts.');return false}
+ if(!(Number.isInteger(q)&&a>0&&a<=q&&q<=b)){toast('Use Minimum ≤ Bundle Qty ≤ Maximum.');return false}
+ parts=p;qty=q;min=a;max=b;return true;
+}
+function plan(){
+ list=[];var no=1;
+ RATIO.forEach(function(r,s){var sl=1;for(var u=0;u<r;u++){
+  var n=Math.floor(LAYERS/qty),rem=LAYERS%qty,k=n+(rem&&!(n&&rem<min&&qty+rem<=max)?1:0),left=LAYERS,g={size:SIZES[s]+' ('+'ABCD'[u]+')',b:[]};
+  for(var i=0;i<k;i++){var c=i===k-1?left:qty;left-=c;g.b.push({no:no++,qty:c,from:sl,to:sl+c-1});sl+=c}
+  list.push(g);
+ }});
+}
+function table(head,rows,foot){
+ var num=/^(No|Bundle No|SL|Cards|Pcs|Qty)$/;
+ function tr(r){return '<tr>'+r.map(function(v,i){return '<td'+(num.test(head[i])?' class="num"':'')+'>'+v+'</td>'}).join('')+'</tr>'}
+ return '<table><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(tr).join('')+'</tbody>'+(foot?'<tfoot>'+tr(foot)+'</tfoot>':'')+'</table>';
+}
+function draw(){
+ $('body').hidden=!live;$('empty').hidden=live;$('make').hidden=live;
+ ['del','sum','cards'].forEach(function(i){$(i).hidden=!live});
+ ['parts','qty','min','max'].forEach(function(i){$(i).disabled=live});$('re').disabled=!live;
+ $('printed').textContent=live&&printed?f(printed)+' cards printed, last 26-Dec-2026':'';
+ if(!live)return;
+ var bundles=[].concat.apply([],list.map(function(g){return g.b.map(function(b){return {size:g.size,b:b}})})),n=bundles.length,rows=[];
+ parts.forEach(function(p,pi){list.forEach(function(g,i){
+  var a=g.b[0],z=g.b[g.b.length-1];
+  rows.push([i?'':esc(p),g.size,(pi*n+a.no)+' - '+(pi*n+z.no),a.from+' - '+z.to,g.b.length,f(LAYERS)]);
+ })});
+ $('summary').innerHTML=table(['Part','Size','Bundle No','SL','Cards','Pcs'],rows,['Total','','','',f(n*parts.length),f(LAYERS*list.length*parts.length)]);
+ $('note').innerHTML=f(n)+' bundles, '+f(LAYERS*list.length)+' pcs. Each has '+parts.length+' cards: '+esc(parts.join(', '))+'.';
+ $('list').innerHTML=table(['No','Size','PO','Shade','SL','Qty','Now at'],bundles.map(function(x){return [x.b.no,x.size,'SS27LO386-SL','A',x.b.from+'-'+x.b.to,'<b>'+x.b.qty+'</b>','Cutting']}));
+}
+/* "5, 17, 40-44" -> list of bundle numbers, or null when something is wrong */
+function picks(text,last){
+ var out=[],ok=text.split(',').every(function(t){
+  var m=t.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)return false;
+  var a=+m[1],b=+(m[2]||m[1]);if(a<1||b<a||b>last)return false;
+  for(var i=a;i<=b;i++)if(out.indexOf(i)<0)out.push(i);return true;
+ });return ok?out:null;
+}
+$('cards').onclick=function(){
+ var last=list[list.length-1].b.slice(-1)[0].no,text=$('re').value.trim(),only=text?picks(text,last):null;
+ if(text&&!only)return toast('Use bundle numbers from 1 to '+last+', like 5, 17, 40-44.');
+ var q=new URLSearchParams({job:'25168024',cut:1,parts:parts.join(','),qty:qty,min:min,max:max,layers:LAYERS,shade:'A'});
+ if(only)q.set('only',only.join(','));
+ window.open('production-cutting-bundle-print.html?'+q,'_blank');
+ printed+=(only?only.length:last)*parts.length;draw();
+};
+$('sum').onclick=function(){
+ document.body.classList.add('bc-sum');
+ addEventListener('afterprint',function(){document.body.classList.remove('bc-sum')},{once:true});print();
+};
+$('del').onclick=function(){
+ var x=this;if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Click again to delete';x.classList.add('d');x.t=setTimeout(reset,4000);return}
+ reset();live=false;printed=0;draw();toast('Bundles deleted.');
+ function reset(){clearTimeout(x.t);delete x.dataset.sure;x.textContent='Delete Bundles';x.classList.remove('d')}
+};
+$('make').onclick=function(){if(!read())return;plan();live=true;$('re').value='';draw();toast('Bundles created.')};
+/* Cut field dropdown */
+var CUTS=[{id:'25168024, Cut 1',style:'SS27LO386-SL',info:'PEPCO (POLAND), MD PINK (14-3205) TCX, Shell, 3,200 pcs'}],cut=$('cut'),pop=$('cutPop'),chosen=CUTS[0].id;
+function show(q){
+ var m=CUTS.filter(function(c){return (c.id+' '+c.style+' '+c.info).toLowerCase().indexOf(q.toLowerCase())>-1});
+ pop.innerHTML=m.length?m.map(function(c){return '<button type="button" class="cb-o" data-id="'+c.id+'"><b>'+c.id+'<span>'+c.style+'</span></b>'+c.info+'</button>'}).join(''):'<div class="cb-o">No cut found</div>';
+ pop.hidden=false;cut.setAttribute('aria-expanded','true');
+}
+function hide(){pop.hidden=true;cut.value=chosen;cut.setAttribute('aria-expanded','false')}
+function pick(id){chosen=id;hide();cut.blur()}
+cut.onfocus=cut.onclick=function(){cut.select();show('')};
+cut.oninput=function(){show(cut.value.trim())};
+cut.onkeydown=function(e){
+ var o=pop.querySelector('button');
+ if(e.key==='Escape'||e.key==='Tab'&&!o)hide();
+ if(e.key==='Enter'&&o){e.preventDefault();pick(o.dataset.id)}
+ if(e.key==='ArrowDown'&&o){e.preventDefault();o.focus()}
+};
+pop.onclick=function(e){var o=e.target.closest('button');if(o)pick(o.dataset.id)};
+$('cb').addEventListener('focusout',function(e){if(!$('cb').contains(e.relatedTarget))hide()});
+pop.onmousedown=function(e){e.preventDefault()};
+pop.onkeydown=function(e){if(e.key==='Escape'){hide();e.target.blur()}};
+
+read();plan();draw();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
