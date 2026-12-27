@@ -86,82 +86,150 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Merchandising Setup</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">562</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">52</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">35</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">52,297</b></div></div>
+<main class="content">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
+.mst{color:#111827;min-width:0}.mst *{box-sizing:border-box}
+.mst-tabs,.mst-st{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid #e5e7eb}
+.mst .mst-tabs button,.mst .mst-st button{flex:none;margin:0;min-height:40px;padding:0 14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:#374151;font:600 13px/1.2 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
+.mst .mst-tabs button[aria-selected=true],.mst .mst-st button[aria-pressed=true]{color:#000;border-bottom-color:#111}
+.mst-st i{font-style:normal;font-weight:500;color:#94a3b8;margin-left:4px}
+.mst-card{margin-top:12px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
+.mst-bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px}
+.mst .mst-bar select,.mst .mst-bar input{height:36px;margin:0;border:1px solid #d8dde5;border-radius:8px;padding:0 10px;font-size:13px;background-color:#fff;color:#111}
+.mst .mst-bar select{width:170px}.mst .mst-bar input{width:280px}
+.mst .mst-b{display:inline-flex;align-items:center;justify-content:center;width:auto;height:36px;margin:0;padding:0 15px;border:1px solid #111;border-radius:8px;background:#111;color:#fff;box-shadow:none;font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.mst .mst-b.o{background:#fff;color:#111;border-color:#d8dde5}.mst .mst-b:disabled{opacity:.35;cursor:default}
+.mst .mst-sp{margin-left:auto}
+.mst button:focus-visible,.mst th:focus-visible,.mst tr:focus-visible{outline:2px solid #4f46e5;outline-offset:-2px}
+.mst-wrap{overflow:auto;max-height:calc(100vh - 350px);min-height:240px;border-top:1px solid #eef0f3}
+.mst table.mst-t{width:100%;margin:0;border-collapse:separate;border-spacing:0;font-size:13px}
+.mst .mst-t th{position:sticky;top:0;z-index:2;background:#fff;color:#64748b;padding:11px 9px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap;border-top:2px solid #111!important;border-bottom:1px solid #e5e7eb;cursor:pointer}
+.mst .mst-t th.mc-p{border-top-color:#7c3aed!important}.mst .mst-t th.mc-g{border-top-color:#0f766e!important}.mst .mst-t th.mc-r{border-top-color:#b45309!important}
+.mst .mst-t td{padding:8px 9px;border-bottom:1px solid #eef0f3;background:#fff;white-space:nowrap;max-width:250px;overflow:hidden;text-overflow:ellipsis}
+.mst .mst-t tbody tr{cursor:pointer}.mst .mst-t tbody tr:hover td{background:#f5f7ff}
+.mst .mst-t td:first-child{font-weight:700;color:#0f2547;position:sticky;left:0;z-index:1}.mst .mst-t th:first-child{left:0;z-index:3}
+.mst .mst-t .num{text-align:right;font-variant-numeric:tabular-nums}
+.mst-chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:600;background:#dcfce7;color:#166534}.mst-chip.off{background:#fee2e2;color:#991b1b}
+.mst-foot{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color:#64748b}
+.mst-none{padding:36px 14px;text-align:center;color:#64748b}
+.mst dialog{width:min(560px,94vw);max-height:90vh;padding:0;border:0;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.3);color:#111}
+.mst dialog::backdrop{background:rgba(15,23,42,.45)}
+.mst-dh{position:sticky;top:0;z-index:1;background:#fff;padding:14px 18px;border-bottom:1px solid #eef0f3;font-weight:700;font-size:15px}
+.mst-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 18px}
+.mst-fields label{display:block;margin:0;font-size:11.5px;font-weight:600;color:#475569}
+.mst .mst-fields input,.mst .mst-fields select{width:100%;height:36px;margin:4px 0 0;padding:0 10px;border:1px solid #d8dde5;border-radius:8px;font-size:13px;background:#fff;color:#111}
+.mst-err{grid-column:1/-1;color:#b91c1c;font-size:12.5px}
+.mst-act{position:sticky;bottom:0;background:#fff;border-top:1px solid #eef0f3;display:flex;justify-content:flex-end;gap:8px;padding:12px 18px}
+@media (max-width:767px){
+ .mst-bar select,.mst-bar input{font-size:16px!important;height:42px!important;width:100%!important}
+ .mst .mst-b{height:42px}.mst-bar .mst-b{flex:1}.mst .mst-sp{margin:0}
+ .mst-wrap{max-height:none;min-height:0;overflow:visible;padding:8px}
+ .mst table.mst-t,.mst .mst-t tbody{display:block}.mst .mst-t thead{display:none}
+ .mst .mst-t tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-bottom:8px}
+ .mst .mst-t td{display:block;padding:0;border:0;max-width:none;white-space:normal;overflow-wrap:anywhere;text-align:left!important;background:none!important}
+ .mst .mst-t td:before{content:attr(data-l);display:block;font-size:10px;font-weight:500;color:#94a3b8}
+ .mst .mst-t td:first-child{position:static;grid-column:1/-1;font-size:14px}.mst .mst-t td:first-child:before,.mst .mst-t td.mc-e{display:none}
+ .mst-fields{grid-template-columns:1fr}
 }
+@media print{.mst-tabs,.mst-st,.mst-bar,.mst-foot{display:none!important}.mst-wrap{max-height:none;overflow:visible}.mst-card{border:0}}
+.mst-top{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.mst [hidden]{display:none!important}
+.mst-form{overflow:visible;padding:14px;display:grid;gap:12px 14px;grid-template-columns:repeat(5,minmax(0,1fr))}.mst-form label{display:block;margin:0;min-width:0;font-size:12px;font-weight:600;color:#64748b}.mst-form b{color:#dc2626}.mst-form .w{grid-column:span 2}
+.mst .mst-form input,.mst .mst-form select{display:block;width:100%;height:38px;margin:4px 0 0;padding:0 10px;border:1px solid #d8dde5;border-radius:9px;background-color:#fff;color:#111;font-size:13px}
+.mst .mst-form input:focus,.mst .mst-form select:focus{border-color:#4f46e5;box-shadow:0 0 0 3px #4f46e522;outline:0}.mst .mst-form .bad{border-color:#dc2626}
+.mst-form .dn-wrap{display:flex;width:100%}.mst-msg{min-height:18px;margin-top:8px;font-size:13px;color:#166534}.mst-msg.e{color:#b91c1c}
+@media(max-width:1199px){.mst-form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.mst-form{grid-template-columns:repeat(2,minmax(0,1fr))}.mst .mst-form input,.mst .mst-form select{height:44px;font-size:16px}.mst-top .mst-b{flex:1}}
+@media(max-width:479px){.mst-form{grid-template-columns:minmax(0,1fr)}.mst-form .w{grid-column:auto}}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
-</div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Merchandiser</div><div>Sr. Merchandiser</div><div>Head of Merchandising</div><div>Approved by</div></div></template>
-<style>
-.mr,.mf .card{background:#fff;padding:0;margin:0 0 14px;overflow:hidden}
-.mr .btn,.mf .btn,.mm-ask .btn,.mr-b{background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:8px;padding:0 13px;height:34px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;box-shadow:none!important;white-space:nowrap}
-.mf .btn[disabled],.mm-ask .btn[disabled]{opacity:.45;cursor:default}.mr-b,.mf .btn.sm{height:26px;padding:0 9px;font-size:11.5px;border-radius:6px}
-.mr-setup{display:flex;gap:2px;overflow-x:auto;margin-bottom:10px;border-bottom:1px solid #e5e7eb}.mr-setup a{padding:8px 12px;font-size:12.5px;font-weight:600;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.mr-setup a.on{color:#111;border-color:#111}
-.topbar a[href^="/export.xlsx"]{display:none}
-.mr-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px}.mr-setup+.mr .mr-w{max-height:calc(100vh - 302px)}.mr-f select,.mr-f input{height:34px;font-size:12.5px;max-width:160px;min-width:0;width:auto}.mr-f .mr-q{flex:1 1 180px;max-width:280px}.mr-l{font-size:12px;color:#64748b}.mr-sp{flex:1}
-.mr-tabs{display:flex;gap:2px;overflow-x:auto;padding:0 10px;border-bottom:1px solid #e5e7eb}.mr-tabs a{padding:8px 11px;font-size:12.5px;font-weight:600;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.mr-tabs a.on{color:#111;border-color:#111}.mr-tabs i{font-style:normal;font-weight:500;color:#94a3b8;font-size:11.5px}
-.mr-w{max-height:calc(100vh - 258px);overflow:auto}.mr-t{width:100%;border-collapse:separate;border-spacing:0}.mr-t th{position:sticky;top:0;z-index:2;white-space:nowrap}.mr-t td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;font-size:12.5px;padding:6px 9px}.mr-t .num{text-align:right;font-variant-numeric:tabular-nums}.mr-t a{color:#111;text-decoration:none}.mr-t a:hover{text-decoration:underline}.na{color:#b6bdc8}.mr-none{text-align:center!important;color:#64748b;padding:34px!important}
-.mr-foot{display:flex;gap:14px;align-items:center;padding:10px 14px;font-size:12px;color:#64748b;border-top:1px solid #eef0f3}.mr-note{font-size:11.5px}
-.mr-chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#eef0f3;color:#475569}.mr-chip.g{background:#dcfce7;color:#166534}.mr-chip.y{background:#fef3c7;color:#92400e}.mr-chip.r{background:#fee2e2;color:#991b1b}
-.mf-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.mf-no{font-size:16px;font-weight:700;color:#111}.mf h3{margin:0;padding:11px 14px;font-size:13px;font-weight:700;border-bottom:1px solid #eef0f3;display:flex;align-items:center;gap:10px}
-.mf-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px 14px;padding:14px}.mf-g .w{grid-column:span 2}@media(max-width:1100px){.mf-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.mf-g{grid-template-columns:1fr}.mf-g .w{grid-column:auto}}
-.mf label{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-bottom:3px}.mf label b,.mm-ask label b{color:#c62828}.mf input,.mf select,.mf textarea,.mm-ask input,.mm-ask textarea{width:100%;box-sizing:border-box;height:34px;font-size:13px;border:1px solid #d8dde5;border-radius:8px;padding:0 9px;background:#fff;color:#111}.mf textarea,.mm-ask textarea{height:62px;padding:7px 9px;resize:vertical}.mf input[disabled],.mf select[disabled],.mf textarea[disabled]{background:#f6f7f9;color:#334155;opacity:1;-webkit-text-fill-color:#334155}.mf .err{border-color:#c62828!important}
-.mf-t{width:100%;border-collapse:collapse}.mf-t th{font-size:11.5px;text-align:left;white-space:nowrap;padding:7px 8px}.mf-t td{padding:4px 5px;border-bottom:1px solid #eef0f3;font-size:12.5px}.mf-t td input,.mf-t td select{height:30px;border-radius:6px;font-size:12.5px;padding:0 7px}.mf-t .num,.mf-t .num input{text-align:right}.mf-t .ro{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.mf-sum{display:flex;gap:26px;flex-wrap:wrap;padding:12px 14px}.mf-sum div{font-size:11.5px;color:#64748b}.mf-sum b{display:block;font-size:16px;color:#111;font-variant-numeric:tabular-nums}
-.mf-steps{display:flex;margin:0 0 12px;flex-wrap:wrap}.mf-steps i{font-style:normal;font-size:11.5px;font-weight:600;padding:5px 12px;background:#eef0f3;color:#64748b;border-right:2px solid #fff}.mf-steps .d{background:#dcfce7;color:#166534}.mf-steps .n{background:#111;color:#fff}
-.mf-back{background:#fee2e2;color:#991b1b;border-radius:8px;padding:9px 13px;font-size:13px;margin-bottom:12px}.mf-lock{font-size:12px;color:#64748b}
-.mm-lov{position:fixed;z-index:9999;background:#fff;border:1px solid #d8dde5;border-radius:8px;box-shadow:0 12px 34px rgba(0,0,0,.16);max-height:290px;overflow:auto;min-width:300px;max-width:640px}.mm-lov div{display:flex;gap:14px;padding:7px 11px;font-size:12.5px;cursor:pointer;border-bottom:1px solid #f3f4f6}.mm-lov div.on,.mm-lov div:hover{background:#f1f5f9}.mm-lov span{color:#64748b;white-space:nowrap}.mm-lov b{flex:1}.mm-lov p{margin:0;padding:12px;font-size:12.5px;color:#64748b}
-.mm-ask{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:9990;display:grid;place-items:center}.mm-ask>div{background:#fff;border-radius:12px;padding:18px;width:min(430px,92vw)}.mm-ask h4{margin:0 0 12px;font-size:15px}.mm-ask label{display:block;font-size:12px;font-weight:600;color:#475569;margin:8px 0 3px}.mm-ask .x{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.mm-ask p{color:#c62828;font-size:12.5px;margin:8px 0 0}
-.mm-toast{position:fixed;right:22px;bottom:22px;z-index:9999;background:#111;color:#fff;border-radius:9px;padding:11px 16px;font-size:13px;max-width:480px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.mm-toast.r{background:#b91c1c}
-@media print{.mr-w{max-height:none;overflow:visible}.mr-t th{position:static}.mf .btn{display:none!important}.mf-g{grid-template-columns:repeat(4,1fr)}}
-</style>
-<div class="card mr">
-<form class="mr-f no-print" method="get">
-<input class="mr-q" name="q" placeholder="Search" value=""/>
-<button class="btn" type="submit">Show</button>
-<span class="mr-sp"></span>
-<a class="btn" href="#">Excel</a>
-</form>
-<div class="tablewrap mr-w"><table class="grid mr-t">
-<thead><tr></tr></thead>
-<tbody></tbody>
-</table></div>
-<div class="mr-foot"><span class="mr-sp"></span>
-</div>
-</div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Merchandising Setup — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>17-Dec-2026</td><td>SG-26-1200</td><td>Pearltex</td><td>ST-4100</td><td>Poly Bag</td><td>6,043</td><td>26,660.00</td><td>Pending</td></tr><tr><td>2</td><td>15-Dec-2026</td><td>SG-26-1213</td><td>PEPCO</td><td>ST-4107</td><td>Main Label</td><td>9,665</td><td>6,838.00</td><td>Running</td></tr><tr><td>3</td><td>10-Dec-2026</td><td>SG-26-1226</td><td>Deltex</td><td>ST-4114</td><td>Sewing Thread</td><td>5,733</td><td>22,219.00</td><td>Completed</td></tr><tr><td>4</td><td>16-Dec-2026</td><td>SG-26-1239</td><td>PEPCO</td><td>ST-4121</td><td>Rib 1x1</td><td>2,673</td><td>14,710.00</td><td>Running</td></tr><tr><td>5</td><td>08-Dec-2026</td><td>SG-26-1252</td><td>Reliance</td><td>ST-4128</td><td>Sewing Thread</td><td>6,813</td><td>9,765.00</td><td>Completed</td></tr><tr><td>6</td><td>19-Dec-2026</td><td>SG-26-1265</td><td>PEPCO</td><td>ST-4135</td><td>Main Label</td><td>10,211</td><td>40,172.00</td><td>Pending</td></tr><tr><td>7</td><td>11-Dec-2026</td><td>SG-26-1278</td><td>PEPCO</td><td>ST-4142</td><td>Main Label</td><td>2,840</td><td>36,219.00</td><td>Approved</td></tr><tr><td>8</td><td>10-Dec-2026</td><td>SG-26-1291</td><td>Piazza Italia</td><td>ST-4149</td><td>Zipper</td><td>11,034</td><td>33,312.00</td><td>Running</td></tr><tr><td>9</td><td>13-Dec-2026</td><td>SG-26-1304</td><td>Piazza Italia</td><td>ST-4156</td><td>Rib 1x1</td><td>5,015</td><td>35,048.00</td><td>Pending</td></tr><tr><td>10</td><td>08-Dec-2026</td><td>SG-26-1317</td><td>Pull&amp;Bear</td><td>ST-4163</td><td>Sewing Thread</td><td>3,419</td><td>33,111.00</td><td>Approved</td></tr><tr><td>11</td><td>07-Dec-2026</td><td>SG-26-1330</td><td>Pull&amp;Bear</td><td>ST-4170</td><td>Single Jersey 160 GSM</td><td>7,288</td><td>34,330.00</td><td>Running</td></tr><tr><td>12</td><td>03-Dec-2026</td><td>SG-26-1343</td><td>Fashion Linq</td><td>ST-4177</td><td>Single Jersey 160 GSM</td><td>6,349</td><td>33,457.00</td><td>Pending</td></tr></tbody></table></div></div></main>
+<section class="mst">
+<div class="mst-tabs no-print" id="msTabs" role="tablist"></div>
+<div class="mst-top no-print" id="msTop"><button type="button" class="mst-b" id="msReg">Register</button><button type="button" class="mst-b" id="msSave">Save</button></div>
+<div class="mst-msg" id="msMsg" role="status"></div>
+<form class="mst-card mst-form" id="msF" novalidate></form>
+<div class="mst-card" id="msList">
+<div class="mst-bar no-print"><select id="msFil" aria-label="Filter"></select><input id="msQ" type="search" placeholder="Search" aria-label="Search"><button type="button" class="mst-b" id="msShow">Show</button><span class="mst-sp"></span><button type="button" class="mst-b o" id="msXls">Excel</button><button type="button" class="mst-b" id="msNew"></button></div>
+<div class="mst-st no-print" id="msSt"></div><div class="mst-wrap" id="msOut"></div>
+<div class="mst-foot no-print"><span id="msInfo"></span><span class="mst-sp"></span><button type="button" class="mst-b o" id="msPrev">Previous</button><button type="button" class="mst-b" id="msNext">Next</button></div>
+</div></section>
+<script>
+(function(){
+'use strict';
+  var RK = 'Ratan Kanti Kar', MA = 'Mahbubul Alam', EK = 'Emran Kibria', RU = 'Rupan Kanti Kar';
+  function lines(t) { return t.trim().split('\n').map(function (l) { return l.trim().split('|'); }); }
+  var BUYERS = [
+    ['(TAG) PIAZZA ITALIA S.P.A','PIAZZA (TAG)','119',RK], ['(YOUCOM) FASHION BUSINESS COMÉRCIO','(YOUCOM)','309',RK,'Brazil'], ['A.M. LONDON FASHION LTD','A.M. LONDON FASHION LTD','214',MA],
+    ['ACOOLA','ACOOLA','175',RK], ['ACTUAL FASHION','ACTUAL FASHION','263','Mohammad Fazlul Haque'], ['AEON','AEON','290',EK], ['AEQUO- TEX S.L','AEQUO- TEX S.L','14',RU], ['AEROPOSTALE','AEROPOSTALE','102',EK], ['AEROPOSTALE FS','AEROPOSTALE FS','335',EK],
+    ['AL DAFFAH COMPANY','AL DAFFAH COMPANY','383','Maheer','2702 Dirah Maegliah Center Tower 3'], ['ALCOTT','ALCOTT','160',RK,'Italy. Buying House: Leaf Grade Casual'], ['ALL SIZE COMPANY','ALL SIZE COMPANY'], ['AMERICO GROUP','AMERICO GROUP','378',RU], ['ANN TAYLOR','ANN TAYLOR','341',MA],
+    ['APPROACH BY PLIMOUNTH S.L','APPROACH BY PLIMOUNTH S.L','186',RU,'AVDA, REINA VICTORIA N*58*1* PLA'], ['ARCADIA FASHION S.P.A.','ARCADIA FASHION S.P.A.','404',RK,'STR. BAUCHIERI 1,4023 COCCONATO'], ['ARD FASHION','ARD FASHION','345',MA]
+  ].concat(['ATLAS','COTTON & SILK/ IGS SOURCING','DELTEX','EUROFILE CONFECCION','FASHION LINQ','FERNER JECOBSEN','G&C APPAREL TECHNOLOGY','JHK INTERNATIONAL','JULES','LIDL','LPP SA','MARUBENI FASHION LINK, JAP','MAX FASHION','MURRAY UNIFORMS LTD.','PEPCO (POLAND)','PETROL INDUSTRIES B.V.','PROUD FASHION','PULL & BEAR','REEBOK- USA LEGWEAR','STRENESSE BLUE','TAKKO','UCM SPORTSWEAR SRL','WEATHERPROOF'].map(function (n) { return [n, n]; }))
+    .map(function (b) { return [b[0], b[1], b[2] || '', b[3] || '', '', '', '', '', '', '', b[4] || '']; });
+
+
+var H=[RK,MA,EK,RU,'Maheer','Mohammad Fazlul Haque'], U=['PCS','DZ','Con','SET','Grs'], BN=BUYERS.map(function(b){return b[1]});
+function rows(c,t){return lines(t).map(function(v){var o={Active:'Active'};c.forEach(function(k,i){o[k]=v[i]||''});return o})}
+/* field: Label  * required | =list select | @ type-to-search | #number | ^date | + wide */
+function T(name,form,cols,data,fil,listFirst){
+ var f=form.split(',').map(function(x){var p=x.split('='),n=p[0];return{k:n.replace(/[*@#^+]/g,''),req:n.indexOf('*')>-1,find:n.indexOf('@')>-1,type:n.indexOf('#')>-1?'number':n.indexOf('^')>-1?'date':'text',wide:n.indexOf('+')>-1,opt:p[1]&&p[1].split('/')}});
+ var c=cols.split(',');return{name:name,form:f,cols:c,rows:rows(c,data),fil:fil,listFirst:listFirst}}
+var buyerCols='Buyer Name,Short Name,Code,A/C Holder,Buying Cash %,Buying LC %,Common Cost %,Corporate Cost %,Prod Line Cost %,Country,Address'.split(',');
+var TABS=[
+T('Buyer','Buyer Name*,Short Name*,Code,A/C Holder='+H.join('/')+',Buying Cash %#,Buying LC %#,Common Cost %#,Corporate Cost %#,Prod Line Cost %#,Country=Bangladesh/Brazil/Italy/Spain/USA,Contact Person,Phone,Email,Address+,Remarks+',buyerCols.join(),'',  'A/C Holder'),
+T('Buyer Style','Buyer*@,Style*,A/C Holder='+H.join('/')+',GSM Min#,GSM Max#,Remarks+','Style,Buyer,A/C Holder,GSM Min,GSM Max','MIDDLE MAN SHIRT|K-MART|'+RK+'\nPO18-1571|GDS|'+MA+'\nMENS LS SHIRT-2046332 01|TAKKO|'+RK+'\nMW18201|BEST AND LESS PTY|'+MA+'\n802134|AEQUO- TEX S.L|'+RU+'\n9DWSDG-4572|K-MART|'+RK+'\nMPOSHL 1059/MPOSHL 1067|RIACHUELO|'+RK+'\nMENS OLD|NEW YORKER|'+RU+'\n4LS035|SPRING FIELD|'+RU+'\nEFB01841T|MAMIYE BROTHERS','Buyer'),
+T('Buyer Contract','Buyer*@,Contract No*,Type*=Sales Contract/Foreign LC/TT,Opening Date*^,LC / SC No*,LC / SC Date^,Value#,Currency=USD/EUR/GBP/BDT,Remarks+','Contract No,Buyer,Type,Opening Date,LC / SC No,LC / SC Date,Value,Currency',['FKCL/PZA/TEX-EBO/S27-1|PIAZZA (TAG)|Sales Contract|2026-12-07','FKCL/TAG/03/2026|TAKKO|Foreign LC|2026-11-18','958010381894-L|TAKKO|Foreign LC|2026-11-17','VAL/SPR/F02/F02/26-27|EUROFILE CONFECCION|Sales Contract|2026-11-16','DNS/TI-040/2026|DE NITTIS MICHELE & C.SAS|Foreign LC|2026-11-10','FKCL/LPP/06/26|LPP SA|TT|2026-11-02','FKCL-AT-15-2027|ATLAS|Sales Contract|2026-11-01','J270903W121|PULL & BEAR|Sales Contract|2026-10-19','PTL399/2026|MARUBENI FASHION LINK, JAP|Foreign LC|2026-10-14'].map(function(x){var v=x.split('|');return x+'|'+v[0]+'|'+v[3]}).join('\n'),'Type'),
+T('Fabric','Fabric Name*,Composition*,Construction*,Yarn Count,Weaving,Width*,Weight,Weight Unit=GSM/OZ,Type / Dyeing,Fabric Group*=Shirting/Knit/Denim,Unit*=YDS/MTR/KG,Fabric Code,HS Code,Remarks+','Fabric Name,Fabric Code,Composition,Construction,Yarn Count,Weaving,Width,Weight,Weight Unit,Type / Dyeing','100 % BCI COTTON CHECK|10CT8460LA59GSMT|100% COTTON|102*84|60S*60S|N/A|53/54"|90|GSM|SOLID\n100 % POLYESTER MESH|100 %POLYESTERMESH|100 % POLYESTER MESH|N/A|N/A|N/A|59"|65|GSM|N/A\n100% BCI COTTON SOLID|10CSDYZIGKNISH20|100% BCI COTTON SOLID DYED|106X94|30S SINGLE JERSEY|N/A|N/A|200-205|GSM|30"\n100% BCI Cotton YD Oxford|100BCTN100YD00072|100% COTTON YD OXFORD|100X50/50X10|50X10|OXFORD|56/57"|150-160|GSM|Y/D\n100% COTTON (BCI) CROSS|100CTN84SLB00148|100% COTTON (BCI)|84X62|1SB+50X21SB+50|PLAIN|57/58"|95-100|GSM|SLUB','Weight Unit'),
+T('Accessories','Accessories Name*,Category*=SEWING THREAD/TAPE/TEST CHARGE/LABEL/RIVET,Item Group=GARMENTS ACCESSORIES,Cost Head*=SEWING TRIMS/FINISHING TRIMS/TEST,Unit*='+U.join('/')+',Market Unit='+U.join('/')+',Unit Relation#,Item Code,HS Code,Remarks+','Accessories Name,Category,Item Group,Cost Head,Unit,Market Unit,Unit Relation,Item Code,HS Code',['20/3 THREAD|SEWING THREAD|SEWING|Con|Con|2000','3 R WRAPPING PAPER|TAPE|FINISHING|PCS|PCS|1|10-0009-0013','40/2 THREAD|SEWING THREAD|SEWING|Con|Con|4000','ABRASION RESISTANCE|TEST CHARGE|TEST|PCS|PCS|1','ADDITIONAL CARE LABEL|TAPE|FINISHING|PCS|PCS|1|10-0009-0015','ADDITIONAL LABEL|LABEL|SEWING|PCS|DZ|12','ADDRESS LABEL|LABEL|SEWING|PCS|PCS|1|151','ADJUSTABLE RING|RIVET|SEWING|PCS|Grs|144'].map(function(x){var v=x.split('|');v.splice(2,1,'GARMENTS ACCESSORIES',v[2]=='TEST'?'TEST':v[2]+' TRIMS');return v.join('|')}).join('\n'),'Category'),
+T('Color','For*=Fabric/Accessories,Color*,Color Code,Color Group=Light/Medium/Dark,Remarks+','Color,For,Color Code,Color Group,Remarks','','For'),
+T('Accessories Default Size','Item Name*@,Buyer@,Style,Gmt Size*,Accessories Size*,Rate#,Remarks+','Item Name,Buyer,Style,Gmt Size,Accessories Size,Rate,Remarks',''),
+T('Commercial Cost Slab','Minimum Value*#,Maximum Value*#,%*#,Remarks+','Minimum Value,Maximum Value,%,Remarks','','',1),
+T('Booking Terms','Template Name*,For*=Fabric PI/Accessories PI,Terms+','Template Name,For,Terms','FKCL_Foreign Fabrics PI Terms|Fabric PI\nVAL_Foreign Fabrics PI Terms|Fabric PI','For',1),
+T('Sample Type','Name*,Short Name*,Type=O/E,Note+','Name,Short Name,Type,Note','2nd red tag|2nd red tag|O|2nd red tag\nAD SAMPLE|AD|O\nAPP|APP|O\nASOS SAMPLE|AS|O\nAdvert Sample|Advert|O\nBLACK SEAL SAMPLE (PP SAMPLE)|BLACK SEAL SAMPLE (PP SAMPLE)|O\nBUTTON MOCK UP|BUTTON MOCK UP|E\nBrochure Sample|Brochure|O|Brochure\nCOLOR SAMPLE|COLOR SAMPLE|O\nCounter Sample|CS|O|Counter Sample','Type',1)];
+TABS[0].rows=rows(buyerCols,BUYERS.map(function(b){return b.join('|')}).join('\n'));
+
+var $=function(i){return document.getElementById(i)},KEY='msSetup.v2',SIZE=25,cur,state='all',page=1,edit=null,F=$('msF');
+function el(t,x,c){var n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n}
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');TABS.forEach(function(t){if(sv[t.name])t.rows=sv[t.name]})}catch(e){}
+function keep(){try{var o={};TABS.forEach(function(t){o[t.name]=t.rows});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function say(t,bad){$('msMsg').textContent=t;$('msMsg').className='mst-msg'+(bad?' e':'')}
+function options(s,list,first){s.textContent='';if(first!=null)s.add(new Option(first,''));list.forEach(function(v){s.add(new Option(v,v))})}
+function view(form){F.hidden=!form;$('msTop').hidden=!form;$('msList').hidden=form;say('');if(!form)draw()}
+function build(r){
+ edit=r||null;F.textContent='';
+ cur.form.concat({k:'Active',opt:['Active','Inactive']}).forEach(function(f){
+  var l=el('label',f.k+' ',f.wide?'w':''),i=el(f.opt?'select':'input');if(f.req)l.appendChild(el('b','*'));
+  i.name=f.k;if(f.opt)options(i,f.opt,f.k=='Active'?null:'');else{i.type=f.type;if(f.type=='number')i.step='any'}
+  if(f.find){var d=el('datalist');d.id='dl'+F.childElementCount;(f.k=='Buyer'?BN:TABS[4].rows.map(function(x){return x['Accessories Name']})).forEach(function(v){d.appendChild(new Option(v))});i.setAttribute('list',d.id);i.placeholder='Type to search';l.appendChild(d)}
+  var v=r?r[f.k]||'':f.k=='Active'?'Active':f.k=='Unit Relation'?'1':'';
+  if(f.opt&&v&&f.opt.indexOf(v)<0)i.add(new Option(v,v));
+  i.value=v;l.appendChild(i);F.appendChild(l)});
+}
+function save(){
+ var o={},miss=[];[].forEach.call(F.querySelectorAll('[name]'),function(i){o[i.name]=i.value.trim();i.classList.remove('bad')});
+ cur.form.forEach(function(f){if(f.req&&!o[f.k]){miss.push(f.k);F.querySelector('[name="'+f.k+'"]').classList.add('bad')}});
+ if(miss.length)return say('Fill in: '+miss.join(', '),1);
+ if(edit)Object.assign(edit,o);else{o.fresh=1;cur.rows.unshift(o)}keep();build();say('Saved. Press Register to see the list.')}
+function base(){var q=$('msQ').value.toLowerCase(),v=$('msFil').value;return cur.rows.filter(function(r){return(!v||r[cur.fil]==v)&&(!q||cur.cols.map(function(c){return r[c]}).join(' ').toLowerCase().indexOf(q)>-1)})}
+var TEST={all:function(){return 1},on:function(r){return r.Active=='Active'},off:function(r){return r.Active!='Active'},fresh:function(r){return r.fresh}};
+function draw(){
+ var all=base(),list=all.filter(TEST[state]),pages=Math.max(1,Math.ceil(list.length/SIZE));page=Math.min(page,pages);
+ $('msSt').textContent='';[['all','All'],['on','Active'],['off','Inactive'],['fresh','New here']].forEach(function(x){var b=el('button',x[1]);b.type='button';b.setAttribute('aria-pressed',state==x[0]);b.appendChild(el('i',all.filter(TEST[x[0]]).length));b.onclick=function(){state=x[0];page=1;draw()};$('msSt').appendChild(b)});
+ var out=$('msOut');out.textContent='';var t=el('table',null,'mst-t'),h=t.createTHead().insertRow(),body=t.createTBody(),cols=cur.cols.concat('Active');
+ cols.forEach(function(c){h.appendChild(el('th',c))});
+ list.slice((page-1)*SIZE,page*SIZE).forEach(function(r){var tr=body.insertRow();tr.tabIndex=0;cols.forEach(function(c){var td=el('td',c=='Active'?null:r[c]||'—',!r[c]?'mc-e':'');td.dataset.l=c;td.title=r[c]||'';if(c=='Active')td.appendChild(el('span',r[c],'mst-chip'+(r[c]=='Active'?'':' off')));tr.appendChild(td)});tr.onclick=function(){build(r);view(true)};tr.onkeydown=function(e){if(e.key=='Enter')tr.onclick()}});
+ out.appendChild(t);if(!list.length)out.appendChild(el('div','Nothing to show.','mst-none'));
+ $('msInfo').textContent=list.length+' rows · page '+page+' of '+pages;$('msPrev').disabled=page==1;$('msNext').disabled=page==pages}
+function pick(t){cur=t;state='all';page=1;$('msQ').value='';$('msFil').hidden=!t.fil;options($('msFil'),t.fil?Array.from(new Set(t.rows.map(function(r){return r[t.fil]}).filter(Boolean))):[],'All '+t.fil);$('msNew').textContent='+ New '+t.name;
+ [].forEach.call($('msTabs').children,function(b,i){b.setAttribute('aria-selected',TABS[i]==t);if(TABS[i]==t)b.scrollIntoView({block:'nearest',inline:'nearest'})});build();view(!t.listFirst)}
+TABS.forEach(function(t){var b=el('button',t.name);b.type='button';b.setAttribute('role','tab');b.onclick=function(){pick(t)};$('msTabs').appendChild(b)});
+F.onsubmit=function(e){e.preventDefault();save()};F.onkeydown=function(e){if(e.key=='Enter'&&e.target.tagName=='INPUT'){e.preventDefault();save()}};
+$('msSave').onclick=save;$('msReg').onclick=function(){view(false)};$('msNew').onclick=function(){build();view(true)};
+$('msShow').onclick=$('msQ').oninput=$('msFil').onchange=function(){page=1;draw()};
+$('msPrev').onclick=function(){page--;draw()};$('msNext').onclick=function(){page++;draw()};
+$('msXls').onclick=function(){var c=cur.cols.concat('Active'),csv=[c].concat(base().filter(TEST[state]).map(function(r){return c.map(function(k){return r[k]})})).map(function(a){return a.map(function(v){return'"'+String(v||'').replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');var a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=cur.name+'.csv';a.click()};
+pick(TABS[0]);
+})();
+</script>
+<script src="../../assets/js/datepicker.js"></script><script src="../../assets/js/date-nav.js"></script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

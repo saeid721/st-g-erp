@@ -74,7 +74,7 @@ function add(head,arr){if(!arr.length)return;var h=el('li','st-cmd-h',head);h.se
 arr.forEach(function(x){var k=shown.push(x)-1,li=el('li'),sm=el('small','',x.on?'You are here':x.g);li.setAttribute('role','option');li.appendChild(el('i',x.i));li.appendChild(title(x.t,words));li.appendChild(sm);li.onmousemove=function(){if(sel!==k)mark(k)};li.onclick=function(){go(k)};ul.appendChild(li)})}
 add('Recent',top);add(q?list.length+' result'+(list.length===1?'':'s'):cat||'All screens',list);
 if(!shown.length)ul.appendChild(el('li','st-cmd-none','No screen found. Try another name or choose All.'));ul.scrollTop=0;mark(0)}
-function go(k){var x=shown[k];if(!x)return;set('st-recent',JSON.stringify([x.k].concat(recent.filter(function(r){return r!==x.k})).slice(0,6)));location.href=x.h}
+function go(k){var x=shown[k];if(!x)return;set('st-recent',JSON.stringify([x.k].concat(recent.filter(function(r){return r!==x.k})).slice(0,6)));if(/sample-(history|daily|monthly)\.html$/.test(x.h)&&!x.on){d.close();window.open(x.h,'_blank','noopener')}else location.href=x.h}
 var vv=window.visualViewport;function fit(){d.style.height=vv.height+'px';d.style.bottom='auto'}
 if(vv){vv.addEventListener('resize',fit);fit()}
 function close(){if(vv)vv.removeEventListener('resize',fit);d.remove();b.style.overflow=oldFlow;if(prev&&prev.focus)prev.focus()}
@@ -89,3 +89,6 @@ $('#stSearch').onclick=find;addEventListener('keydown',function(e){if((e.ctrlKey
 function paint(){var c=getComputedStyle(m).backgroundColor;if(c==='rgba(0, 0, 0, 0)'||c==='transparent')c=w?getComputedStyle(w).backgroundColor:c;
 document.body.style.setProperty('background-color',c,'important');if(w)w.style.setProperty('background-color',c,'important');document.body.style.setProperty('--page-bg',c)}
 paint();addEventListener('load',paint)})();
+
+/* Sample History , Daily and Monthly Sample Report open in a new tab (menu link and Ctrl+K search) */
+(function(){[].forEach.call(document.querySelectorAll('.st-side nav a[href$="merch-m-sample-history.html"]:not(.on),.st-side nav a[href$="merch-m-sample-daily.html"]:not(.on),.st-side nav a[href$="merch-m-sample-monthly.html"]:not(.on)'),function(a){a.target='_blank';a.rel='noopener'})})();
