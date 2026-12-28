@@ -86,71 +86,238 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Approval Steps</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">666</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">56</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">28</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">83,662</b></div></div>
+<main class="content">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
+
+#ld{--ink:#111c33;--mut:#64748b;--ln:#e5e9f1;--soft:#f6f8fc;--ac:#4f46e5;--acs:#eef2ff;--btn:#111827;container:ld/inline-size;color:var(--ink);font-size:13px;line-height:1.4}
+#ld *,#ld *::before,#ld *::after{box-sizing:border-box;min-width:0}
+#ld [hidden]{display:none!important}
+#ld .ld-card{background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 1px 2px rgba(17,28,51,.04),0 10px 30px -22px rgba(17,28,51,.35);padding:14px;margin:0 0 14px}
+#ld button{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;height:40px;margin:0;padding:0 16px;border:1px solid var(--ln);border-radius:10px;background:#fff;color:var(--ink);font:600 13px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .15s,border-color .15s}
+#ld button:hover:not(:disabled){border-color:#c3cbe0;background:var(--soft)}
+#ld button.ld-pri{background:var(--btn);border-color:var(--btn);color:#fff}
+#ld button.ld-pri:hover:not(:disabled){background:#27324a;border-color:#27324a}
+#ld button:disabled{opacity:.45;cursor:not-allowed}
+#ld input,#ld select,#ld textarea{width:100%;height:40px;margin:0;padding:0 12px;border:1px solid var(--ln);border-radius:10px;background-color:#fff;color:var(--ink);font-size:13px;font-family:inherit;box-shadow:none}
+#ld textarea{height:64px;padding:10px 12px;resize:vertical}
+#ld input:hover:not(:disabled),#ld select:hover:not(:disabled),#ld textarea:hover{border-color:#c3cbe0}
+#ld :disabled:is(input,select){background:var(--soft);color:var(--mut)}
+#ld :is(input,select,textarea):focus{border-color:var(--ac);outline:3px solid rgba(79,70,229,.16);outline-offset:0}
+#ld button:focus-visible,#ld th:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#ld .ld-bad{border-color:#e11d48!important;background-color:#fff5f7}
+
+#ld .ld-card{padding:0;overflow:hidden}
+#ld .ld-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--ln)}
+#ld .ld-h h3{margin:0;font-size:14px;font-weight:800;color:var(--ink)}
+#ld .ld-b{padding:14px 16px}
+#ld .ld-muted{color:var(--mut)}
+#ld .ld-scroll{overflow:auto}
+#ld .ld-steps{max-height:max(360px,calc(100vh - 340px))}
+#ld table{width:100%;margin:0;border-collapse:separate;border-spacing:0;background:#fff}
+#ld th{position:sticky;top:0;z-index:2;background:#fff;color:var(--mut);font-size:11.5px;font-weight:700;text-transform:uppercase;text-align:left;white-space:nowrap;padding:12px 8px;border:0;border-top:2px solid var(--btn)!important;border-bottom:1px solid var(--ln)}
+#ld th[data-c]{cursor:pointer;user-select:none}
+#ld th[aria-sort]{color:var(--ink)}
+#ld th[aria-sort=ascending]::after{content:" ↑"}
+#ld th[aria-sort=descending]::after{content:" ↓"}
+#ld td{padding:8px;border:0;border-bottom:1px solid var(--ln);vertical-align:middle;color:var(--ink);background:#fff;font-size:12.5px}
+#ld tbody tr:hover td{background:#f5f6ff}
+#ld .ld-code{font-weight:600;overflow-wrap:anywhere}
+#ld .ld-state{display:inline-flex;align-items:center;gap:7px;font-weight:800}
+#ld .ld-state::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dcfce7}
+#ld .ld-state.off{color:var(--mut)}
+#ld .ld-state.off::before{background:#94a3b8;box-shadow:0 0 0 3px #eef2f7}
+#ld .ld-switches button{height:30px;min-width:84px;padding:0 12px;font-size:12px}
+#ld .ld-log{margin:0;padding:10px 16px;list-style:none;background:var(--soft);font-size:12px;color:var(--mut)}
+#ld .ld-log li{padding:2px 0}
+#ld .ld-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+#ld .ld-tools input{flex:1 1 220px;width:auto}
+#ld .ld-tools select{flex:0 1 190px;width:auto}
+#ld .ld-seg{display:flex;gap:4px;padding:3px;border:1px solid var(--ln);border-radius:12px;background:var(--soft)}
+#ld .ld-seg button{height:32px;border:0;background:none}
+#ld .ld-seg button[aria-pressed=true]{background:var(--btn);color:#fff}
+#ld .ld-flows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding:0 16px 16px}
+#ld .ld-flow{border:1px solid var(--ln);border-radius:14px;padding:14px}
+#ld .ld-flow h4{margin:0 0 12px;font-size:13px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+#ld .ld-flow ol{margin:0;padding:0;list-style:none}
+#ld .ld-flow li{position:relative;padding:0 0 14px 36px}
+#ld .ld-flow li:last-child{padding-bottom:0}
+#ld .ld-flow li::before{content:attr(data-n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--acs);color:#3730a3;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#ld .ld-flow li:not(:last-child)::after{content:"";position:absolute;left:11px;top:26px;bottom:2px;width:2px;background:#dfe3f5}
+#ld .ld-flow b{display:block;font-size:12.5px}
+#ld .ld-flow small{display:block;font-size:12px;color:var(--mut)}
+#ld .ld-foot{padding:12px 16px;border-top:1px solid var(--ln);color:var(--mut);font-size:12px}
+#ld .ld-foot summary{cursor:pointer;font-weight:700;color:var(--ink)}
+#ld .ld-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#ld .ld-chips span{padding:4px 10px;border:1px solid var(--ln);border-radius:99px;background:var(--soft);overflow-wrap:anywhere}
+#ld .ld-chips b{color:var(--ink)}
+#ld .ld-people{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#ld a.ld-link{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:10px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none}
+#ld .ld-empty{text-align:center;padding:36px 16px;color:var(--mut);grid-column:1/-1}
+
+@container ld (max-width:760px){
+  #ld .ld-scroll{max-height:none;overflow:visible;padding:0 12px 12px}
+  #ld table,#ld tbody{display:block}
+  #ld thead{display:none}
+  #ld tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #ld tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:2px 10px;padding:12px;border:1px solid var(--ln);border-radius:14px}
+  #ld tbody td{display:block;padding:5px 0;border:0;background:none!important;overflow-wrap:anywhere}
+  #ld tbody td::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;color:var(--mut)}
+  #ld td.ld-full{grid-column:1/-1}
+  #ld .ld-switches{padding-top:12px}
+  #ld tbody tr.ld-none{display:block;grid-column:1/-1}
+  #ld .ld-switches button{width:100%;height:38px}
 }
+@container ld (max-width:560px){
+  #ld tbody{grid-template-columns:minmax(0,1fr)}
+  #ld input,#ld select{font-size:16px}
+  #ld .ld-tools input,#ld .ld-tools select{flex:1 1 100%}
+  #ld .ld-flows{padding:0 12px 12px}
+  #ld .ld-tools{padding:0 12px 12px}
+  #ld .ld-h .ld-seg,#ld .ld-seg button{flex:1}
+  #ld .ld-h .ld-seg{flex-basis:100%}
+  #ld a.ld-link{width:100%}
+}
+@media print{#ld .ld-tools,#ld .ld-seg,#ld button,#ld a.ld-link{display:none!important}#ld .ld-scroll{max-height:none;overflow:visible}#ld th{position:static}}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+
+<div id="ld">
+<section class="ld-card">
+  <div class="ld-h"><h3>Approval switches</h3></div>
+  <div class="ld-b ld-muted">Both were turned on on 10-Dec-2026 (“admin k full access die deo, pore change kore nibo”). Turn them off here when the real approvers are set up; every change is written to the audit log.</div>
+  <div class="ld-scroll ld-switches"><table><thead><tr><th>Switch</th><th>What it does</th><th>Now</th><th></th></tr></thead><tbody id="sw"></tbody></table></div>
+  <ul class="ld-log" id="log" aria-live="polite" hidden></ul>
+</section>
+
+<section class="ld-card">
+  <div class="ld-h"><h3>Who approves each step</h3>
+    <div class="ld-seg" role="group" aria-label="View"><button type="button" data-v="table" aria-pressed="true">Table</button><button type="button" data-v="flow" aria-pressed="false">Flow</button></div></div>
+  <div class="ld-b ld-muted">A document moves one step at a time. Only the role named on a step can press its button, and a step can be pressed once. Give a person the <b>Merchandiser</b> or <b>Management</b> role in Admin Panel → Users.</div>
+  <div class="ld-tools">
+    <input type="search" id="q" placeholder="Search document, button or status" aria-label="Search document, button or status">
+    <select id="fD" aria-label="Document"><option value="">All documents</option></select>
+    <select id="fW" aria-label="Role"><option value="">All roles</option></select>
+  </div>
+  <div class="ld-scroll ld-steps" id="tableView"><table><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ld-flows" id="flowView" hidden></div>
+  <div class="ld-foot"><span id="count" role="status"></span></div>
+  <details class="ld-foot" open><summary>A new document starts at step 1</summary><div class="ld-chips" id="starts"></div></details>
+</section>
+
+<section class="ld-card">
+  <div class="ld-h"><h3>People who can approve</h3></div>
+  <div class="ld-b ld-people"><span>No one has the Merchandiser or Management role yet. Open Admin Panel → Users and set a role for each approver.</span><a class="ld-link" href="../Admin-Panel/settings-index.html">Open Users</a></div>
+</section>
+<div id="ldToast" role="status"></div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<div class="card">
-<div class="card-h"><h3>Approval switches</h3></div>
-<div class="card-b small muted">Both were turned on on 10-Dec-2026 ("admin k full access die deo, pore change kore nibo").
-    Turn them off here when the real approvers are set up; every change is written to the audit log.</div>
-<div class="card-b flush"><div class="tablewrap"><table class="grid">
-<thead><tr><th>Switch</th><th>What it does</th><th>Now</th><th></th></tr></thead>
-<tbody><tr><td>437</td><td>729</td><td>858</td><td></td></tr><tr><td>719</td><td>895</td><td>283</td><td></td></tr><tr><td>86</td><td>403</td><td>769</td><td></td></tr><tr><td>126</td><td>316</td><td>528</td><td></td></tr><tr><td>148</td><td>892</td><td>776</td><td></td></tr><tr><td>314</td><td>558</td><td>911</td><td></td></tr><tr><td>756</td><td>281</td><td>557</td><td></td></tr><tr><td>490</td><td>687</td><td>841</td><td></td></tr><tr><td>639</td><td>374</td><td>440</td><td></td></tr><tr><td>410</td><td>55</td><td>787</td><td></td></tr><tr><td>758</td><td>825</td><td>406</td><td></td></tr><tr><td>818</td><td>430</td><td>283</td><td></td></tr></tbody>
-</table></div></div>
-</div>
-<div class="card">
-<div class="card-h"><h3>Who approves each step</h3></div>
-<div class="card-b small muted">A document moves one step at a time. Only the role named on a step can press its
-    button, and a step can be pressed once. Give a person the <b>Merchandiser</b> or <b>Management</b> role in
-    Admin Panel → Users.</div>
-<div class="card-b flush"><div class="tablewrap">
-<table class="grid">
-<thead><tr><th>Company</th><th>Document</th><th class="num">From step</th><th class="num">To step</th>
-<th>Who</th><th>Button</th><th>Status shown after</th></tr></thead>
-<tbody><tr><td>Shangu Apparels</td><td>116</td><td>894</td><td>876</td><td>792</td><td>554</td><td>Running</td></tr><tr><td>Shangu Apparels</td><td>352</td><td>405</td><td>751</td><td>884</td><td>80</td><td>Pending</td></tr><tr><td>Shangu Apparels</td><td>767</td><td>43</td><td>438</td><td>77</td><td>789</td><td>Running</td></tr><tr><td>Shangu Apparels</td><td>376</td><td>337</td><td>334</td><td>196</td><td>524</td><td>Pending</td></tr><tr><td>Shangu Apparels</td><td>555</td><td>275</td><td>555</td><td>663</td><td>209</td><td>Running</td></tr><tr><td>Shangu Apparels</td><td>911</td><td>190</td><td>38</td><td>293</td><td>367</td><td>Completed</td></tr><tr><td>Shangu Apparels</td><td>435</td><td>149</td><td>23</td><td>326</td><td>826</td><td>Running</td></tr><tr><td>Shangu Apparels</td><td>33</td><td>729</td><td>899</td><td>927</td><td>665</td><td>Completed</td></tr><tr><td>Shangu Apparels</td><td>580</td><td>182</td><td>339</td><td>678</td><td>811</td><td>Completed</td></tr><tr><td>Shangu Apparels</td><td>416</td><td>462</td><td>384</td><td>710</td><td>83</td><td>Completed</td></tr><tr><td>Shangu Apparels</td><td>886</td><td>362</td><td>900</td><td>274</td><td>579</td><td>Approved</td></tr><tr><td>Shangu Apparels</td><td>904</td><td>254</td><td>371</td><td>274</td><td>855</td><td>Completed</td></tr></tbody>
-</table>
-</div></div>
-<div class="card-b small muted">A new document starts at step 1:
-    .</div>
-</div>
-<div class="card">
-<div class="card-h"><h3>People who can approve</h3></div>
-</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+
+/* ---------- static data ---------- */
+var SW=[
+['ADMIN_FULL_ACCESS','Admin may press every approval step (normally only the role named on the step).',true],
+['ALLOW_LEGACY_APPROVAL','Old-system estimation rows may be approved here (otherwise they are read-only).',true],
+['ORDER_MAKER_CHECKER','The person who made an order may not approve it himself (another Merch Manager approves).',true],
+['ORDER_SHEET_AFTER_APPROVAL','A new order goes to the Order Sheet (planning / production) only after it is approved.',true]
+];
+/* company|document|from|to|who|button|status after */
+var D=`7|WORK_ORDER|1|2|Purchase|Submit|Waiting Audit
+7|WORK_ORDER|2|4|Audit|Audit Passed|Waiting Management
+7|WORK_ORDER|4|5|Management|Approve|Approved
+7|VOUCHER|1|2|Accounts|Post|Posted
+7|TNA|1|2|Merchant|Approved By Merch Manager|Approved By Merch Manager
+7|STORE_TRANSFER|1|2|Store|Send|Waiting Receiving Store
+7|STORE_TRANSFER|2|9|Store|Receive|Received
+7|STORE_OPENING|1|2|Store|Submit|Waiting Audit
+7|STORE_OPENING|2|4|Audit|Audit Passed|Waiting Management
+7|STORE_OPENING|4|9|Management|Approve|Approved
+7|STOCK_ADJUST|1|2|Store|Submit|Waiting Audit
+7|STOCK_ADJUST|2|4|Audit|Audit Passed|Waiting Management
+7|STOCK_ADJUST|4|9|Management|Approve|Approved
+7|SERVICE_BILL|1|2|Merchant|Submit|Waiting A/C Holder
+7|SERVICE_BILL|2|4|Acc_holder|Passed By A/C Holder|Waiting Audit
+7|SERVICE_BILL|4|5|Audit|Audit Passed|Waiting Accounts
+7|SERVICE_BILL|5|9|Accounts|Received By Accounts|Received By Accounts
+7|REQUISITION|1|2|Store|Approved by Store|Approved by Store
+7|REQUISITION|2|3|Store|QC Checked|QC Checked
+7|REQUISITION|3|4|Store|Marked Issued|Issued
+7|RATE_CORRECTION|1|2|Store|Submit|Waiting Audit`.split('\n').map(function(s){var a=s.split('|');a[2]=+a[2];a[3]=+a[3];return a});
+
+/* status of a brand-new document */
+var START={};
+('WORK_ORDER VOUCHER STORE_TRANSFER STORE_OPENING STOCK_ADJUST SERVICE_BILL RATE_CORRECTION QUOTATION PURCHASE_RETURN PURCHASE_REQ PURCHASE_BILL PI_NEW PI MATERIAL_LOAN MANPOWER_BUDGET LOCAL_DOC LOAN_RETURN LOAN_OPENING ITEM_CONVERSION INTER_COMPANY GATE_RETURN GATE_IN FLOOR_RETURN FG_RECEIVE FABRIC_QC EXPORT_LC EXPORT_INVOICE DELIVERY_CHALLAN BUDGET_AMEND BOOKING BBLC').split(' ').forEach(function(k){START[k]='Draft'});
+Object.assign(START,{TNA:'TNA Created',REQUISITION:'Requested',Budget:'Budget Create By Merchant',ORDER:'Order Created',GATE_PASS:'Waiting Approval','Fabric Estimation':'Create Estimation',CUT_PLAN_OVER:'Waiting CAD Manager',CUT_PLAN_OK:'Waiting CAD Manager',CUT_CLOSE_OVER:'Waiting Store Manager',CUT_CLOSE_OK:'Waiting Store Manager',BOM:'BOM Draft',ACC_ESTIMATION:'Create Estimation'});
+
+var H=['Company','Document','From step','To step','Who','Button','Status shown after'];
+var S={view:'table',sort:null,dir:1},list=D,timer;
+
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function uniq(i){return D.map(function(r){return r[i]}).filter(function(v,k,a){return a.indexOf(v)===k}).sort()}
+function opts(a){return a.map(function(o){return'<option>'+esc(o)+'</option>'}).join('')}
+function toast(m){clearTimeout(timer);$('ldToast').textContent=m;timer=setTimeout(function(){$('ldToast').textContent=''},2800)}
+function td(l,v,c){return'<td data-l="'+l+'"'+(c?' class="'+c+'"':'')+'>'+v+'</td>'}
+
+/* ---------- switches ---------- */
+function switches(){
+  $('sw').innerHTML=SW.map(function(s,i){
+    return'<tr>'+td('Switch',s[0],'ld-code ld-full')+td('What it does',s[1],'ld-full')+
+      td('Now','<span class="ld-state'+(s[2]?'':' off')+'">'+(s[2]?'ON':'OFF')+'</span>','ld-full')+
+      td('','<button type="button" class="'+(s[2]?'ld-pri':'')+'" data-sw="'+i+'" aria-label="Turn '+(s[2]?'off ':'on ')+s[0]+'">Turn '+(s[2]?'off':'on')+'</button>','ld-full')+'</tr>';
+  }).join('');
+}
+function flip(i){
+  var s=SW[i],next=s[2]?'OFF':'ON';
+  if(!window.confirm('Turn '+next+' '+s[0]+'?\n\n'+s[1]))return;
+  s[2]=!s[2];switches();
+  var li=document.createElement('li');
+  li.textContent=new Date().toLocaleString('en-GB')+' · System Administrator turned '+next+' '+s[0];
+  $('log').prepend(li);$('log').hidden=false;
+  toast(s[0]+' is now '+next);
+  document.querySelector('[data-sw="'+i+'"]').focus();
+}
+
+/* ---------- steps ---------- */
+function draw(){
+  var q=$('q').value.trim().toLowerCase(),doc=$('fD').value,who=$('fW').value;
+  list=D.filter(function(r){return(!doc||r[1]===doc)&&(!who||r[4]===who)&&(!q||r.slice(1).join(' ').toLowerCase().indexOf(q)>-1)});
+  if(S.sort!==null)list.sort(function(a,b){var x=a[S.sort],y=b[S.sort];return(typeof x==='number'?x-y:x.localeCompare(y))*S.dir});
+  $('tableView').hidden=S.view!=='table';$('flowView').hidden=S.view!=='flow';
+  $('hd').innerHTML=H.map(function(h,i){return'<th tabindex="0" data-c="'+i+'"'+(S.sort===i?' aria-sort="'+(S.dir>0?'ascending':'descending')+'"':'')+'>'+h+'</th>'}).join('');
+  $('rows').innerHTML=list.map(function(r){return'<tr>'+r.map(function(v,i){return td(H[i],esc(v),i===1?'ld-code ld-full':i===6?'ld-full':'')}).join('')+'</tr>'}).join('')||'<tr class="ld-none"><td class="ld-empty ld-full" colspan="7">No step matches this search.</td></tr>';
+  /* flow view: one card per document; a role filter keeps the whole chain so the order stays readable */
+  var names=list.map(function(r){return r[1]}).filter(function(v,k,a){return a.indexOf(v)===k});
+  $('flowView').innerHTML=names.map(function(n){
+    var steps=D.filter(function(r){return r[1]===n}).sort(function(a,b){return a[2]-b[2]});
+    return'<article class="ld-flow"><h4>'+esc(n)+'</h4><ol><li data-n="1"><b>'+esc(START[n]||'Draft')+'</b><small>New document</small></li>'+
+      steps.map(function(r){return'<li data-n="'+r[3]+'"><b>'+esc(r[6])+'</b><small>'+esc(r[4])+' presses “'+esc(r[5])+'”</small></li>'}).join('')+'</ol></article>';
+  }).join('')||'<div class="ld-empty">No step matches this search.</div>';
+  $('count').textContent=list.length+' of '+D.length+' steps · '+names.length+' documents';
+  $('starts').innerHTML=Object.keys(START).filter(function(k){return(!doc||k===doc)&&(!q||(k+' '+START[k]).toLowerCase().indexOf(q)>-1)})
+    .map(function(k){return'<span><b>'+esc(k)+'</b> “'+esc(START[k])+'”</span>'}).join('')||'<span>No match.</span>';
+}
+function csv(){
+  var text=[H].concat(list).map(function(r){return r.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));
+  a.download='Approval-Steps.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+}
+
+/* ---------- events ---------- */
+$('fD').innerHTML+=opts(uniq(1));$('fW').innerHTML+=opts(uniq(4));
+$('ld').addEventListener('click',function(e){
+  var th=e.target.closest('th[data-c]');
+  if(th){var c=+th.dataset.c;S.dir=S.sort===c?-S.dir:1;S.sort=c;draw();return}
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.sw)flip(+t.dataset.sw);
+  if(t.dataset.v){S.view=t.dataset.v;document.querySelectorAll('#ld [data-v]').forEach(function(b){b.setAttribute('aria-pressed',b===t)});draw()}
+});
+$('hd').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
+$('q').addEventListener('input',draw);$('fD').addEventListener('change',draw);$('fW').addEventListener('change',draw);
+window.addEventListener('load',function(){var x=$('stExport');if(x)x.onclick=csv});
+switches();draw();
+})();
+</script>
 </main>
 </div>
 </div>
