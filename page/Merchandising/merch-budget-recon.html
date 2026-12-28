@@ -86,52 +86,108 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Budget Reconciliation</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">699</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">70</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">25</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">40,975</b></div></div>
+<main class="content"><div id="bfr">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
+#bfr{--a:#4f46c8;--ink:#141821;--mu:#667085;--ln:#e7e9ef;--g:#0b7a52;--r:#d01f45;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#bfr *{box-sizing:border-box}#bfr .x-box{background:#fff;border:1px solid var(--ln);border-radius:12px}
+#bfr .x-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px}
+#bfr select,#bfr input,#bfr button{font:500 13px Inter,system-ui,sans-serif;height:36px;margin:0;padding:0 11px;border:1px solid var(--ln);border-radius:8px;background:#fff;color:var(--ink);width:auto}
+#bfr button{cursor:pointer}#bfr .x-dark{background:#111318;border-color:#111318;color:#fff;font-weight:600;padding:0 16px}#bfr :focus-visible{outline:2px solid var(--a);outline-offset:-2px}
+#bfr .x-note{padding:2px 16px 14px;font-size:12px;color:var(--mu);line-height:1.6}#bfr .x-note b{color:var(--ink)}
+#bfr .x-wrap{overflow:auto;max-height:calc(100vh - 250px);min-height:220px}
+#bfr table{width:100%;min-width:1450px;border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap;margin:0}
+#bfr th{position:sticky;top:0;z-index:2;background:#fff!important;padding:12px 9px!important;text-align:left;border-top:2px solid #111!important;border-bottom:1px solid var(--ln)!important;box-shadow:none}
+#bfr th button{border:0;background:none;padding:0;height:auto;font-size:11px;font-weight:700;text-transform:uppercase;color:#5c6370}
+#bfr td{padding:8px 9px;border-bottom:1px solid #eef0f4;background:#fff}
+#bfr tbody tr{cursor:pointer}#bfr tbody tr:hover td,#bfr tr.x-on td{background:#eff0ff}
+#bfr tfoot td{position:sticky;bottom:0;z-index:2;background:#f6f7fb;font-weight:700;border-top:1px solid #c9cdd8}
+#bfr th:first-child,#bfr td:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--ln)!important}#bfr th:first-child,#bfr tfoot td:first-child{z-index:3}
+#bfr .x-n{text-align:left;font-variant-numeric:tabular-nums}#bfr .x-p{color:var(--g);font-weight:700}#bfr .x-m{color:var(--r);font-weight:700}
+#bfr th.x-q{border-top-color:var(--a)!important}#bfr th.x-v{border-top-color:#0f7a62!important}#bfr th.x-b{border-top-color:#b45309!important}
+#bfr .x-empty{padding:20px 16px;color:var(--mu);font-size:13.5px}
+@media(max-width:767px){
+#bfr .x-bar>*{width:100%}#bfr .x-bar>*,#bfr .x-srt>*{height:40px;font-size:16px}#bfr .x-main{background:none;border:0}#bfr .x-bar,#bfr .x-note{background:#fff}
+#bfr .x-wrap{max-height:none;overflow:visible}#bfr table,#bfr tbody,#bfr tfoot{display:block;min-width:0;white-space:normal}#bfr thead{display:none}
+#bfr tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:#fff;margin-top:10px}
+#bfr td{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;padding:6px 12px;position:static!important;background:transparent!important}
+#bfr td::before{content:attr(data-l);font-size:10.5px;font-weight:500;color:var(--mu)}
+#bfr td:first-child{grid-column:1/-1;font-weight:700;font-size:13.5px;border-right:0!important;border-bottom:1px solid var(--ln);padding:10px 12px}
+#bfr td:empty{display:none}}
+@media(min-width:768px){#bfr .x-srt{display:none}}
+@media print{#bfr .x-bar{display:none}#bfr .x-wrap{max-height:none;overflow:visible}#bfr table{min-width:0;font-size:6.5pt;white-space:normal}#bfr th,#bfr td{position:static!important;padding:2px!important}}
+@media(min-width:1200px){#bfr th:nth-child(1){min-width:300px}#bfr th:nth-child(2){min-width:320px}}
+@media(max-width:767px){#bfr .x-bar{display:grid;grid-template-columns:1fr 1fr}#bfr .x-bar>*{min-width:0}#bfr .x-bar>#co,#bfr .x-bar>#ty{grid-column:1/-1}#bfr #clr[hidden]{display:none}}
+#bfr [hidden]{display:none!important}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<div class="x-box x-main">
+ <div class="x-bar" id="ff">
+  <select id="co" aria-label="Company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
+  <input id="by" placeholder="Buyer" aria-label="Buyer" list="buyers"><datalist id="buyers"></datalist>
+  <input id="job" placeholder="Job No" aria-label="Job No" inputmode="numeric">
+  <select id="ty" aria-label="Result"><option value="">All</option><option value="over">Over used (Bud Used Bal below 0)</option><option value="within">Within budget</option><option value="loss">Used more than order value</option><option value="qty">Quantity mismatch</option></select>
+  <button type="button" class="x-dark" id="go">Filter</button><button type="button" id="clr" hidden>Clear</button>
+  <select class="x-srt" id="srt" aria-label="Sort by"><option value="">Sort: default</option><option value="10">Biggest over use first</option><option value="4">Order value, low to high</option></select>
+ </div>
+ <div class="x-note" id="note" aria-live="polite"></div>
+ <div class="x-wrap"><table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table><div class="x-empty" id="empty" hidden>No job matches these filters. Change them or press Clear.</div></div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Merchandiser</div><div>Sr. Merchandiser</div><div>Head of Merchandising</div><div>Approved by</div></div></template>
-<div class="card"><div class="card-b"><form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select name="company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<button class="btn" type="submit">Filter</button>
-</form>
-<style>.mr td,.mr th{font-size:12px;white-space:nowrap}.mr .sub td{background:#f8fafc;font-size:11.5px}.mr .neg{color:#b42318;font-weight:600}</style></div>
-<div class="card-b small"> Job(s) · Bud Used Bal = Material Value − Used Value · Order Used Bal = Order Value − Used Value · used = booked in US Dollar</div>
-<div class="card-b flush"><div class="tablewrap"><table class="grid mr">
-<thead><tr><th>Buyer</th><th>Style</th><th>Job No</th><th class="num">Order Qty</th><th class="num">Order Value</th><th class="num">Budget Qty</th><th class="num">Gmt Value</th><th class="num">Material Value</th><th class="num">Used Value</th><th class="num">Balance Qty</th><th class="num">Bud Used Bal</th><th class="num">Order Used Bal</th><th>Source</th></tr></thead><tbody><tr><td>Reliance</td><td>ST-4100</td><td>SG-26-1200</td><td>SG-26-1200</td><td>SG-26-1200</td><td>5,496</td><td>27,663.00</td><td>Zipper</td><td>27,180.00</td><td>11,342.00</td><td>802</td><td>SG-26-1200</td><td>383</td></tr><tr><td>PEPCO</td><td>ST-4107</td><td>SG-26-1213</td><td>SG-26-1213</td><td>SG-26-1213</td><td>7,471</td><td>43,446.00</td><td>Sewing Thread</td><td>12,754.00</td><td>35,629.00</td><td>351</td><td>SG-26-1213</td><td>708</td></tr><tr><td>UCM Sportswear</td><td>ST-4114</td><td>SG-26-1226</td><td>SG-26-1226</td><td>SG-26-1226</td><td>6,747</td><td>18,996.00</td><td>Rib 1x1</td><td>9,623.00</td><td>24,764.00</td><td>725</td><td>SG-26-1226</td><td>848</td></tr><tr><td>Pull&amp;Bear</td><td>ST-4121</td><td>SG-26-1239</td><td>SG-26-1239</td><td>SG-26-1239</td><td>8,902</td><td>35,715.00</td><td>Poly Bag</td><td>14,757.00</td><td>10,203.00</td><td>191</td><td>SG-26-1239</td><td>669</td></tr><tr><td>Piazza Italia</td><td>ST-4128</td><td>SG-26-1252</td><td>SG-26-1252</td><td>SG-26-1252</td><td>11,665</td><td>36,809.00</td><td>Sewing Thread</td><td>1,355.00</td><td>45,349.00</td><td>737</td><td>SG-26-1252</td><td>775</td></tr><tr><td>Reliance</td><td>ST-4135</td><td>SG-26-1265</td><td>SG-26-1265</td><td>SG-26-1265</td><td>3,554</td><td>5,718.00</td><td>Sewing Thread</td><td>7,191.00</td><td>15,068.00</td><td>121</td><td>SG-26-1265</td><td>852</td></tr><tr><td>Pearltex</td><td>ST-4142</td><td>SG-26-1278</td><td>SG-26-1278</td><td>SG-26-1278</td><td>9,511</td><td>33,926.00</td><td>Sewing Thread</td><td>40,405.00</td><td>17,490.00</td><td>308</td><td>SG-26-1278</td><td>854</td></tr><tr><td>Pearltex</td><td>ST-4149</td><td>SG-26-1291</td><td>SG-26-1291</td><td>SG-26-1291</td><td>6,174</td><td>45,577.00</td><td>Main Label</td><td>4,766.00</td><td>46,951.00</td><td>772</td><td>SG-26-1291</td><td>916</td></tr><tr><td>Fashion Linq</td><td>ST-4156</td><td>SG-26-1304</td><td>SG-26-1304</td><td>SG-26-1304</td><td>9,882</td><td>4,117.00</td><td>Single Jersey 160 GSM</td><td>11,967.00</td><td>38,314.00</td><td>274</td><td>SG-26-1304</td><td>896</td></tr><tr><td>Fashion Linq</td><td>ST-4163</td><td>SG-26-1317</td><td>SG-26-1317</td><td>SG-26-1317</td><td>10,807</td><td>39,587.00</td><td>Zipper</td><td>13,828.00</td><td>17,069.00</td><td>510</td><td>SG-26-1317</td><td>567</td></tr><tr><td>Piazza Italia</td><td>ST-4170</td><td>SG-26-1330</td><td>SG-26-1330</td><td>SG-26-1330</td><td>7,944</td><td>4,213.00</td><td>Sewing Thread</td><td>17,981.00</td><td>8,885.00</td><td>417</td><td>SG-26-1330</td><td>678</td></tr><tr><td>Piazza Italia</td><td>ST-4177</td><td>SG-26-1343</td><td>SG-26-1343</td><td>SG-26-1343</td><td>9,560</td><td>20,669.00</td><td>Main Label</td><td>7,804.00</td><td>14,233.00</td><td>835</td><td>SG-26-1343</td><td>882</td></tr></tbody></table></div></div></div>
+</div>
+<script>
+(function(){
+const R=document.getElementById('bfr'),$=s=>R.querySelector(s);
+const M='MOSAIC BRAND (RIVERS)',E='EUROFILE CONFECCION S.A',W='WAREHOUSE LIMITED';
+/* buyer, style, job, orderQty, orderValue, budgetQty, gmtValue, materialValue, usedValue, source(1=ERP) */
+const raw=[
+[M,'S20-108MSSHIRT',20132010,18614,75016.45,18614,75200.56,48184.99,52053.63],
+[M,'S20-120MSSHIRT',20132011,3100,12927,3100,12927,8610.32,9349.42],
+[M,'S20-122MSSHIRT',20132013,3149,12973.88,3149,12973.88,8235.22,8924.05],
+[M,'S20-123MSSHIRT',20132012,1815,8113.05,1815,8113.05,5158.85,5580.82],
+[M,'S20-132MSSHIRT',20132015,3250,13552.5,3250,13552.5,9041.19,9751.32],
+[M,'S20-277MSSHIRT',20132016,3024,12761.28,3024,12761.28,8479.37,9098.84],
+[M,'S20-295MSSHIRT',20132017,7201,26787.72,7201,26787.72,17844.5,18284.02],
+['MOSAIC BRAND (MILLERS)','2004014',20130002,29136,74385.6,29204,75930.4,32113.54,39675.81],
+[M,'S18-047WWSHT',20132002,20636,63558.88,20600,63448,25621.15,32171.37],
+[M,'S20-100WWSKT',20132003,4200,12936,4200,12936,5260.93,6787.73],
+[W,'ITM2004-000340',2017025,59772,283095.6,59772,285112.44,222840.69,270686.61],
+[W,'ITM2004-000337',2017023,31378,155321.1,31378,158145.12,131995.02,152247.12],
+['TAKKO HOLDING GMBH','2059457 00',2013044,42816,162700.8,42816,162700.8,113106.45,113433.33],
+[E,'2LS101_0272784',2528005,48158,172405.64,48158,182046.87,127163.72,463007.76],
+['DELTEX HANDELSGESELLSCHAFT MBH','32774 _AV_L-DENIM PANTS (TENCIL)',25318048,20580,96726,20580,96726,79492.61,76097.85],
+['PULL & BEAR','3668/500',26390002,457980,526677,457980,526677,125800.72,62212.95,1],
+[M,'S20-100MLSHIRT',20132004,6651,26803.53,6651,28732.32,18103,19918.12],
+[E,'8LS046',1828026,1409,7228.17,1409,7171.81,5539.63,8360.48],
+[E,'9LS054',1828028,14000,66810.54,14000,72489.2,55762.08,73743.23],
+[E,'9BL082',1828029,51488,220036.02,51488,223741.1,167611.75,173797.16],
+['NEW YORKER FASHION LOGISTICS','840019',1912027,21000,103950,21000,104601,73756.29,72968.62]];
+const C=['Buyer','Style','Job No','Order Qty','Order Value','Budget Qty','GMT Value','Material Value','Used Value','Balance Qty','Bud Used Bal','Order Used Bal','Source'];
+const TOP=['','','','x-q','x-v','x-q','x-v','x-v','x-v','x-b','x-b','x-b',''];
+const data=raw.map((r,i)=>({co:i%3==2?'Shangu Knit':'Shangu Apparels',v:[...r.slice(0,9),r[3]-r[5],Math.round((r[7]-r[8])*100)/100,Math.round((r[4]-r[8])*100)/100,r[9]?'ERP':'old system']}));
+const dec=[4,6,7,8,10,11],isNum=i=>i>2&&i<12;
+const fmt=(x,i)=>isNum(i)?x.toLocaleString('en-US',{minimumFractionDigits:dec.includes(i)?2:0,maximumFractionDigits:dec.includes(i)?2:0}):x;
+const cls=(x,i)=>(isNum(i)?'x-n ':'')+(i>8&&i<12&&x?(x<0?'x-m':'x-p'):'');
+let sort=null,dir=1,sel=null;
+$('#buyers').innerHTML=[...new Set(raw.map(r=>r[0]))].map(b=>`<option value="${b}">`).join('');
+function head(){$('#hd').innerHTML=C.map((c,i)=>`<th class="${TOP[i]} ${isNum(i)?'x-n':''}" aria-sort="${sort===i?(dir>0?'ascending':'descending'):'none'}"><button type="button" data-s="${i}">${c}${sort===i?(dir>0?' ▲':' ▼'):''}</button></th>`).join('')}
+function render(){
+ const by=$('#by').value.trim().toLowerCase(),job=$('#job').value.trim(),co=$('#co').value,ty=$('#ty').value;
+ const L=data.filter(({v,co:c})=>(!co||c==co)&&v[0].toLowerCase().includes(by)&&String(v[2]).includes(job)&&(ty!='over'||v[10]<0)&&(ty!='within'||v[10]>=0)&&(ty!='loss'||v[11]<0)&&(ty!='qty'||v[9]!=0));
+ if(sort!==null)L.sort((a,b)=>(typeof a.v[sort]=='number'?a.v[sort]-b.v[sort]:String(a.v[sort]).localeCompare(b.v[sort]))*dir);
+ head();
+ $('#tb').innerHTML=L.map(r=>`<tr data-j="${r.v[2]}" class="${sel===r.v[2]?'x-on':''}">${r.v.map((x,i)=>`<td data-l="${C[i]}" class="${cls(x,i)}">${fmt(x,i)}</td>`).join('')}</tr>`).join('');
+ $('#clr').hidden=!(co||by||job||ty||sort!==null);
+ $('#empty').hidden=!!L.length;
+ $('#note').innerHTML=`<b>${L.length} Job(s)</b>, <span class="x-m">${L.filter(r=>r.v[10]<0).length} over used</span>. Bud Used Bal = Material Value − Used Value. Order Used Bal = Order Value − Used Value. Used = booked in US Dollar.`;
+}
+$('#go').addEventListener('click',render);
+$('#clr').addEventListener('click',()=>{['co','by','job','ty','srt'].forEach(id=>$('#'+id).value='');sort=sel=null;render()});
+['co','ty'].forEach(id=>$('#'+id).addEventListener('change',render));
+['by','job'].forEach(id=>$('#'+id).addEventListener('input',render));
+$('#srt').addEventListener('change',e=>{sort=e.target.value?+e.target.value:null;dir=1;render()});
+$('#hd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;dir=sort===i?-dir:1;sort=i;render()});
+$('#tb').addEventListener('click',e=>{const t=e.target.closest('tr');if(!t)return;sel=sel===+t.dataset.j?null:+t.dataset.j;R.querySelectorAll('#tb tr').forEach(x=>x.classList.toggle('x-on',+x.dataset.j===sel))});
+render();
+})();
+</script>
 </main>
 </div>
 </div>

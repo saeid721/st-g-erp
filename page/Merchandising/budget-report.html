@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order Budget · Executive Report</title>
+<link rel="icon" type="image/png" href="../../assets/images/brand/favicon.png">
+<link rel="stylesheet" href="../../assets/fa/css/all.min.css">
+<style>
+:root{--ink:#111a2e;--mut:#5f6b7f;--line:#dce1ea;--soft:#f5f7fa;--bg:#e9ecf2;--red:#c81e3a;--green:#15803d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:12.5px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--ink);color:#fff}
+.bar h1{margin:0 auto 0 0;font-size:14px}
+.btn{height:34px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;border:1px solid #fff;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-weight:600;white-space:nowrap;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;border-color:#ffffff40;color:#fff}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,input:focus-visible{outline:2px solid #8b9cff;outline-offset:2px}
+.btn input{width:15px;height:15px;margin:0;accent-color:#6366f1}
+.paper{width:min(1040px,calc(100% - 28px));margin:18px auto 36px;padding:28px 32px;background:#fff;border-radius:14px;box-shadow:0 20px 50px -28px rgba(17,26,46,.4)}
+.head{display:flex;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;gap:14px;align-items:center;align-self:flex-start;min-width:0}
+.brand img{width:56px;height:56px;object-fit:contain;border:1px solid var(--line);border-radius:10px;padding:4px;flex:none}
+.brand h2{margin:0;font-size:18px;line-height:1.25}
+.brand p{margin:3px 0 0;color:var(--mut);font-size:12px}
+.doc{text-align:right}
+.doc h3{margin:0;font-size:16px}
+.doc p{margin:0 0 8px;font-size:11.5px;color:var(--mut)}
+.doc dl{display:grid;grid-template-columns:auto auto;justify-content:end;gap:2px 22px;margin:0}
+.doc dt{color:var(--mut)}.doc dd{margin:0;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.two>div{min-width:0}
+.sec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:18px 0 8px;padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
+.sec h4{margin:0;font-size:13.5px}.sec small{font-size:11px;color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.facts div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.facts span{color:var(--mut)}.facts b{text-align:right;overflow-wrap:anywhere;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.kpis div{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);min-width:0}
+.kpis span{display:block;font-size:11px;color:var(--mut)}
+.kpis b{font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpis .neg{background:#fff1f3;border-color:#f6c3cc}
+.neg{color:var(--red)}.pos{color:var(--green)}
+.story{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{padding:5px 8px;border:1px solid var(--line);text-align:left}
+th{background:#edf0f5;font-size:11px;white-space:nowrap}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sum td{background:var(--soft);font-weight:700}
+tr.now td{background:#eef2ff;font-weight:700}
+.meter{width:74px;height:7px;border-radius:9px;background:#e8ebf1;overflow:hidden}
+.meter i{display:block;height:100%;background:#475569;border-radius:9px}
+.note{margin:8px 0 0;padding:8px 11px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;font-size:11.5px}
+.hint{margin:6px 0 0;font-size:11px;color:var(--mut)}
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.signs>div{padding-top:6px;border-top:2px solid var(--ink);break-inside:avoid}
+.signs b{display:block}.signs small{color:var(--mut)}
+.signs p{margin:40px 0 0;min-height:22px;border-bottom:1px dotted #8a94a8;font-weight:700}
+.signs em{font-style:normal;font-size:11px;color:var(--mut);display:block;min-height:17px}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:20px;padding-top:9px;border-top:1px solid var(--line);font-size:11px;color:var(--mut)}
+.msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;width:max-content;max-width:92vw;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff}
+@media screen and (max-width:899.98px){
+ .two{grid-template-columns:minmax(0,1fr)}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:599.98px){
+ .bar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:12px;padding-right:12px}
+ .bar h1{grid-column:1/-1}.btn{height:42px}
+ .paper{width:calc(100% - 16px);margin:8px auto 20px;padding:16px 12px}
+ .head{flex-direction:column;gap:14px}.doc{text-align:left}.doc dl{justify-content:start}
+ .brand h2{font-size:16px}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:last-child{grid-column:1/-1}
+ .signs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+ th,td{padding:5px 6px}
+ .opt{display:none}
+}
+@page{size:A4 portrait;margin:8mm}
+@media print{
+ body{background:#fff;font-size:8.8px;line-height:1.35}
+ .head{padding-bottom:8px}.doc dl{gap:0 18px}.doc p{margin-bottom:3px}.brand img{width:44px;height:44px}.brand h2{font-size:14px}.doc h3{font-size:13px}
+ .story{margin-top:6px;padding:6px 10px}.note{margin-top:5px;padding:5px 8px;font-size:8.5px}.signs em{font-size:8px}.end{margin-top:10px;font-size:8px}
+ .bar,.msg{display:none!important}
+ .paper{width:auto;margin:0;padding:0;border-radius:0;box-shadow:none}
+ .two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 14px}
+ .facts{column-gap:10px}.facts div{padding:2px 0}
+ .kpis b{font-size:13px}.kpis div{padding:5px 8px}
+ table{font-size:8.5px}th,td{padding:2px 4px}th{font-size:8px}
+ .meter{width:44px}
+ .sec{margin:8px 0 4px;padding-bottom:3px}.sec h4{font-size:11px}.signs p{margin-top:22px}
+ .tw{overflow:visible}tr{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 id="barTitle">Order Budget · Executive Report</h1>
+  <label class="btn ghost"><input type="checkbox" id="tSign" checked> Sign-off</label>
+  <label class="btn ghost"><input type="checkbox" id="tTrail" checked> Approval trail</label>
+  <button type="button" class="btn" id="pdf"><i class="fa-solid fa-download"></i> PDF</button>
+  <button type="button" class="btn" id="print"><i class="fa-solid fa-print"></i> Print</button>
+  <a class="btn ghost" id="back" href="mbudget-budget-list.html"><i class="fa-solid fa-arrow-left"></i> Budget</a>
+</header>
+<main class="paper" id="paper">
+  <div class="head">
+    <div class="brand">
+      <img src="../../assets/images/brand/logo.png" alt="ST G-ERP">
+      <div><h2>FARSEEING KNIT COMPOSITE LTD.</h2><p>Merchandising · Order Budget (Costing)</p></div>
+    </div>
+    <div class="doc"><h3>EXECUTIVE REPORT</h3><p>Order budget: cost and margin summary</p><dl id="docInfo"></dl></div>
+  </div>
+  <div class="two">
+    <div><div class="sec"><h4>Order</h4></div><div class="facts" id="order"></div></div>
+    <div><div class="sec"><h4>Budget</h4></div><div class="facts" id="budget"></div></div>
+  </div>
+  <div class="sec"><h4>Key figures</h4><small>All amounts in US Dollar</small></div>
+  <div class="kpis" id="kpis"></div>
+  <p class="story" id="story"></p>
+  <div class="two">
+    <div>
+      <div class="sec"><h4>Cost composition</h4></div>
+      <div class="tw"><table><thead><tr><th>Cost head</th><th class="num">Amount</th><th class="num">% GMT</th><th class="num">% Cost</th><th class="opt">Share</th></tr></thead><tbody id="costs"></tbody></table></div>
+    </div>
+    <div>
+      <div class="sec"><h4>Estimation vs Budget</h4><small>Same Job No</small></div>
+      <div class="tw" id="estWrap"><table><thead><tr><th>Material</th><th class="num">Lines</th><th class="num">Estimated</th><th class="num">Budgeted</th><th class="num">Variance</th></tr></thead><tbody id="est"></tbody></table></div>
+      <p class="hint" id="estHint">Variance = Budgeted − Estimated. A positive figure means the budget keeps more than the estimation asked for.</p>
+      <p class="note" id="noEst"></p>
+      <p class="note">This budget came from the old system. Its detail lines were never exported, so the composition shows the stored header summary rather than item lines.</p>
+    </div>
+  </div>
+  <section id="trailBox">
+    <div class="sec"><h4>Approval trail</h4><small id="ladder"></small></div>
+    <div class="tw"><table><thead><tr><th>Step</th><th>Status</th><th>By</th><th>Date &amp; time</th><th>Reached</th></tr></thead><tbody id="trail"></tbody></table></div>
+  </section>
+  <section id="signBox">
+    <div class="sec"><h4>Sign-off</h4><small>Sign in the space above each line</small></div>
+    <div class="signs">
+      <div><b>Prepared by</b><small>Merchandiser</small><p id="by"></p><em id="byDate"></em></div>
+      <div><b>Checked by</b><small>Merchant Manager</small><p></p><em></em></div>
+      <div><b>Approved by</b><small>Management</small><p></p><em></em></div>
+      <div><b>Final approval</b><small>Closing Authority</small><p></p><em></em></div>
+    </div>
+  </section>
+  <div class="end"><span id="endLine"></span><span id="printed"></span></div>
+</main>
+<div class="msg" id="msg" role="status" hidden></div>
+<script src="../../assets/js/pdfdl.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ROWS = [
+    {"id": "18080001", "step": 1.0, "company": "VAL", "budgetNo": "1", "date": "2018-08-29", "job": "1887012", "buyer": "TERRANOVA", "style": "CAKU51065PMED", "type": "", "smv": 0.0, "first": "", "last": "", "qty": 30000.0, "gmt": 110000.0, "budget": 0.0, "cm": 0.0, "surplus": 110000.0, "am": 0.0},
+    {"id": "18090001", "step": 1.0, "company": "", "budgetNo": "01", "date": "2018-09-09", "job": "1888004", "buyer": "GPA", "style": "WI19M_ARKITECT_SHIRT02", "type": "", "smv": 0.0, "first": "", "last": "", "qty": 30000.0, "gmt": 90100.0, "budget": 91700.0, "cm": 0.0, "surplus": -1600.0, "am": 0.0},
+    {"id": "18090002", "step": 2.0, "company": "", "budgetNo": "1", "date": "2018-09-09", "job": "1887013", "buyer": "TERRANOVA", "style": "CABU50439P19", "type": "", "smv": 0.0, "first": "", "last": "", "qty": 15000.0, "gmt": 35000.0, "budget": 120050.0, "cm": 50000.0, "surplus": -136372.0, "am": 0.0},
+    {"id": "18090003", "step": 5.0, "company": "VAL", "budgetNo": "1", "date": "2018-09-22", "job": "1823004", "buyer": "BEST AND LESS PTY LIMITED", "style": "MW19200", "type": "Regular", "smv": 20.0, "first": "2018-11-10", "last": "2019-02-05", "qty": 44757.0, "gmt": 158887.35, "budget": 94259.55, "cm": 64450.08, "surplus": 177.72, "am": 0.0},
+    {"id": "18090004", "step": 1.0, "company": "VAL", "budgetNo": "1", "date": "2018-09-23", "job": "1881008", "buyer": "SPRING FIELD", "style": "5CA061", "type": "Regular", "smv": 20.0, "first": "2018-11-30", "last": "2018-12-02", "qty": 19158.0, "gmt": 1.0, "budget": 0.0, "cm": 0.0, "surplus": 1.0, "am": 0.0},
+    {"id": "18090005", "step": 1.0, "company": "VAL", "budgetNo": "1", "date": "2018-09-23", "job": "1881008", "buyer": "SPRING FIELD", "style": "5CA061", "type": "Regular", "smv": 20.0, "first": "2018-11-30", "last": "2018-12-02", "qty": 19158.0, "gmt": 1.0, "budget": 49308.03, "cm": 19158.0, "surplus": -68465.03, "am": 1.0},
+    {"id": "18090006", "step": 5.0, "company": "VAL", "budgetNo": "01", "date": "2018-09-23", "job": "1814005", "buyer": "AEQUO- TEX S.L", "style": "820938", "type": "Regular", "smv": 22.0, "first": "2018-12-20", "last": "2019-02-13", "qty": 72644.0, "gmt": 212846.92, "budget": 123884.48, "cm": 88770.97, "surplus": 191.47, "am": 0.0},
+    {"id": "18090007", "step": 2.0, "company": "VAL", "budgetNo": "1", "date": "2018-09-25", "job": "1844004", "buyer": "JUST GROUP LIMITED", "style": "931825", "type": "Regular", "smv": 18.0, "first": "2018-10-15", "last": "2018-10-15", "qty": 10180.0, "gmt": 40211.0, "budget": 25955.37, "cm": 14001.57, "surplus": -0.44, "am": 3.0},
+    {"id": "18090008", "step": 5.0, "company": "VAL", "budgetNo": "1", "date": "2018-09-25", "job": "1824010", "buyer": "PIAZZA ITALIA S.P.A", "style": "14919", "type": "Regular", "smv": 20.0, "first": "2018-11-20", "last": "2018-11-20", "qty": 8980.0, "gmt": 36728.2, "budget": 36657.28, "cm": 0.0, "surplus": 70.92, "am": 0.0},
+    {"id": "18090009", "step": 1.0, "company": "VAL", "budgetNo": "01", "date": "2018-09-26", "job": "1804001", "buyer": "WEATHERPROOF", "style": "S9-4689", "type": "Regular", "smv": 20.0, "first": "2018-11-15", "last": "2018-11-15", "qty": 4906.0, "gmt": 4.3, "budget": 17992.31, "cm": 3103.49, "surplus": -21091.5, "am": 0.0},
+    {"id": "18090010", "step": 5.0, "company": "VAL", "budgetNo": "1", "date": "2018-09-29", "job": "1823002", "buyer": "BEST AND LESS PTY LIMITED", "style": "W19TB025", "type": "Regular", "smv": 20.0, "first": "2018-12-15", "last": "2018-12-15", "qty": 4000.0, "gmt": 2.88, "budget": 7956.7, "cm": 3560.0, "surplus": -11513.82, "am": 0.0},
+    {"id": "18090011", "step": 5.0, "company": "VAL", "budgetNo": "2", "date": "2018-09-29", "job": "1823003", "buyer": "BEST AND LESS PTY LIMITED", "style": "w19tb024", "type": "Regular", "smv": 20.0, "first": "2018-12-15", "last": "2018-12-15", "qty": 3008.0, "gmt": 7670.4, "budget": 3612.48, "cm": 4030.72, "surplus": 27.2, "am": 0.0},
+    {"id": "18090012", "step": 1.0, "company": "VAL", "budgetNo": "1", "date": "2018-09-29", "job": "1806001", "buyer": "NONI B GROUP (S.F.G)", "style": "W19-002WWTOP", "type": "Regular", "smv": 20.0, "first": "2018-11-18", "last": "2018-11-18", "qty": 11200.0, "gmt": 45360.0, "budget": 32917.98, "cm": 12442.02, "surplus": -0.001, "am": 0.0},
+    {"id": "18090014", "step": 1.0, "company": "VAL", "budgetNo": "2", "date": "2018-09-29", "job": "1806002", "buyer": "NONI B GROUP (S.F.G)", "style": "W19-003WWTOP", "type": "Regular", "smv": 20.0, "first": "2018-12-03", "last": "2018-12-03", "qty": 12500.0, "gmt": 48125.0, "budget": 33572.94, "cm": 14552.06, "surplus": -0.001, "am": 0.0},
+    {"id": "18090015", "step": 1.0, "company": "VAL", "budgetNo": "02", "date": "2018-09-30", "job": "1804002", "buyer": "WEATHERPROOF", "style": "S9-4640", "type": "Regular", "smv": 20.0, "first": "2018-11-15", "last": "2018-11-15", "qty": 11548.0, "gmt": 5.3, "budget": 0.0, "cm": 0.0, "surplus": 5.3, "am": 0.0},
+    {"id": "18090016", "step": 1.0, "company": "VAL", "budgetNo": "02", "date": "2018-09-30", "job": "1804003", "buyer": "WEATHERPROOF", "style": "S9-4697", "type": "Regular", "smv": 20.0, "first": "2018-11-15", "last": "2018-11-15", "qty": 3753.0, "gmt": 4.9, "budget": 15011.98, "cm": 3377.7, "surplus": -18384.78, "am": 0.0},
+    {"id": "18100001", "step": 1.0, "company": "VAL", "budgetNo": "02", "date": "2018-10-01", "job": "1804002", "buyer": "WEATHERPROOF", "style": "S9-4640", "type": "Regular", "smv": 20.0, "first": "2018-11-15", "last": "2018-11-15", "qty": 11548.0, "gmt": 61204.4, "budget": 50478.12, "cm": 10739.64, "surplus": -13.36, "am": 0.0},
+    {"id": "18100002", "step": 1.0, "company": "VAL", "budgetNo": "04", "date": "2018-10-01", "job": "1804004", "buyer": "WEATHERPROOF", "style": "S9-4621", "type": "Regular", "smv": 20.0, "first": "2018-11-15", "last": "2018-11-15", "qty": 5252.0, "gmt": 25734.8, "budget": 21538.39, "cm": 3466.32, "surplus": 730.09, "am": 0.0},
+    {"id": "326110035", "date": "2026-11-26", "buyer": "PULL & BEAR", "dept": "Men's", "job": "26390006", "style": "3040/502", "item": "MENS BOXER", "holder": "FAZLUL", "qty": 132600.0, "fabric": 25.49, "acc": 14897.23, "budget": 14922.72, "surplus": 989.28, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "326030004", "date": "2026-03-04", "buyer": "SHANGU GROUP", "dept": "Gift's Shirt", "job": "25278003", "style": "SHANGU 04", "item": "MENS S/S SHIRT", "holder": "arif", "qty": 4500.0, "fabric": 0, "acc": 0, "budget": 0.0, "surplus": 11250.0, "company": "FKCL", "type": "Regular", "step": 2, "smv": 16, "first": "2026-03-18", "last": "2026-03-18", "budgetNo": "", "am": 0, "cm": 0, "gmt": 11250},
+    {"id": "219110035", "date": "2019-11-25", "buyer": "GENTLE PARK", "dept": "Mens", "job": "19125002", "style": "CASUAL SHIRT GP 03/19", "item": "MENS L/S SHIRT", "holder": "ratan", "qty": 3586.0, "fabric": null, "acc": 771.76, "budget": 7621.02, "surplus": -0.77, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "219110037", "date": "2019-11-25", "buyer": "GENTLE PARK", "dept": "Mens", "job": "19125004", "style": "CASUAL SHIRT GP 05/19", "item": "MENS L/S SHIRT", "holder": "ratan", "qty": 7990.0, "fabric": null, "acc": 1997.04, "budget": 14980.79, "surplus": 0.46, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "319110010", "date": "2019-11-09", "buyer": "M & CO.", "dept": "MENS", "job": "19114001", "style": "MW06779", "item": "MENS S/S SHIRT", "holder": "mahbubul", "qty": 2180.0, "fabric": 6540.0, "acc": 633.32, "budget": 11380.72, "surplus": 64.28, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "319110013", "date": "2019-11-09", "buyer": "M & CO.", "dept": "MENS", "job": "19114009", "style": "MW06777", "item": "MENS L/S SHIRT", "holder": "mahbubul", "qty": 2239.0, "fabric": 7612.6, "acc": 650.46, "budget": 13688.9, "surplus": 125.73, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "319110003", "date": "2019-11-07", "buyer": "CARRY SP.Z.O.O", "dept": "Ladies", "job": "1950014", "style": "BL03J---S20J", "item": "LADIES L/S SHIRT", "holder": "mahbubul", "qty": 2400.0, "fabric": 5482.08, "acc": 503.18, "budget": 10065.26, "surplus": 14.74, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "319110005", "date": "2019-11-07", "buyer": "CARRY SP.Z.O.O", "dept": "Ladies", "job": "1950017", "style": "DR10J-S20J", "item": "LADIES L/S SHIRT", "holder": "mahbubul", "qty": 2400.0, "fabric": 6143.04, "acc": 432.22, "budget": 11159.26, "surplus": 0.74, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "319100034", "date": "2019-10-21", "buyer": "RIACHUELO", "dept": "Ladies", "job": "2064002", "style": "FAKP3767-PLUS SIZE (PRINT)", "item": "LADIES L/S SHIRT", "holder": "mahbubul", "qty": 7500.0, "fabric": 15840.0, "acc": 3294.0, "budget": 30884.0, "surplus": 16.0, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "219100021", "date": "2019-10-14", "buyer": "BEST AND LESS PTY LIMITED", "dept": "MAN", "job": "1823021", "style": "MW20200 ( PO NO: 633335-0)", "item": "MENS L/S SHIRT", "holder": "mahbubul", "qty": 14990.0, "fabric": 28286.13, "acc": 3945.84, "budget": 50057.57, "surplus": 9.03, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "319090047", "date": "2019-09-22", "buyer": "RIACHUELO", "dept": "Ladies", "job": "1964019", "style": "FAK20CAM-3767-SOLID-DEC.10.19", "item": "LADIES L/S SHIRT", "holder": "mahbubul", "qty": 33500.0, "fabric": 50571.6, "acc": 14713.2, "budget": 115423.13, "surplus": 151.87, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "219090014", "date": "2019-09-09", "buyer": "WAREHOUSE LIMITED", "dept": "MENS", "job": "1817012", "style": "ITM1905-000837/MENS PYJAMA SET", "item": "MENS PYJAMAS SET", "holder": "ratan", "qty": 31906.0, "fabric": 116747.5, "acc": 9336.51, "budget": 160487.12, "surplus": 0.06, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "219090016", "date": "2019-09-09", "buyer": "WAREHOUSE LIMITED", "dept": "WOMENS", "job": "1817013", "style": "ITM1905-000841/WOMENS PYJAMA SET", "item": "WOMENS PYJAMAS SET", "holder": "ratan", "qty": 62100.0, "fabric": 215730.0, "acc": 16587.31, "budget": 298079.66, "surplus": 0.34, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "219090017", "date": "2019-09-09", "buyer": "WAREHOUSE LIMITED", "dept": "BOYS", "job": "1817014", "style": "ITM1905-000826/BOYS 1-7 PYJAMA SET", "item": "BOYS PYJAMAS SET", "holder": "ratan", "qty": 45936.0, "fabric": 67379.5, "acc": 9752.34, "budget": 116217.99, "surplus": 0.09, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "219090020", "date": "2019-09-09", "buyer": "WAREHOUSE LIMITED", "dept": "BOYS", "job": "1817015", "style": "ITM1905-000831/ BOYS 8-14 PYJAMA SET", "item": "BOYS PYJAMAS SET", "holder": "ratan", "qty": 41988.0, "fabric": 96390.0, "acc": 9456.33, "budget": 146537.95, "surplus": 0.17, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "219090021", "date": "2019-09-09", "buyer": "WAREHOUSE LIMITED", "dept": "GIRLS", "job": "1917001", "style": "ITM1905-000834/ GIRLS 1-7 PYJAMA SET", "item": "GIRLS PYJAMAS SET", "holder": "ratan", "qty": 42036.0, "fabric": 61455.0, "acc": 8629.91, "budget": 110133.98, "surplus": 0.34, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "219090022", "date": "2019-09-09", "buyer": "WAREHOUSE LIMITED", "dept": "GIRLS", "job": "1917002", "style": "ITM1905-000836/ GIRLS 8-14 PYJAMA SET", "item": "GIRLS PYJAMAS SET", "holder": "ratan", "qty": 34776.0, "fabric": 79407.0, "acc": 7802.06, "budget": 121368.05, "surplus": 0.19, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null},
+    {"id": "319040025", "date": "2019-04-29", "buyer": "RIACHUELO", "dept": "Ladies", "job": "1964003", "style": "FAK19CAM3767-JUNE", "item": "LADIES L/S SHIRT", "holder": "mahbubul", "qty": 8857.0, "fabric": 13439.35, "acc": 3833.41, "budget": 30189.21, "surplus": -5245.07, "company": "", "type": "Regular", "step": 2, "smv": 0, "first": "", "last": "", "budgetNo": "", "am": 0, "cm": null, "gmt": null}
+  ];
+  var STEPS = {1: "Budget Create By Merchant", 2: "Budget Approved By Merchant", 4: "Passed", 5: "Budget Approved By MANAGEMENT", 6: "Closed"};
+  /* detail held only for some budgets */
+  var DETAIL = {
+    '326030004': { season: 'Sum', merchant: 'MONIRUL7', unit: 'Per Dozen', epm: '0.00', by: 'legacy-import', created: '04-Mar-2026 15:50',
+      fabric: 0, acc: 0, wash: 0, other: 0, fabricLines: 1 },
+    '18090002': { season: 'SUM', holder: 'ratan', merchant: 'ratan', unit: 'Per Dozen', epm: '0.00', cpm: '0.00', by: 'legacy-import', created: '09-Sep-2018 11:52',
+      fabric: 55950, acc: 64000, wash: 0, other: 100 }
+  };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(n) { if (n === null) return '—'; var t = n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return t; }
+  function int(n) { return n.toLocaleString('en-US'); }
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function day(s) { if (!s) return ''; var p = s.split('-'); return p[2] + '-' + MON[p[1] - 1] + '-' + p[0]; }
+  function facts(el, list) { $(el).innerHTML = list.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + esc(x[1] || '—') + '</b></div>'; }).join(''); }
+
+  var id = new URLSearchParams(location.search).get('id') || '18090002';
+  var r = ROWS.filter(function (x) { return x.id === id; })[0];
+  if (!r) {
+    $('paper').innerHTML = '<p>Budget ' + esc(id) + ' পাওয়া যায়নি। Budget Register থেকে আবার Report খুলুন।</p>';
+    ['pdf','print','tSign','tTrail'].forEach(function (k) { $(k).disabled = true; });
+    return;
+  }
+  var d = DETAIL[r.id] || {};
+  var q = new URLSearchParams(location.search);
+  if (q.get('from') === 'approval') { $('back').href = 'merch-budget-approval-approval.html'; }
+  if (q.get('step') === '4' && r.step === 2) r.step = 4;
+  var known = r.gmt !== null;          /* approval rows carry no GMT value or CM cost */
+  /* whatever is left between GMT value, budget, CM and surplus is commercial cost */
+  var extra = Math.round((r.gmt - r.surplus - r.budget - r.cm) * 100) / 100;
+  if (Math.abs(extra) < 0.01) extra = 0;
+  var total = r.budget + r.cm + extra, gap = r.gmt - total, short = gap < -0.005;
+  var margin = r.gmt ? money(gap / r.gmt * 100) + '%' : '—';
+  var price = r.qty ? (r.gmt / r.qty).toFixed(4) : '0.0000';
+
+  document.title = 'Order Budget ' + r.id + ' · Executive Report';
+  $('barTitle').textContent = 'Order Budget ' + r.id + ' · Executive Report';
+  $('docInfo').innerHTML = [['Budget No', r.id], ['Budget date', day(r.date)], ['Company', r.company || '—'], ['Status', STEPS[r.step]]]
+    .map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('');
+  facts('order', [['Job No', r.job], ['Buyer', r.buyer], ['Buyer dept', r.dept], ['Season', d.season], ['Style', r.style], ['GMT item', r.item], ['Order type', r.type], ['A/C holder', d.holder || r.holder], ['Merchandiser', d.merchant], ['Contract No', '']]);
+  facts('budget', [['Order qty', int(r.qty) + ' pcs'], ['Unit price', known ? 'US$ ' + price : ''], ['First del.', day(r.first)], ['Last del.', day(r.last)], ['SMV', r.smv ? r.smv.toFixed(2) : ''], ['Unit con', d.unit], ['EPM', d.epm], ['CPM', d.cpm], ['Cost effi. %', ''], ['BEP effi. %', '']]);
+  $('kpis').innerHTML = [['GMT value', money(r.gmt)], ['Total cost', money(total)], [short ? 'Deficit' : 'Surplus', money(gap), 1], ['Margin', margin, 1], ['Cost / pc', r.qty ? (total / r.qty).toFixed(4) : '—']]
+    .map(function (x) { return '<div' + (x[2] && short ? ' class="neg"' : '') + '><span>' + x[0] + '</span><b' + (x[2] ? ' class="' + (short ? 'neg' : 'pos') + '"' : '') + '>' + x[1] + '</b></div>'; }).join('');
+  $('story').innerHTML = 'Job No ' + esc(r.job) + ' for ' + esc(r.buyer) + ' (style ' + esc(r.style) + ', ' + int(r.qty) + ' pcs @ US$ ' + price + ') is budgeted at US$ ' + money(total) +
+    ' against a GMT value of US$ ' + money(r.gmt) + ': a <b class="' + (short ? 'neg' : 'pos') + '">' + (short ? 'deficit' : 'surplus') + ' of US$ ' + money(Math.abs(gap)) + (r.gmt ? ' (' + money(Math.abs(gap / r.gmt * 100)) + '%)' : '') + '</b>.';
+
+  var split = d.fabric !== undefined;
+  var heads = split ? [['Fabric cost', d.fabric], ['Accessories cost', d.acc], ['Wash cost', d.wash], ['Other cost', d.other]] : [['Material, wash & other', r.budget]];
+  var after = [['CM cost', r.cm], ['Commercial cost', extra]];
+  var top = Math.max.apply(null, heads.concat(after).map(function (h) { return Math.abs(h[1]); })) || 1;
+  function pct(v, of) { return of ? money(v / of * 100) : '—'; }
+  function line(h, kind) {
+    return '<tr' + (kind ? ' class="sum"' : '') + '><td>' + h[0] + '</td><td class="num">' + money(h[1]) + '</td><td class="num">' + pct(h[1], r.gmt) + '</td><td class="num">' + pct(h[1], total) + '</td><td class="opt">' +
+      (kind ? '' : '<div class="meter"><i style="width:' + Math.abs(h[1]) / top * 100 + '%"></i></div>') + '</td></tr>';
+  }
+  $('costs').innerHTML = heads.map(function (h) { return line(h); }).join('') + line(['Budget value', r.budget], 1) + after.map(function (h) { return line(h); }).join('') + line(['Total cost', total], 1) +
+    '<tr class="sum"><td>GMT value − Total cost</td><td class="num' + (short ? ' neg' : '') + '">' + money(gap) + '</td><td class="num' + (short ? ' neg' : '') + '">' + pct(gap, r.gmt) + '</td><td></td><td class="opt"></td></tr>';
+
+  if (split) {
+    $('est').innerHTML = [['Fabric', d.fabric], ['Accessories', d.acc], ['Total material', d.fabric + d.acc, 1]].map(function (x) {
+      return '<tr' + (x[2] ? ' class="sum"' : '') + '><td>' + x[0] + '</td><td class="num">0</td><td class="num">0.00</td><td class="num">' + money(x[1]) + '</td><td class="num">' + money(x[1]) + '</td></tr>';
+    }).join('');
+  }
+  $('estWrap').hidden = $('estHint').hidden = !split;
+  $('noEst').textContent = 'No estimation was imported for Job No ' + r.job + ', so there is nothing to compare the budget with.';
+
+  if (!known) {
+    var f = r.fabric || 0, a = r.acc || 0, rest = Math.round((r.budget - f - a) * 100) / 100 || 0;
+    $('kpis').innerHTML = [['Budget value', money(r.budget)], ['Fabric', money(f)], ['Accessories', money(a)], [r.surplus < 0 ? 'Deficit' : 'Surplus', money(r.surplus)], ['Budget / pc', (r.budget / r.qty).toFixed(4)]]
+      .map(function (x) { var n = x[0] === 'Deficit'; return '<div' + (n ? ' class="neg"' : '') + '><span>' + x[0] + '</span><b' + (n ? ' class="neg"' : '') + '>' + x[1] + '</b></div>'; }).join('');
+    $('story').innerHTML = 'Job No ' + esc(r.job) + ' for ' + esc(r.buyer) + ' (style ' + esc(r.style) + ', ' + int(r.qty) + ' pcs) has a budget value of US$ ' + money(r.budget) +
+      ' with a ' + (r.surplus < 0 ? '<b class="neg">deficit' : '<b class="pos">surplus') + ' of US$ ' + money(Math.abs(r.surplus)) + '</b>.';
+    $('costs').innerHTML = [['Fabric cost', f], ['Accessories cost', a], ['Wash & other cost', rest]].map(function (x) {
+      return '<tr><td>' + x[0] + '</td><td class="num">' + money(x[1]) + '</td><td class="num">—</td><td class="num">' + (r.budget ? money(x[1] / r.budget * 100) : '—') +
+        '</td><td class="opt"><div class="meter"><i style="width:' + (r.budget ? Math.max(0, x[1] / r.budget * 100) : 0) + '%"></i></div></td></tr>';
+    }).join('') + '<tr class="sum"><td>Budget value</td><td class="num">' + money(r.budget) + '</td><td class="num">—</td><td class="num">' + (r.budget ? '100.00' : '—') + '</td><td class="opt"></td></tr>';
+    $('noEst').textContent = 'GMT value and CM cost are not in the approval register, so margin and total cost are not shown.';
+  }
+  if (d.fabricLines) { $('est').rows[0].cells[1].textContent = d.fabricLines; $('est').rows[2].cells[1].textContent = d.fabricLines; $('noEst').hidden = true; }
+
+  var order = [1, 2, 4, 5, 6];
+  $('ladder').textContent = 'Step ' + r.step + ' of the ladder ' + order.join(' → ');
+  $('trail').innerHTML = order.map(function (n) {
+    var reached = n <= r.step;
+    return '<tr' + (n === r.step ? ' class="now"' : '') + '><td>' + n + (n === r.step ? ' ◀' : '') + '</td><td>' + STEPS[n] + '</td><td>' + (n === 1 ? esc(d.by || '—') : '—') + '</td><td>' +
+      (n === 1 ? d.created || day(r.date) : '—') + '</td><td>' + (reached ? '✓' : '—') + '</td></tr>';
+  }).join('');
+  $('by').textContent = d.merchant || '';
+  $('byDate').textContent = day(r.date);
+  $('endLine').textContent = 'Farseeing Knit Composite Ltd. · ST G-ERP · Budget ' + r.id + ' · Job No ' + r.job;
+  var now = new Date();
+  $('printed').textContent = 'Printed ' + String(now.getDate()).padStart(2, '0') + '-' + MON[now.getMonth()] + '-' + now.getFullYear() + ' by System Administrator · computer-generated, valid with signature';
+
+  $('tSign').addEventListener('change', function () { $('signBox').hidden = !this.checked; });
+  $('tTrail').addEventListener('change', function () { $('trailBox').hidden = !this.checked; });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('back').addEventListener('click', function (e) { if (window.opener) { e.preventDefault(); window.close(); } });
+  var timer;
+  function toast(t) { $('msg').textContent = t; $('msg').hidden = false; clearTimeout(timer); timer = setTimeout(function () { $('msg').hidden = true; }, 5000); }
+  $('pdf').addEventListener('click', function () {
+    var b = this;
+    if (!window.ShPdf) { window.print(); return; }
+    b.disabled = true;
+    window.ShPdf.save($('paper'), 'Budget-' + r.id, { orientation: 'portrait', width: 1100 }).then(function () { b.disabled = false; }, function (e) {
+      b.disabled = false; toast(e.message || 'PDF তৈরি হয়নি। Print → Save as PDF ব্যবহার করুন।');
+    });
+  });
+})();
+</script>
+</body>
+</html>

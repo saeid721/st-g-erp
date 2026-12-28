@@ -86,55 +86,134 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Plan Status Register</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">484</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">78</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">35</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">49,006</b></div></div>
+<main class="content"><div id="pst">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
+#pst{--a:#5348c9;--ink:#141821;--mu:#667085;--ln:#e7e9ef;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#pst *{box-sizing:border-box}#pst [hidden]{display:none!important}
+#pst .ps-box{background:#fff;border:1px solid var(--ln);border-radius:12px}
+#pst .ps-bar,#pst .ps-date{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#pst .ps-bar{padding:14px 16px}#pst .ps-date{flex-wrap:nowrap;gap:4px}
+#pst input,#pst select,#pst button{font:500 13px Inter,system-ui,sans-serif;height:36px;width:auto;margin:0;padding:0 11px;border:1px solid var(--ln);border-radius:8px;background:#fff;color:var(--ink)}
+#pst button{cursor:pointer}#pst :focus-visible{outline:2px solid var(--a);outline-offset:1px}
+#pst #ps-job{width:120px}#pst .ps-d{width:132px;cursor:pointer}#pst .ps-arr{padding:0 8px;color:var(--mu)}#pst .ps-lb{font-size:13px;color:var(--mu)}
+#pst .ps-dark{background:#111318;border-color:#111318;color:#fff;font-weight:600;padding:0 15px}#pst .ps-soft{background:#eeeefd;border-color:#eeeefd;color:var(--a)}
+#pst .ps-sum{padding:4px 16px 16px;font-size:12.5px}
+#pst .ps-wrap{overflow:auto;max-height:calc(100vh - 280px);min-height:240px}
+#pst table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap;margin:0}
+#pst th{position:sticky;top:0;z-index:2;background:#fff!important;text-align:left;padding:11px 8px!important;border-top:2px solid #111!important;border-bottom:1px solid var(--ln)!important;box-shadow:none}
+#pst th.ps-smv{border-top-color:#6d28d9!important}
+#pst th button{border:0;background:none;padding:0;height:auto;font-size:11.5px;font-weight:700;text-transform:uppercase;color:#5c6370}
+#pst td{padding:7px 8px;border-bottom:1px solid #eef0f4;background:#fff}#pst tbody tr:hover td{background:#f5f5ff}
+#pst .ps-job{font-weight:700}#pst .ps-nil{color:#aab1bf}
+#pst .ps-foot{padding:11px 16px;font-size:12px;color:var(--mu);border-top:1px solid var(--ln)}
+#pst .ps-empty{padding:20px 16px;color:var(--mu);font-size:13.5px}#pst .ps-more,#pst .ps-srt{display:none}
+#pst .ps-cal{position:fixed;z-index:1400;width:292px;padding:12px;box-shadow:0 16px 40px #10182833}
+#pst .ps-head{display:flex;justify-content:space-between;align-items:center}
+#pst .ps-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin:8px 0}
+#pst .ps-days button{border-color:transparent;padding:0;height:34px}#pst .ps-days small{font-size:10px;font-weight:700;color:#8a93a3;padding:4px 0}
+#pst .ps-days .ps-fri{color:#d92d47}#pst .ps-days .ps-off{opacity:.35}#pst .ps-days .ps-sel{border-color:var(--a);background:#eeeefd;color:var(--a);font-weight:700}
+@media(max-width:767px){
+#pst input,#pst select,#pst button{height:40px}#pst input,#pst select{font-size:16px}
+#pst .ps-bar{display:grid;grid-template-columns:1fr 1fr}#pst .ps-bar>*{width:100%;min-width:0}#pst #ps-job{width:100%}#pst .ps-date,#pst .ps-lb{grid-column:1/-1}#pst .ps-d{flex:1;min-width:0;width:100%}#pst .ps-srt{display:block}
+#pst .ps-main{background:none;border:0}#pst .ps-bar,#pst .ps-sum{background:#fff}#pst .ps-foot{border:0}
+#pst .ps-wrap{max-height:none;overflow:visible}#pst table,#pst tbody{display:block;white-space:normal}#pst thead{display:none}
+#pst tbody tr{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:#fff}
+#pst td{display:none;border:0;padding:6px 12px;min-width:0;overflow-wrap:anywhere;background:none!important}#pst td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:500;color:var(--mu)}
+#pst tr.ps-open td,#pst td[data-c="2"],#pst td[data-c="4"],#pst td[data-c="7"],#pst td[data-c="9"],#pst td[data-c="10"],#pst td[data-c="11"]{display:block}
+#pst td[data-c="2"]{grid-column:1/-1;order:-1;font-weight:700;font-size:13.5px;border-bottom:1px solid var(--ln);padding:10px 12px}
+#pst td.ps-more{display:block;grid-column:1/-1;order:2;padding:4px 12px 10px}#pst .ps-more::before{display:none}#pst .ps-more button{width:100%;height:36px;color:var(--a)}
+#pst .ps-cal{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto}}
+@media print{#pst .ps-bar,#pst .ps-more,#pst .ps-cal{display:none!important}#pst .ps-wrap{max-height:none;overflow:visible}#pst table{font-size:6pt;white-space:normal}#pst th,#pst td{position:static!important;padding:1px!important}}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<div class="ps-box ps-main">
+ <div class="ps-bar">
+  <select id="ps-co" aria-label="Company"><option value="">All companies</option><option>FKCL</option></select>
+  <input id="ps-by" placeholder="Buyer" aria-label="Buyer">
+  <input id="ps-job" placeholder="Job No" aria-label="Job No" inputmode="numeric">
+  <span class="ps-lb">PCD</span><span class="ps-date" data-k="from"></span><span class="ps-date" data-k="to"></span>
+  <select id="ps-st" aria-label="Status"><option value="">Active + closed</option><option>Active</option><option>Closed</option></select>
+  <button type="button" class="ps-dark" id="ps-go">Filter</button>
+  <select class="ps-srt" id="ps-srt" aria-label="Sort"><option value="">Default order</option><option value="10">PCD</option><option value="11">Delivery date</option></select>
+ </div>
+ <div class="ps-sum" id="ps-sum" aria-live="polite"></div>
+ <div class="ps-wrap"><table><thead><tr id="ps-hd"></tr></thead><tbody id="ps-tb"></tbody></table><div class="ps-empty" id="ps-empty" hidden>No batch matches. Change the buyer, Job No, PCD dates or status.</div></div>
+ <div class="ps-foot">Material Inhouse, Accepted and Validate dates were not in the old system's export, so they show "—".</div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Merchandiser</div><div>Sr. Merchandiser</div><div>Head of Merchandising</div><div>Approved by</div></div></template>
-<div class="card"><div class="card-b"><form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select name="company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<input name="buyer" placeholder="Buyer" value=""/><input name="our_ref" placeholder="Job No" style="width:120px" value=""/>
-<label class="small">PCD</label><input name="start" type="date" value="2026-12-22"/><input name="end" type="date" value="2026-12-22"/>
-<select name="active"><option value="">Active + closed</option><option value="1">Active</option><option value="2">Closed</option></select>
-<button class="btn" type="submit">Filter</button></form></div>
-<div class="card-b small">Total Record <b>0</b> · Batch Qty <b>0</b></div>
-<div class="card-b flush"><div class="tablewrap"><table class="grid mr">
-<thead><tr><th>Merchandiser</th><th>Account Holder</th><th>Buyer</th><th>Style</th><th>Job No</th><th>Season</th><th class="num">SMV</th><th>Batch No</th><th>Lot</th><th class="num">Batch Quantity</th><th>PCD</th><th>Del Date</th><th>Material Inhouse Date</th><th>Accepted Date</th><th>Validate Date</th></tr></thead><tbody><tr><td>Sumaiya Islam</td><td>389</td><td>UCM Sportswear</td><td>ST-4100</td><td>SG-26-1200</td><td>383</td><td>44</td><td>690</td><td>468</td><td>2,451</td><td>782</td><td>09-Dec-2026</td><td>22-Dec-2026</td><td>13-Dec-2026</td><td>02-Dec-2026</td></tr><tr><td>Sumaiya Islam</td><td>321</td><td>Reliance</td><td>ST-4107</td><td>SG-26-1213</td><td>335</td><td>706</td><td>722</td><td>811</td><td>4,588</td><td>504</td><td>11-Dec-2026</td><td>03-Dec-2026</td><td>08-Dec-2026</td><td>07-Dec-2026</td></tr><tr><td>Nasrin Akter</td><td>15</td><td>Pearltex</td><td>ST-4114</td><td>SG-26-1226</td><td>647</td><td>645</td><td>158</td><td>925</td><td>3,105</td><td>111</td><td>08-Dec-2026</td><td>09-Dec-2026</td><td>12-Dec-2026</td><td>19-Dec-2026</td></tr><tr><td>Sumaiya Islam</td><td>419</td><td>Fashion Linq</td><td>ST-4121</td><td>SG-26-1239</td><td>179</td><td>67</td><td>750</td><td>232</td><td>10,597</td><td>613</td><td>02-Dec-2026</td><td>17-Dec-2026</td><td>19-Dec-2026</td><td>20-Dec-2026</td></tr><tr><td>Rahim Uddin</td><td>302</td><td>Pearltex</td><td>ST-4128</td><td>SG-26-1252</td><td>35</td><td>433</td><td>610</td><td>634</td><td>6,111</td><td>763</td><td>22-Dec-2026</td><td>16-Dec-2026</td><td>14-Dec-2026</td><td>07-Dec-2026</td></tr><tr><td>Nasrin Akter</td><td>103</td><td>Pearltex</td><td>ST-4135</td><td>SG-26-1265</td><td>480</td><td>661</td><td>575</td><td>551</td><td>1,652</td><td>609</td><td>16-Dec-2026</td><td>22-Dec-2026</td><td>12-Dec-2026</td><td>16-Dec-2026</td></tr><tr><td>Sumaiya Islam</td><td>882</td><td>UCM Sportswear</td><td>ST-4142</td><td>SG-26-1278</td><td>914</td><td>322</td><td>377</td><td>516</td><td>11,167</td><td>851</td><td>08-Dec-2026</td><td>18-Dec-2026</td><td>10-Dec-2026</td><td>10-Dec-2026</td></tr><tr><td>Karim Hossain</td><td>670</td><td>Reliance</td><td>ST-4149</td><td>SG-26-1291</td><td>446</td><td>186</td><td>452</td><td>139</td><td>4,694</td><td>819</td><td>16-Dec-2026</td><td>18-Dec-2026</td><td>19-Dec-2026</td><td>03-Dec-2026</td></tr><tr><td>Rahim Uddin</td><td>684</td><td>UCM Sportswear</td><td>ST-4156</td><td>SG-26-1304</td><td>793</td><td>264</td><td>68</td><td>49</td><td>3,291</td><td>492</td><td>02-Dec-2026</td><td>22-Dec-2026</td><td>17-Dec-2026</td><td>14-Dec-2026</td></tr><tr><td>Rahim Uddin</td><td>613</td><td>Fashion Linq</td><td>ST-4163</td><td>SG-26-1317</td><td>629</td><td>55</td><td>150</td><td>64</td><td>8,808</td><td>588</td><td>12-Dec-2026</td><td>19-Dec-2026</td><td>15-Dec-2026</td><td>09-Dec-2026</td></tr><tr><td>Nasrin Akter</td><td>145</td><td>Reliance</td><td>ST-4170</td><td>SG-26-1330</td><td>352</td><td>97</td><td>349</td><td>293</td><td>4,170</td><td>734</td><td>14-Dec-2026</td><td>01-Dec-2026</td><td>13-Dec-2026</td><td>08-Dec-2026</td></tr><tr><td>Nasrin Akter</td><td>409</td><td>Deltex</td><td>ST-4177</td><td>SG-26-1343</td><td>34</td><td>90</td><td>219</td><td>408</td><td>9,209</td><td>732</td><td>08-Dec-2026</td><td>03-Dec-2026</td><td>13-Dec-2026</td><td>10-Dec-2026</td></tr></tbody></table></div></div>
-<div class="card-b small muted">Material Inhouse, Accepted and Validate dates were not in the old system's export, so they show "—".</div></div>
-<style>.mr td,.mr th{font-size:12px;white-space:nowrap}</style>
+<div class="ps-box ps-cal" id="ps-cal" hidden></div>
+</div>
+<script>
+(function(){
+const R=document.getElementById('pst'),$=s=>R.querySelector(s);
+/* merchandiser~holder, buyer, style, job, season, smv, batch, lot, qty, pcd (MM-DD), del (MM-DD), closed */
+const P={e:['Md. Emran Kibria','Emran Kibria'],m:['Mr. Md Monirul Islam','Ratan Kanti Kar'],r:['Mr. Md Rashedul Islam','Mahbubul Alam'],f:['Mr. Md Rashedul Islam','Mohammad Fazlul Haque'],o:['Mr. Md. Osman Gani','Mahbubul Alam'],n:['MR. Masud Rana Munna','Ratan Kanti Kar']};
+const PZ='PIAZZA (TAG)',RB='REEBOK- USA LEGWEAR',PM='PACEMARK INVESTMENTS LIMITED',BL='D_17_BALLOON__LADIES TROUSERS';
+const data=[
+['e','PEPCO (POLAND)','SS27LO70- GRANADA SKY',26168001,'SUMMER',13,'SS27LO70-GRANADA SKY',1,101040,'11-30','11-30'],
+['m',PZ,'CORBM048',25119052,'SUMMER',21,'96674',1,4218,'11-15','11-30'],
+['m',PZ,'SH031',26119030,'SUMMER',18,'97867',1,4390,'11-15','11-30'],
+['m',PZ,'CORCA048',25119055,'SUMMER',21,'96672',1,4251,'11-10','11-25'],
+['f','SHANGHAI TEXTILE IMPORT & EXPORT CO. LTD',BL,25285009,'Summer',21,BL,'',1000,'11-10','11-30'],
+['o',RB,'JOGGER - REPEAT 2',25298005,'Summer',18,'4500041738 - HANGING PACKED','',2544,'11-10','11-30'],
+['o',RB,'TOPS - REPEAT 2',25298006,'Summer',18,'4500041738- HANGING','',2172,'11-10','11-30'],
+['o',RB,'TOPS - REPEAT 2',25298006,'Summer',18,'4500041738- BOX PACKED','',1932,'11-10','11-30'],
+['m','UCM SPORTSWEAR SRL','ART.BM044',25310010,'Summer',18,'TBA',1,17000,'11-10','11-15',1],
+['n',PZ,'CORCM050',26119033,'SUMMER',18,'96666',1,13533,'11-10','11-30'],
+['o','ATLAS','S5126',26302005,'Summer',18,'4100057891','',4573,'11-10','11-30'],
+['o','ATLAS','S5126',26302005,'Summer',18,'4100057892','',4910,'11-10','11-30'],
+['o','ATLAS','S5141',26302006,'Summer',17,'4100057893','',4963,'11-10','11-28'],
+['o','ATLAS','S5141',26302006,'Summer',17,'4100057894','',4966,'11-10','11-28'],
+['r',PM,'J98208',26369013,'Summer',20,"597250--KOHL'S",'',2995,'11-10','11-20'],
+['r',PM,'J98208',26369013,'Summer',20,"597240--KOHL'S E-COM",'',205,'11-10','11-20'],
+['r',PM,'J98208',26369013,'Summer',20,'597252--LIQUORICE','',290,'11-10','11-20'],
+['r',PM,'J98208',26369013,'Summer',20,"597255--KOHL'S BULK",'',420,'11-10','11-20'],
+['r',PM,'J98208',26369013,'Summer',20,"597257--KOHL'S E-COM",'',400,'11-10','11-20'],
+['r',PM,'J98208',26369013,'Summer',20,'453002--FRED MEYER','',0,'11-10','11-20',1]
+].map(a=>({co:'FKCL',st:a[11]?'Closed':'Active',v:[...P[a[0]],...a.slice(1,9),'2026-'+a[9],'2026-'+a[10],'','','']}));
+const H=['Merchandiser','Account Holder','Buyer','Style','Job No','Season','SMV','Batch No','Lot','Batch Quantity','PCD','Del Date','Material Inhouse Date','Accepted Date','Validate Date'];
+let f={co:'',by:'',job:'',st:''},range={from:'',to:''},sort=null,dir=1,open=null,view;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const show=(x,i)=>i==6?x.toFixed(1):i==9?x.toLocaleString('en-US'):i>11&&!x?'<span class="ps-nil">—</span>':x===''?'<wbr>':x;
+R.querySelectorAll('.ps-date').forEach(el=>{const k=el.dataset.k;el.innerHTML=`<button type="button" class="ps-arr" data-s="${k}" data-n="-1" aria-label="Previous day">‹</button><input class="ps-d" id="ps-${k}" readonly placeholder="${k=='from'?'From':'To'} date" aria-label="PCD ${k}"><button type="button" class="ps-arr" data-s="${k}" data-n="1" aria-label="Next day">›</button><button type="button" class="ps-soft" data-t="${k}">Today</button>`});
+function render(){
+ const L=data.filter(r=>(!f.co||r.co==f.co)&&r.v[2].toLowerCase().includes(f.by)&&String(r.v[4]).includes(f.job)&&(!f.st||r.st==f.st)&&(!range.from||r.v[10]>=range.from)&&(!range.to||r.v[10]<=range.to));
+ if(sort!==null)L.sort((a,b)=>String(a.v[sort]).localeCompare(String(b.v[sort]),undefined,{numeric:true})*dir);
+ $('#ps-hd').innerHTML=H.map((h,i)=>`<th class="${i==6?'ps-smv':''}" aria-sort="${sort===i?(dir>0?'ascending':'descending'):'none'}"><button type="button" data-h="${i}">${h}${sort===i?(dir>0?' ▲':' ▼'):''}</button></th>`).join('');
+ $('#ps-tb').innerHTML=L.map(r=>`<tr>${r.v.map((x,i)=>`<td data-l="${H[i]}" data-c="${i}" class="${i==4?'ps-job':''}">${show(x,i)}</td>`).join('')}<td class="ps-more"><button type="button" aria-expanded="false">Show all details</button></td></tr>`).join('');
+ $('#ps-empty').hidden=!!L.length;
+ $('#ps-sum').innerHTML=`Total Record <b>${L.length}</b> · Batch Qty <b>${L.reduce((a,r)=>a+r.v[9],0).toLocaleString('en-US')}</b>`;
+}
+function apply(){f={co:$('#ps-co').value,by:$('#ps-by').value.trim().toLowerCase(),job:$('#ps-job').value.trim(),st:$('#ps-st').value};render()}
+function setDate(k,v){
+ range[k]=v;$('#ps-'+k).value=v;
+ if(range.from&&range.to&&range.from>range.to){const o=k=='from'?'to':'from';range[o]=v;$('#ps-'+o).value=v}
+ render();
+}
+function cal(){
+ const y=view.getFullYear(),m=view.getMonth(),lead=(new Date(y,m,1).getDay()+1)%7;
+ let h=`<div class="ps-head"><button type="button" data-m="-1" aria-label="Previous month">‹</button><b>${view.toLocaleString('en',{month:'long'})} ${y}</b><button type="button" data-m="1" aria-label="Next month">›</button></div><div class="ps-days">`+'SAT SUN MON TUE WED THU FRI'.split(' ').map(d=>`<small>${d}</small>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(y,m,i-lead+1),s=iso(d);h+=`<button type="button" data-d="${s}" class="${d.getDay()==5?'ps-fri':''} ${d.getMonth()!=m?'ps-off':''} ${s==(range[open]||iso(new Date()))?'ps-sel':''}">${d.getDate()}</button>`}
+ const t=new Date(),p=new Date();p.setDate(t.getDate()-1);
+ $('#ps-cal').innerHTML=h+`</div><div class="ps-head"><span><button type="button" class="ps-soft" data-d="${iso(t)}">Today</button> <button type="button" class="ps-soft" data-d="${iso(p)}">Yesterday</button></span><button type="button" data-d="">Clear</button></div>`;
+}
+const closeCal=()=>$('#ps-cal').hidden=true;
+R.addEventListener('click',e=>{
+ const t=e.target.closest('button,.ps-d');if(!t)return;const d=t.dataset;
+ if(t.classList.contains('ps-d')){open=t.id.slice(3);view=range[open]?new Date(range[open]+'T00:00'):new Date();cal();const c=$('#ps-cal'),b=t.getBoundingClientRect();c.hidden=false;c.style.left=Math.max(8,Math.min(b.left,innerWidth-300))+'px';c.style.top=Math.max(8,Math.min(b.bottom+6,innerHeight-c.offsetHeight-8))+'px'}
+ else if(d.m){view=new Date(view.getFullYear(),view.getMonth()+ +d.m,1);cal()}
+ else if(d.d!==undefined){closeCal();setDate(open,d.d)}
+ else if(d.s){const x=range[d.s]?new Date(range[d.s]+'T00:00'):new Date();x.setDate(x.getDate()+ +d.n);setDate(d.s,iso(x))}
+ else if(d.t)setDate(d.t,iso(new Date()));
+ else if(t.id=='ps-go')apply();
+ else if(d.h!==undefined){const i=+d.h;dir=sort===i?-dir:1;sort=i;render()}
+ else if(t.parentNode.classList.contains('ps-more')){const o=t.closest('tr').classList.toggle('ps-open');t.textContent=o?'Show less':'Show all details';t.setAttribute('aria-expanded',o)}
+});
+['#ps-co','#ps-st'].forEach(s=>$(s).addEventListener('change',apply));
+['#ps-by','#ps-job'].forEach(s=>$(s).addEventListener('input',apply));
+$('#ps-srt').addEventListener('change',e=>{sort=e.target.value?+e.target.value:null;dir=1;render()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#ps-cal,.ps-d'))closeCal()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeCal()});
+render();
+})();
+</script>
 </main>
 </div>
 </div>

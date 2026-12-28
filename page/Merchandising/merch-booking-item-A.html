@@ -86,7 +86,81 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Accessories Booking</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">648</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">60</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">29</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">34,232</b></div></div>
+<main class="content">
+<style>
+#fe{--ln:#e6e8ee;--mut:#667085;--ink:#111827;--job:#14284b;color:var(--ink);min-width:0}
+#fe *{box-sizing:border-box}
+#fe .box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin-bottom:12px;min-width:0}
+#fe .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#fe input,#fe select{height:38px;margin:0;border:1px solid var(--ln);border-radius:9px;padding:0 12px;background:#fff;color:var(--ink);font-size:13px;min-width:0}
+#fe input:focus,#fe select:focus,#fe a:focus-visible,#fe th:focus-visible,#fe .chip:focus-visible{outline:2px solid #6366f1;outline-offset:1px}
+#fe .btn{height:38px;padding:0 18px;border-radius:9px}
+#fe .err{color:#b42318;font-size:13px}
+#fe .chip{border:1px solid var(--ln);background:#fff;color:var(--ink);border-radius:99px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+#fe .chip.on{background:var(--job);border-color:var(--job);color:#fff}
+#fe .sum{margin-left:auto;font-size:13px;color:var(--mut)}
+#fe .sum b{color:var(--ink)}
+#fe .top{overflow-x:auto;height:14px;margin-top:10px}
+#fe .top div{height:1px}
+#fe .scr{overflow:auto;max-height:max(320px,calc(100vh - 360px));border-top:2px solid #111}
+#fe table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin:0}
+#fe th,#fe td{padding:9px 10px;border-bottom:1px solid var(--ln);white-space:nowrap;text-align:left;vertical-align:middle}
+#fe th{position:sticky;top:0;z-index:2;background:#fff;color:var(--mut);font-size:11.5px;text-transform:uppercase;cursor:pointer;user-select:none}
+#fe th[aria-sort=ascending]:after{content:" ▲"}#fe th[aria-sort=descending]:after{content:" ▼"}
+#fe .n{text-align:right;font-variant-numeric:tabular-nums}
+#fe tbody tr:hover td{background:#f5f6ff}
+#fe .job{font-weight:700;color:var(--job);cursor:pointer;text-decoration:none}
+#fe .st{display:inline-block;border-radius:99px;padding:3px 10px;font-weight:600;font-size:12px;background:#dcfce7;color:#166534}
+#fe .st.new{background:#eef2ff;color:#3730a3}
+#fe .none{padding:36px;text-align:center;color:var(--mut)}
+#fe .foot{justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mut)}
+#fe dialog{width:min(560px,100%);height:100%;max-height:100%;margin:0 0 0 auto;border:0;padding:0;background:#fff;color:var(--ink)}
+#fe dialog::backdrop{background:rgba(15,23,42,.5)}
+#fe .dh{position:sticky;top:0;background:#0f172a;color:#fff;padding:16px 18px;display:flex;justify-content:space-between;gap:12px}
+#fe .dh b{font-size:18px;display:block}
+#fe .dh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;min-width:40px}
+#fe .it{margin:12px 16px;border:1px solid var(--ln);border-radius:10px;padding:12px;font-size:13px}
+#fe .it p{margin:6px 0;color:var(--mut);overflow-wrap:anywhere}
+@media (max-width:767px){
+ #fe .box{padding:12px}
+ #fe .flt>*{flex:1 1 calc(50% - 10px)}
+ #fe .flt [data-f=q],#fe .flt .btn{flex-basis:100%}
+ #fe input,#fe select{font-size:16px;height:42px}
+ #fe .sum{margin-left:0;width:100%}
+ #fe .top,#fe thead{display:none}
+ #fe .scr{border:0;max-height:none;overflow:visible;margin-top:12px}
+ #fe table,#fe tbody{display:block;width:100%;min-width:0}
+ #fe tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln);border-radius:10px;padding:8px;margin-bottom:10px}
+ #fe td{display:block;border:0;padding:5px 6px;white-space:normal;text-align:left;overflow-wrap:anywhere;min-width:0}
+ #fe td:before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}
+ #fe td.w,#fe td.none{grid-column:1/-1}
+}
+@media print{#fe .top,#fe .flt,#fe .foot,#fe .chips{display:none!important}#fe .scr{max-height:none;overflow:visible}#fe table{width:100%}#fe th,#fe td{white-space:normal}#fe th{position:static}}
+</style>
+<link href="../../assets/css/datepicker.css" rel="stylesheet">
+<style>
+#fe .flt .dt{display:flex;gap:6px;align-items:center}
+#fe .dt input{width:150px}
+#fe .today{border:0;background:#eef2ff;color:#4338ca;border-radius:8px;height:34px;padding:0 10px;font-size:12px;cursor:pointer}
+#fe .end{margin-left:auto}
+#fe button:disabled{opacity:.5;cursor:not-allowed}
+#fe input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:#4f46e5;cursor:pointer}
+#fe tr.sel td{background:#eef2ff}
+#fe td.over{color:#b42318;font-weight:700}
+#fe .note{font-size:12.5px;color:var(--mut);margin:0 2px}
+#fe dialog{width:min(440px,calc(100% - 24px));height:auto;max-height:90vh;margin:auto;border-radius:14px;padding:20px}
+#fe dialog h2{font-size:17px;margin:0 0 8px}
+#fe dialog input,#fe dialog textarea{width:100%;margin:8px 0;border:1px solid var(--ln);border-radius:9px;padding:8px 12px;font-size:16px}
+#fe dialog .row{justify-content:flex-end;margin-top:12px}
+@media (max-width:767px){
+ #fe .flt>.dt{flex:1 1 100%}
+ #fe .dt .dn-wrap{flex:1;min-width:0}
+ #fe .dt input{width:100%}
+ #fe .flt .end,#fe .flt a.btn{flex:1 1 100%;margin:0}
+ #fe td.w{grid-column:1/-1}
+}
+#fe a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+</style>
 <style>
 .pk-only{display:none}
 @media print{
@@ -124,31 +198,123 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Head of Merchandising</div><div>Audit</div><div>Management</div></div></template>
-<div class="card">
-<div class="card-b">
-<form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select name="company"><option value="">All companies</option>
-<option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<select name="item"><option value="">Fabric + accessories</option><option value="F">Fabric</option><option value="A">Accessories</option></select>
-<select name="status"><option value="">Every step</option><option value="1">Draft</option><option value="2">Confirmed</option></select>
-<input name="start" title="Book date from" type="date" value="2026-12-22"/><input name="end" title="Book date to" type="date" value="2026-12-22"/>
-<input name="our_ref" placeholder="Job No" style="width:110px" value=""/>
-<input name="q" placeholder="Booking no, supplier, buyer or PI" style="min-width:230px" value=""/>
-<button class="btn" type="submit">Show</button>
-</form>
+<style>
+#fe .kept{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8;font-weight:600}
+#fe .st.old{background:#f1f5f9;color:#475569}
+#fe dialog label{display:block;font-size:12.5px;color:var(--mut)}
+#fe dialog select{width:100%;margin:8px 0}
+@media (max-width:767px){#fe .new>b{flex:1 1 100%}#fe .new input,#fe .new select{flex:1}}
+</style>
+<div id="fe">
+<div class="box no-print"><div class="row new"><b>New booking for Job No</b><input id="feNj" inputmode="numeric" placeholder="e.g. 26531001" aria-label="Job No for new booking" style="width:130px"><select id="feNi" aria-label="Booking type"><option>Fabric</option><option selected>Accessories</option></select><button class="btn" type="button" id="feStart">Start</button><button type="button" class="chip kept" id="feClear" hidden>📌 Filter kept · Clear</button><span class="err" id="feErr" role="alert"></span></div></div>
+<div class="box">
+<div class="row flt no-print">
+<select data-f="co" aria-label="Company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
+<select data-f="item" aria-label="Item"><option value="">Fabric + accessories</option><option>Fabric</option><option selected>Accessories</option></select>
+<select data-f="st" aria-label="Step"><option value="">Every step</option><option>Draft</option><option>Confirmed</option><option>Old system</option></select>
+<span class="dt"><input type="date" data-f="from" aria-label="Book date from"><button type="button" class="today">Today</button></span>
+<span class="dt"><input type="date" data-f="to" aria-label="Book date to"><button type="button" class="today">Today</button></span>
+<input data-f="job" placeholder="Job No" aria-label="Job No" style="width:110px">
+<input data-f="q" placeholder="Booking no, supplier, buyer or PI" aria-label="Booking no, supplier, buyer or PI" style="min-width:230px">
+<button class="btn" type="button" id="feShow">Show</button>
 </div>
-<div class="card-b flush"><div class="tablewrap">
-<table class="grid">
-<thead><tr><th>Booking No</th><th>Status</th><th>Item</th><th>Buyer</th><th>Job No</th><th>Booking Desc</th><th>Book Date</th>
-<th class="num">Book Amount</th><th>Currency</th><th>Supplier</th><th>Del. Date</th><th>Booked Unit</th><th>Delivery Place</th>
-<th>Merchant</th><th>Del Mode</th><th>Payment Term</th><th>PI No</th><th>Receive</th></tr></thead>
-<tbody><tr><td>SG-26-1200</td><td>Completed</td><td>Rib 1x1</td><td>PEPCO</td><td>SG-26-1200</td><td>SG-26-1200</td><td>16-Dec-2026</td><td>26,259.00</td><td>865</td><td>YKK Bangladesh</td><td>13-Dec-2026</td><td>Pcs</td><td>666</td><td>136</td><td>580</td><td>661</td><td>750</td><td>1,880</td></tr><tr><td>SG-26-1213</td><td>Completed</td><td>Main Label</td><td>Deltex</td><td>SG-26-1213</td><td>SG-26-1213</td><td>10-Dec-2026</td><td>28,081.00</td><td>537</td><td>Square Fashions</td><td>10-Dec-2026</td><td>Pcs</td><td>342</td><td>466</td><td>860</td><td>489</td><td>304</td><td>10,158</td></tr><tr><td>SG-26-1226</td><td>Completed</td><td>Poly Bag</td><td>Deltex</td><td>SG-26-1226</td><td>SG-26-1226</td><td>06-Dec-2026</td><td>17,843.00</td><td>665</td><td>Envoy Textiles</td><td>14-Dec-2026</td><td>Pcs</td><td>736</td><td>827</td><td>35</td><td>291</td><td>878</td><td>9,285</td></tr><tr><td>SG-26-1239</td><td>Completed</td><td>Sewing Thread</td><td>UCM Sportswear</td><td>SG-26-1239</td><td>SG-26-1239</td><td>14-Dec-2026</td><td>2,522.00</td><td>489</td><td>Coats BD</td><td>07-Dec-2026</td><td>Pcs</td><td>724</td><td>829</td><td>708</td><td>758</td><td>104</td><td>1,958</td></tr><tr><td>SG-26-1252</td><td>Pending</td><td>Sewing Thread</td><td>Reliance</td><td>SG-26-1252</td><td>SG-26-1252</td><td>07-Dec-2026</td><td>28,376.00</td><td>390</td><td>Coats BD</td><td>21-Dec-2026</td><td>Pcs</td><td>453</td><td>384</td><td>408</td><td>120</td><td>241</td><td>1,627</td></tr><tr><td>SG-26-1265</td><td>Running</td><td>Poly Bag</td><td>Fashion Linq</td><td>SG-26-1265</td><td>SG-26-1265</td><td>19-Dec-2026</td><td>30,509.00</td><td>788</td><td>Coats BD</td><td>22-Dec-2026</td><td>Pcs</td><td>369</td><td>594</td><td>438</td><td>657</td><td>185</td><td>4,429</td></tr><tr><td>SG-26-1278</td><td>Completed</td><td>Sewing Thread</td><td>Pearltex</td><td>SG-26-1278</td><td>SG-26-1278</td><td>13-Dec-2026</td><td>21,870.00</td><td>515</td><td>Coats BD</td><td>02-Dec-2026</td><td>Pcs</td><td>521</td><td>586</td><td>533</td><td>221</td><td>687</td><td>1,379</td></tr><tr><td>SG-26-1291</td><td>Pending</td><td>Single Jersey 160 GSM</td><td>Piazza Italia</td><td>SG-26-1291</td><td>SG-26-1291</td><td>10-Dec-2026</td><td>6,356.00</td><td>920</td><td>Square Fashions</td><td>08-Dec-2026</td><td>Pcs</td><td>520</td><td>809</td><td>315</td><td>462</td><td>931</td><td>9,306</td></tr><tr><td>SG-26-1304</td><td>Completed</td><td>Poly Bag</td><td>Fashion Linq</td><td>SG-26-1304</td><td>SG-26-1304</td><td>02-Dec-2026</td><td>5,538.00</td><td>186</td><td>Square Fashions</td><td>03-Dec-2026</td><td>Pcs</td><td>399</td><td>166</td><td>550</td><td>849</td><td>775</td><td>5,446</td></tr><tr><td>SG-26-1317</td><td>Running</td><td>Single Jersey 160 GSM</td><td>Deltex</td><td>SG-26-1317</td><td>SG-26-1317</td><td>18-Dec-2026</td><td>22,479.00</td><td>680</td><td>Coats BD</td><td>08-Dec-2026</td><td>Pcs</td><td>137</td><td>54</td><td>90</td><td>508</td><td>342</td><td>1,060</td></tr><tr><td>SG-26-1330</td><td>Completed</td><td>Main Label</td><td>Pearltex</td><td>SG-26-1330</td><td>SG-26-1330</td><td>12-Dec-2026</td><td>30,408.00</td><td>248</td><td>YKK Bangladesh</td><td>06-Dec-2026</td><td>Pcs</td><td>488</td><td>195</td><td>173</td><td>845</td><td>790</td><td>7,926</td></tr><tr><td>SG-26-1343</td><td>Running</td><td>Rib 1x1</td><td>Reliance</td><td>SG-26-1343</td><td>SG-26-1343</td><td>18-Dec-2026</td><td>5,469.00</td><td>205</td><td>YKK Bangladesh</td><td>12-Dec-2026</td><td>Pcs</td><td>698</td><td>290</td><td>555</td><td>251</td><td>664</td><td>2,141</td></tr></tbody>
-</table>
-</div></div>
-<div class="card-b small muted">Shows the latest 1,000 bookings that match. Narrow it with the dates, Job No or search.</div>
+<div class="row" style="margin-top:10px"><span class="err" id="feFe" role="alert"></span><span class="sum" id="feSum"></span></div>
+<div class="top no-print" id="feTop"><div></div></div>
+<div class="scr" id="feScr"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:10px">Shows the latest 1,000 bookings that match. Narrow it with the dates, Job No or search.</p>
 </div>
-<style>.pill{padding:2px 8px;border-radius:10px;font-size:12px;background:#f1f5f9;color:#475569;white-space:nowrap}
-.pill.st1{background:#eef2ff;color:#3730a3}.pill.st2{background:#dcfce7;color:#166534}</style>
+<dialog id="feDlg"></dialog>
+</div>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function all(x){return [].slice.call(document.querySelectorAll('#fe '+x))}
+function esc(v){return String(v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(v){return v==null?'':v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+var L='LPP SA',MB='MARUBENI FASHION LINK, JAP',SH='SHANGHAI TEXTILE IMPORT & EXPORT CO. LTD',PP='PEPCO (POLAND)',FL='FASHION LINQ',PZ='PIAZZA (TAG)',FK='FARSEEING KNIT COMPOSITE LTD',FV='FAST VALUE GLOBAL BD LTD',SS='SEVEN SKY ACCESSORIS LTD.',RB='R.B. PACKAGING & PRINTERS LTD',T1='LC at 120 Days',T9='LC at 90 Days';
+/* booking no, buyer, job, book date, amount, supplier, delivery date, merchant, mode, payment term, PI no, receive */
+var data=[
+['31993',L,'25257015','2026-12-13',672,'INDEX ACCESSORIES LTD.','2026-12-13','RASHED','Sea',T1],
+['31989',L,'25257015','2026-12-13',12669.2,'MOTHER DESIGN STITCH','2026-12-13','RASHED','Sea',T1,'24413'],
+['31956',MB,'26500007','2026-12-12',124.43,FV,'2026-12-20','wahid','Sea',T9,'24408'],
+['31954',SH,'25285008','2026-12-10',0.63,FK,'2026-12-10','RASHED','Road','FOC'],
+['31933',SH,'25285008','2026-12-09',5.4,FK,'2026-12-09','RASHED','Road','FOC'],
+['31932',L,'25257015','2026-12-09',1264.2,FK,'2026-12-10','RASHED','Road','FOC'],
+['31911',MB,'26500002','2026-12-08',1394.3,'ELITE TRIMS & PACKAGING','2026-12-14','wahid','Sea',T9,'24401','PARTIAL'],
+['31907',MB,'26500008','2026-12-08',28.22,FV,'2026-12-21','wahid','Sea',T9,'24394'],
+['31903','TAKKO','1913019','2026-12-08',1008,'SHAH ALI ACCESSORIES LTD.','2026-12-20','munna','Sea',T1],
+['31902',PP,'26168012','2026-12-08',125.01,SS,'2026-12-10','AFTAB','Sea',T1],
+['31901',PP,'26168006','2026-12-08',85.8,SS,'2026-12-10','AFTAB','Sea',T1],
+['31900',PP,'26168010','2026-12-08',0.32,'DAFFODILS INTERNATIONAL','2026-12-07','AFTAB','Sea',T1],
+['31899',L,'25257015','2026-12-08',1240,FK,'2026-12-08','RASHED','Road','FOC'],
+['31895',FL,'2622002','2026-12-07',87.9,'PATRIOT PACKAGING INTERNATIONAL LTD','2026-12-09','osman','Sea',T1],
+['31894',PZ,'26119045','2026-12-07',198,'CAREFUL TRIMS SOLUTION','2026-12-25','MONIRUL7','Sea',T1],
+['31893',FL,'2622002','2026-12-07',120.25,RB,'2026-12-10','osman','Road',T9],
+['31891',FL,'2622002','2026-12-07',24,RB,'2026-12-08','osman','Road',T9],
+['31890',PZ,'26119041','2026-12-07',1278,SS,'2026-12-09','munna','Sea',T1]
+].map(function(r){return{no:r[0],st:'Old system',item:'Accessories',buyer:r[1],job:r[2],desc:'',date:r[3],amt:r[4],cur:'US Dollar',sup:r[5],del:r[6],unit:'FKCL',place:'FKCL',merchant:r[7],mode:r[8],term:r[9],pi:r[10]||'',recv:r[11]||'PENDING',co:'Shangu Apparels'}});
+var K=['no','st','item','buyer','job','desc','date','amt','cur','sup','del','unit','place','merchant','mode','term','pi','recv'];
+var H=['Booking No','Status','Item','Buyer','Job No','Booking Desc','Book Date','Book Amount','Currency','Supplier','Del. Date','Booked Unit','Delivery Place','Merchant','Del Mode','Payment Term','PI No','Receive'];
+var fields=all('[data-f]'),initial=fields.map(function(e){return e.value}),f={},list=[],sort='',dir=1,KEY='fe-acc-booking-filter';
+var dlg=$('feDlg'),head=document.querySelector('#fe thead tr'),body=document.querySelector('#fe tbody'),scr=$('feScr'),top_=$('feTop');
+function text(o,k){return k==='amt'?num(o.amt):o[k]}
+function badge(v){return'<span class="st'+(v==='Old system'?' old':v==='Draft'?' new':'')+'">'+v+'</span>'}
+head.innerHTML=H.map(function(h,i){return'<th tabindex="0" data-k="'+K[i]+'"'+(K[i]==='amt'?' class="n"':'')+'>'+h+'</th>'}).join('');
+function fit(){var t=scr.firstElementChild;top_.firstElementChild.style.width=t.scrollWidth+'px';top_.style.visibility=t.scrollWidth>scr.clientWidth?'visible':'hidden'}
+function draw(){
+ function has(v,x){return!x||v.toLowerCase().indexOf(x.toLowerCase())>-1}
+ list=data.filter(function(o){return(!f.co||o.co===f.co)&&(!f.item||o.item===f.item)&&(!f.st||o.st===f.st)&&(!f.from||o.date>=f.from)&&(!f.to||o.date<=f.to)&&has(o.job,f.job)&&has([o.no,o.sup,o.buyer,o.pi].join(' '),f.q)});
+ if(sort)list.sort(function(a,b){var x=a[sort],y=b[sort];return dir*(sort==='amt'?(x||0)-(y||0):x.localeCompare(y,undefined,{numeric:true}))});
+ body.innerHTML=list.map(function(o){return'<tr>'+K.map(function(k,i){var v=esc(text(o,k));
+  if(k==='no')v='<a class="job" tabindex="0" data-no="'+v+'">'+v+'</a>';if(k==='st')v=badge(o.st);if(k==='recv'&&v)v='<span class="st '+(v==='PARTIAL'?'new':'old')+'">'+v+'</span>';
+  return'<td data-l="'+H[i]+'" class="'+(k==='amt'?'n':k==='sup'||k==='buyer'||k==='desc'?'w':'')+'">'+(v||'—')+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td class="none" colspan="18">No booking matches these filters. Change a filter and press Show.</td></tr>';
+ all('th').forEach(function(th){if(th.dataset.k===sort)th.setAttribute('aria-sort',dir>0?'ascending':'descending');else th.removeAttribute('aria-sort')});
+ $('feSum').innerHTML=list.length+' bookings · Total amount <b>'+num(list.reduce(function(t,o){return t+(o.amt||0)},0))+'</b> US Dollar';
+ fit();
+}
+function apply(){
+ fields.forEach(function(e){f[e.dataset.f]=e.value.trim()});
+ var bad=f.from&&f.to&&f.from>f.to;$('feFe').textContent=bad?'From date is after To date.':'';if(bad)return;
+ var changed=fields.some(function(e,i){return e.value!==initial[i]});
+ try{if(changed)sessionStorage.setItem(KEY,JSON.stringify(f));else sessionStorage.removeItem(KEY)}catch(x){}
+ $('feClear').hidden=!changed;draw();
+}
+function show(html){dlg.innerHTML=html;dlg.showModal();dlg.querySelector('[data-x]').onclick=function(){dlg.close()}}
+function detail(no){var o=data.filter(function(x){return x.no===no})[0];
+ show('<h2>Booking '+esc(no)+'</h2><p>'+K.slice(1).map(function(k,i){return'<span style="color:var(--mut)">'+H[i+1]+':</span> '+esc(text(o,k)||'—')}).join('<br>')+'</p><div class="row"><button type="button" class="btn" data-x>Close</button></div>')}
+function start(){
+ var job=$('feNj').value.trim(),item=$('feNi').value;
+ $('feErr').textContent=/^\d{7,8}$/.test(job)?'':'Enter a Job No of 7 or 8 digits.';if($('feErr').textContent)return;
+ var known=data.filter(function(o){return o.job===job})[0];
+ show('<h2>New '+item.toLowerCase()+' booking · Job '+job+'</h2><label>Supplier<input id="feSup"></label><label>Book amount (US Dollar)<input id="feAmt" type="number" min="0" step="0.01"></label><label>Delivery date<input id="feDel" type="date"></label><div class="err"></div><div class="row"><button type="button" class="chip" data-x>Cancel</button><button type="button" class="btn" data-ok>Save draft</button></div>');
+ dlg.querySelector('[data-ok]').onclick=function(){
+  var sup=$('feSup').value.trim(),amt=parseFloat($('feAmt').value),del=$('feDel').value,d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());var today=d.toISOString().slice(0,10);
+  if(!sup||!(amt>0)||!del){dlg.querySelector('.err').textContent='Fill in supplier, amount and delivery date.';return}
+  if(del<today){dlg.querySelector('.err').textContent='Delivery date cannot be before today.';return}
+  var no=String(Math.max.apply(null,data.map(function(o){return+o.no}))+1);
+  data.unshift({no:no,st:'Draft',item:item,buyer:known?known.buyer:'',job:job,desc:'',date:today,amt:amt,cur:'US Dollar',sup:sup,del:del,unit:'',place:'',merchant:'',mode:'',term:'',pi:'',recv:'PENDING',co:known?known.co:''});
+  dlg.close();reset();
+ };
+}
+function reset(){fields.forEach(function(e,i){e.value=initial[i];e.dispatchEvent(new Event('input',{bubbles:true}))});apply()}
+$('feStart').onclick=start;$('feNj').onkeydown=function(e){if(e.key==='Enter')start()};
+$('feClear').onclick=reset;$('feShow').onclick=apply;
+fields.forEach(function(e){e.addEventListener('keydown',function(v){if(v.key==='Enter')apply()})});
+all('.today').forEach(function(btn){btn.onclick=function(){var i=btn.parentNode.querySelector('input[data-f]'),d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());i.value=d.toISOString().slice(0,10);i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}});
+function sorter(e){var th=e.target.closest('th');if(!th||(e.type==='keydown'&&e.key!=='Enter'))return;dir=sort===th.dataset.k?-dir:1;sort=th.dataset.k;draw()}
+head.onclick=sorter;head.onkeydown=sorter;
+body.onclick=body.onkeydown=function(e){var x=e.target.closest('[data-no]');if(x&&(e.type==='click'||e.key==='Enter'))detail(x.dataset.no)};
+top_.onscroll=function(){scr.scrollLeft=top_.scrollLeft};scr.onscroll=function(){top_.scrollLeft=scr.scrollLeft};
+if(window.ResizeObserver)new ResizeObserver(fit).observe(scr);
+addEventListener('load',function(){var x=$('stExport');if(x)x.onclick=function(){
+ var csv=[H].concat(list.map(function(o){return K.map(function(k){return text(o,k)})})).map(function(r){return r.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='Accessories-Booking.csv';a.click()}});
+try{var saved=JSON.parse(sessionStorage.getItem(KEY));if(saved)fields.forEach(function(e){if(saved[e.dataset.f]!=null)e.value=saved[e.dataset.f]})}catch(x){}
+apply();
+})();
+</script>
 </main>
 </div>
 </div>

@@ -86,62 +86,66 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Quotation Register</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">449</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">62</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">34</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">48,936</b></div></div>
+<main class="content">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
+#qr{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;color:#111827;font-size:13px;min-width:0}#qr *{box-sizing:border-box}
+#qr .tabs{display:flex;gap:4px;overflow-x:auto;padding:0 6px;border-bottom:1px solid #eef0f3}
+#qr .tabs button{flex:none;height:42px;margin:0;padding:0 14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:#64748b;font-weight:600;font-size:13px}#qr .tabs button[aria-selected=true]{color:#000;border-color:#111}#qr .tabs i{font-style:normal;font-weight:500;margin-left:5px;color:#94a3b8}
+#qr form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:14px 16px}
+#qr form input,#qr form select{width:150px;height:34px;margin:0;padding:0 10px;border:1px solid #d8dde5;border-radius:8px;background-color:#fff;color:#111;font-size:13px}
+#qr .b{display:inline-flex;align-items:center;justify-content:center;height:34px;margin:0;padding:0 14px;border:1px solid #111!important;border-radius:8px;background:#111!important;color:#fff!important;font-weight:600;font-size:12.5px;text-decoration:none}
+#qr .new{margin-left:auto}#qr .today-btn{display:none}
+#qr .wrap{overflow:auto;max-height:calc(100vh - 300px)}
+#qr table{width:100%;margin:0;border-collapse:collapse}#qr th{position:sticky;top:0;background:#fff;border:0!important;border-bottom:1px solid #e5e7eb!important;padding:10px 8px;text-align:left;font-size:11.5px;text-transform:uppercase;color:#64748b;white-space:nowrap;cursor:pointer}
+#qr td{padding:9px 8px;border-bottom:1px solid #eef0f3;white-space:nowrap}#qr .n{text-align:right;font-variant-numeric:tabular-nums}
+#qr .chip{padding:2px 9px;border-radius:99px;background:#eef2ff;color:#4338ca;font-weight:600;font-size:11.5px}#qr .none{padding:10px 14px 16px;color:#94a3b8}
+@media(max-width:767px){
+#qr form>*{flex:1 1 100%}#qr form input,#qr form select{width:100%;height:42px;font-size:16px}#qr .dn-wrap{display:flex}#qr .dn-wrap input{flex:1;min-width:0}#qr .b{height:42px}#qr .new{margin:0}
+#qr .wrap{max-height:none;padding:0 10px}#qr table,#qr tbody{display:block}#qr thead{display:none}
+#qr tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;margin-bottom:10px;border:1px solid #e2e8f0;border-radius:10px}
+#qr td{padding:0;border:0;text-align:left!important;white-space:normal;overflow-wrap:anywhere}#qr td:before{content:attr(data-l);display:block;font-size:10.5px;color:#94a3b8}}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
-</div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Merchandiser</div><div>Sr. Merchandiser</div><div>Head of Merchandising</div><div>Approved by</div></div></template>
-<style>
-.mk .tabs span{cursor:pointer}.mk .qt-lk{background:none;border:0;padding:0;font:inherit;color:#111;text-decoration:underline dotted;cursor:pointer}.mk a.btn{text-decoration:none;display:inline-flex;align-items:center}.mk .chip.r{background:#fee2e2;color:#991b1b}
-.mk .g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 14px}.mk .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
-.mk label{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-bottom:3px}.mk label b{color:#c62828}
-.mk input,.mk select{width:100%;box-sizing:border-box}.mk .cell input{padding:4px 6px;height:28px;text-align:right}
-.mk .btn{background:#111!important;color:#fff!important;border-color:#111!important}.mk .btn.off{background:#9ca3af!important;border-color:#9ca3af!important}
-.mk .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mk .sp{flex:1}.mk .card{margin-bottom:14px}
-.mk .two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
-.mk table.grid td,.mk table.grid th{white-space:nowrap}.mk td.num,.mk th.num{text-align:right}
-.mk .kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef0f3;font-size:13px}.mk .kv.t{font-weight:700;font-size:14px}
-.mk .ok{color:#15803d;font-weight:600}.mk .bad{color:#c62828;font-weight:600}.mk .tabs span{display:inline-block;padding:7px 14px;border-bottom:2px solid transparent;font-weight:600;font-size:13px;color:#64748b}.mk .tabs .on{border-color:#111;color:#111}
-.mk .steps{display:flex;gap:0;margin:2px 0}.mk .steps i{font-style:normal;font-size:11px;padding:4px 9px;background:#eef0f3;color:#64748b;border-right:2px solid #fff}.mk .steps .d{background:#dcfce7;color:#166534}.mk .steps .n{background:#111;color:#fff}
-.mk .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#eef0f3}.mk .chip.g{background:#dcfce7;color:#166534}.mk .chip.y{background:#fef3c7;color:#92400e}.mk .chip.r{background:#fee2e2;color:#991b1b}
-.mk textarea{width:100%;box-sizing:border-box;min-height:56px}
-</style>
-<script id="qr-boot" type="application/json">null</script>
-<div class="mk" id="qr-root"></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Quotation Register — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>09-Dec-2026</td><td>SG-26-1200</td><td>Reliance</td><td>ST-4100</td><td>Zipper</td><td>10,417</td><td>27,628.00</td><td>Completed</td></tr><tr><td>2</td><td>11-Dec-2026</td><td>SG-26-1213</td><td>Pull&amp;Bear</td><td>ST-4107</td><td>Zipper</td><td>4,145</td><td>15,964.00</td><td>Pending</td></tr><tr><td>3</td><td>15-Dec-2026</td><td>SG-26-1226</td><td>Pull&amp;Bear</td><td>ST-4114</td><td>Rib 1x1</td><td>10,992</td><td>34,657.00</td><td>Approved</td></tr><tr><td>4</td><td>16-Dec-2026</td><td>SG-26-1239</td><td>Fashion Linq</td><td>ST-4121</td><td>Rib 1x1</td><td>9,526</td><td>40,636.00</td><td>Running</td></tr><tr><td>5</td><td>09-Dec-2026</td><td>SG-26-1252</td><td>Fashion Linq</td><td>ST-4128</td><td>Poly Bag</td><td>7,127</td><td>22,711.00</td><td>Completed</td></tr><tr><td>6</td><td>20-Dec-2026</td><td>SG-26-1265</td><td>Fashion Linq</td><td>ST-4135</td><td>Zipper</td><td>3,969</td><td>41,938.00</td><td>Running</td></tr><tr><td>7</td><td>21-Dec-2026</td><td>SG-26-1278</td><td>Deltex</td><td>ST-4142</td><td>Poly Bag</td><td>7,181</td><td>30,028.00</td><td>Running</td></tr><tr><td>8</td><td>14-Dec-2026</td><td>SG-26-1291</td><td>Piazza Italia</td><td>ST-4149</td><td>Main Label</td><td>6,502</td><td>31,448.00</td><td>Completed</td></tr><tr><td>9</td><td>20-Dec-2026</td><td>SG-26-1304</td><td>Reliance</td><td>ST-4156</td><td>Zipper</td><td>9,720</td><td>30,471.00</td><td>Approved</td></tr><tr><td>10</td><td>01-Dec-2026</td><td>SG-26-1317</td><td>Pull&amp;Bear</td><td>ST-4163</td><td>Zipper</td><td>5,324</td><td>38,337.00</td><td>Pending</td></tr><tr><td>11</td><td>03-Dec-2026</td><td>SG-26-1330</td><td>Pull&amp;Bear</td><td>ST-4170</td><td>Zipper</td><td>11,473</td><td>41,551.00</td><td>Completed</td></tr><tr><td>12</td><td>07-Dec-2026</td><td>SG-26-1343</td><td>UCM Sportswear</td><td>ST-4177</td><td>Single Jersey 160 GSM</td><td>9,814</td><td>46,768.00</td><td>Completed</td></tr></tbody></table></div></div></main>
+<section id="qr">
+<div class="tabs no-print" role="tablist"></div>
+<form class="no-print" novalidate>
+<select name="company" aria-label="Company"><option value="">All companies</option><option>FKCL</option><option>VAL</option></select>
+<input name="buyer" placeholder="Buyer" aria-label="Buyer"><input name="style" placeholder="Style" aria-label="Style">
+<input type="date" name="from" data-today-btn="1" aria-label="Date from"><input type="date" name="to" data-today-btn="1" aria-label="Date to">
+<button class="b">Show</button><a class="b new" href="merch-quotation-new.html">New quotation</a>
+</form>
+<div class="wrap"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+<div class="none">No quotation found.</div>
+</section>
+<script>
+(function(){
+/* static data: one line per quotation
+   {company:'FKCL',no:'QTN-001',date:'2026-12-28',buyer:'TAKKO',style:'MW18201',qty:1200,material:2.4,cm:1.1,quoted:4.2,target:4.3,margin:8.5,offer:1,status:'Draft'} */
+var ROWS=[];
+var TABS=['All','Draft','Waiting Merch Manager','Waiting Management','Approved','Confirmed by buyer','Lost'];
+var COLS=[['no','Qtn No'],['date','Date'],['buyer','Buyer'],['style','Style'],['qty','Qty',0],['material','Material',3],['cm','CM',3],['quoted','Quoted FOB',3],['target','Target FOB',3],['margin','Margin',2],['offer','Offer'],['status','Status'],['act','Action']];
+var root=document.getElementById('qr'),tabs=root.querySelector('.tabs'),f=root.querySelector('form'),head=root.querySelector('thead tr'),body=root.querySelector('tbody'),tab='All',sort='date',dir=-1;
+function el(t,x){var n=document.createElement(t);if(x!=null)n.textContent=x;return n}
+function match(r){var v=function(k){return f.elements[k].value.trim().toLowerCase()};
+return(!v('company')||r.company.toLowerCase()==v('company'))&&r.buyer.toLowerCase().indexOf(v('buyer'))>-1&&r.style.toLowerCase().indexOf(v('style'))>-1&&(!v('from')||r.date>=v('from'))&&(!v('to')||r.date<=v('to'))}
+function draw(){
+var found=ROWS.filter(match),list=found.filter(function(r){return tab=='All'||r.status==tab});
+list.sort(function(a,b){return String(a[sort]).localeCompare(String(b[sort]),undefined,{numeric:true})*dir});
+[].forEach.call(tabs.children,function(b,i){var t=TABS[i],c=found.filter(function(r){return t=='All'||r.status==t}).length;b.setAttribute('aria-selected',t==tab);b.textContent=t;if(c)b.appendChild(el('i',c))});
+body.textContent='';
+list.forEach(function(r){var tr=body.insertRow();COLS.forEach(function(c){var td=tr.insertCell(),v=r[c[0]];td.setAttribute('data-l',c[1]);
+if(c[2]!=null){td.className='n';td.textContent=Number(v||0).toLocaleString('en-US',{minimumFractionDigits:c[2],maximumFractionDigits:c[2]})+(c[0]=='margin'?'%':'')}
+else if(c[0]=='act'){var a=el('a','Open');a.className='b';a.href='merch-quotation-new.html';td.appendChild(a)}
+else if(c[0]=='status'){var s=el('span',v);s.className='chip';td.appendChild(s)}else td.textContent=v})});
+root.querySelector('.none').hidden=!!list.length}
+TABS.forEach(function(t){var b=el('button',t);b.type='button';b.setAttribute('role','tab');b.onclick=function(){tab=t;draw()};tabs.appendChild(b)});
+COLS.forEach(function(c){var th=el('th',c[1]);if(c[2]!=null)th.className='n';if(c[0]!='act')th.onclick=function(){dir=sort==c[0]?-dir:1;sort=c[0];draw()};head.appendChild(th)});
+f.onsubmit=function(e){e.preventDefault();draw()};f.oninput=f.onchange=draw;f.querySelector(".new").previousElementSibling.onclick=draw;
+draw();
+})();
+</script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

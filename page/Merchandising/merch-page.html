@@ -86,48 +86,22 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Order Entry</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">360</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">54</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">18</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">55,318</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
-</div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
+<main class="content">
 <link href="../../assets/css/merch.css" rel="stylesheet"/>
-<div class="mx" data-loading="1" id="mx"><div class="mx-boot">Loading the order form…</div></div>
-<script id="mx-boot" type="application/json">null</script>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Order Entry — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>17-Dec-2026</td><td>SG-26-1200</td><td>UCM Sportswear</td><td>ST-4100</td><td>Zipper</td><td>1,425</td><td>28,629.00</td><td>Pending</td></tr><tr><td>2</td><td>08-Dec-2026</td><td>SG-26-1213</td><td>Reliance</td><td>ST-4107</td><td>Poly Bag</td><td>3,440</td><td>14,395.00</td><td>Approved</td></tr><tr><td>3</td><td>12-Dec-2026</td><td>SG-26-1226</td><td>Piazza Italia</td><td>ST-4114</td><td>Main Label</td><td>6,991</td><td>39,873.00</td><td>Completed</td></tr><tr><td>4</td><td>12-Dec-2026</td><td>SG-26-1239</td><td>Pearltex</td><td>ST-4121</td><td>Poly Bag</td><td>11,838</td><td>39,760.00</td><td>Running</td></tr><tr><td>5</td><td>10-Dec-2026</td><td>SG-26-1252</td><td>Pull&amp;Bear</td><td>ST-4128</td><td>Sewing Thread</td><td>8,205</td><td>20,899.00</td><td>Approved</td></tr><tr><td>6</td><td>07-Dec-2026</td><td>SG-26-1265</td><td>Pull&amp;Bear</td><td>ST-4135</td><td>Main Label</td><td>11,857</td><td>2,204.00</td><td>Running</td></tr><tr><td>7</td><td>21-Dec-2026</td><td>SG-26-1278</td><td>Fashion Linq</td><td>ST-4142</td><td>Single Jersey 160 GSM</td><td>10,256</td><td>35,859.00</td><td>Running</td></tr><tr><td>8</td><td>18-Dec-2026</td><td>SG-26-1291</td><td>PEPCO</td><td>ST-4149</td><td>Main Label</td><td>522</td><td>8,604.00</td><td>Approved</td></tr><tr><td>9</td><td>11-Dec-2026</td><td>SG-26-1304</td><td>Pearltex</td><td>ST-4156</td><td>Poly Bag</td><td>1,932</td><td>47,817.00</td><td>Pending</td></tr><tr><td>10</td><td>21-Dec-2026</td><td>SG-26-1317</td><td>Reliance</td><td>ST-4163</td><td>Zipper</td><td>1,627</td><td>21,448.00</td><td>Completed</td></tr><tr><td>11</td><td>03-Dec-2026</td><td>SG-26-1330</td><td>PEPCO</td><td>ST-4170</td><td>Single Jersey 160 GSM</td><td>10,359</td><td>45,559.00</td><td>Completed</td></tr><tr><td>12</td><td>17-Dec-2026</td><td>SG-26-1343</td><td>Piazza Italia</td><td>ST-4177</td><td>Sewing Thread</td><td>4,593</td><td>40,108.00</td><td>Approved</td></tr></tbody></table></div></div></main>
+<style>.mx .today-btn{display:none!important}.mx .mx-foot{bottom:34px}.mx{padding-bottom:110px}.mx-pobar{flex-wrap:wrap}@media(max-width:767px){.mx .mx-foot{position:static}.mx{padding-bottom:80px}.mx .mx-row{grid-template-columns:minmax(0,1fr)!important}.mx:has(.mx-headpic) .mx-top{padding-right:0;min-height:0}.mx .mx-headpic{position:static;width:100%;margin-bottom:10px}.mx .mx-steps{flex:1 1 100%;overflow-x:auto}.mx .mx-top>*{max-width:100%}}.mx{min-width:0;max-width:100%}@media(max-width:767px){.mx input:not([type=checkbox]),.mx select{font-size:16px}}</style>
+<div class="mx" id="mx"></div>
+<script id="mx-boot" type="application/json">{"today":"2026-12-28","can_edit":true,"cpm":0.0331,"default_extra":3,"buyers":[{"id":"1","name":"AEON"},{"id":"2","name":"ALCOTT"},{"id":"3","name":"ATLAS"},{"id":"4","name":"EUROFILE CONFECCION"},{"id":"5","name":"K-MART"},{"id":"6","name":"LPP SA"},{"id":"7","name":"MAX FASHION"},{"id":"8","name":"PIAZZA (TAG)"},{"id":"9","name":"PULL & BEAR"},{"id":"10","name":"SPRING FIELD"},{"id":"11","name":"TAKKO"},{"id":"12","name":"WOOLWORTH"}],"items":[{"id":"1","name":"Shirt"},{"id":"2","name":"Pant"},{"id":"3","name":"T-Shirt"},{"id":"4","name":"Polo Shirt"},{"id":"5","name":"Jacket"},{"id":"6","name":"Blouse"},{"id":"7","name":"Shorts"}],"categories":["Men","Women","Boys","Girls","Unisex"],"garments":["Pant","Shirt","T-Shirt"],"statuses":["Confirmed","Tentative","On Hold","Cancelled"],"merch":[{"id":"1","name":"Ratan Kanti Kar"},{"id":"2","name":"Mahbubul Alam"},{"id":"3","name":"Emran Kibria"},{"id":"4","name":"Rupan Kanti Kar"}],"size_sets":{"S - 2XL":"S,M,L,XL,2XL","XS - 3XL":"XS,S,M,L,XL,2XL,3XL","Waist 28 - 38":"28,30,32,34,36,38"},"steps":[{"code":"cutting","name":"Cutting","sort":0},{"code":"input","name":"Sewing Input","sort":10},{"code":"sewing","name":"Sewing","sort":20},{"code":"finput","name":"Finishing Input","sort":30},{"code":"poly","name":"Poly","sort":40},{"code":"pack","name":"Pack","sort":50},{"code":"print","name":"Print","sort":60},{"code":"wash","name":"Wash","sort":70}],"steps_default":["cutting","input","sewing","finput","poly","pack"],"doc_kinds":[{"kind":"po","label":"PO Sheet","name":"PO Sheet"},{"kind":"tech","label":"Tech Pack","name":"Tech Pack"},{"kind":"meas","label":"Measurement","name":"Measurement"}],"factories":[{"id":"1","code":"FKCL"},{"id":"2","code":"VAL"}],"tna_tpl":[],"oe":{"default_company":"1","companies":[{"id":"1","name":"FKCL"},{"id":"2","name":"VAL"}],"lc_basis":["LC","Sales Contract","TT"],"cm_uom":["Per Pcs","Per Dzn"],"qty_unit":["Pcs","Set","Dzn"],"lists":{"ordersourcetype_no":[{"id":"1","name":"Direct"},{"id":"2","name":"Buying House"}],"buyerdept_no":[{"id":"1","name":"Menswear","code":"MW"},{"id":"2","name":"Womenswear","code":"WW"}],"acc_holder_no":[{"id":"1","name":"Ratan Kanti Kar"},{"id":"2","name":"Mahbubul Alam"},{"id":"3","name":"Emran Kibria"},{"id":"4","name":"Rupan Kanti Kar"}],"paymentterm_no":[{"id":"1","name":"At Sight"},{"id":"2","name":"60 Days"},{"id":"3","name":"90 Days"}],"pack_no":[{"id":"1","name":"Solid"},{"id":"2","name":"Ratio"},{"id":"3","name":"Assorted"}],"local_agent_no":[]}}}</script>
+<script>(function(){var real=window.fetch,DEMO='Demo page: the data is static, nothing is sent to a server.';
+function reply(d){return Promise.resolve(new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}}))}
+window.fetch=function(u,o){u=String(u);if(!/^\/(order-sheet|order-docs)/.test(u))return real.apply(this,arguments);o=o||{};
+if(/\/xlsx$/.test(u)){var b=JSON.parse(o.body),csv=b.sheets.map(function(s){return[s.headers].concat(s.rows).map(function(r){return r.map(function(v){return'"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n')}).join('\r\n\r\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=b.filename.replace(/xlsx$/,'csv');a.click();return new Promise(function(){})}
+if(/\/(buyer|supplier)$/.test(u)){var v=JSON.parse(o.body);return reply({ok:true,id:Date.now(),name:v.name,msg:'Added'})}
+if(/\/(suppliers|list|orders)(\?|$)/.test(u))return reply({ok:true,rows:[]});
+return reply({ok:false,msg:DEMO})}})();</script>
+<script src="../../assets/js/merch.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

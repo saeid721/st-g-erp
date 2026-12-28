@@ -86,54 +86,137 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Budget Final Approval</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">298</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">73</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">26</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">26,731</b></div></div>
+<main class="content"><div id="bfa">
 <style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
+#bfa{--a:#5754d8;--ink:#141821;--mu:#667085;--ln:#e7e9ef;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#bfa *{box-sizing:border-box}
+#bfa .box{background:#fff;border:1px solid var(--ln);border-radius:12px;box-shadow:0 1px 3px #10182808}
+#bfa .bar,#bfa .grp,#bfa .date{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#bfa .bar{padding:14px 16px;gap:12px}#bfa .date{flex-wrap:nowrap;gap:5px}#bfa .end{margin-left:auto}
+#bfa button,#bfa select,#bfa input,#bfa a.b{font:500 13px Inter,system-ui,sans-serif;height:36px;margin:0;border:1px solid var(--ln);border-radius:8px;background:#fff;color:var(--ink);padding:0 10px}
+#bfa button,#bfa a.b{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+#bfa .dark{background:#111318;border-color:#111318;color:#fff;font-weight:600;padding:0 14px}
+#bfa .soft{background:#eeeefd;border-color:#eeeefd;color:var(--a)}
+#bfa button:disabled{opacity:.45;cursor:not-allowed}#bfa :focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#bfa .date input{width:136px;cursor:pointer}#bfa .arr{width:26px;padding:0;color:var(--mu)}
+#bfa .sum{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:0 16px 12px;font-size:13px;color:var(--mu)}#bfa .sum b{color:var(--ink)}#bfa .sum input{margin-left:auto;width:240px;max-width:100%}
+#bfa .wrap{overflow:auto;max-height:calc(100vh - 290px);min-height:160px}
+#bfa table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap;margin:0}
+#bfa th{position:sticky;top:0;z-index:2;background:#fff!important;color:#5c6370!important;font-size:11px;font-weight:700;text-transform:uppercase;text-align:left;padding:20px 11px!important;border-top:2px solid #111!important;border-bottom:1px solid var(--ln)!important;box-shadow:none}
+#bfa th.q{border-top-color:var(--a)!important}#bfa th.v{border-top-color:#0f7a62!important}
+#bfa td{padding:12px 11px;border-bottom:1px solid var(--ln);background:#fff}
+#bfa tbody tr:hover td{background:#f8f8ff}#bfa tr.on td{background:#efeffd}
+#bfa .n{text-align:right;font-variant-numeric:tabular-nums}#bfa .neg{color:#c4232f;font-weight:600}
+#bfa input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--a);cursor:pointer}
+#bfa .st{padding:3px 9px;border-radius:20px;background:#fff4df;color:#935a00;font-weight:600;font-size:11.5px}
+#bfa .lnk{border:0;background:none;color:var(--a);height:auto;padding:0}
+#bfa .empty{padding:18px 16px;color:#8a93a3;font-size:13.5px}
+#bfa .cal{position:fixed;z-index:1200;width:292px;padding:12px;box-shadow:0 16px 40px #10182830}
+#bfa .days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px;margin:8px 0}
+#bfa .days button{border:1px solid transparent;padding:0;height:34px}#bfa .days small{color:#8a93a3;font-weight:700;font-size:10px;padding:4px 0}
+#bfa .days .f{color:#d92d47}#bfa .days .o{opacity:.35}#bfa .days .sel{border-color:var(--a);background:#eeeefd;color:var(--a);font-weight:700}
+#bfa .head{display:flex;justify-content:space-between;align-items:center}
+#bfa .veil{position:fixed;inset:0;z-index:1300;background:#0b102080;display:flex;align-items:center;justify-content:center;padding:16px}
+#bfa [hidden]{display:none!important}
+#bfa .dlg{width:420px;max-width:100%;max-height:90vh;overflow:auto;padding:18px}#bfa dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px;margin:14px 0}#bfa dt{color:var(--mu);font-weight:500}#bfa dd{margin:0;text-align:right;font-weight:600}
+#bfa .toast{position:fixed;z-index:1400;left:50%;bottom:52px;transform:translateX(-50%);background:#111318;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:14px;align-items:center;font-size:13px;width:max-content;max-width:92vw}
+@media(max-width:767px){
+#bfa .bar>*{width:100%}#bfa .bar select,#bfa .bar>.dark{width:100%}#bfa .date input{flex:1;min-width:0;width:auto}#bfa .end{margin:0}#bfa .end>*{flex:1}
+#bfa button,#bfa select,#bfa input,#bfa a.b{height:40px}#bfa input[type=text],#bfa input[type=search],#bfa select{font-size:16px}
+#bfa .sum input{width:100%}#bfa .box.main{background:none;border:0;box-shadow:none}#bfa .bar,#bfa .sum{background:#fff}
+#bfa .wrap{max-height:none}#bfa table,#bfa tbody{display:block;white-space:normal}#bfa thead{display:block}#bfa thead tr{display:flex}#bfa thead th{display:none}#bfa thead th:first-child{display:block;position:static;border:0!important;padding:10px 14px!important;background:none!important}#bfa thead th:first-child::after{content:" Select all"}
+#bfa tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:10px}
+#bfa td{display:flex;flex-direction:column;gap:2px;border:0;padding:7px 14px;text-align:left}#bfa td::before{content:attr(data-l);font-size:10.5px;color:var(--mu);font-weight:500}
+#bfa td:first-child{grid-column:1/-1;flex-direction:row;border-bottom:1px solid var(--ln);padding:11px 14px}#bfa .st{align-self:flex-start}
+#bfa .cal{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto}}
+@media(max-width:767px){#bfa #dates,#bfa .date{width:100%}#bfa .date input{width:0!important}}
+@media(min-width:768px) and (max-width:1199px){#bfa .end{margin-left:0;width:100%;justify-content:flex-end}}
+@media print{#bfa .bar,#bfa .sum input,#bfa .cal,#bfa .toast,#bfa .veil{display:none!important}#bfa .wrap{max-height:none;overflow:visible}#bfa table{font-size:7pt;white-space:normal}#bfa th,#bfa td{padding:3px!important}}
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<div class="box main">
+ <div class="bar box" style="border:0;box-shadow:none">
+  <select id="co" aria-label="Company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
+  <span id="dates" class="grp"></span>
+  <button type="button" class="dark" id="go">Filter</button>
+  <span class="grp end"><button type="button" class="dark" id="multi" disabled>Multi Approve (ticked)</button><a class="b dark" href="merch-budget-approval-approval.html">Approval Register</a></span>
+ </div>
+ <div class="sum"><span id="sum"></span><input type="search" id="q" placeholder="Search job, buyer or style" aria-label="Search"></div>
+ <div class="wrap"><table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="empty" hidden></div></div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Merchandiser</div><div>Sr. Merchandiser</div><div>Head of Merchandising</div><div>Approved by</div></div></template>
-<div class="card"><div class="card-b" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select name="company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<button class="btn" type="submit">Filter</button>
-</form>
-<style>.mr td,.mr th{font-size:12px;white-space:nowrap}.mr .sub td{background:#f8fafc;font-size:11.5px}.mr .neg{color:#b42318;font-weight:600}</style><span style="flex:1"></span>
-<span class="muted small">Your role cannot press "" here.</span>
-<a class="btn" href="merch-budget-approval-approval.html">Approval Register</a></div>
-<div class="card-b flush"><div class="tablewrap"><table class="grid mr">
-<thead><tr><th><input id="ba-all" type="checkbox"/></th><th>Budget ID</th><th>Date</th><th>Order Type</th><th>Buyer</th><th>Buyer Dept</th><th>Job No</th><th>Style</th><th>GMT Item</th><th>A/C Holder</th><th class="num">GMT Qty</th><th class="num">Fabric</th><th class="num">Accessories</th><th class="num">Budget Value</th><th class="num">Surplus</th><th>Status</th><th>Report</th></tr></thead><tbody><tr><td></td><td>SG-26-1200</td><td>14-Dec-2026</td><td>SG-26-1200</td><td>Fashion Linq</td><td>Reliance</td><td>SG-26-1200</td><td>ST-4100</td><td>Rib 1x1</td><td>584</td><td>9,008</td><td>Sewing Thread</td><td>539</td><td>26,833.00</td><td>160</td><td>Completed</td><td>SG-26-1200</td></tr><tr><td></td><td>SG-26-1213</td><td>09-Dec-2026</td><td>SG-26-1213</td><td>Piazza Italia</td><td>Pearltex</td><td>SG-26-1213</td><td>ST-4107</td><td>Poly Bag</td><td>102</td><td>7,718</td><td>Single Jersey 160 GSM</td><td>341</td><td>8,674.00</td><td>414</td><td>Completed</td><td>SG-26-1213</td></tr><tr><td></td><td>SG-26-1226</td><td>15-Dec-2026</td><td>SG-26-1226</td><td>Deltex</td><td>Fashion Linq</td><td>SG-26-1226</td><td>ST-4114</td><td>Sewing Thread</td><td>47</td><td>4,418</td><td>Poly Bag</td><td>25</td><td>11,117.00</td><td>904</td><td>Approved</td><td>SG-26-1226</td></tr><tr><td></td><td>SG-26-1239</td><td>10-Dec-2026</td><td>SG-26-1239</td><td>Pull&amp;Bear</td><td>Piazza Italia</td><td>SG-26-1239</td><td>ST-4121</td><td>Single Jersey 160 GSM</td><td>940</td><td>4,353</td><td>Main Label</td><td>256</td><td>30,580.00</td><td>270</td><td>Completed</td><td>SG-26-1239</td></tr><tr><td></td><td>SG-26-1252</td><td>15-Dec-2026</td><td>SG-26-1252</td><td>Reliance</td><td>Fashion Linq</td><td>SG-26-1252</td><td>ST-4128</td><td>Rib 1x1</td><td>200</td><td>6,487</td><td>Single Jersey 160 GSM</td><td>367</td><td>40,111.00</td><td>847</td><td>Completed</td><td>SG-26-1252</td></tr><tr><td></td><td>SG-26-1265</td><td>05-Dec-2026</td><td>SG-26-1265</td><td>PEPCO</td><td>Reliance</td><td>SG-26-1265</td><td>ST-4135</td><td>Main Label</td><td>230</td><td>1,623</td><td>Main Label</td><td>838</td><td>30,368.00</td><td>691</td><td>Completed</td><td>SG-26-1265</td></tr><tr><td></td><td>SG-26-1278</td><td>20-Dec-2026</td><td>SG-26-1278</td><td>Deltex</td><td>Fashion Linq</td><td>SG-26-1278</td><td>ST-4142</td><td>Main Label</td><td>612</td><td>628</td><td>Zipper</td><td>428</td><td>17,556.00</td><td>525</td><td>Approved</td><td>SG-26-1278</td></tr><tr><td></td><td>SG-26-1291</td><td>19-Dec-2026</td><td>SG-26-1291</td><td>UCM Sportswear</td><td>Pull&amp;Bear</td><td>SG-26-1291</td><td>ST-4149</td><td>Sewing Thread</td><td>232</td><td>9,886</td><td>Sewing Thread</td><td>102</td><td>30,009.00</td><td>636</td><td>Pending</td><td>SG-26-1291</td></tr><tr><td></td><td>SG-26-1304</td><td>17-Dec-2026</td><td>SG-26-1304</td><td>Piazza Italia</td><td>Fashion Linq</td><td>SG-26-1304</td><td>ST-4156</td><td>Sewing Thread</td><td>902</td><td>10,429</td><td>Single Jersey 160 GSM</td><td>123</td><td>17,611.00</td><td>430</td><td>Pending</td><td>SG-26-1304</td></tr><tr><td></td><td>SG-26-1317</td><td>21-Dec-2026</td><td>SG-26-1317</td><td>Piazza Italia</td><td>PEPCO</td><td>SG-26-1317</td><td>ST-4163</td><td>Zipper</td><td>137</td><td>5,776</td><td>Poly Bag</td><td>220</td><td>12,415.00</td><td>894</td><td>Running</td><td>SG-26-1317</td></tr><tr><td></td><td>SG-26-1330</td><td>18-Dec-2026</td><td>SG-26-1330</td><td>Deltex</td><td>Pearltex</td><td>SG-26-1330</td><td>ST-4170</td><td>Sewing Thread</td><td>944</td><td>10,099</td><td>Main Label</td><td>292</td><td>30,472.00</td><td>811</td><td>Pending</td><td>SG-26-1330</td></tr><tr><td></td><td>SG-26-1343</td><td>10-Dec-2026</td><td>SG-26-1343</td><td>Pearltex</td><td>Pull&amp;Bear</td><td>SG-26-1343</td><td>ST-4177</td><td>Rib 1x1</td><td>939</td><td>10,463</td><td>Rib 1x1</td><td>611</td><td>13,806.00</td><td>464</td><td>Pending</td><td>SG-26-1343</td></tr></tbody></table></div></div></div>
-<style>a.rp{color:#1d4ed8;text-decoration:none;font-size:13px}a.rp:hover{text-decoration:underline}</style>
+<div class="box cal" id="cal" hidden></div>
+<div class="veil" id="veil" hidden><div class="box dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+</div>
+<script>
+(function(){
+const R=document.getElementById('bfa'),$=s=>R.querySelector(s);
+const COLS=['Budget ID','Date','Order Type','Buyer','Buyer Dept','Job No','Style','GMT Item','A/C Holder','GMT Qty','Fabric','Accessories','Budget Value','Surplus','Status','Report'];
+/* id,date,type,buyer,dept,job,style,item,holder,qty,fabric,acc,value,surplus,company */
+const data=`BG-1207|2026-12-28|Confirmed|Pull&Bear|Men|SG-26-1239|ST-4121|T-Shirt|Rakib Hasan|12400|21850|4320|41290|2140|0
+BG-1206|2026-12-27|Confirmed|Piazza Italia|Ladies|SG-26-1213|ST-4107|Polo Shirt|Nusrat Jahan|8600|18420|3960|33875|1285|1
+BG-1205|2026-12-24|Projection|Reliance|Kids|SG-26-1200|ST-4100|Romper|Tanvir Ahmed|15200|19760|5140|38640|-920|0
+BG-1204|2026-12-22|Confirmed|Deltex|Men|SG-26-1226|ST-4114|Hoodie|Rakib Hasan|6200|32480|6110|57920|3475|1
+BG-1203|2026-12-19|Repeat|Fashion Linq|Ladies|SG-26-1191|ST-4093|Tank Top|Nusrat Jahan|18000|16230|2875|31410|860|0
+BG-1202|2026-12-15|Confirmed|Pearltex|Boys|SG-26-1184|ST-4086|Joggers|Tanvir Ahmed|9400|24615|4480|44180|-415|1`
+.split('\n').map(l=>{const a=l.split('|');return{v:a.slice(0,14).map((x,i)=>i>8?+x:x),co:['Shangu Apparels','Shangu Knit'][a[14]]}});
+const num=n=>n.toLocaleString('en-US'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nice=s=>s.split('-').reverse().join('-').replace(/-(\d\d)-/,(m,x)=>'-'+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[x-1]+'-');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const show=(i,x)=>i==1?nice(x):i>8?num(x):x;
+let f={co:'',from:'',to:''},pick=new Set(),list=[],open=null,view,timer;
+$('#hd').innerHTML='<th><input type="checkbox" id="all" aria-label="Select all"></th>'+COLS.map((c,i)=>`<th class="${i==9?'q n':i==12?'v n':i>8&&i<14?'n':''}">${c}</th>`).join('');
+$('#dates').className='grp';
+$('#dates').innerHTML=['from','to'].map(k=>`<span class="date"><button type="button" class="arr" data-s="${k}" data-n="-1" aria-label="Previous day">‹</button><input type="text" readonly id="${k}" placeholder="${k=='from'?'From':'To'} date" aria-label="${k} date"><button type="button" class="arr" data-s="${k}" data-n="1" aria-label="Next day">›</button><button type="button" class="soft" data-t="${k}">Today</button></span>`).join('');
+function render(){
+ const q=$('#q').value.trim().toLowerCase();
+ list=data.filter(r=>!r.done&&(!f.co||r.co==f.co)&&(!f.from||r.v[1]>=f.from)&&(!f.to||r.v[1]<=f.to)&&r.v.join(' ').toLowerCase().includes(q));
+ pick.forEach(r=>{if(!list.includes(r))pick.delete(r)});
+ $('#tb').innerHTML=list.map((r,n)=>`<tr class="${pick.has(r)?'on':''}"><td data-l=""><input type="checkbox" data-r="${n}" ${pick.has(r)?'checked':''} aria-label="Select ${r.v[0]}"></td>${r.v.map((x,i)=>`<td data-l="${COLS[i]}" class="${i>8?'n':''} ${i==13&&x<0?'neg':''}">${show(i,x)}</td>`).join('')}<td data-l="Status"><span class="st">Pending</span></td><td data-l="Report"><button type="button" class="lnk" data-v="${n}">View report</button></td></tr>`).join('');
+ $('#empty').hidden=!!list.length;
+ $('#empty').textContent=data.some(r=>!r.done)?'No budget matches these filters. Change the company, dates or search.':'Nothing is waiting here.';
+ totals();
+}
+function totals(){
+ const s=pick.size?[...pick]:list,t=i=>num(s.reduce((a,r)=>a+r.v[i],0));
+ $('#sum').innerHTML=`<b>${s.length}</b> ${pick.size?'selected':'waiting'} &nbsp; GMT qty <b>${t(9)}</b> &nbsp; Budget value <b>${t(12)}</b> &nbsp; Surplus <b>${t(13)}</b>`;
+ $('#multi').disabled=!pick.size;
+ $('#all').checked=list.length>0&&pick.size==list.length;$('#all').indeterminate=pick.size>0&&pick.size<list.length;
+}
+function setDate(k,v){f[k]=v;$('#'+k).value=v?nice(v):'';if(f.from&&f.to&&f.from>f.to){const o=k=='from'?'to':'from';f[o]=v;$('#'+o).value=nice(v)}render()}
+function calendar(){
+ const y=view.getFullYear(),m=view.getMonth(),lead=(new Date(y,m,1).getDay()+1)%7;
+ let h=`<div class="head"><button type="button" data-m="-1" aria-label="Previous month">‹</button><b>${view.toLocaleString('en',{month:'long'})} ${y}</b><button type="button" data-m="1" aria-label="Next month">›</button></div><div class="days">`+'Sat Sun Mon Tue Wed Thu Fri'.split(' ').map(d=>`<small>${d}</small>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(y,m,i-lead+1),s=iso(d);h+=`<button type="button" data-d="${s}" class="${d.getDay()==5?'f':''} ${d.getMonth()!=m?'o':''} ${s==(f[open]||iso(new Date()))?'sel':''}">${d.getDate()}</button>`}
+ $('#cal').innerHTML=h+`</div><div class="head"><span><button type="button" class="soft" data-d="${iso(day(0))}">Today</button> <button type="button" class="soft" data-d="${iso(day(-1))}">Yesterday</button></span><button type="button" data-d="">Clear</button></div>`;
+}
+const closeCal=()=>{$('#cal').hidden=true;open=null};
+function toast(msg,undo){const t=$('#toast');t.innerHTML=msg+' <button type="button" class="soft">Undo</button>';t.hidden=false;t.querySelector('button').onclick=()=>{undo();t.hidden=true;render()};clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,6000)}
+function dialog(h){$('#dlg').innerHTML=h;$('#veil').hidden=false;$('#dlg button').focus()}
+R.addEventListener('click',e=>{
+ const el=e.target.closest('button,input'),d=el?el.dataset:{};
+ if(e.target.id=='veil'||d.x!=null){$('#veil').hidden=true;return}
+ if(!el)return;
+ if(el.id=='from'||el.id=='to'){open=el.id;view=f[open]?new Date(f[open]+'T00:00'):new Date();calendar();const c=$('#cal'),b=el.getBoundingClientRect();c.hidden=false;c.style.left=Math.max(8,Math.min(b.left,innerWidth-300))+'px';c.style.top=Math.max(8,Math.min(b.bottom+6,innerHeight-c.offsetHeight-8))+'px'}
+ else if(d.m){view=new Date(view.getFullYear(),view.getMonth()+ +d.m,1);calendar()}
+ else if(d.d!=null){const k=open;closeCal();setDate(k,d.d)}
+ else if(d.s){const x=f[d.s]?new Date(f[d.s]+'T00:00'):new Date();x.setDate(x.getDate()+ +d.n);setDate(d.s,iso(x))}
+ else if(d.t)setDate(d.t,iso(new Date()));
+ else if(el.id=='go'){f.co=$('#co').value;render()}
+ else if(d.v!=null){const r=list[d.v];dialog(`<div class="head"><b>Budget ${r.v[0]}</b><button type="button" data-x aria-label="Close">✕</button></div><dl>${r.v.map((x,i)=>i?`<dt>${COLS[i]}</dt><dd>${show(i,x)}</dd>`:'').join('')}<dt>Company</dt><dd>${r.co}</dd></dl>`)}
+ else if(el.id=='multi')dialog(`<b>Approve ${pick.size} budget(s)?</b><p style="font-size:13px;margin:10px 0 16px">${[...pick].map(r=>r.v[0]).join(', ')}</p><div class="grp" style="justify-content:flex-end"><button type="button" data-x>Cancel</button><button type="button" class="dark" id="yes">Approve</button></div>`);
+ else if(el.id=='yes'){const done=[...pick];done.forEach(r=>r.done=true);pick.clear();$('#veil').hidden=true;render();toast(done.length+' budget(s) approved',()=>done.forEach(r=>r.done=false))}
+});
+R.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id=='all'){pick=new Set(t.checked?list:[]);render()}
+ else if(t.dataset.r!=null){const r=list[t.dataset.r];t.checked?pick.add(r):pick.delete(r);t.closest('tr').classList.toggle('on',t.checked);totals()}
+});
+$('#q').addEventListener('input',render);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#cal,#from,#to'))closeCal()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeCal();$('#veil').hidden=true}});
+render();
+})();
+</script>
 </main>
 </div>
 </div>
