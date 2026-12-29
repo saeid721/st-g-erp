@@ -86,7 +86,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Exception Report</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">653</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">58</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">38</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">8,536</b></div></div>
+<main class="content">
 <style>
 .pk-only{display:none}
 @media print{
@@ -123,25 +123,104 @@
 <div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<form class="mis-bar" method="get">
-<div class="seg"><button class="on" name="company" value="">Group</button><button class="" name="company" value="3">FKCL</button><button class="" name="company" value="2">VAL</button></div>
-</form>
-<style>
-.mis-bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.mis-bar .seg{display:inline-flex;border:1px solid #cfd8e6;border-radius:9px;overflow:hidden;background:#fff}
-.mis-bar .seg button{border:0;background:#fff;padding:7px 14px;font-weight:600;cursor:pointer;color:#334155}.mis-bar .seg button.on{background:#1e3a8a;color:#fff}
-</style>
-<div class="card"><div class="card-b" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select onchange="location.href='/mis/report/'+this.value+''"><option>Option A</option><option>Option B</option><option>Option C</option></select>
-<span style="flex:1"></span><a class="btn" href="mis-dashboard.html">‹ Dashboard</a>
-<a class="btn" href="#">⬇ Excel (CSV)</a>
-<a class="btn btn-primary" href="#" target="_blank">🖨 A4 print (with signatures)</a>
-</div>
-<div class="card-b flush"><div class="tablewrap"><table class="grid">
-<thead><tr></tr></thead>
-<tbody>
-</tbody></table></div></div></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Exception Report — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>02-Dec-2026</td><td>SG-26-1200</td><td>UCM Sportswear</td><td>ST-4100</td><td>Poly Bag</td><td>5,886</td><td>18,203.00</td><td>Running</td></tr><tr><td>2</td><td>02-Dec-2026</td><td>SG-26-1213</td><td>Piazza Italia</td><td>ST-4107</td><td>Sewing Thread</td><td>1,493</td><td>16,892.00</td><td>Pending</td></tr><tr><td>3</td><td>16-Dec-2026</td><td>SG-26-1226</td><td>Reliance</td><td>ST-4114</td><td>Rib 1x1</td><td>11,936</td><td>23,476.00</td><td>Running</td></tr><tr><td>4</td><td>05-Dec-2026</td><td>SG-26-1239</td><td>Pearltex</td><td>ST-4121</td><td>Rib 1x1</td><td>7,543</td><td>5,594.00</td><td>Pending</td></tr><tr><td>5</td><td>22-Dec-2026</td><td>SG-26-1252</td><td>Pearltex</td><td>ST-4128</td><td>Sewing Thread</td><td>9,540</td><td>45,064.00</td><td>Approved</td></tr><tr><td>6</td><td>08-Dec-2026</td><td>SG-26-1265</td><td>Pearltex</td><td>ST-4135</td><td>Main Label</td><td>11,298</td><td>5,148.00</td><td>Completed</td></tr><tr><td>7</td><td>13-Dec-2026</td><td>SG-26-1278</td><td>UCM Sportswear</td><td>ST-4142</td><td>Single Jersey 160 GSM</td><td>11,375</td><td>1,523.00</td><td>Running</td></tr><tr><td>8</td><td>06-Dec-2026</td><td>SG-26-1291</td><td>Fashion Linq</td><td>ST-4149</td><td>Main Label</td><td>7,313</td><td>5,103.00</td><td>Pending</td></tr><tr><td>9</td><td>10-Dec-2026</td><td>SG-26-1304</td><td>PEPCO</td><td>ST-4156</td><td>Rib 1x1</td><td>2,704</td><td>37,826.00</td><td>Running</td></tr><tr><td>10</td><td>06-Dec-2026</td><td>SG-26-1317</td><td>Pearltex</td><td>ST-4163</td><td>Sewing Thread</td><td>6,274</td><td>44,507.00</td><td>Pending</td></tr><tr><td>11</td><td>21-Dec-2026</td><td>SG-26-1330</td><td>Pull&amp;Bear</td><td>ST-4170</td><td>Poly Bag</td><td>6,456</td><td>10,367.00</td><td>Pending</td></tr><tr><td>12</td><td>09-Dec-2026</td><td>SG-26-1343</td><td>Fashion Linq</td><td>ST-4177</td><td>Rib 1x1</td><td>4,693</td><td>3,784.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template><style>
+.xr{--ac:var(--th,#1e3a8a);--ln:#e3e8f0;--mu:#64748b;container-type:inline-size;min-width:0;color:#0f172a;font-variant-numeric:tabular-nums}
+.xr [hidden]{display:none!important}
+.xr .s1{--c:#0d9488;--bg:#ccfbf1}.xr .s2{--c:#b45309;--bg:#fef3c7}.xr .s3{--c:#c2410c;--bg:#ffedd5}.xr .s4{--c:#be123c;--bg:#ffe4e6}
+.xr .seg{display:inline-flex;background:#fff;border:1px solid var(--ln);border-radius:11px;padding:3px}
+.xr .seg button{border:0;background:none;padding:7px 18px;border-radius:8px;font-weight:700;color:#334155;cursor:pointer}.xr .seg .on{background:var(--ac);color:#fff}
+.xr .k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.xr .k button{background:#fff;border:1px solid var(--ln);border-top:3px solid var(--c);border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer;min-width:0;color:inherit}
+.xr .k button[aria-pressed=true]{background:var(--bg);border-color:var(--c)}
+.xr .k span,.xr .k small{display:block;color:var(--mu);font-size:12px}.xr .k b{font-size:22px;font-weight:800}
+.xr .bx{background:#fff;border:1px solid var(--ln);border-radius:14px}.xr .bar{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.xr .dd{position:relative;flex:0 1 290px;min-width:0}
+.xr .tg{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;height:40px;border:1px solid var(--ln);border-radius:10px;background:#fff;padding:0 12px;cursor:pointer;text-align:left}
+.xr .pop{position:absolute;top:46px;left:0;z-index:30;width:100%;min-width:min(320px,82vw);background:#fff;border:1px solid var(--ln);border-radius:12px;box-shadow:0 18px 40px #0f172a26;padding:8px}
+.xr .pop input{width:100%}.xr ul{list-style:none;margin:6px 0 0;padding:0;max-height:300px;overflow:auto}
+.xr li a{display:block;padding:8px 10px;border-radius:8px;color:#334155;text-decoration:none;font-size:13px}.xr li a:hover,.xr li a:focus{background:#eef2ff}.xr li a.on{background:var(--ac);color:#fff;font-weight:700}
+.xr input{height:40px;border:1px solid var(--ln);border-radius:10px;padding:0 12px;font-size:16px;min-width:0}
+.xr .b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
+.xr .r{margin-left:auto}
+.xr button:focus-visible,.xr a:focus-visible,.xr input:focus-visible{outline:3px solid #818cf8;outline-offset:1px}
+.xr .nt{margin:0;padding:0 14px 12px;color:var(--mu);font-size:12px}
+.xr .tw{overflow:auto;max-height:66vh;border-top:1px solid var(--ln)}
+.xr table{width:100%;border-collapse:collapse;font-size:13px}
+.xr th{position:sticky;top:0;z-index:1;background:#f8fafc;border-bottom:2px solid #0f172a;text-align:left;white-space:nowrap}
+.xr th button{border:0;background:none;padding:10px 8px;font-size:11.5px;font-weight:800;color:var(--mu);text-transform:uppercase;cursor:pointer}
+.xr td{padding:7px 8px;border-bottom:1px solid var(--ln)}.xr .n{text-align:right}.xr tbody tr:hover{background:#f5f7ff}
+.xr .age{display:inline-block;background:var(--bg);color:var(--c);border-radius:99px;padding:1px 9px;font-weight:700;white-space:nowrap}
+.xr tfoot td{font-weight:800;background:#eef2ff;position:sticky;bottom:0}
+.xr .foot{padding:10px 14px;color:var(--mu);font-size:12px}.xr .sign{display:none}
+@container (max-width:900px){.xr .k{grid-template-columns:repeat(2,minmax(0,1fr))}.xr .k b{font-size:18px}.xr .r{margin:0}.xr .dd,.xr #eq{flex:1 1 100%}.xr .bar .b{flex:1 1 130px}
+.xr .tw{max-height:none;overflow:visible;padding:8px}.xr thead{display:none}.xr table,.xr tbody,.xr tfoot{display:block}
+.xr tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:12px;padding:6px;margin-bottom:8px}
+.xr tbody tr[data-s=s4]{border-left-color:#be123c}.xr tbody tr[data-s=s3]{border-left-color:#c2410c}.xr tbody tr[data-s=s2]{border-left-color:#b45309}.xr tbody tr[data-s=s1]{border-left-color:#0d9488}
+.xr td,.xr td.n{display:block;border:0;text-align:left;padding:4px 6px;min-width:0;overflow-wrap:anywhere}
+.xr td::before{content:attr(data-l);display:block;color:var(--mu);font-size:10.5px}
+.xr tbody td:nth-child(4){grid-column:1/-1;order:-1;font-weight:700}.xr tbody td:first-child,.xr tbody td:last-child{grid-column:1/-1}
+.xr tfoot tr{display:flex;justify-content:space-between;background:#eef2ff;border-radius:10px}.xr tfoot td{position:static;background:none}.xr tfoot td:empty{display:none}.xr tfoot td::before{content:none}}
+@media print{@page{size:A4 landscape;margin:8mm}.st-side,.st-head,.copyright-footer,.xr .bar,.xr .seg,.xr .k{display:none!important}.main{margin:0!important}
+.xr .tw{max-height:none;overflow:visible}.xr table{font-size:9px}.xr th,.xr tfoot td{position:static}.xr tfoot{display:table-row-group}.xr *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.xr .sign{display:flex;gap:40px;margin-top:44px}.xr .sign span{flex:1;border-top:1px solid #111;text-align:center}}
+</style><div class="xr"><div class="seg"><button type="button" data-co-btn="" class="on" aria-pressed="true">Group</button><button type="button" data-co-btn="3" class="" aria-pressed="false">FKCL</button><button type="button" data-co-btn="2" class="" aria-pressed="false">VAL</button></div><div class="k"><button type="button" data-age="s4" class="s4" aria-pressed="false"><span>Over 5 years</span><b></b><small></small></button><button type="button" data-age="s3" class="s3" aria-pressed="false"><span>3 to 5 years</span><b></b><small></small></button><button type="button" data-age="s2" class="s2" aria-pressed="false"><span>1 to 3 years</span><b></b><small></small></button><button type="button" data-age="s1" class="s1" aria-pressed="false"><span>Up to 1 year</span><b></b><small></small></button></div><div class="bx"><div class="bar"><div class="dd"><button type="button" class="tg" aria-expanded="false"><span>Commercial · Exception report</span><span aria-hidden="true">▾</span></button><div class="pop" hidden><input placeholder="Type to search..." aria-label="Search reports"><ul><li><a href="mis-recon.html">CFO · Order reconciliation (Job No)</a></li><li><a href="../Commercial/commercial-outstanding.html">Commercial · Outstanding realisation</a></li><li><a href="mis-report-btb.html">Commercial · BTB use by file</a></li><li><a href="mis-report-payable.html">Commercial · BBLC payable / maturity</a></li><li><a href="mis-report-export.html">Commercial · Export vs realisation by buyer</a></li><li><a href="mis-report-exceptions.html" class=on aria-current=page>Commercial · Exception report</a></li><li><a href="mis-report-merch.html">Merchandising · Budget vs booking (Job No)</a></li><li><a href="mis-report-production.html">Production · Production MIS</a></li></ul></div></div><input id="eq" placeholder="Search document, buyer or file" aria-label="Search document, buyer or file"><a class="b r" href="mis-dashboard.html">‹ Dashboard</a><button type="button" class="b" data-csv>⬇ Excel (CSV)</button><button type="button" class="b" data-print><i class="fa-solid fa-print"></i> A4 print (with signatures)</button></div><p class="nt">Every line is a fact in the data. Close it by entering the missing document or date on its own screen.</p><div class="tw"><table><thead><tr><th><button type="button" data-sort="0">Check</button></th><th><button type="button" data-sort="1">Co</button></th><th><button type="button" data-sort="2">Document</button></th><th><button type="button" data-sort="3">Detail</button></th><th class=n><button type="button" data-sort="4">Amount</button></th><th><button type="button" data-sort="5">What to do</button></th></tr></thead><tbody>
+<tr data-co="2" data-d="2711" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>583</b></td><td data-l="Detail">EUROFILE CONFECCION · VOY-19-013</td><td data-l="Amount" class=n>25.12</td><td data-l="What to do"><span class="age s4">2711 days</span> since EXP / invoice</td></tr>
+<tr data-co="3" data-d="2711" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">3</td><td data-l="Document"><b>574</b></td><td data-l="Detail">VISAGE · FAR-19-006</td><td data-l="Amount" class=n>16,878.00</td><td data-l="What to do"><span class="age s4">2711 days</span> since EXP / invoice</td></tr>
+<tr data-co="3" data-d="2610" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">3</td><td data-l="Document"><b>667</b></td><td data-l="Detail">DORTHY · FAR-19-013</td><td data-l="Amount" class=n>3,197.32</td><td data-l="What to do"><span class="age s4">2610 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="2540" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>801</b></td><td data-l="Detail">BEST AND LESS PTY · VOY-19-045</td><td data-l="Amount" class=n>8,061.90</td><td data-l="What to do"><span class="age s4">2540 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="2526" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>764</b></td><td data-l="Detail">WAREHOUSE · VOY-19-037</td><td data-l="Amount" class=n>2,771.55</td><td data-l="What to do"><span class="age s4">2526 days</span> since EXP / invoice</td></tr>
+<tr data-co="3" data-d="2112" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">3</td><td data-l="Document"><b>1208</b></td><td data-l="Detail">NEW YORKER · FAR-20-017</td><td data-l="Amount" class=n>36,981.15</td><td data-l="What to do"><span class="age s4">2112 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="2099" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>1239</b></td><td data-l="Detail">D &amp; H FASHIONS · VOY-21-009</td><td data-l="Amount" class=n>130,982.25</td><td data-l="What to do"><span class="age s4">2099 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="2089" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>1295</b></td><td data-l="Detail">PIAZZA ITALIA S.P.A · VOY-20-045</td><td data-l="Amount" class=n>40,461.30</td><td data-l="What to do"><span class="age s4">2089 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="2088" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>1296</b></td><td data-l="Detail">PIAZZA ITALIA S.P.A · VOY-20-045</td><td data-l="Amount" class=n>52,725.00</td><td data-l="What to do"><span class="age s4">2088 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="2071" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>1297</b></td><td data-l="Detail">PIAZZA ITALIA S.P.A · VOY-20-045</td><td data-l="Amount" class=n>33,000.00</td><td data-l="What to do"><span class="age s4">2071 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="1989" data-s="s4"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>1394</b></td><td data-l="Detail">RENNER · VOY-21-005</td><td data-l="Amount" class=n>22,500.00</td><td data-l="What to do"><span class="age s4">1989 days</span> since EXP / invoice</td></tr>
+<tr data-co="3" data-d="1450" data-s="s3"><td data-l="Check">Realisation overdue</td><td data-l="Co">3</td><td data-l="Document"><b>2066</b></td><td data-l="Detail">SK MALAYSIA · FAR-22-022</td><td data-l="Amount" class=n>78,659.74</td><td data-l="What to do"><span class="age s3">1450 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="1445" data-s="s3"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>2029</b></td><td data-l="Detail">BEST &amp; LESS · VOY-22-029</td><td data-l="Amount" class=n>53,735.00</td><td data-l="What to do"><span class="age s3">1445 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="1366" data-s="s3"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>2167</b></td><td data-l="Detail">D &amp; H FASHIONS · VOY-23-012</td><td data-l="Amount" class=n>121,517.46</td><td data-l="What to do"><span class="age s3">1366 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="1286" data-s="s3"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>2246</b></td><td data-l="Detail">GMA INTERNATIONAL · VOY-23-020</td><td data-l="Amount" class=n>25,510.05</td><td data-l="What to do"><span class="age s3">1286 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="748" data-s="s2"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>3144</b></td><td data-l="Detail">EUROFILE CONFECCION · VOY-24-027</td><td data-l="Amount" class=n>729.60</td><td data-l="What to do"><span class="age s2">748 days</span> since EXP / invoice</td></tr>
+<tr data-co="3" data-d="630" data-s="s2"><td data-l="Check">Realisation overdue</td><td data-l="Co">3</td><td data-l="Document"><b>3346</b></td><td data-l="Detail">NEW YORKER · FAR-25-001</td><td data-l="Amount" class=n>68,933.76</td><td data-l="What to do"><span class="age s2">630 days</span> since EXP / invoice</td></tr>
+<tr data-co="3" data-d="379" data-s="s2"><td data-l="Check">Realisation overdue</td><td data-l="Co">3</td><td data-l="Document"><b>3687</b></td><td data-l="Detail">PEPCO (POLAND) · SIB-FAR-25-024</td><td data-l="Amount" class=n>85,299.20</td><td data-l="What to do"><span class="age s2">379 days</span> since EXP / invoice</td></tr>
+<tr data-co="3" data-d="251" data-s="s1"><td data-l="Check">Realisation overdue</td><td data-l="Co">3</td><td data-l="Document"><b>4175</b></td><td data-l="Detail">LC WAIKIKI · SIB-FAR-26-011</td><td data-l="Amount" class=n>30,019.20</td><td data-l="What to do"><span class="age s1">251 days</span> since EXP / invoice</td></tr>
+<tr data-co="3" data-d="251" data-s="s1"><td data-l="Check">Realisation overdue</td><td data-l="Co">3</td><td data-l="Document"><b>4174</b></td><td data-l="Detail">LC WAIKIKI · SIB-FAR-26-011</td><td data-l="Amount" class=n>15,540.60</td><td data-l="What to do"><span class="age s1">251 days</span> since EXP / invoice</td></tr>
+<tr data-co="2" data-d="201" data-s="s1"><td data-l="Check">Realisation overdue</td><td data-l="Co">2</td><td data-l="Document"><b>4321</b></td><td data-l="Detail">MODALFA COMERCIO · SIB-VOY-25-022</td><td data-l="Amount" class=n>102,206.40</td><td data-l="What to do"><span class="age s1">201 days</span> since EXP / invoice</td></tr>
+</tbody><tfoot><tr><td id="en"></td><td></td><td></td><td></td><td class="n" id="ev"></td><td></td></tr></tfoot></table></div><div class="foot" aria-live="polite"></div></div><div class="sign"><span>Prepared by</span><span>Checked by</span><span>Approved by</span></div></div>
+<script>
+(function(){
+var R=document.querySelector('.xr'),$=function(s){return R.querySelector(s)},tb=$('tbody'),rows=[].slice.call(tb.rows),co='',age='',dir={};
+function num(t){return +t.replace(/,/g,'')}
+function money(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sum(a){return a.reduce(function(s,r){return s+num(r.cells[4].textContent)},0)}
+function filter(){var q=$('#eq').value.trim().toLowerCase();
+var base=rows.filter(function(r){return (!co||r.dataset.co===co)&&r.textContent.toLowerCase().indexOf(q)>-1});
+var show=base.filter(function(r){return !age||r.dataset.s===age});
+rows.forEach(function(r){r.hidden=show.indexOf(r)<0});
+R.querySelectorAll('[data-age]').forEach(function(b){var a=base.filter(function(r){return r.dataset.s===b.dataset.age});b.querySelector('b').textContent=a.length;b.querySelector('small').textContent=money(sum(a));b.setAttribute('aria-pressed',age===b.dataset.age)});
+$('#en').textContent='Total ('+show.length+')';$('#ev').textContent=money(sum(show));
+$('.foot').textContent=show.length?show.length+' of '+rows.length+' sample lines shown':'No line matches. Clear the search or the age filter.'}
+function csv(){var line=function(a){return a.map(function(t){return '"'+t.replace(/"/g,'""')+'"'}).join(',')};
+var out=[line([].map.call(R.querySelectorAll('th'),function(h){return h.textContent}))].concat(rows.filter(function(r){return !r.hidden}).map(function(r){return line([].map.call(r.cells,function(c){return c.textContent}))}));
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.join('\r\n')],{type:'text/csv'}));a.download='exception-report.csv';document.body.appendChild(a);a.click();a.remove()}
+var pop=$('.pop'),tg=$('.tg'),find=pop.querySelector('input');
+function search(){var q=find.value.trim().toLowerCase();pop.querySelectorAll('li').forEach(function(li){li.hidden=li.textContent.toLowerCase().indexOf(q)<0})}
+function open(o){pop.hidden=!o;tg.setAttribute('aria-expanded',o);if(o){find.value='';search();find.focus()}}
+find.addEventListener('input',search);
+find.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var a=pop.querySelector('li:not([hidden]) a');if(a)a.click()}});
+document.addEventListener('click',function(e){if(!e.target.closest('.xr .dd'))open(false)});
+R.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){open(false);tg.focus()}});
+R.addEventListener('click',function(e){var x;
+if(e.target.closest('.tg'))open(pop.hidden);
+else if((x=e.target.closest('[data-co-btn]'))){co=x.dataset.coBtn;R.querySelectorAll('[data-co-btn]').forEach(function(b){b.classList.toggle('on',b===x);b.setAttribute('aria-pressed',b===x)});filter()}
+else if((x=e.target.closest('[data-age]'))){age=age===x.dataset.age?'':x.dataset.age;filter()}
+else if((x=e.target.closest('[data-sort]'))){var i=+x.dataset.sort,d=dir[i]=-(dir[i]||-1);
+rows.sort(function(a,b){if(i===5)return (a.dataset.d-b.dataset.d)*d;var p=a.cells[i].textContent,q=b.cells[i].textContent;return (i===1||i===2||i===4?num(p)-num(q):p.localeCompare(q))*d}).forEach(function(r){tb.appendChild(r)})}
+else if(e.target.closest('[data-csv]'))csv();
+else if(e.target.closest('[data-print]'))window.print()});
+$('#eq').addEventListener('input',filter);filter();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

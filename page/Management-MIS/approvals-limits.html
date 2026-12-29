@@ -75,7 +75,58 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
-<link href="../../assets/css/approval-limits.css" rel="stylesheet"/>
+<style>
+/* Approval limits: content area only */
+main.content#alPage{background:#fff!important;padding:12px 16px 32px!important;container-type:inline-size;color:#111827}
+#alPage .al-intro{margin:0 0 16px;font-size:13px;line-height:1.5;color:#4b5563}
+#alPage .al-intro a{color:#111827;font-weight:500;margin-left:2px}
+#alPage .al-intro a:hover{text-decoration:underline}
+#alPage .al-table{width:100%;border-collapse:collapse;font-size:13px;background:none}
+#alPage .al-table th,#alPage .al-table td{padding:8px;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #eceef2;background:none}
+#alPage .al-table thead th{font-size:12px;font-weight:700;color:#475569;text-transform:none;letter-spacing:0;border-top:0!important;border-bottom:2px solid var(--th,#111)!important;white-space:nowrap}
+#alPage .al-table tbody tr:hover{background:#fafbfc}
+#alPage .al-doc{width:120px;font-weight:700}
+#alPage .al-name{width:24%}
+#alPage .al-help{font-size:12px;line-height:1.25;color:#4b5563}
+#alPage .al-def{width:80px;white-space:nowrap}
+#alPage .al-val{width:152px}
+#alPage .al-table input{width:90px;max-width:100%;height:32px;padding:4px 9px;font-size:13px;text-align:right;border-radius:7px!important}
+#alPage .al-table input.is-changed{background:#fffbeb!important;border-color:#f59e0b!important}
+#alPage .al-table input[aria-invalid="true"]{background:#fef2f2!important;border-color:#dc2626!important}
+#alPage .al-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+#alPage .al-btn{height:32px;padding:0 15px;border-radius:8px;border:1px solid var(--th,#111);background:var(--th,#111);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;transition:filter .15s}
+#alPage .al-btn:hover{filter:brightness(1.25)}
+#alPage .al-btn.ghost{background:#fff;color:#374151;border-color:#d1d5db}
+#alPage .al-btn.ghost:hover{filter:none;background:#f3f4f6}
+#alPage .al-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#alPage .al-btn[hidden]{display:none}
+#alPage .al-status{font-size:12.5px;color:#6b7280}
+#alPage .al-status.error{color:#b91c1c}
+#alPage .al-status.ok{color:#15803d}
+
+/* Narrow content (phone, tablet, laptop with sidebar): each row becomes a card */
+@container (max-width:900px){
+  #alPage .al-table,#alPage .al-table tbody{display:block}
+  #alPage .al-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #alPage .al-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:14px;margin-bottom:12px;border:1px solid #e5e7eb;border-radius:12px}
+  #alPage .al-table td{display:block;width:auto;padding:0;border:0}
+  #alPage .al-table .al-doc,#alPage .al-table .al-name,#alPage .al-table .al-help,#alPage .al-table .al-def{grid-column:1/-1}
+  #alPage .al-doc{font-size:15px}
+  #alPage .al-def::before{content:"Default: ";color:#6b7280}
+  #alPage .al-val::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:11.5px;font-weight:700;color:#475569}
+  #alPage .al-table input{width:100%;height:42px;font-size:16px}
+}
+@container (max-width:290px){
+  #alPage .al-table tr{grid-template-columns:1fr}
+}
+@media (max-width:575px){
+  #alPage .al-btn{flex:1;height:44px}
+  #alPage .al-status{flex-basis:100%}
+}
+@media print{#alPage .al-bar{display:none}}
+.main:has(>#alPage){background:#fff!important}
+
+</style>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -150,7 +201,88 @@
 <script src="../../assets/js/app.js"></script>
 <script src="../../assets/js/premium-ui.js"></script>
 <script src="../../assets/js/head-colors.js"></script>
-<script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><script src="../../assets/js/approval-limits.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
+<script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><script>
+/* Approval limits: validation, unsaved changes, save */
+(function () {
+  'use strict';
+  var page = document.getElementById('alPage');
+  if (!page) return;
+
+  var KEY = 'st-approval-limits';               // demo storage: this browser only
+  var inputs = [].slice.call(page.querySelectorAll('.al-table input'));
+  var save = document.getElementById('alSave');
+  var discard = document.getElementById('alDiscard');
+  var status = document.getElementById('alStatus');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+  function valid(v) { return v === '' || (/^\d+(\.\d{1,2})?$/.test(v) && +v <= 100); }
+  function changed(i) { return i.value.trim() !== (saved[i.name] || ''); }
+  function say(text, type) { status.textContent = text; status.className = 'al-status ' + (type || ''); }
+
+  // Tooltip: which value is really used (company, then both, then default)
+  function hints() {
+    inputs.forEach(function (i) {
+      var row = i.closest('tr');
+      var own = i.value.trim();
+      var both = row.querySelector('input[name$="_both"]').value.trim();
+      var def = row.querySelector('.al-def').textContent.trim();
+      i.title = 'Used: ' + (own ? own + ' %' : both ? both + ' % (both companies)' : def + ' (default)');
+    });
+  }
+
+  function refresh() {
+    var count = 0, bad = 0;
+    inputs.forEach(function (i) {
+      var ok = valid(i.value.trim());
+      i.setAttribute('aria-invalid', String(!ok));
+      i.classList.toggle('is-changed', ok && changed(i));
+      if (!ok) bad++;
+      if (changed(i)) count++;
+    });
+    discard.hidden = !count;
+    hints();
+    if (bad) say('Enter a number from 0 to 100 (up to 2 decimals).', 'error');
+    else say(count ? count + ' unsaved change' + (count > 1 ? 's' : '') : '');
+  }
+
+  function doSave() {
+    var wrong = page.querySelector('[aria-invalid="true"]');
+    if (wrong) { wrong.focus(); return; }
+    if (!inputs.some(changed)) { say('No changes to save.'); return; }
+    var next = {};
+    inputs.forEach(function (i) { if (i.value.trim() !== '') next[i.name] = i.value.trim(); });
+    try { localStorage.setItem(KEY, JSON.stringify(next)); }
+    catch (e) { say('Could not save: browser storage is blocked.', 'error'); return; }
+    saved = next;
+    refresh();
+    say('Limits saved in this browser.', 'ok');
+  }
+
+  function reset() {
+    inputs.forEach(function (i) { i.value = saved[i.name] || ''; });
+    refresh();
+  }
+
+  page.addEventListener('input', refresh);
+  save.addEventListener('click', doSave);
+  discard.addEventListener('click', reset);
+  page.addEventListener('keydown', function (e) {   // Enter: same column, next row
+    var i = inputs.indexOf(e.target);
+    if (e.key !== 'Enter' || i < 0) return;
+    e.preventDefault();
+    (inputs[i + 3] || save).focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); doSave(); }
+  });
+  window.addEventListener('beforeunload', function (e) {
+    if (inputs.some(changed)) { e.preventDefault(); e.returnValue = ''; }
+  });
+  reset();
+})();
+
+</script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 </html>

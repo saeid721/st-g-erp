@@ -86,7 +86,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Quotation Audit</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">424</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">74</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">8</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">54,781</b></div></div>
+<main class="content">
 <style>
 .pk-only{display:none}
 @media print{
@@ -124,44 +124,177 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Merchandiser</div><div>Sr. Merchandiser</div><div>Head of Merchandising</div><div>Approved by</div></div></template>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
 <style>
-.mr,.mf .card{background:#fff;padding:0;margin:0 0 14px;overflow:hidden}
-.mr .btn,.mf .btn,.mm-ask .btn,.mr-b{background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:8px;padding:0 13px;height:34px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;box-shadow:none!important;white-space:nowrap}
-.mf .btn[disabled],.mm-ask .btn[disabled]{opacity:.45;cursor:default}.mr-b,.mf .btn.sm{height:26px;padding:0 9px;font-size:11.5px;border-radius:6px}
-.mr-setup{display:flex;gap:2px;overflow-x:auto;margin-bottom:10px;border-bottom:1px solid #e5e7eb}.mr-setup a{padding:8px 12px;font-size:12.5px;font-weight:600;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.mr-setup a.on{color:#111;border-color:#111}
-.topbar a[href^="/export.xlsx"]{display:none}
-.mr-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px}.mr-setup+.mr .mr-w{max-height:calc(100vh - 302px)}.mr-f select,.mr-f input{height:34px;font-size:12.5px;max-width:160px;min-width:0;width:auto}.mr-f .mr-q{flex:1 1 180px;max-width:280px}.mr-l{font-size:12px;color:#64748b}.mr-sp{flex:1}
-.mr-tabs{display:flex;gap:2px;overflow-x:auto;padding:0 10px;border-bottom:1px solid #e5e7eb}.mr-tabs a{padding:8px 11px;font-size:12.5px;font-weight:600;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.mr-tabs a.on{color:#111;border-color:#111}.mr-tabs i{font-style:normal;font-weight:500;color:#94a3b8;font-size:11.5px}
-.mr-w{max-height:calc(100vh - 258px);overflow:auto}.mr-t{width:100%;border-collapse:separate;border-spacing:0}.mr-t th{position:sticky;top:0;z-index:2;white-space:nowrap}.mr-t td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;font-size:12.5px;padding:6px 9px}.mr-t .num{text-align:right;font-variant-numeric:tabular-nums}.mr-t a{color:#111;text-decoration:none}.mr-t a:hover{text-decoration:underline}.na{color:#b6bdc8}.mr-none{text-align:center!important;color:#64748b;padding:34px!important}
-.mr-foot{display:flex;gap:14px;align-items:center;padding:10px 14px;font-size:12px;color:#64748b;border-top:1px solid #eef0f3}.mr-note{font-size:11.5px}
-.mr-chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#eef0f3;color:#475569}.mr-chip.g{background:#dcfce7;color:#166534}.mr-chip.y{background:#fef3c7;color:#92400e}.mr-chip.r{background:#fee2e2;color:#991b1b}
-.mf-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.mf-no{font-size:16px;font-weight:700;color:#111}.mf h3{margin:0;padding:11px 14px;font-size:13px;font-weight:700;border-bottom:1px solid #eef0f3;display:flex;align-items:center;gap:10px}
-.mf-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px 14px;padding:14px}.mf-g .w{grid-column:span 2}@media(max-width:1100px){.mf-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.mf-g{grid-template-columns:1fr}.mf-g .w{grid-column:auto}}
-.mf label{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-bottom:3px}.mf label b,.mm-ask label b{color:#c62828}.mf input,.mf select,.mf textarea,.mm-ask input,.mm-ask textarea{width:100%;box-sizing:border-box;height:34px;font-size:13px;border:1px solid #d8dde5;border-radius:8px;padding:0 9px;background:#fff;color:#111}.mf textarea,.mm-ask textarea{height:62px;padding:7px 9px;resize:vertical}.mf input[disabled],.mf select[disabled],.mf textarea[disabled]{background:#f6f7f9;color:#334155;opacity:1;-webkit-text-fill-color:#334155}.mf .err{border-color:#c62828!important}
-.mf-t{width:100%;border-collapse:collapse}.mf-t th{font-size:11.5px;text-align:left;white-space:nowrap;padding:7px 8px}.mf-t td{padding:4px 5px;border-bottom:1px solid #eef0f3;font-size:12.5px}.mf-t td input,.mf-t td select{height:30px;border-radius:6px;font-size:12.5px;padding:0 7px}.mf-t .num,.mf-t .num input{text-align:right}.mf-t .ro{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.mf-sum{display:flex;gap:26px;flex-wrap:wrap;padding:12px 14px}.mf-sum div{font-size:11.5px;color:#64748b}.mf-sum b{display:block;font-size:16px;color:#111;font-variant-numeric:tabular-nums}
-.mf-steps{display:flex;margin:0 0 12px;flex-wrap:wrap}.mf-steps i{font-style:normal;font-size:11.5px;font-weight:600;padding:5px 12px;background:#eef0f3;color:#64748b;border-right:2px solid #fff}.mf-steps .d{background:#dcfce7;color:#166534}.mf-steps .n{background:#111;color:#fff}
-.mf-back{background:#fee2e2;color:#991b1b;border-radius:8px;padding:9px 13px;font-size:13px;margin-bottom:12px}.mf-lock{font-size:12px;color:#64748b}
-.mm-lov{position:fixed;z-index:9999;background:#fff;border:1px solid #d8dde5;border-radius:8px;box-shadow:0 12px 34px rgba(0,0,0,.16);max-height:290px;overflow:auto;min-width:300px;max-width:640px}.mm-lov div{display:flex;gap:14px;padding:7px 11px;font-size:12.5px;cursor:pointer;border-bottom:1px solid #f3f4f6}.mm-lov div.on,.mm-lov div:hover{background:#f1f5f9}.mm-lov span{color:#64748b;white-space:nowrap}.mm-lov b{flex:1}.mm-lov p{margin:0;padding:12px;font-size:12.5px;color:#64748b}
-.mm-ask{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:9990;display:grid;place-items:center}.mm-ask>div{background:#fff;border-radius:12px;padding:18px;width:min(430px,92vw)}.mm-ask h4{margin:0 0 12px;font-size:15px}.mm-ask label{display:block;font-size:12px;font-weight:600;color:#475569;margin:8px 0 3px}.mm-ask .x{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.mm-ask p{color:#c62828;font-size:12.5px;margin:8px 0 0}
-.mm-toast{position:fixed;right:22px;bottom:22px;z-index:9999;background:#111;color:#fff;border-radius:9px;padding:11px 16px;font-size:13px;max-width:480px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.mm-toast.r{background:#b91c1c}
-@media print{.mr-w{max-height:none;overflow:visible}.mr-t th{position:static}.mf .btn{display:none!important}.mf-g{grid-template-columns:repeat(4,1fr)}}
+.ba{--p:var(--th,#111);background:#fff;border:1px solid #e6e9ef;border-radius:14px;box-shadow:0 8px 28px -18px rgba(15,23,42,.25);overflow:hidden;min-width:0}
+.ba *{box-sizing:border-box}
+.ba-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px}
+.ba-f select,.ba-f input{height:36px;font-size:13px;min-width:0}
+.ba-f .ba-q{flex:1 1 180px;max-width:280px}
+.ba-l{font-size:12px;color:#64748b}
+.ba-btn{height:36px;padding:0 16px;border-radius:9px;border:1px solid var(--p);background:var(--p);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ba-btn.alt{background:#fff;color:#334155;border-color:#d8dde5}
+.ba-btn:disabled{opacity:.35;cursor:default}
+.ba-btn:focus-visible,.ba-tabs button:focus-visible,.ba-t button:focus-visible{outline:2px solid #6366f1;outline-offset:-2px}
+.ba-x{margin-left:auto}
+.ba-tabs{display:flex;gap:4px;overflow-x:auto;padding:0 12px;border-bottom:1px solid #e8ebf0;scrollbar-width:none}
+.ba-tabs button{border:0;background:none;padding:9px 10px;font-size:12.5px;font-weight:600;color:#64748b;white-space:nowrap;border-bottom:2px solid transparent;cursor:pointer}
+.ba-tabs button.on{color:var(--p);border-bottom-color:var(--p)}
+.ba-tabs i{font-style:normal;font-weight:500;color:#94a3b8;margin-left:3px}
+.ba-top{overflow-x:auto;overflow-y:hidden;height:14px}.ba-top div{height:1px}
+.ba-w{overflow:auto;max-height:calc(100vh - 290px);min-height:0}
+.ba-t{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;color:#1e293b}
+.ba-t th{position:sticky;top:0;z-index:2;background:#fff;border-top:2px solid #111;border-bottom:1px solid #e8ebf0;padding:0;text-align:left;white-space:nowrap}
+.ba-t th.k-qty{border-top-color:#5b45d6}.ba-t th.k-tfob,.ba-t th.k-cost,.ba-t th.k-qfob,.ba-t th.k-value{border-top-color:#0f766e}.ba-t th.k-margin{border-top-color:#7c3aed}
+.ba-t th button{width:100%;border:0;background:none;padding:11px 9px;text-align:inherit;font-size:11px;font-weight:700;text-transform:uppercase;color:#5b6472;cursor:pointer}
+.ba-t th[aria-sort=ascending] button::after{content:" \2191"}.ba-t th[aria-sort=descending] button::after{content:" \2193"}
+.ba-t td{padding:11px 9px;border-bottom:1px solid #eef0f4;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;background:#fff}
+.ba-t td.k-status{max-width:none}
+.ba-t .num{text-align:right;font-variant-numeric:tabular-nums}
+.ba-t td.k-id{font-weight:800;color:#0f1e3d}.ba-t td.neg{color:#e11d48;font-weight:700}
+.ba-t tbody tr:hover td{background:#f7f8fc}
+.ba-chip{display:inline-block;padding:3px 10px;border-radius:99px;background:#dcfce7;color:#166534;font-size:11.5px;font-weight:700}
+.ba-chip.wait{background:#fef3c7;color:#92400e}
+.ba-none{padding:48px 16px;text-align:center;color:#64748b;font-size:13px}.ba-none[hidden]{display:none}
+.ba-foot{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #eef0f4;font-size:12px;color:#64748b}
+.ba-foot span{margin-right:auto}
+.ba-sort{display:none}
+.ba .na{color:#b6bdc8}
+.ba-t td.k-mark{overflow:visible;max-width:none}
+.ba-m{height:28px;padding:0 11px;margin-right:4px;border-radius:7px;border:1px solid var(--p);background:var(--p);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.ba-m:hover{filter:brightness(1.35)}
+.ba-m.undo{background:#fff;color:#334155;border-color:#d8dde5}
+.ba-chip.q{background:#fee2e2;color:#991b1b}
+.ba-dlg{border:0;border-radius:14px;padding:18px;width:min(430px,92vw);box-shadow:0 24px 60px -12px rgba(15,23,42,.45)}
+.ba-dlg::backdrop{background:rgba(15,23,42,.4)}
+.ba-dlg h4{margin:0 0 10px;font-size:15px}
+.ba-dlg textarea{width:100%;height:90px;padding:9px;font-size:16px;resize:vertical}
+.ba-dlg p{margin:6px 0 0;font-size:12px;color:#b91c1c;min-height:16px}
+.ba-dlg div{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.ba-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:48px;z-index:9999;display:flex;align-items:center;gap:12px;max-width:92vw;padding:9px 10px 9px 16px;border-radius:10px;background:#0f172a;color:#fff;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.ba-toast[hidden]{display:none}
+.ba-toast button{border:0;border-radius:7px;padding:5px 11px;background:#fff;color:#0f172a;font-weight:700;cursor:pointer}
+@media(max-width:1199.98px){.ba-t .k-id{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 #e8ebf0}.ba-t th.k-id{z-index:3}}
+@media screen and (max-width:767.98px){
+.ba-f{display:grid;grid-template-columns:1fr 1fr;padding:10px}
+.ba-f select,.ba-f input{width:100%;max-width:none!important;height:42px;font-size:16px}
+.ba-f input[type=date]{min-width:0}
+.ba-l,.ba-f .ba-q,.ba-sort{grid-column:1/-1}.ba-sort{display:block}
+.ba-btn{height:42px}.ba-x{margin:0}
+.ba-top,.ba-t thead{display:none}
+.ba-w{max-height:none;min-height:0;overflow:visible;background:#f4f6fa}
+.ba-t,.ba-t tbody{display:block}
+.ba-t tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px;padding:12px;background:#fff;border:1px solid #e6e9ef;border-radius:12px}
+.ba-t td,.ba-t tbody tr:hover td{display:block;grid-column:span 3;padding:0;border:0;max-width:none;white-space:normal;overflow-wrap:anywhere;text-align:left;background:none}
+.ba-t td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;color:#8a94a6}
+.ba-t .k-id{order:-3;grid-column:span 3;position:static;box-shadow:none;font-size:16px}
+.ba-t .k-status{order:-2;grid-column:span 3;justify-self:end;text-align:right}
+.ba-t .k-buyer{order:-1;grid-column:1/-1;font-weight:700;padding-bottom:8px;border-bottom:1px solid #eef0f4}
+.ba-t .k-id::before,.ba-t .k-status::before,.ba-t .k-buyer::before{display:none}
+.ba-t td.num{grid-column:span 2}
+.ba-t td.empty{display:none}
+.ba-t td.k-note{grid-column:1/-1}
+.ba-t td.k-mark{grid-column:1/-1;display:flex;gap:8px;order:2}
+.ba-t td.k-mark.empty{display:none}
+.ba-t td.k-mark::before{display:none}
+.ba-m{flex:1;height:42px;margin:0;font-size:13px}
+.ba-t .k-status .ba-chip{white-space:normal;border-radius:8px}
+}
+@media print{.ba{border:0;box-shadow:none}.ba-f,.ba-tabs,.ba-top,.ba-foot,.ba-toast,.k-mark{display:none!important}.ba-w{max-height:none;overflow:visible}.ba-t th{position:static}}
 </style>
-<div class="card mr">
-<form class="mr-f no-print" method="get">
-<input class="mr-q" name="q" placeholder="Search" value=""/>
-<button class="btn" type="submit">Show</button>
-<span class="mr-sp"></span>
-<a class="btn" href="#">Excel</a>
-</form>
-<div class="tablewrap mr-w"><table class="grid mr-t">
-<thead><tr></tr></thead>
-<tbody></tbody>
-</table></div>
-<div class="mr-foot"><span class="mr-sp"></span>
+<section class="ba" id="ba">
+<div class="ba-f no-print" role="search">
+<select id="baUnit" aria-label="Unit"><option value="">All units</option><option>FKCL</option><option>VAL</option></select>
+<span class="ba-l">Quotation Date</span>
+<input type="date" id="baFrom" data-today-btn="1" aria-label="From date"/>
+<input type="date" id="baTo" data-today-btn="1" aria-label="To date"/>
+<input type="search" id="baQ" class="ba-q" placeholder="Search" aria-label="Search"/>
+<select id="baSort" class="ba-sort" aria-label="Sort"><option value="">Sort: default</option><option value="3:-1">Newest date</option><option value="3:1">Oldest date</option><option value="6:-1">Highest qty</option><option value="11:-1">Highest value</option><option value="10:1">Lowest margin</option></select>
+<button type="button" class="ba-btn" id="baShow">Show</button>
+<button type="button" class="ba-btn alt" id="baClear">Clear</button>
+<button type="button" class="ba-btn ba-x" id="baXls">Excel</button>
 </div>
+<div class="ba-tabs no-print" id="baTabs">
+<button type="button" class="on" data-t="check">To check<i></i></button><button type="button" data-t="query">Query<i></i></button><button type="button" data-t="checked">Checked<i></i></button><button type="button" data-t="na">Not approved yet<i></i></button><button type="button" data-t="all">All<i></i></button>
 </div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Quotation Audit — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>19-Dec-2026</td><td>SG-26-1200</td><td>Deltex</td><td>ST-4100</td><td>Single Jersey 160 GSM</td><td>5,180</td><td>9,984.00</td><td>Approved</td></tr><tr><td>2</td><td>16-Dec-2026</td><td>SG-26-1213</td><td>PEPCO</td><td>ST-4107</td><td>Rib 1x1</td><td>7,842</td><td>14,744.00</td><td>Running</td></tr><tr><td>3</td><td>07-Dec-2026</td><td>SG-26-1226</td><td>Pearltex</td><td>ST-4114</td><td>Main Label</td><td>8,140</td><td>40,192.00</td><td>Pending</td></tr><tr><td>4</td><td>17-Dec-2026</td><td>SG-26-1239</td><td>PEPCO</td><td>ST-4121</td><td>Sewing Thread</td><td>11,454</td><td>1,507.00</td><td>Approved</td></tr><tr><td>5</td><td>16-Dec-2026</td><td>SG-26-1252</td><td>Fashion Linq</td><td>ST-4128</td><td>Rib 1x1</td><td>10,623</td><td>12,825.00</td><td>Completed</td></tr><tr><td>6</td><td>01-Dec-2026</td><td>SG-26-1265</td><td>PEPCO</td><td>ST-4135</td><td>Main Label</td><td>4,630</td><td>13,995.00</td><td>Completed</td></tr><tr><td>7</td><td>11-Dec-2026</td><td>SG-26-1278</td><td>Piazza Italia</td><td>ST-4142</td><td>Single Jersey 160 GSM</td><td>4,996</td><td>23,575.00</td><td>Approved</td></tr><tr><td>8</td><td>18-Dec-2026</td><td>SG-26-1291</td><td>PEPCO</td><td>ST-4149</td><td>Main Label</td><td>8,889</td><td>40,997.00</td><td>Pending</td></tr><tr><td>9</td><td>02-Dec-2026</td><td>SG-26-1304</td><td>Piazza Italia</td><td>ST-4156</td><td>Rib 1x1</td><td>2,985</td><td>6,364.00</td><td>Running</td></tr><tr><td>10</td><td>15-Dec-2026</td><td>SG-26-1317</td><td>Pull&amp;Bear</td><td>ST-4163</td><td>Single Jersey 160 GSM</td><td>652</td><td>37,838.00</td><td>Approved</td></tr><tr><td>11</td><td>09-Dec-2026</td><td>SG-26-1330</td><td>Pull&amp;Bear</td><td>ST-4170</td><td>Sewing Thread</td><td>6,079</td><td>24,653.00</td><td>Completed</td></tr><tr><td>12</td><td>09-Dec-2026</td><td>SG-26-1343</td><td>Pull&amp;Bear</td><td>ST-4177</td><td>Main Label</td><td>7,579</td><td>16,264.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<div class="ba-top no-print" id="baTop"><div></div></div>
+<div class="ba-w" id="baWrap"><table class="ba-t" id="baTable"><thead><tr><th class="k-unit" aria-sort="none"><button type="button" data-i="0">Unit</button></th><th class="k-id" aria-sort="none"><button type="button" data-i="1">Quotation No</button></th><th class="k-offer" aria-sort="none"><button type="button" data-i="2">Offer</button></th><th class="k-date" aria-sort="none"><button type="button" data-i="3">Date</button></th><th class="k-buyer" aria-sort="none"><button type="button" data-i="4">Buyer</button></th><th class="k-style" aria-sort="none"><button type="button" data-i="5">Style</button></th><th class="k-qty num" aria-sort="none"><button type="button" data-i="6">QTY</button></th><th class="k-tfob num" aria-sort="none"><button type="button" data-i="7">Target FOB</button></th><th class="k-cost num" aria-sort="none"><button type="button" data-i="8">Cost</button></th><th class="k-qfob num" aria-sort="none"><button type="button" data-i="9">Quoted FOB</button></th><th class="k-margin num" aria-sort="none"><button type="button" data-i="10">Margin %</button></th><th class="k-value num" aria-sort="none"><button type="button" data-i="11">Value</button></th><th class="k-status" aria-sort="none"><button type="button" data-i="12">Status</button></th><th class="k-audit" aria-sort="none"><button type="button" data-i="13">Audit</button></th><th class="k-note" aria-sort="none"><button type="button" data-i="14">Audit Note</button></th><th class="k-by" aria-sort="none"><button type="button" data-i="15">Checked By</button></th><th class="k-mark"><button type="button">Mark</button></th></tr></thead><tbody>
+<!-- Static data: ei comment tag remove korle 2 ta sample row dekhabe. Notun row ei format e tbody te jog korun.
+<tr data-tab="check"><td class="k-unit" data-l="Unit" title="FKCL">FKCL</td><td class="k-id" data-l="Quotation No" title="QT-26-0001">QT-26-0001</td><td class="k-offer" data-l="Offer" title="1">1</td><td class="k-date" data-l="Date" title="2026-12-20">2026-12-20</td><td class="k-buyer" data-l="Buyer" title="MAX FASHION">MAX FASHION</td><td class="k-style" data-l="Style" title="SAMPLE-01">SAMPLE-01</td><td class="k-qty num" data-l="QTY" title="5,000">5,000</td><td class="k-tfob num" data-l="Target FOB" title="4.50">4.50</td><td class="k-cost num" data-l="Cost" title="3.90">3.90</td><td class="k-qfob num" data-l="Quoted FOB" title="4.40">4.40</td><td class="k-margin num" data-l="Margin %" title="11.36">11.36</td><td class="k-value num" data-l="Value" title="22,000.00">22,000.00</td><td class="k-status" data-l="Status" title="Approved"><span class="ba-chip">Approved</span></td><td class="k-audit empty" data-l="Audit"><span class="na">—</span></td><td class="k-note empty" data-l="Audit Note"><span class="na">—</span></td><td class="k-by empty" data-l="Checked By"><span class="na">—</span></td><td class="k-mark" data-l="Mark"><button type="button" class="ba-m" data-a="ok">OK</button><button type="button" class="ba-m" data-a="query">Query</button></td></tr>
+<tr data-tab="check"><td class="k-unit" data-l="Unit" title="VAL">VAL</td><td class="k-id" data-l="Quotation No" title="QT-26-0002">QT-26-0002</td><td class="k-offer" data-l="Offer" title="2">2</td><td class="k-date" data-l="Date" title="2026-12-22">2026-12-22</td><td class="k-buyer" data-l="Buyer" title="SILBON CLASICO, S.L.U">SILBON CLASICO, S.L.U</td><td class="k-style" data-l="Style" title="SAMPLE-02">SAMPLE-02</td><td class="k-qty num" data-l="QTY" title="1,200">1,200</td><td class="k-tfob num" data-l="Target FOB" title="6.00">6.00</td><td class="k-cost num" data-l="Cost" title="5.80">5.80</td><td class="k-qfob num" data-l="Quoted FOB" title="5.70">5.70</td><td class="k-margin num neg" data-l="Margin %" title="-1.75">-1.75</td><td class="k-value num" data-l="Value" title="6,840.00">6,840.00</td><td class="k-status" data-l="Status" title="Approved"><span class="ba-chip">Approved</span></td><td class="k-audit empty" data-l="Audit"><span class="na">—</span></td><td class="k-note empty" data-l="Audit Note"><span class="na">—</span></td><td class="k-by empty" data-l="Checked By"><span class="na">—</span></td><td class="k-mark" data-l="Mark"><button type="button" class="ba-m" data-a="ok">OK</button><button type="button" class="ba-m" data-a="query">Query</button></td></tr>
+-->
+</tbody></table><div class="ba-none" id="baNone" hidden>Nothing to show.</div></div>
+<div class="ba-foot no-print"><span id="baInfo" aria-live="polite"></span><button type="button" class="ba-btn alt" id="baPrev">Previous</button><button type="button" class="ba-btn" id="baNext">Next</button></div>
+<dialog class="ba-dlg" id="baDlg" aria-labelledby="baDlgT"><h4 id="baDlgT"></h4>
+<textarea id="baNote" placeholder="What needs to be explained or corrected?" aria-label="Query note"></textarea><p id="baErr"></p>
+<div><button type="button" class="ba-btn alt" id="baNo">Cancel</button><button type="button" class="ba-btn" id="baYes">Send query</button></div></dialog>
+<div class="ba-toast" id="baToast" role="status" hidden><span></span><button type="button">Undo</button></div>
+</section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},SIZE=15,tab='check',page=1,col=-1,dir=1,list=[];
+var table=$('baTable'),body=table.tBodies[0],wrap=$('baWrap'),top=$('baTop'),all=[].slice.call(body.rows);
+var heads=[].slice.call(table.tHead.rows[0].cells);
+function val(r){var t=r.cells[col].textContent.trim(),n=t.replace(/,/g,'');return n!==''&&!isNaN(n)?+n:t.toLowerCase()}
+function base(){var u=$('baUnit').value,f=$('baFrom').value,t=$('baTo').value,q=$('baQ').value.trim().toLowerCase();
+ return all.filter(function(r){var d=r.cells[3].textContent;return(!u||r.cells[0].textContent===u)&&(!f||d>=f)&&(!t||d<=t)&&(!q||[].slice.call(r.cells,0,16).map(function(c){return c.textContent}).join(' ').toLowerCase().indexOf(q)>-1)})}
+function size(){top.firstElementChild.style.width=table.offsetWidth+'px';top.style.display=table.offsetWidth>wrap.clientWidth?'':'none'}
+function render(keep){
+ var rows=base();
+ [].forEach.call($('baTabs').children,function(b){var k=b.dataset.t;b.querySelector('i').textContent=' '+rows.filter(function(r){return k==='all'||r.dataset.tab===k}).length.toLocaleString('en-US');b.classList.toggle('on',k===tab);b.setAttribute('aria-pressed',k===tab)});
+ list=rows.filter(function(r){return tab==='all'||r.dataset.tab===tab});
+ if(col>-1)list.sort(function(a,b){var x=val(a),y=val(b);return(x>y?1:x<y?-1:0)*dir});
+ var pages=Math.max(1,Math.ceil(list.length/SIZE));page=Math.min(page,pages);
+ body.textContent='';list.slice((page-1)*SIZE,page*SIZE).forEach(function(r){body.appendChild(r)});
+ heads.forEach(function(h,i){h.setAttribute('aria-sort',i===col?(dir>0?'ascending':'descending'):'none')});
+ $('baNone').hidden=list.length>0;
+ $('baInfo').textContent=list.length.toLocaleString('en-US')+' rows'+(pages>1?' · page '+page+' of '+pages:'');
+ $('baPrev').hidden=$('baNext').hidden=pages<2;
+ $('baPrev').disabled=page===1;$('baNext').disabled=page===pages;
+ if(keep!==true)wrap.scrollTop=0;size();
+}
+function apply(){var f=$('baFrom'),t=$('baTo');if(f.value&&t.value&&f.value>t.value){var x=f.value;f.value=t.value;t.value=x}page=1;render()}
+['baUnit','baFrom','baTo'].forEach(function(i){$(i).addEventListener('change',apply)});
+$('baQ').addEventListener('input',apply);
+$('baQ').addEventListener('keydown',function(e){if(e.key==='Enter')apply()});
+$('baShow').onclick=apply;
+$('baClear').onclick=function(){['baUnit','baFrom','baTo','baQ','baSort'].forEach(function(i){$(i).value=''});col=-1;apply()};
+$('baSort').onchange=function(){var p=this.value.split(':');col=this.value?+p[0]:-1;dir=+p[1]||1;page=1;render()};
+$('baTabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;page=1;render()}};
+var NONE='<span class="na">—</span>',OPEN='<button type="button" class="ba-m" data-a="ok">OK</button><button type="button" class="ba-m" data-a="query">Query</button>',pending=null,last=null,timer;
+function put(r,cls,html,text){var c=r.querySelector('.k-'+cls);c.innerHTML=html;c.classList.toggle('empty',html===NONE);if(text!==undefined){c.textContent=text;c.title=text}}
+function mark(r,state,note){
+ r.dataset.tab=state;
+ if(state==='check'){put(r,'audit',NONE);put(r,'note',NONE);put(r,'by',NONE);put(r,'mark',OPEN);return}
+ put(r,'audit',state==='checked'?'<span class="ba-chip">OK</span>':'<span class="ba-chip q">Query</span>');
+ if(note)put(r,'note','',note);else put(r,'note',NONE);
+ put(r,'by','','System Administrator, '+new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}));
+ put(r,'mark','<button type="button" class="ba-m undo" data-a="undo">Undo</button>');
+}
+function toast(r,msg){last=r;var t=$('baToast');t.firstElementChild.textContent=r.cells[1].textContent+' '+msg;t.hidden=false;clearTimeout(timer);timer=setTimeout(function(){t.hidden=true},5000)}
+body.onclick=function(e){
+ var b=e.target.closest('.ba-m');if(!b)return;var r=b.closest('tr'),a=b.dataset.a;
+ if(a==='query'){pending=r;$('baDlgT').textContent='Query on quotation '+r.cells[1].textContent;$('baNote').value='';$('baErr').textContent='';$('baDlg').showModal();return}
+ mark(r,a==='ok'?'checked':'check');render(true);
+ if(a==='ok')toast(r,'marked OK');else $('baToast').hidden=true;
+};
+$('baNo').onclick=function(){$('baDlg').close()};
+$('baYes').onclick=function(){var n=$('baNote').value.trim();if(!n){$('baErr').textContent='Write the query note first.';$('baNote').focus();return}
+ $('baDlg').close();mark(pending,'query',n);render(true);toast(pending,'moved to Query')};
+$('baToast').querySelector('button').onclick=function(){mark(last,'check');$('baToast').hidden=true;render(true)};
+table.tHead.onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.dataset.i;dir=col===i?-dir:1;col=i;page=1;render()};
+$('baPrev').onclick=function(){page--;render()};$('baNext').onclick=function(){page++;render()};
+$('baXls').onclick=function(){
+ var line=function(c){return[].slice.call(c,0,16).map(function(d){return'"'+d.textContent.trim().replace(/"/g,'""')+'"'}).join(',')};
+ var csv=[line(heads)].concat(list.map(function(r){return line(r.cells)})).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='quotation-audit.csv';a.click();URL.revokeObjectURL(a.href)};
+top.onscroll=function(){wrap.scrollLeft=top.scrollLeft};wrap.onscroll=function(){top.scrollLeft=wrap.scrollLeft};
+addEventListener('resize',size);addEventListener('load',size);
+if(window.ResizeObserver)new ResizeObserver(size).observe(wrap);
+render();
+})();
+</script>
+<script src="../../assets/js/datepicker.js"></script></main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

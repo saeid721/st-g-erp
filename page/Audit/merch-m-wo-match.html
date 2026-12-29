@@ -86,7 +86,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Work Order &amp; Bill Match</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">506</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">79</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">19</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">29,262</b></div></div>
+<main class="content">
 <style>
 .pk-only{display:none}
 @media print{
@@ -124,44 +124,171 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Merchandiser</div><div>Sr. Merchandiser</div><div>Head of Merchandising</div><div>Approved by</div></div></template>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
 <style>
-.mr,.mf .card{background:#fff;padding:0;margin:0 0 14px;overflow:hidden}
-.mr .btn,.mf .btn,.mm-ask .btn,.mr-b{background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:8px;padding:0 13px;height:34px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;box-shadow:none!important;white-space:nowrap}
-.mf .btn[disabled],.mm-ask .btn[disabled]{opacity:.45;cursor:default}.mr-b,.mf .btn.sm{height:26px;padding:0 9px;font-size:11.5px;border-radius:6px}
-.mr-setup{display:flex;gap:2px;overflow-x:auto;margin-bottom:10px;border-bottom:1px solid #e5e7eb}.mr-setup a{padding:8px 12px;font-size:12.5px;font-weight:600;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.mr-setup a.on{color:#111;border-color:#111}
-.topbar a[href^="/export.xlsx"]{display:none}
-.mr-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px}.mr-setup+.mr .mr-w{max-height:calc(100vh - 302px)}.mr-f select,.mr-f input{height:34px;font-size:12.5px;max-width:160px;min-width:0;width:auto}.mr-f .mr-q{flex:1 1 180px;max-width:280px}.mr-l{font-size:12px;color:#64748b}.mr-sp{flex:1}
-.mr-tabs{display:flex;gap:2px;overflow-x:auto;padding:0 10px;border-bottom:1px solid #e5e7eb}.mr-tabs a{padding:8px 11px;font-size:12.5px;font-weight:600;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.mr-tabs a.on{color:#111;border-color:#111}.mr-tabs i{font-style:normal;font-weight:500;color:#94a3b8;font-size:11.5px}
-.mr-w{max-height:calc(100vh - 258px);overflow:auto}.mr-t{width:100%;border-collapse:separate;border-spacing:0}.mr-t th{position:sticky;top:0;z-index:2;white-space:nowrap}.mr-t td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;font-size:12.5px;padding:6px 9px}.mr-t .num{text-align:right;font-variant-numeric:tabular-nums}.mr-t a{color:#111;text-decoration:none}.mr-t a:hover{text-decoration:underline}.na{color:#b6bdc8}.mr-none{text-align:center!important;color:#64748b;padding:34px!important}
-.mr-foot{display:flex;gap:14px;align-items:center;padding:10px 14px;font-size:12px;color:#64748b;border-top:1px solid #eef0f3}.mr-note{font-size:11.5px}
-.mr-chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#eef0f3;color:#475569}.mr-chip.g{background:#dcfce7;color:#166534}.mr-chip.y{background:#fef3c7;color:#92400e}.mr-chip.r{background:#fee2e2;color:#991b1b}
-.mf-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.mf-no{font-size:16px;font-weight:700;color:#111}.mf h3{margin:0;padding:11px 14px;font-size:13px;font-weight:700;border-bottom:1px solid #eef0f3;display:flex;align-items:center;gap:10px}
-.mf-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px 14px;padding:14px}.mf-g .w{grid-column:span 2}@media(max-width:1100px){.mf-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.mf-g{grid-template-columns:1fr}.mf-g .w{grid-column:auto}}
-.mf label{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-bottom:3px}.mf label b,.mm-ask label b{color:#c62828}.mf input,.mf select,.mf textarea,.mm-ask input,.mm-ask textarea{width:100%;box-sizing:border-box;height:34px;font-size:13px;border:1px solid #d8dde5;border-radius:8px;padding:0 9px;background:#fff;color:#111}.mf textarea,.mm-ask textarea{height:62px;padding:7px 9px;resize:vertical}.mf input[disabled],.mf select[disabled],.mf textarea[disabled]{background:#f6f7f9;color:#334155;opacity:1;-webkit-text-fill-color:#334155}.mf .err{border-color:#c62828!important}
-.mf-t{width:100%;border-collapse:collapse}.mf-t th{font-size:11.5px;text-align:left;white-space:nowrap;padding:7px 8px}.mf-t td{padding:4px 5px;border-bottom:1px solid #eef0f3;font-size:12.5px}.mf-t td input,.mf-t td select{height:30px;border-radius:6px;font-size:12.5px;padding:0 7px}.mf-t .num,.mf-t .num input{text-align:right}.mf-t .ro{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.mf-sum{display:flex;gap:26px;flex-wrap:wrap;padding:12px 14px}.mf-sum div{font-size:11.5px;color:#64748b}.mf-sum b{display:block;font-size:16px;color:#111;font-variant-numeric:tabular-nums}
-.mf-steps{display:flex;margin:0 0 12px;flex-wrap:wrap}.mf-steps i{font-style:normal;font-size:11.5px;font-weight:600;padding:5px 12px;background:#eef0f3;color:#64748b;border-right:2px solid #fff}.mf-steps .d{background:#dcfce7;color:#166534}.mf-steps .n{background:#111;color:#fff}
-.mf-back{background:#fee2e2;color:#991b1b;border-radius:8px;padding:9px 13px;font-size:13px;margin-bottom:12px}.mf-lock{font-size:12px;color:#64748b}
-.mm-lov{position:fixed;z-index:9999;background:#fff;border:1px solid #d8dde5;border-radius:8px;box-shadow:0 12px 34px rgba(0,0,0,.16);max-height:290px;overflow:auto;min-width:300px;max-width:640px}.mm-lov div{display:flex;gap:14px;padding:7px 11px;font-size:12.5px;cursor:pointer;border-bottom:1px solid #f3f4f6}.mm-lov div.on,.mm-lov div:hover{background:#f1f5f9}.mm-lov span{color:#64748b;white-space:nowrap}.mm-lov b{flex:1}.mm-lov p{margin:0;padding:12px;font-size:12.5px;color:#64748b}
-.mm-ask{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:9990;display:grid;place-items:center}.mm-ask>div{background:#fff;border-radius:12px;padding:18px;width:min(430px,92vw)}.mm-ask h4{margin:0 0 12px;font-size:15px}.mm-ask label{display:block;font-size:12px;font-weight:600;color:#475569;margin:8px 0 3px}.mm-ask .x{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.mm-ask p{color:#c62828;font-size:12.5px;margin:8px 0 0}
-.mm-toast{position:fixed;right:22px;bottom:22px;z-index:9999;background:#111;color:#fff;border-radius:9px;padding:11px 16px;font-size:13px;max-width:480px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.mm-toast.r{background:#b91c1c}
-@media print{.mr-w{max-height:none;overflow:visible}.mr-t th{position:static}.mf .btn{display:none!important}.mf-g{grid-template-columns:repeat(4,1fr)}}
+.ba{--p:var(--th,#111);background:#fff;border:1px solid #e6e9ef;border-radius:14px;box-shadow:0 8px 28px -18px rgba(15,23,42,.25);overflow:hidden;min-width:0}
+.ba *{box-sizing:border-box}
+.ba-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px}
+.ba-f select,.ba-f input{height:36px;font-size:13px;min-width:0}
+.ba-f .ba-q{flex:1 1 180px;max-width:280px}
+.ba-l{font-size:12px;color:#64748b}
+.ba-btn{height:36px;padding:0 16px;border-radius:9px;border:1px solid var(--p);background:var(--p);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ba-btn.alt{background:#fff;color:#334155;border-color:#d8dde5}
+.ba-btn:disabled{opacity:.35;cursor:default}
+.ba-btn:focus-visible,.ba-tabs button:focus-visible,.ba-t button:focus-visible{outline:2px solid #6366f1;outline-offset:-2px}
+.ba-x{margin-left:auto}
+.ba-tabs{display:flex;gap:4px;overflow-x:auto;padding:0 12px;border-bottom:1px solid #e8ebf0;scrollbar-width:none}
+.ba-tabs button{border:0;background:none;padding:9px 10px;font-size:12.5px;font-weight:600;color:#64748b;white-space:nowrap;border-bottom:2px solid transparent;cursor:pointer}
+.ba-tabs button.on{color:var(--p);border-bottom-color:var(--p)}
+.ba-tabs i{font-style:normal;font-weight:500;color:#94a3b8;margin-left:3px}
+.ba-top{overflow-x:auto;overflow-y:hidden;height:14px}.ba-top div{height:1px}
+.ba-w{overflow:auto;max-height:calc(100vh - 290px);min-height:0}
+.ba-t{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;color:#1e293b}
+.ba-t th{position:sticky;top:0;z-index:2;background:#fff;border-top:2px solid #111;border-bottom:1px solid #e8ebf0;padding:0;text-align:left;white-space:nowrap}
+.ba-t th.k-qty{border-top-color:#5b45d6}.ba-t th.k-tfob,.ba-t th.k-cost,.ba-t th.k-qfob,.ba-t th.k-value{border-top-color:#0f766e}.ba-t th.k-margin{border-top-color:#7c3aed}
+.ba-t th button{width:100%;border:0;background:none;padding:11px 9px;text-align:inherit;font-size:11px;font-weight:700;text-transform:uppercase;color:#5b6472;cursor:pointer}
+.ba-t th[aria-sort=ascending] button::after{content:" \2191"}.ba-t th[aria-sort=descending] button::after{content:" \2193"}
+.ba-t td{padding:11px 9px;border-bottom:1px solid #eef0f4;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;background:#fff}
+.ba-t td.k-status{max-width:none}
+.ba-t .num{text-align:right;font-variant-numeric:tabular-nums}
+.ba-t td.k-id{font-weight:800;color:#0f1e3d}.ba-t td.neg{color:#e11d48;font-weight:700}
+.ba-t tbody tr:hover td{background:#f7f8fc}
+.ba-chip{display:inline-block;padding:3px 10px;border-radius:99px;background:#dcfce7;color:#166534;font-size:11.5px;font-weight:700}
+.ba-chip.wait{background:#fef3c7;color:#92400e}
+.ba-none{padding:48px 16px;text-align:center;color:#64748b;font-size:13px}.ba-none[hidden]{display:none}
+.ba-foot{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #eef0f4;font-size:12px;color:#64748b}
+.ba-foot span{margin-right:auto}
+.ba-sort{display:none}
+.ba .na{color:#b6bdc8}
+.ba-t td.k-mark{overflow:visible;max-width:none}
+.ba-m{height:28px;padding:0 11px;margin-right:4px;border-radius:7px;border:1px solid var(--p);background:var(--p);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.ba-m:hover{filter:brightness(1.35)}
+.ba-m.undo{background:#fff;color:#334155;border-color:#d8dde5}
+.ba-chip.q{background:#fee2e2;color:#991b1b}
+.ba-dlg{border:0;border-radius:14px;padding:18px;width:min(430px,92vw);box-shadow:0 24px 60px -12px rgba(15,23,42,.45)}
+.ba-dlg::backdrop{background:rgba(15,23,42,.4)}
+.ba-dlg h4{margin:0 0 10px;font-size:15px}
+.ba-dlg textarea{width:100%;height:90px;padding:9px;font-size:16px;resize:vertical}
+.ba-dlg p{margin:6px 0 0;font-size:12px;color:#b91c1c;min-height:16px}
+.ba-dlg div{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.ba-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:48px;z-index:9999;display:flex;align-items:center;gap:12px;max-width:92vw;padding:9px 10px 9px 16px;border-radius:10px;background:#0f172a;color:#fff;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.ba-toast[hidden]{display:none}
+.ba-toast button{border:0;border-radius:7px;padding:5px 11px;background:#fff;color:#0f172a;font-weight:700;cursor:pointer}
+@media(max-width:1199.98px){.ba-t .k-id{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 #e8ebf0}.ba-t th.k-id{z-index:3}}
+@media screen and (max-width:767.98px){
+.ba-f{display:grid;grid-template-columns:1fr 1fr;padding:10px}
+.ba-f select,.ba-f input{width:100%;max-width:none!important;height:42px;font-size:16px}
+.ba-f input[type=date]{min-width:0}
+.ba-l,.ba-f .ba-q,.ba-sort{grid-column:1/-1}.ba-sort{display:block}
+.ba-btn{height:42px}.ba-x{margin:0}
+.ba-top,.ba-t thead{display:none}
+.ba-w{max-height:none;min-height:0;overflow:visible;background:#f4f6fa}
+.ba-t,.ba-t tbody{display:block}
+.ba-t tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px;padding:12px;background:#fff;border:1px solid #e6e9ef;border-radius:12px}
+.ba-t td,.ba-t tbody tr:hover td{display:block;grid-column:span 3;padding:0;border:0;max-width:none;white-space:normal;overflow-wrap:anywhere;text-align:left;background:none}
+.ba-t td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;color:#8a94a6}
+.ba-t .k-id{order:-3;grid-column:span 3;position:static;box-shadow:none;font-size:16px}
+.ba-t .k-status{order:-2;grid-column:span 3;justify-self:end;text-align:right}
+.ba-t .k-buyer{order:-1;grid-column:1/-1;font-weight:700;padding-bottom:8px;border-bottom:1px solid #eef0f4}
+.ba-t .k-id::before,.ba-t .k-status::before,.ba-t .k-buyer::before{display:none}
+.ba-t td.num{grid-column:span 2}
+.ba-t td.empty{display:none}
+.ba-t td.k-note{grid-column:1/-1}
+.ba-t td.k-mark{grid-column:1/-1;display:flex;gap:8px;order:2}
+.ba-t td.k-mark.empty{display:none}
+.ba-t td.k-mark::before{display:none}
+.ba-m{flex:1;height:42px;margin:0;font-size:13px}
+.ba-t .k-status .ba-chip{white-space:normal;border-radius:8px}
+}
+@media print{.ba{border:0;box-shadow:none}.ba-f,.ba-tabs,.ba-top,.ba-foot,.ba-toast,.k-mark{display:none!important}.ba-w{max-height:none;overflow:visible}.ba-t th{position:static}}
+.ba-seg{display:flex;gap:6px;margin-bottom:14px}
+.ba-seg button{height:34px;padding:0 14px;border-radius:9px;border:1px solid #d8dde5;background:#fff;color:#1e293b;font-size:12.5px;font-weight:700;cursor:pointer}
+.ba-seg button.on{background:var(--th,#111);border-color:var(--th,#111);color:#fff}
+.ba-t th.k-value,.ba-t th.k-local{border-top-color:#0f766e}
+@media screen and (max-width:767.98px){.ba-seg button{flex:1;height:42px}.ba-t td.num{grid-column:span 3}}
+@media print{.ba-seg{display:none}}
+.ba-t td.k-id,.ba-t td.k-buyer{max-width:260px}
+.ba-f select.ba-wide{max-width:180px;width:180px}
+.ba-w{max-height:calc(100vh - 300px)}
+.ba-foot{flex-wrap:wrap}.ba-note{flex:1;min-width:240px;margin:0 8px;font-size:11.5px;line-height:1.5}
+@media screen and (min-width:768px){.ba-t td{padding:6px 9px}}
+@media screen and (max-width:767.98px){.ba-f select.ba-wide{width:100%}.ba-w{max-height:none}.ba-t td.num{grid-column:span 2}.ba-t td.k-status{grid-column:span 3}.ba-t .k-status::before{display:block}.ba-note{order:3;flex-basis:100%;margin:4px 0 0}}
 </style>
-<div class="card mr">
-<form class="mr-f no-print" method="get">
-<input class="mr-q" name="q" placeholder="Search" value=""/>
-<button class="btn" type="submit">Show</button>
-<span class="mr-sp"></span>
-<a class="btn" href="#">Excel</a>
-</form>
-<div class="tablewrap mr-w"><table class="grid mr-t">
-<thead><tr></tr></thead>
-<tbody></tbody>
-</table></div>
-<div class="mr-foot"><span class="mr-sp"></span>
+<section class="ba">
+<div class="ba-f no-print" role="search">
+<select id="baUnit" aria-label="Unit"><option value="">All units</option><option>FKCL</option><option>VAL</option></select>
+<select id="baSup" class="ba-wide" aria-label="Supplier"><option value="">All Supplier</option></select>
+<span class="ba-l">WO Date</span>
+<input type="date" id="baFrom" data-today-btn="1" aria-label="From date"/>
+<input type="date" id="baTo" data-today-btn="1" aria-label="To date"/>
+<input type="search" id="baQ" class="ba-q" placeholder="Search" aria-label="Search"/>
+<select id="baSort" class="ba-sort" aria-label="Sort"><option value="">Sort: default</option><option value="2:-1">Newest date</option><option value="2:1">Oldest date</option><option value="5:-1">Highest ordered</option><option value="8:-1">Most left to bill</option></select>
+<button type="button" class="ba-btn" id="baShow">Show</button>
+<button type="button" class="ba-btn alt" id="baClear">Clear</button>
+<button type="button" class="ba-btn ba-x" id="baXls">Excel</button>
 </div>
-</div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Work Order &amp; Bill Match — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>21-Dec-2026</td><td>SG-26-1200</td><td>Piazza Italia</td><td>ST-4100</td><td>Zipper</td><td>1,946</td><td>20,528.00</td><td>Running</td></tr><tr><td>2</td><td>19-Dec-2026</td><td>SG-26-1213</td><td>Deltex</td><td>ST-4107</td><td>Rib 1x1</td><td>7,493</td><td>41,135.00</td><td>Pending</td></tr><tr><td>3</td><td>21-Dec-2026</td><td>SG-26-1226</td><td>Pearltex</td><td>ST-4114</td><td>Rib 1x1</td><td>11,418</td><td>16,883.00</td><td>Pending</td></tr><tr><td>4</td><td>01-Dec-2026</td><td>SG-26-1239</td><td>Deltex</td><td>ST-4121</td><td>Poly Bag</td><td>11,455</td><td>32,770.00</td><td>Pending</td></tr><tr><td>5</td><td>08-Dec-2026</td><td>SG-26-1252</td><td>UCM Sportswear</td><td>ST-4128</td><td>Poly Bag</td><td>6,700</td><td>8,010.00</td><td>Pending</td></tr><tr><td>6</td><td>11-Dec-2026</td><td>SG-26-1265</td><td>Reliance</td><td>ST-4135</td><td>Single Jersey 160 GSM</td><td>4,269</td><td>35,456.00</td><td>Running</td></tr><tr><td>7</td><td>16-Dec-2026</td><td>SG-26-1278</td><td>UCM Sportswear</td><td>ST-4142</td><td>Poly Bag</td><td>4,498</td><td>13,030.00</td><td>Completed</td></tr><tr><td>8</td><td>15-Dec-2026</td><td>SG-26-1291</td><td>Deltex</td><td>ST-4149</td><td>Sewing Thread</td><td>4,387</td><td>3,061.00</td><td>Approved</td></tr><tr><td>9</td><td>14-Dec-2026</td><td>SG-26-1304</td><td>UCM Sportswear</td><td>ST-4156</td><td>Zipper</td><td>7,115</td><td>18,158.00</td><td>Completed</td></tr><tr><td>10</td><td>16-Dec-2026</td><td>SG-26-1317</td><td>Pull&amp;Bear</td><td>ST-4163</td><td>Rib 1x1</td><td>2,836</td><td>2,233.00</td><td>Approved</td></tr><tr><td>11</td><td>11-Dec-2026</td><td>SG-26-1330</td><td>Piazza Italia</td><td>ST-4170</td><td>Sewing Thread</td><td>7,506</td><td>25,455.00</td><td>Completed</td></tr><tr><td>12</td><td>18-Dec-2026</td><td>SG-26-1343</td><td>UCM Sportswear</td><td>ST-4177</td><td>Rib 1x1</td><td>1,657</td><td>28,182.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<div class="ba-tabs no-print" id="baTabs"><button type="button" class="on" data-t="all">All<i></i></button><button type="button" data-t="problem">Problem<i></i></button><button type="button" data-t="nobill">Received, no bill<i></i></button><button type="button" data-t="part">Part billed<i></i></button><button type="button" data-t="matched">Matched<i></i></button><button type="button" data-t="notrecv">Not received<i></i></button></div>
+<div class="ba-top no-print" id="baTop"><div></div></div>
+<div class="ba-w" id="baWrap"><table class="ba-t" id="baTable"><thead><tr><th class="k-unit" aria-sort="none"><button type="button" data-i="0">Unit</button></th><th class="k-id" aria-sort="none"><button type="button" data-i="1">WO No</button></th><th class="k-date" aria-sort="none"><button type="button" data-i="2">WO Date</button></th><th class="k-buyer" aria-sort="none"><button type="button" data-i="3">Supplier</button></th><th class="k-cur" aria-sort="none"><button type="button" data-i="4">Currency</button></th><th class="k-ordered num" aria-sort="none"><button type="button" data-i="5">Ordered</button></th><th class="k-recv num" aria-sort="none"><button type="button" data-i="6">Received (with VAT)</button></th><th class="k-billed num" aria-sort="none"><button type="button" data-i="7">Billed</button></th><th class="k-left num" aria-sort="none"><button type="button" data-i="8">Left to Bill</button></th><th class="k-status" aria-sort="none"><button type="button" data-i="9">Result</button></th></tr></thead><tbody>
+<!-- Static data: tab gulo cell er value theke auto hisab hoy. Comment tag remove korle sample row dekhabe.
+
+<tr data-view="audit"><td class="k-unit" data-l="Unit" title="FKCL">FKCL</td><td class="k-id" data-l="WO No" title="SAMPLE-WO-001">SAMPLE-WO-001</td><td class="k-date" data-l="WO Date" title="2026-12-20">2026-12-20</td><td class="k-buyer" data-l="Supplier" title="SAMPLE SUPPLIER A">SAMPLE SUPPLIER A</td><td class="k-cur" data-l="Currency" title="BDT">BDT</td><td class="k-ordered num" data-l="Ordered" title="50,000.00">50,000.00</td><td class="k-recv num" data-l="Received (with VAT)" title="50,000.00">50,000.00</td><td class="k-billed num" data-l="Billed" title="50,000.00">50,000.00</td><td class="k-left num" data-l="Left to Bill" title="0.00">0.00</td><td class="k-status" data-l="Result" title=""></td></tr>
+<tr data-view="audit"><td class="k-unit" data-l="Unit" title="VAL">VAL</td><td class="k-id" data-l="WO No" title="SAMPLE-WO-002">SAMPLE-WO-002</td><td class="k-date" data-l="WO Date" title="2026-12-15">2026-12-15</td><td class="k-buyer" data-l="Supplier" title="SAMPLE SUPPLIER B">SAMPLE SUPPLIER B</td><td class="k-cur" data-l="Currency" title="BDT">BDT</td><td class="k-ordered num" data-l="Ordered" title="80,000.00">80,000.00</td><td class="k-recv num" data-l="Received (with VAT)" title="60,000.00">60,000.00</td><td class="k-billed num" data-l="Billed" title="25,000.00">25,000.00</td><td class="k-left num" data-l="Left to Bill" title="35,000.00">35,000.00</td><td class="k-status" data-l="Result" title=""></td></tr>
+-->
+</tbody></table><div class="ba-none" id="baNone" hidden>Nothing to show.</div></div>
+<div class="ba-foot no-print"><span id="baInfo" aria-live="polite"></span><button type="button" class="ba-btn alt" id="baPrev">Previous</button><button type="button" class="ba-btn" id="baNext">Next</button></div>
+</section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},SIZE=20,view='audit',tab='all',page=1,col=-1,dir=1,list=[];
+var table=$('baTable'),body=table.tBodies[0],wrap=$('baWrap'),top=$('baTop'),all=[].slice.call(body.rows),heads=[].slice.call(table.tHead.rows[0].cells);
+function num(r,i){var n=parseFloat(r.cells[i].textContent.replace(/,/g,''));return isNaN(n)?0:n}
+function near(a,b){return Math.abs(a-b)<=Math.abs(b)*0.005}
+all.forEach(function(r){
+ var recv=num(r,6),bill=num(r,7),st;
+ if(bill>recv*1.005)st=['problem','Billed over receive',' q'];
+ else if(recv<=0)st=['notrecv','Not received',' wait'];
+ else if(bill<=0)st=['nobill','Received, no bill',' wait'];
+ else if(bill<recv*0.995)st=['part','Part billed',' wait'];
+ else st=['matched','Matched',''];
+ r.dataset.tab=st[0];r.cells[9].innerHTML='<span class="ba-chip'+st[2]+'">'+st[1]+'</span>';
+});
+Array.from(new Set(all.map(function(r){return r.cells[3].textContent}))).sort().forEach(function(n){$('baSup').add(new Option(n,n))});
+function val(r){var t=r.cells[col].textContent.trim(),n=t.replace(/,/g,'');return n!==''&&!isNaN(n)?+n:t.toLowerCase()}
+function size(){top.firstElementChild.style.width=table.offsetWidth+'px';top.style.display=table.offsetWidth>wrap.clientWidth?'':'none'}
+function render(){
+ var u=$('baUnit').value,f=$('baFrom').value,t=$('baTo').value,q=$('baQ').value.trim().toLowerCase();
+ var rows=all.filter(function(r){var d=r.cells[2].textContent;var p=$('baSup').value;return r.dataset.view===view&&(!p||r.cells[3].textContent===p)&&(!u||r.cells[0].textContent===u)&&(!f||d>=f)&&(!t||d<=t)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1)});
+ function of(k){return rows.filter(function(r){return k==='all'||r.dataset.tab.split(' ').indexOf(k)>-1})}
+ [].forEach.call($('baTabs').children,function(b){var k=b.dataset.t;b.querySelector('i').textContent=' '+of(k).length.toLocaleString('en-US');b.classList.toggle('on',k===tab);b.setAttribute('aria-pressed',k===tab)});
+ list=of(tab);
+ if(col>-1)list.sort(function(a,b){var x=val(a),y=val(b);if(x==='—'||y==='—')return(x==='—')-(y==='—');return(x>y?1:x<y?-1:0)*dir});
+ var pages=Math.max(1,Math.ceil(list.length/SIZE));page=Math.min(page,pages);
+ body.textContent='';list.slice((page-1)*SIZE,page*SIZE).forEach(function(r){body.appendChild(r)});
+ heads.forEach(function(h,i){h.setAttribute('aria-sort',i===col?(dir>0?'ascending':'descending'):'none')});
+ $('baNone').hidden=list.length>0;
+ $('baInfo').textContent=list.length.toLocaleString('en-US')+' rows'+(pages>1?' · page '+page+' of '+pages:'');
+ $('baPrev').hidden=$('baNext').hidden=pages<2;$('baPrev').disabled=page===1;$('baNext').disabled=page===pages;
+ wrap.scrollTop=0;size();
+}
+function apply(){var f=$('baFrom'),t=$('baTo');if(f.value&&t.value&&f.value>t.value){var x=f.value;f.value=t.value;t.value=x}page=1;render()}
+['baUnit','baSup','baFrom','baTo'].forEach(function(i){$(i).addEventListener('change',apply)});
+$('baQ').addEventListener('input',apply);$('baShow').onclick=apply;
+$('baClear').onclick=function(){['baUnit','baSup','baFrom','baTo','baQ','baSort'].forEach(function(i){$(i).value=''});col=-1;apply()};
+$('baSort').onchange=function(){var p=this.value.split(':');col=this.value?+p[0]:-1;dir=+p[1]||1;page=1;render()};
+$('baTabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;page=1;render()}};
+table.tHead.onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;dir=col===i?-dir:1;col=i;page=1;render()};
+$('baPrev').onclick=function(){page--;render()};$('baNext').onclick=function(){page++;render()};
+$('baXls').onclick=function(){
+ var line=function(c){return[].map.call(c,function(d){return'"'+d.textContent.trim().replace(/"/g,'""')+'"'}).join(',')};
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[line(heads)].concat(list.map(function(r){return line(r.cells)})).join('\r\n')],{type:'text/csv'}));a.download='work-order-bill-match.csv';a.click();URL.revokeObjectURL(a.href)};
+top.onscroll=function(){wrap.scrollLeft=top.scrollLeft};wrap.onscroll=function(){top.scrollLeft=wrap.scrollLeft};
+addEventListener('resize',size);addEventListener('load',size);
+if(window.ResizeObserver)new ResizeObserver(size).observe(wrap);
+render();
+})();
+</script>
+<script src="../../assets/js/datepicker.js"></script></main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

@@ -86,7 +86,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Production MIS</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">217</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">78</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">38</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">15,543</b></div></div>
+<main class="content">
 <style>
 .pk-only{display:none}
 @media print{
@@ -123,25 +123,112 @@
 <div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<form class="mis-bar" method="get">
-<div class="seg"><button class="on" name="company" value="">Group</button><button class="" name="company" value="3">FKCL</button><button class="" name="company" value="2">VAL</button></div>
-</form>
-<style>
-.mis-bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.mis-bar .seg{display:inline-flex;border:1px solid #cfd8e6;border-radius:9px;overflow:hidden;background:#fff}
-.mis-bar .seg button{border:0;background:#fff;padding:7px 14px;font-weight:600;cursor:pointer;color:#334155}.mis-bar .seg button.on{background:#1e3a8a;color:#fff}
-</style>
-<div class="card"><div class="card-b" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select onchange="location.href='/mis/report/'+this.value+''"><option>Option A</option><option>Option B</option><option>Option C</option></select>
-<span style="flex:1"></span><a class="btn" href="mis-dashboard.html">‹ Dashboard</a>
-<a class="btn" href="#">⬇ Excel (CSV)</a>
-<a class="btn btn-primary" href="#" target="_blank">🖨 A4 print (with signatures)</a>
-</div>
-<div class="card-b flush"><div class="tablewrap"><table class="grid">
-<thead><tr></tr></thead>
-<tbody>
-</tbody></table></div></div></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Production MIS — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>11-Dec-2026</td><td>SG-26-1200</td><td>UCM Sportswear</td><td>ST-4100</td><td>Poly Bag</td><td>2,502</td><td>27,783.00</td><td>Running</td></tr><tr><td>2</td><td>04-Dec-2026</td><td>SG-26-1213</td><td>Fashion Linq</td><td>ST-4107</td><td>Single Jersey 160 GSM</td><td>9,918</td><td>10,132.00</td><td>Completed</td></tr><tr><td>3</td><td>06-Dec-2026</td><td>SG-26-1226</td><td>PEPCO</td><td>ST-4114</td><td>Sewing Thread</td><td>5,323</td><td>17,250.00</td><td>Pending</td></tr><tr><td>4</td><td>07-Dec-2026</td><td>SG-26-1239</td><td>Pearltex</td><td>ST-4121</td><td>Sewing Thread</td><td>2,746</td><td>22,546.00</td><td>Running</td></tr><tr><td>5</td><td>10-Dec-2026</td><td>SG-26-1252</td><td>Pearltex</td><td>ST-4128</td><td>Main Label</td><td>4,201</td><td>31,912.00</td><td>Pending</td></tr><tr><td>6</td><td>06-Dec-2026</td><td>SG-26-1265</td><td>Reliance</td><td>ST-4135</td><td>Zipper</td><td>6,535</td><td>12,005.00</td><td>Approved</td></tr><tr><td>7</td><td>01-Dec-2026</td><td>SG-26-1278</td><td>Fashion Linq</td><td>ST-4142</td><td>Rib 1x1</td><td>2,538</td><td>36,113.00</td><td>Completed</td></tr><tr><td>8</td><td>14-Dec-2026</td><td>SG-26-1291</td><td>Pearltex</td><td>ST-4149</td><td>Rib 1x1</td><td>6,675</td><td>37,796.00</td><td>Completed</td></tr><tr><td>9</td><td>15-Dec-2026</td><td>SG-26-1304</td><td>PEPCO</td><td>ST-4156</td><td>Single Jersey 160 GSM</td><td>10,316</td><td>1,449.00</td><td>Running</td></tr><tr><td>10</td><td>01-Dec-2026</td><td>SG-26-1317</td><td>UCM Sportswear</td><td>ST-4163</td><td>Zipper</td><td>5,474</td><td>3,241.00</td><td>Completed</td></tr><tr><td>11</td><td>21-Dec-2026</td><td>SG-26-1330</td><td>Reliance</td><td>ST-4170</td><td>Zipper</td><td>2,021</td><td>11,358.00</td><td>Approved</td></tr><tr><td>12</td><td>21-Dec-2026</td><td>SG-26-1343</td><td>Reliance</td><td>ST-4177</td><td>Poly Bag</td><td>6,967</td><td>47,885.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template><style>
+.ex{--ac:var(--th,#1e3a8a);--ln:#e3e8f0;--mu:#64748b;container-type:inline-size;min-width:0;color:#0f172a;font-variant-numeric:tabular-nums}
+.ex [hidden]{display:none!important}
+.ex .seg{display:inline-flex;background:#fff;border:1px solid var(--ln);border-radius:11px;padding:3px}
+.ex .seg button{border:0;background:none;padding:7px 18px;border-radius:8px;font-weight:700;color:#334155;cursor:pointer}.ex .seg .on{background:var(--ac);color:#fff}
+.ex .top{display:grid;grid-template-columns:2fr 3fr;gap:10px;margin:12px 0}
+.ex .k{display:grid;gap:8px;min-width:0}
+.ex .k div,.ex .ch,.ex .bx{background:#fff;border:1px solid var(--ln);border-radius:14px}.ex .k div{padding:8px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
+.ex .k span{color:var(--mu);font-size:12px}.ex .k b{font-size:19px;font-weight:800;overflow-wrap:anywhere}
+.ex .ch{padding:10px 14px;min-width:0;display:flex;flex-direction:column}.ex .ch p{margin:0 0 6px;font-weight:700;font-size:13px}
+.ex .ch ul{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:0;flex:1;min-height:100px}
+.ex .ch li{display:flex;flex-direction:column;text-align:center}.ex .ch li span{flex:1;position:relative}.ex .ch i{position:absolute;bottom:0;left:15%;right:15%;background:var(--ac);border-radius:5px 5px 0 0}.ex .ch small{font-size:11px;color:var(--mu)}
+.ex .bx{min-width:0}.ex .bar{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.ex .dd{position:relative;flex:0 1 310px;min-width:0}
+.ex .tg{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;height:40px;border:1px solid var(--ln);border-radius:10px;background:#fff;padding:0 12px;cursor:pointer;text-align:left}
+.ex .pop{position:absolute;top:46px;left:0;z-index:30;width:100%;min-width:min(320px,82vw);background:#fff;border:1px solid var(--ln);border-radius:12px;box-shadow:0 18px 40px #0f172a26;padding:8px}
+.ex .pop input{width:100%}.ex .pop ul{list-style:none;margin:6px 0 0;padding:0;max-height:300px;overflow:auto}
+.ex li a{display:block;padding:8px 10px;border-radius:8px;color:#334155;text-decoration:none;font-size:13px}.ex li a:hover,.ex li a:focus{background:#eef2ff}.ex li a.on{background:var(--ac);color:#fff;font-weight:700}
+.ex input,.ex .bar select{height:40px;border:1px solid var(--ln);border-radius:10px;padding:0 12px;background:#fff;font-size:16px;min-width:0}
+.ex .b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
+.ex .r{margin-left:auto}
+.ex button:focus-visible,.ex a:focus-visible,.ex input:focus-visible,.ex select:focus-visible{outline:3px solid #818cf8;outline-offset:1px}
+.ex .nt{margin:0;padding:0 14px 12px;color:var(--mu);font-size:12px}
+.ex .tw{overflow:auto;max-height:66vh;border-top:1px solid var(--ln)}
+.ex table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap}
+.ex th{position:sticky;top:0;z-index:2;background:#f8fafc;border-bottom:2px solid #0f172a;text-align:left}
+.ex th button{border:0;background:none;padding:10px;font-size:11.5px;font-weight:800;color:var(--mu);text-transform:uppercase;cursor:pointer}
+.ex td{padding:7px 10px;border-bottom:1px solid var(--ln);background:#fff}.ex .n{text-align:right}
+.ex th:first-child,.ex td:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--ln);max-width:240px;overflow:hidden;text-overflow:ellipsis}.ex th:first-child{z-index:3}
+.ex tbody tr:hover td{background:#f5f7ff}.ex .z{color:#a8b3c4}.ex .sum{font-weight:700}.ex .neg{color:#e11d48;font-weight:800}
+.ex tfoot td{font-weight:800;background:#eef2ff;color:#0f172a}.ex tfoot .neg{color:#e11d48}.ex tfoot .sub td{background:#f8fafc}
+.ex .foot{padding:10px 14px;color:var(--mu);font-size:12px}.ex .sign{display:none}
+@container (max-width:900px){.ex .top{grid-template-columns:1fr}.ex .r{margin:0}.ex .dd{flex:1 1 100%}.ex #xq{flex:1 1 100%}.ex #xy{flex:1 1 90px}.ex .bar .b{flex:1 1 120px}
+.ex .tw{max-height:none;overflow:visible;padding:8px;white-space:normal}.ex thead{display:none}.ex table,.ex tbody,.ex tfoot{display:block;white-space:normal}
+.ex tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ln);border-radius:12px;padding:6px;margin-bottom:8px}
+.ex td,.ex td.n{display:block;border:0;text-align:left;padding:4px 6px;min-width:0;overflow-wrap:anywhere;font-size:12.5px;background:none!important}
+.ex td:first-child{position:static;grid-column:1/-1;max-width:none;box-shadow:none;font-weight:800;font-size:13.5px}
+.ex td::before{content:attr(data-l);display:block;color:var(--mu);font-size:10.5px;font-weight:400}.ex td:first-child::before{content:none}
+.ex td.mo.z{display:none}.ex td.sum{border-top:1px solid var(--ln)}.ex tfoot tr{background:#eef2ff}}
+@container (max-width:420px){.ex .ch small{font-size:9px}}
+@media print{@page{size:A4 landscape;margin:6mm}.st-side,.st-head,.copyright-footer,.ex .bar,.ex .seg,.ex .ch{display:none!important}.main{margin:0!important}
+.ex .top{display:block}.ex .k{grid-template-columns:repeat(3,1fr);margin-bottom:6px}.ex .tw{max-height:none;overflow:visible}.ex table{font-size:6.5px}.ex th,.ex td:first-child{position:static}.ex th button,.ex td{padding:2px;font-size:6.5px}
+.ex tfoot{display:table-row-group}.ex *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ex .sign{display:flex;gap:40px;margin-top:40px}.ex .sign span{flex:1;border-top:1px solid #111;text-align:center}}
+</style><style>
+.ex .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.ex .kp div{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;min-width:0}
+.ex .kp span{display:block;color:var(--mu);font-size:12px}.ex .kp b{font-size:clamp(16px,2cqw,22px);font-weight:800;overflow-wrap:anywhere}
+.ex .gr{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.ex .tabs{display:flex;flex-wrap:wrap;gap:6px}.ex .tabs button{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:5px 14px;font-weight:700;font-size:12px;cursor:pointer}.ex .tabs button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.ex .plot{display:flex;gap:6px;height:170px;margin-top:10px}.ex .plot div{flex:1;min-width:0;display:flex;flex-direction:column;text-align:center}.ex .plot span{flex:1;position:relative;margin-top:14px}
+.ex .plot i{position:absolute;bottom:0;left:18%;right:18%;background:var(--ac);border-radius:6px 6px 0 0;transition:height .3s}.ex .plot em{position:absolute;left:-6px;right:-6px;font-style:normal;font-size:11px;font-weight:700}.ex .plot small{font-size:11px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.ex .plot i{transition:none}}
+@container (max-width:900px){.ex .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ex td:empty{display:none}}
+@container (max-width:600px){.ex .plot{gap:2px}.ex .plot em,.ex .plot small{font-size:9px}.ex .plot i{left:12%;right:12%}}
+@media print{.ex .gr{display:none}.ex .kp{margin:0 0 8px}.ex table{font-size:10px}.ex th button,.ex td{font-size:10px;padding:4px}}
+</style><div class="ex"><div class="seg"><button type="button" data-co-btn="" class="on" aria-pressed="true">Group</button><button type="button" data-co-btn="FKCL" class="" aria-pressed="false">FKCL</button><button type="button" data-co-btn="VAL" class="" aria-pressed="false">VAL</button></div><div class="kp"><div><span>Sewing output</span><b id="ko"></b></div><div><span>CM earned ($)</span><b id="kc"></b></div><div><span>CM per working day ($)</span><b id="kd"></b></div><div><span>Average monthly efficiency</span><b id="ke"></b></div></div><div class="gr"><div class="tabs"><button type="button" data-metric="3" aria-pressed="true">CM earned</button><button type="button" data-metric="4" aria-pressed="false">Efficiency %</button><button type="button" data-metric="6" aria-pressed="false">CM per day</button></div><div class="plot"></div></div><div class="bx"><div class="bar"><div class="dd"><button type="button" class="tg" aria-expanded="false"><span>Production · Production MIS</span><span aria-hidden="true">▾</span></button><div class="pop" hidden><input placeholder="Type to search..." aria-label="Search reports"><ul><li><a href="mis-recon.html">CFO · Order reconciliation (Job No)</a></li><li><a href="../Commercial/commercial-outstanding.html">Commercial · Outstanding realisation</a></li><li><a href="mis-report-btb.html">Commercial · BTB use by file</a></li><li><a href="mis-report-payable.html">Commercial · BBLC payable / maturity</a></li><li><a href="mis-report-export.html">Commercial · Export vs realisation by buyer</a></li><li><a href="mis-report-exceptions.html">Commercial · Exception report</a></li><li><a href="mis-report-merch.html">Merchandising · Budget vs booking (Job No)</a></li><li><a href="mis-report-production.html" class=on aria-current=page>Production · Production MIS</a></li></ul></div></div><select id="xy" aria-label="Year"><option>2026</option><option>2025</option></select><button type="button" class="b" data-year>Year</button><a class="b r" href="mis-dashboard.html">‹ Dashboard</a><button type="button" class="b" data-csv>⬇ Excel (CSV)</button><button type="button" class="b" data-print><i class="fa-solid fa-print"></i> A4 print (with signatures)</button></div><p class="nt">Efficiency = output × SMV ÷ available minutes. CM = output × CM per piece of the style.</p><div class="tw"><table><thead><tr><th><button type="button" data-sort="0">Month</button></th><th><button type="button" data-sort="1">Factory</button></th><th class=n><button type="button" data-sort="2">Working days</button></th><th class=n><button type="button" data-sort="3">Sewing output</button></th><th class=n><button type="button" data-sort="4">Efficiency %</button></th><th class=n><button type="button" data-sort="5">CM earned ($)</button></th><th class=n><button type="button" data-sort="6">CM per day ($)</button></th></tr></thead><tbody>
+<tr data-co="FKCL" data-m="Jan"><td data-l="Month">2026-01</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>27</td><td data-l="Sewing output" class=n>697,815</td><td data-l="Efficiency %" class=n>53.8</td><td data-l="CM earned ($)" class=n>794,575.20</td><td data-l="CM per day ($)" class=n>29,428.71</td></tr>
+<tr data-co="FKCL" data-m="Feb"><td data-l="Month">2026-02</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>21</td><td data-l="Sewing output" class=n>452,712</td><td data-l="Efficiency %" class=n>50.6</td><td data-l="CM earned ($)" class=n>495,521.67</td><td data-l="CM per day ($)" class=n>23,596.27</td></tr>
+<tr data-co="FKCL" data-m="Mar"><td data-l="Month">2026-03</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>21</td><td data-l="Sewing output" class=n>353,193</td><td data-l="Efficiency %" class=n>45.5</td><td data-l="CM earned ($)" class=n>351,995.69</td><td data-l="CM per day ($)" class=n>16,761.70</td></tr>
+<tr data-co="FKCL" data-m="Apr"><td data-l="Month">2026-04</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>27</td><td data-l="Sewing output" class=n>428,141</td><td data-l="Efficiency %" class=n>45.2</td><td data-l="CM earned ($)" class=n>507,862.70</td><td data-l="CM per day ($)" class=n>18,809.73</td></tr>
+<tr data-co="FKCL" data-m="May"><td data-l="Month">2026-05</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>23</td><td data-l="Sewing output" class=n>396,638</td><td data-l="Efficiency %" class=n>47.1</td><td data-l="CM earned ($)" class=n>471,581.48</td><td data-l="CM per day ($)" class=n>20,503.54</td></tr>
+<tr data-co="FKCL" data-m="Jun"><td data-l="Month">2026-06</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>24</td><td data-l="Sewing output" class=n>341,627</td><td data-l="Efficiency %" class=n>45.7</td><td data-l="CM earned ($)" class=n>395,794.90</td><td data-l="CM per day ($)" class=n>16,491.45</td></tr>
+<tr data-co="FKCL" data-m="Jul"><td data-l="Month">2026-07</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>27</td><td data-l="Sewing output" class=n>397,306</td><td data-l="Efficiency %" class=n>46.1</td><td data-l="CM earned ($)" class=n>493,519.24</td><td data-l="CM per day ($)" class=n>18,278.49</td></tr>
+<tr data-co="FKCL" data-m="Aug"><td data-l="Month">2026-08</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>26</td><td data-l="Sewing output" class=n>375,264</td><td data-l="Efficiency %" class=n>43.9</td><td data-l="CM earned ($)" class=n>480,838.41</td><td data-l="CM per day ($)" class=n>18,493.78</td></tr>
+<tr data-co="FKCL" data-m="Sep"><td data-l="Month">2026-09</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>26</td><td data-l="Sewing output" class=n>454,230</td><td data-l="Efficiency %" class=n>47.8</td><td data-l="CM earned ($)" class=n>500,878.79</td><td data-l="CM per day ($)" class=n>19,264.57</td></tr>
+<tr data-co="FKCL" data-m="Oct"><td data-l="Month">2026-10</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>26</td><td data-l="Sewing output" class=n>678,120</td><td data-l="Efficiency %" class=n>53.6</td><td data-l="CM earned ($)" class=n>723,099.05</td><td data-l="CM per day ($)" class=n>27,811.50</td></tr>
+<tr data-co="FKCL" data-m="Nov"><td data-l="Month">2026-11</td><td data-l="Factory">FKCL</td><td data-l="Working days" class=n>13</td><td data-l="Sewing output" class=n>418,914</td><td data-l="Efficiency %" class=n>61.2</td><td data-l="CM earned ($)" class=n>461,395.30</td><td data-l="CM per day ($)" class=n>35,491.95</td></tr>
+</tbody><tfoot><tr class="all"><td></td><td></td><td class=n></td><td class=n data-l="Sewing output"></td><td class=n></td><td class=n data-l="CM earned ($)"></td><td class=n></td></tr></tfoot></table></div><div class="foot" aria-live="polite"></div></div><div class="sign"><span>Prepared by</span><span>Checked by</span><span>Approved by</span></div></div>
+<script>
+(function(){
+var R=document.querySelector('.ex'),$=function(s){return R.querySelector(s)},tb=$('tbody'),rows=[].slice.call(tb.rows),co='',dir={},metric=3;
+function num(t){return +t.replace(/,/g,'')}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function short(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?Math.round(n/1e3)+'k':n.toFixed(1)}
+function chart(){var list=rows.filter(function(r){return !r.hidden}).sort(function(a,b){return a.cells[0].textContent.localeCompare(b.cells[0].textContent)});
+var col=metric===3?5:metric,mx=Math.max.apply(null,list.map(function(r){return num(r.cells[col].textContent)}).concat(1));
+$('.plot').innerHTML=list.map(function(r){var v=num(r.cells[col].textContent),h=(v/mx*100).toFixed(1);return '<div title="'+r.dataset.m+': '+r.cells[col].textContent+'"><span><i style="height:'+h+'%"></i><em style="bottom:'+h+'%">'+short(v)+'</em></span><small>'+r.dataset.m+'</small></div>'}).join('')}
+function filter(){var y=$('#xy').value,n=0,days=0,out=0,cm=0,eff=0;
+rows.forEach(function(r){var ok=y==='2026'&&(!co||r.dataset.co===co);r.hidden=!ok;if(ok){n++;days+=num(r.cells[2].textContent);out+=num(r.cells[3].textContent);eff+=num(r.cells[4].textContent);cm+=num(r.cells[5].textContent)}});
+var t=$('.all').cells;t[0].textContent='Total ('+n+')';t[3].textContent=fmt(out,0);t[5].textContent=fmt(cm,2);
+$('#ko').textContent=fmt(out,0);$('#kc').textContent=fmt(cm,2);$('#kd').textContent=days?fmt(cm/days,2):'0.00';$('#ke').textContent=n?fmt(eff/n,1)+'%':'0.0%';
+$('.gr').hidden=!n;chart();
+$('.foot').textContent=n?n+' months shown':y!=='2026'?'Only 2026 is in the static data.':'No '+co+' production rows in the 2026 data.'}
+function csv(){var line=function(a){return a.map(function(t){return '"'+t.replace(/"/g,'""')+'"'}).join(',')};
+var all=[].filter.call(R.querySelectorAll('tr'),function(r){return !r.hidden});
+var out=all.map(function(r){return line([].map.call(r.cells,function(c){return c.textContent.trim()}))});
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+out.join('\\r\\n')],{type:'text/csv'}));a.download='production-mis-'+$('#xy').value+'.csv';document.body.appendChild(a);a.click();a.remove()}
+var pop=$('.pop'),tg=$('.tg'),find=pop.querySelector('input');
+function search(){var q=find.value.trim().toLowerCase();pop.querySelectorAll('li').forEach(function(li){li.hidden=li.textContent.toLowerCase().indexOf(q)<0})}
+function open(o){pop.hidden=!o;tg.setAttribute('aria-expanded',o);if(o){find.value='';search();find.focus()}}
+find.addEventListener('input',search);
+find.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var a=pop.querySelector('li:not([hidden]) a');if(a)a.click()}});
+document.addEventListener('click',function(e){if(!e.target.closest('.ex .dd'))open(false)});
+R.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){open(false);tg.focus()}});
+R.addEventListener('click',function(e){var x;
+if(e.target.closest('.tg'))open(pop.hidden);
+else if((x=e.target.closest('[data-co-btn]'))){co=x.dataset.coBtn;R.querySelectorAll('[data-co-btn]').forEach(function(b){b.classList.toggle('on',b===x);b.setAttribute('aria-pressed',b===x)});filter()}
+else if((x=e.target.closest('[data-metric]'))){metric=+x.dataset.metric;R.querySelectorAll('[data-metric]').forEach(function(b){b.setAttribute('aria-pressed',b===x)});chart()}
+else if((x=e.target.closest('[data-sort]'))){var i=+x.dataset.sort,d=dir[i]=-(dir[i]||-1);
+rows.sort(function(a,b){var p=a.cells[i].textContent,q=b.cells[i].textContent;return (i<2?p.localeCompare(q):num(p)-num(q))*d}).forEach(function(r){tb.appendChild(r)})}
+else if(e.target.closest('[data-year]'))filter();
+else if(e.target.closest('[data-csv]'))csv();
+else if(e.target.closest('[data-print]'))window.print()});
+$('#xy').addEventListener('change',filter);filter();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
