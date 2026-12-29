@@ -86,8 +86,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Payment Advice</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">347</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">57</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">7</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">20,156</b></div></div>
-<style>
+<main class="content"><style>
 .pk-only{display:none}
 @media print{
   html.pk .pk-only{display:block}
@@ -124,53 +123,157 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<link href="../../assets/css/store-desk.css" rel="stylesheet"/>
-<div class="sd-wrap">
-<div class="sd-head">
-<div>
-<h1>Payment Advice Register</h1>
-<div class="sub">no advice in this filter</div>
+<style>
+.pa{--a:var(--accent,#4f46e5);--ink:#0f172a;--mu:#64748b;--ln:#e6eaf2;color:var(--ink);font-variant-numeric:tabular-nums}
+.pa *{box-sizing:border-box}
+.pa-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pa-head h1{font-size:clamp(20px,2.4vw,27px);font-weight:800;margin:0;color:#0f172a!important}
+.pa-head div{color:var(--mu);font-size:13px}
+.pa-box{background:#fff;border:1px solid var(--ln);border-radius:14px;margin-bottom:12px}
+.pa-f{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px}
+.pa-f label{display:block;font-size:12px;color:var(--mu);margin:0 0 3px}
+.pa-d{display:flex;gap:4px}
+.pa .pa-d input{width:118px;min-width:0}
+.pa input[type=text],.pa input[type=search]{height:36px}
+.pa-s{flex:1;min-width:200px}.pa-s input{width:100%}
+.pa button.b,.pa-cal button{border:1px solid #d8dde5;background:#fff!important;color:var(--ink)!important;border-radius:8px;min-height:36px;min-width:30px;padding:0 10px;font-weight:600;font-size:13px}
+.pa button.soft,.pa-cal button.soft{background:#eef0ff!important;border-color:#eef0ff;color:var(--a)!important}
+.pa button.dark{background:#0f172a!important;border-color:#0f172a;color:#fff!important;padding:0 18px}
+.pa :focus-visible,.pa-cal :focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.pa-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.pa-k>div{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:13px 16px;min-width:0}
+.pa-k small{display:block;color:var(--mu);font-size:12px}
+.pa-k b{display:block;font-size:clamp(18px,2.2vw,28px);overflow-wrap:anywhere}
+.pa-k .g{background:#e9f4f0;color:#0f6b57}.pa-k .o{background:#fdf3e7;color:#b45f06}
+.pa-note{background:#fdf3e7;border-color:#f3dcc0;padding:11px 14px;font-size:13px;color:#6b4513}
+.pa-scroll{max-height:62vh;overflow:auto}
+.pa table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap}
+.pa th{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--ln);padding:10px 6px;text-align:left;z-index:1}
+.pa th button{border:0;background:none!important;color:#64748b!important;padding:0;font-size:12px;font-weight:700}
+.pa td{padding:9px 6px;border-bottom:1px solid var(--ln)}
+.pa tbody tr[data-i]{cursor:pointer}.pa tbody tr[data-i]:hover{background:#f6f7ff}
+.pa .rt{text-align:right}.pa .m{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mu)}
+.pa .x td{background:#f6f7ff;white-space:normal}
+.pa-cal{position:fixed;z-index:10000;width:290px;background:#fff;border:1px solid #e6eaf2;border-radius:16px;box-shadow:0 18px 45px #0f172a33;padding:12px;color:#0f172a}
+.pa-cal header,.pa-cal footer{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pa-cal footer{border-top:1px solid #e6eaf2;padding-top:10px;margin-top:8px}
+.pa-cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-top:8px}
+.pa-cal .days span{font-size:11px;font-weight:700;color:#8491a7;padding:4px 0}
+.pa-cal .days button{border:2px solid transparent;padding:0;font-weight:500;min-width:0}
+.pa-cal .days button.fri{color:#e11d48!important}.pa-cal .days .out{opacity:.3}
+.pa-cal .days .now{background:#eef0ff}.pa-cal .days button.sel{border-color:#4f46e5!important;font-weight:800}
+@media(max-width:900px){.pa-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+.pa-f>div{width:100%}.pa-f>.pa-s{flex:1 0 100%}.pa #paStamp{text-align:left}.pa .pa-d input{flex:1;width:auto}.pa-f>.b{flex:1}
+.pa-scroll{max-height:none}.pa table,.pa tbody,.pa tbody tr{display:block;white-space:normal}
+.pa thead,.pa thead tr{display:flex;overflow-x:auto}.pa th{position:static;border:0}
+.pa tbody tr[data-i]{display:grid;grid-template-columns:1fr 1fr;padding:8px 4px;border-bottom:6px solid #f1f3f8}
+.pa tbody td{border:0;padding:3px 10px;text-align:left;overflow-wrap:anywhere;min-width:0}
+.pa tbody td[data-l]:before{content:attr(data-l);display:block;font:11px system-ui;color:var(--mu)}
+.pa .x,.pa .x td{display:block}
+}
+@media print{.pa-f,.pa-k{display:none!important}.pa-scroll{max-height:none;overflow:visible}.pa table{white-space:normal}}
+</style>
+<div class="pa">
+<div class="pa-head"><div><h1>Payment Advice Register</h1><div>2018-08-30 to 2026-11-25</div></div><div class="rt" id="paStamp"></div></div>
+<div class="pa-box pa-f no-print" id="paF"></div>
+<div class="pa-k" id="paK"></div>
+<div class="pa-box pa-note"><b>Use these totals, not the advice column.</b> An advice carries its header total on every line (advice 2497 repeats 17,319.48 three times), so totals use the per-invoice columns. Adding the header column would count the same money up to three times.</div>
+<div class="pa-box">
+<div class="pa-f no-print" style="justify-content:space-between;align-items:center"><b id="paCount"></b><span><button type="button" class="b" id="paX">Export Excel</button> <button type="button" class="b" id="paP">Print</button></span></div>
+<div class="pa-scroll"><table><thead><tr id="paH"></tr></thead><tbody id="paB"></tbody></table></div>
 </div>
-<div class="stamp">
-      0 advices<br/>
-      0 invoice lines
-    </div>
 </div>
-<div class="card"><div class="card-b">
-<form method="get" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-<label class="small">From<input name="start" style="display:block" type="date" value="2026-12-22"/></label>
-<label class="small">To<input name="end" style="display:block" type="date" value="2026-12-22"/></label>
-<label class="small">Search<input name="q" placeholder="advice, invoice, buyer, LC, file, bank ref" style="display:block;min-width:280px" value=""/></label>
-<button class="btn btn-primary" type="submit">Filter</button>
-<a class="btn" href="accounts-payment-advice.html">Reset</a>
-</form>
-</div></div>
-<div class="sd-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-<div class="sd-kpi"><div class="k">Advices</div><div class="v">0</div><div class="n">0 invoice lines</div></div>
-<div class="sd-kpi is-good"><div class="k">Invoiced value</div><div class="v">0</div><div class="n">sum of invoice lines</div></div>
-<div class="sd-kpi"><div class="k">Advised value</div><div class="v">0</div><div class="n">per-invoice portion</div></div>
-<div class="sd-kpi is-warn"><div class="k">Short / deduction</div><div class="v">0</div><div class="n">0 realised of 0</div></div>
-</div>
-<div class="sd-banner">
-<b>Use these totals, not the advice column.</b> In the capture an advice carries its header total on
-    every line — advice 2497 repeats 17,319.48 three times. So the sums above use the per-invoice columns;
-    adding the header column would count the same money up to three times.
-  </div>
-<div class="sd-card">
-<h2>Advice lines</h2>
-<div class="body flush" style="overflow-x:auto">
-<table class="sd-table">
-<thead><tr>
-<th>Advice</th><th>Date</th><th>Buyer</th><th>Bank ref</th><th>File</th><th>LC</th>
-<th>Invoice</th><th class="num">Qty</th><th class="num">Invoice value</th>
-<th class="num">Advised</th><th class="num">Short</th><th>Realised</th><th>A/C holder</th>
-</tr></thead>
-<tbody><tr><td>534</td><td>12-Dec-2026</td><td>PEPCO</td><td>SG-26-1200</td><td>145</td><td>SG-26-1200</td><td>SG-26-1200</td><td>8,501</td><td>SG-26-1200</td><td>242</td><td>637</td><td>678</td><td>56</td></tr><tr><td>32</td><td>02-Dec-2026</td><td>PEPCO</td><td>SG-26-1213</td><td>590</td><td>SG-26-1213</td><td>SG-26-1213</td><td>6,315</td><td>SG-26-1213</td><td>321</td><td>118</td><td>545</td><td>375</td></tr><tr><td>556</td><td>08-Dec-2026</td><td>Reliance</td><td>SG-26-1226</td><td>607</td><td>SG-26-1226</td><td>SG-26-1226</td><td>5,434</td><td>SG-26-1226</td><td>613</td><td>146</td><td>219</td><td>385</td></tr><tr><td>648</td><td>16-Dec-2026</td><td>Deltex</td><td>SG-26-1239</td><td>147</td><td>SG-26-1239</td><td>SG-26-1239</td><td>731</td><td>SG-26-1239</td><td>830</td><td>259</td><td>734</td><td>162</td></tr><tr><td>471</td><td>04-Dec-2026</td><td>Fashion Linq</td><td>SG-26-1252</td><td>663</td><td>SG-26-1252</td><td>SG-26-1252</td><td>2,870</td><td>SG-26-1252</td><td>902</td><td>691</td><td>810</td><td>286</td></tr><tr><td>421</td><td>09-Dec-2026</td><td>PEPCO</td><td>SG-26-1265</td><td>67</td><td>SG-26-1265</td><td>SG-26-1265</td><td>11,066</td><td>SG-26-1265</td><td>850</td><td>585</td><td>924</td><td>368</td></tr><tr><td>618</td><td>21-Dec-2026</td><td>Pull&amp;Bear</td><td>SG-26-1278</td><td>626</td><td>SG-26-1278</td><td>SG-26-1278</td><td>8,980</td><td>SG-26-1278</td><td>761</td><td>514</td><td>264</td><td>179</td></tr><tr><td>935</td><td>01-Dec-2026</td><td>PEPCO</td><td>SG-26-1291</td><td>73</td><td>SG-26-1291</td><td>SG-26-1291</td><td>9,208</td><td>SG-26-1291</td><td>35</td><td>425</td><td>200</td><td>253</td></tr><tr><td>173</td><td>02-Dec-2026</td><td>Fashion Linq</td><td>SG-26-1304</td><td>22</td><td>SG-26-1304</td><td>SG-26-1304</td><td>10,537</td><td>SG-26-1304</td><td>574</td><td>682</td><td>211</td><td>155</td></tr><tr><td>433</td><td>07-Dec-2026</td><td>Reliance</td><td>SG-26-1317</td><td>842</td><td>SG-26-1317</td><td>SG-26-1317</td><td>10,546</td><td>SG-26-1317</td><td>188</td><td>530</td><td>326</td><td>75</td></tr><tr><td>317</td><td>21-Dec-2026</td><td>PEPCO</td><td>SG-26-1330</td><td>920</td><td>SG-26-1330</td><td>SG-26-1330</td><td>8,330</td><td>SG-26-1330</td><td>742</td><td>561</td><td>16</td><td>394</td></tr><tr><td>874</td><td>14-Dec-2026</td><td>Pull&amp;Bear</td><td>SG-26-1343</td><td>92</td><td>SG-26-1343</td><td>SG-26-1343</td><td>11,240</td><td>SG-26-1343</td><td>473</td><td>189</td><td>241</td><td>117</td></tr></tbody>
-</table>
-</div>
-</div>
-</div>
-<style>.nowrap{white-space:nowrap}</style>
+<script>
+(function(){
+var U='UCM SPORTSWEAR SRL',P='PIAZZA (TAG)',L='LIANG FASHION INC.',R='Ratan Kanti Kar',K='Rupan Kanti Kar';
+/* advice,date,buyer,bank ref,file,LC,invoice,qty,invoice value,advised,short,realised,holder */
+var D=[
+[2492,'2026-11-25',U,'FDBC5039/2026','SIB-VOY-26-013','411011485201',4456,60850,241900,241900,0,'',R],
+[2495,'2026-11-25',P,'FDBC5041/2026','SIB-VOY-26-011','958010378283-L',4452,5732,32385.8,32385.8,0,'',R],
+[2495,'2026-11-25',P,'FDBC5041/2026','SIB-VOY-26-011','958010378283-L',4454,5708,27683.8,27683.8,0,'',R],
+[2496,'2026-11-25',P,'FDBC5040/2026','SIB-VOY-26-011','958010378283-L',4451,8730,40594.5,40594.5,0,'',R],
+[2496,'2026-11-25',P,'FDBC5040/2026','SIB-VOY-26-011','958010378283-L',4450,5676,26847.48,26847.48,0,'',R],
+[2496,'2026-11-25',P,'FDBC5040/2026','SIB-VOY-26-011','958010378283-L',4448,5996,25542.96,25542.96,0,'',R],
+[2493,'2026-11-23',U,'FDBC4993/2026','SIB-VOY-26-013','411011485201',4455,22730,81828,81828,0,'',R],
+[2494,'2026-11-22',P,'FDBC4929/2026','SIB-VOY-26-011','958010378283-L',4449,8830,36909.4,36909.4,0,'',R],
+[2501,'2026-11-19',L,'FDBC','SIB-FAR-26-027','FKCL-LF-LE-2026-02',4445,14472,100290.96,98786.6,0,'',K],
+[2500,'2026-11-18','CONBIPEL SPA','FDBC4904/2026','SIB-FAR-26-033','CON/SS27/FKCL/02',4444,4614,14136.02,14136.02,0,'','Emran Kibria'],
+[2486,'2026-11-17',L,'FDBC','SIB-FAR-26-020','FKCL-LF-DICKIES-2026-01',4405,27600,156768,148416.84,0,'',K],
+[2486,'2026-11-17',L,'FDBC','SIB-FAR-26-020','FKCL-LF-DICKIES-2026-01',4406,8400,49140,48402.9,0,'',K]];
+var H=['Advice','Date','Buyer','Bank Ref','File','LC','Invoice','Qty','Invoice Value','Advised','Short','Realised','A/C Holder'];
+var $=function(i){return document.getElementById(i)},sk=1,dir=-1,open=-1,f={from:'',to:'',q:''},rows=D;
+function n(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function pad(v){return('0'+v).slice(-2)}
+function us(d){return pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear()}
+function parse(s){var m=/^(\d\d?)\/(\d\d?)\/(\d{4})$/.exec(s.trim());if(!m)return null;var d=new Date(+m[3],m[1]-1,+m[2]);return d.getMonth()===m[1]-1?d:null}
+function iso(s){var d=parse(s);return d?d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()):''}
+function df(id,t){return'<div><label for="'+id+'">'+t+'</label><div class="pa-d"><button type="button" class="b" data-s="-1" aria-label="Previous day">‹</button><input type="text" id="'+id+'" placeholder="mm/dd/yyyy" autocomplete="off" inputmode="numeric"><button type="button" class="b" data-s="1" aria-label="Next day">›</button><button type="button" class="b soft" data-s="0">Today</button></div></div>'}
+$('paF').innerHTML=df('paFrom','From')+df('paTo','To')+'<div class="pa-s"><label for="paQ">Search</label><input type="search" id="paQ" placeholder="advice, invoice, buyer, LC, file, bank ref"></div><button type="button" class="b dark" id="paGo">Filter</button><button type="button" class="b" id="paR">Reset</button>';
+
+/* calendar: week starts Saturday, Friday in red */
+var cal=null,inp,view;
+function shut(){if(cal){cal.remove();cal=null}}
+function paint(){
+ var y=view.getFullYear(),m=view.getMonth(),start=1-(new Date(y,m,1).getDay()+1)%7,now=us(new Date()),h='';
+ ['SAT','SUN','MON','TUE','WED','THU','FRI'].forEach(function(w){h+='<span class="'+(w==='FRI'?'fri':'')+'">'+w+'</span>'});
+ for(var i=0;i<42;i++){var d=new Date(y,m,start+i),v=us(d);h+='<button type="button" data-v="'+v+'" class="'+(d.getDay()===5?'fri ':'')+(d.getMonth()!==m?'out ':'')+(v===now?'now ':'')+(v===inp.value?'sel':'')+'">'+d.getDate()+'</button>'}
+ cal.innerHTML='<header><button type="button" data-m="-1" aria-label="Previous month">‹</button><b>'+view.toLocaleString('en-US',{month:'long',year:'numeric'})+'</b><button type="button" data-m="1" aria-label="Next month">›</button></header><div class="days">'+h+'</div><footer><span><button type="button" class="soft" data-q="0">Today</button> <button type="button" class="soft" data-q="-1">Yesterday</button></span><button type="button" data-v="">Clear</button></footer>';
+}
+function show(el){
+ shut();inp=el;view=parse(el.value)||new Date();view.setDate(1);
+ cal=document.createElement('div');cal.className='pa-cal';document.body.appendChild(cal);paint();
+ var b=el.getBoundingClientRect(),h=cal.offsetHeight;
+ cal.style.left=Math.max(8,Math.min(b.left,innerWidth-298))+'px';
+ cal.style.top=Math.max(8,Math.min(b.bottom+6,innerHeight-h-8))+'px';
+ cal.onclick=function(e){e.stopPropagation();var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.m){view.setMonth(view.getMonth()+ +t.dataset.m);paint();return}
+  if(t.dataset.q!==undefined){var d=new Date();d.setDate(d.getDate()+ +t.dataset.q);inp.value=us(d)}else inp.value=t.dataset.v;
+  shut()};
+}
+['paFrom','paTo'].forEach(function(id){$(id).onclick=function(e){e.stopPropagation();show(this)};$(id).oninput=shut});
+document.addEventListener('click',shut);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+addEventListener('resize',shut);
+
+$('paF').addEventListener('click',function(e){var t=e.target.closest('[data-s]');if(!t)return;var el=t.parentNode.querySelector('input'),s=+t.dataset.s,d=s?(parse(el.value)||new Date()):new Date();d.setDate(d.getDate()+s);el.value=us(d)});
+function apply(){
+ var a=iso($('paFrom').value),b=iso($('paTo').value);
+ if(a&&b&&a>b){var t=a;a=b;b=t;var v=$('paFrom').value;$('paFrom').value=$('paTo').value;$('paTo').value=v}
+ f={from:a,to:b,q:$('paQ').value.trim().toLowerCase()};open=-1;draw();
+}
+function draw(){
+ var on=f.from||f.to||f.q;
+ rows=D.filter(function(r){return(!f.from||r[1]>=f.from)&&(!f.to||r[1]<=f.to)&&(!f.q||[r[0],r[6],r[2],r[5],r[4],r[3]].join(' ').toLowerCase().indexOf(f.q)>-1)});
+ rows.sort(function(x,y){return(x[sk]>y[sk]?1:x[sk]<y[sk]?-1:0)*dir});
+ function sum(c){return rows.reduce(function(s,r){return s+r[c]},0)}
+ var adv=on?new Set(rows.map(function(r){return r[0]})).size:2448,lines=on?rows.length:4140;
+ $('paStamp').innerHTML=n(adv,0)+' advices<br>'+n(lines,0)+' invoice lines';
+ $('paK').innerHTML=[['','Advices',n(adv,0),n(lines,0)+' invoice lines'],['g','Invoiced value',n(on?sum(8):156420315,0),'sum of invoice lines'],['','Advised value',n(on?sum(9):156081561,0),'per-invoice portion'],['o','Short / deduction',n(on?sum(10):-122620,0),on?'in the filtered lines':'4,025 realised of 4,140']].map(function(k){return'<div class="'+k[0]+'"><small>'+k[1]+'</small><b>'+k[2]+'</b><small>'+k[3]+'</small></div>'}).join('');
+ $('paCount').textContent='Advice lines: '+rows.length+' of '+D.length+' sample rows';
+ $('paH').innerHTML=H.map(function(h,i){return'<th class="'+(i>6&&i<11?'rt':'')+'" aria-sort="'+(i===sk?(dir>0?'ascending':'descending'):'none')+'"><button type="button" data-c="'+i+'">'+h+(i===sk?(dir>0?' ▲':' ▼'):'')+'</button></th>'}).join('');
+ $('paB').innerHTML=rows.map(function(r,i){
+  var h='<tr data-i="'+i+'" tabindex="0" aria-expanded="'+(open===i)+'">'+r.map(function(v,c){
+   var t=c===7?n(v,0):c>7&&c<11?n(v,2):v||'—';
+   if(c===8||c===0||c===6)t='<b>'+t+'</b>';
+   return'<td data-l="'+H[c]+'" class="'+(c>6&&c<11?'rt ':'')+(c>2&&c<6?'m':'')+'">'+t+'</td>'}).join('')+'</tr>';
+  if(open===i){var g=D.filter(function(x){return x[0]===r[0]});h+='<tr class="x"><td colspan="13"><b>Advice '+r[0]+'</b>: '+g.length+' invoice(s) ('+g.map(function(x){return x[6]}).join(', ')+'), invoice value '+n(g.reduce(function(s,x){return s+x[8]},0),2)+', advised '+n(g.reduce(function(s,x){return s+x[9]},0),2)+'</td></tr>'}
+  return h}).join('')||'<tr><td colspan="13">No advice matches. Change the dates or search, or press Reset.</td></tr>';
+}
+$('paH').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;var c=+b.dataset.c;dir=c===sk?-dir:1;sk=c;open=-1;draw()};
+function toggle(e){var t=e.target.closest('tr[data-i]');if(t){var i=+t.dataset.i;open=open===i?-1:i;draw()}}
+$('paB').onclick=toggle;$('paB').onkeydown=function(e){if(e.key==='Enter')toggle(e)};
+$('paGo').onclick=apply;
+$('paQ').onkeydown=function(e){if(e.key==='Enter')apply()};
+$('paR').onclick=function(){$('paFrom').value=$('paTo').value=$('paQ').value='';sk=1;dir=-1;apply()};
+$('paP').onclick=function(){window.print()};
+$('paX').onclick=function(){
+ var csv=[H].concat(rows).map(function(l){return l.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='payment-advice.csv';a.click();
+};
+draw();
+})();
+</script>
 </main>
 </div>
 </div>

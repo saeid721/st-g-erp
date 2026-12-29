@@ -1,0 +1,120 @@
+/* Vouchers list + New voucher. Everything is scoped to #vx; header, sidebar and footer are not touched. */
+#vx{--a:var(--ac,#4f46e5);--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--soft:#f8fafc;--dr:#0f766e;--cr:#b45309;--bad:#be123c;container-type:inline-size;color:var(--ink);font-size:13px}
+#vx *{box-sizing:border-box}
+#vx .vx-panel{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+#vx .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* controls */
+#vx input:not([type=hidden]),#vx select{width:100%;min-width:0;height:40px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:9px;background-color:#fff;color:var(--ink);font:500 13px/1.2 inherit;outline:0;transition:border-color .15s,box-shadow .15s}
+#vx input:focus,#vx select:focus{border-color:var(--a)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 18%,transparent)!important}
+#vx input:disabled,#vx input[readonly].vx-ro{background:var(--soft)!important;color:var(--mut)}
+#vx input.bad{border-color:var(--bad)!important;background:#fff1f2!important}
+#vx .vx-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;margin:0;padding:0 18px;border:1px solid transparent;border-radius:9px;background:var(--a);color:#fff;font:700 13px/1 inherit;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none}
+#vx .vx-btn:hover{filter:brightness(1.08);color:#fff}
+#vx .vx-btn.alt{background:#fff;border-color:var(--line);color:var(--ink)}
+#vx .vx-btn.alt:hover{border-color:var(--a);color:var(--a);filter:none}
+#vx .vx-btn:focus-visible,#vx .vx-x:focus-visible,#vx .vx-tab:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#vx label.vx-f{display:flex;flex-direction:column;gap:5px;margin:0;min-width:0;font-size:12px;font-weight:600;color:var(--mut)}
+
+/* list: summary strip */
+#vx .vx-sum{display:grid;grid-template-columns:repeat(4,1fr)}
+#vx .vx-sum>div{padding:14px 18px;border-left:1px solid var(--line);min-width:0}
+#vx .vx-sum>div:first-child{border-left:0}
+#vx .vx-sum small{display:block;color:var(--mut);font-weight:600}
+#vx .vx-sum b{display:block;margin-top:3px;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#vx .vx-sum .d b{color:var(--dr)}#vx .vx-sum .c b{color:var(--cr)}
+
+/* list: filters */
+#vx .vx-bar{display:grid;grid-template-columns:repeat(4,minmax(130px,170px)) minmax(160px,1fr) auto auto;gap:10px;padding:14px;align-items:end;border-bottom:1px solid var(--line)}
+#vx .vx-tabs{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;border-bottom:1px solid var(--line)}
+#vx .vx-tab{height:32px;padding:0 13px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--mut);font-weight:700;white-space:nowrap;cursor:pointer}
+#vx .vx-tab[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+
+/* tables */
+#vx table{width:100%;margin:0;border-collapse:collapse;background:transparent}
+#vx thead th{position:static;padding:11px 12px;border:0;border-bottom:1px solid var(--line);background:var(--soft);color:var(--mut);font-size:12px;font-weight:700;text-align:left;text-transform:none;white-space:nowrap}
+#vx thead th.num{text-align:right}
+#vx tbody td,#vx tfoot td{padding:11px 12px;border:0;border-bottom:1px solid #eef2f7;background:transparent;vertical-align:middle}
+#vx .vx-list tbody tr:hover td{background:color-mix(in srgb,var(--a) 5%,#fff)}
+#vx .vx-list tfoot td{font-weight:800;background:var(--soft)}
+#vx .vx-no{font-weight:700;color:var(--a);white-space:nowrap}
+#vx .vx-st{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700}
+#vx .Posted{background:#dcfce7;color:#166534}#vx .Draft{background:#fef3c7;color:#92400e}#vx .Cancelled{background:#ffe4e6;color:#9f1239}
+#vx .vx-empty{display:none;padding:44px 16px;text-align:center;color:var(--mut)}
+#vx .vx-empty b{display:block;margin-bottom:4px;color:var(--ink);font-size:15px}
+
+/* new voucher: head fields */
+#vx .vx-head{display:grid;grid-template-columns:1fr 1.4fr 1.5fr .8fr;gap:12px;padding:16px}
+#vx .vx-head .wide{grid-column:1/-1}
+#vx .vx-date{display:flex;gap:6px}
+#vx .vx-date .vx-btn{padding:0 12px;flex:none}
+
+/* new voucher: lines */
+#vx .vx-lines th:nth-child(1){width:22%}#vx .vx-lines th:nth-child(2){width:13%}#vx .vx-lines th:nth-child(3){width:17%}
+#vx .vx-lines tbody td{padding:8px 5px}#vx .vx-lines tbody td:first-child{padding-left:14px}
+#vx .vx-lines input,#vx .vx-lines select{padding:0 9px!important}
+#vx .vx-lines td[data-l=Debit] input,#vx .vx-lines td[data-l=Credit] input{text-align:right;min-width:92px}
+#vx .vx-lines td[data-l="Rate (Tk)"] input{text-align:right;min-width:70px}
+#vx .vx-lines select{min-width:84px}
+#vx .vx-taka{font-weight:700}
+#vx .vx-x{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:18px;cursor:pointer}
+#vx .vx-x:hover:not(:disabled){background:#ffe4e6;color:var(--bad)}
+#vx .vx-x:disabled{opacity:.3;cursor:default}
+#vx .vx-under{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px}
+#vx .vx-note{margin:0;max-width:75ch;color:var(--mut);font-size:12px}
+
+/* new voucher: balance bar */
+#vx .vx-foot{position:sticky;bottom:10px;z-index:5;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:12px 16px;box-shadow:0 10px 30px -12px rgba(15,23,42,.3)}
+#vx .vx-foot small{display:block;color:var(--mut);font-weight:600}
+#vx .vx-foot b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+#vx .vx-state{padding:7px 12px;border-radius:9px;background:#fef3c7;color:#92400e;font-weight:700}
+#vx .vx-state.ok{background:#dcfce7;color:#166534}
+#vx .vx-acts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+
+.vx-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:10px;background:#0f172a;color:#fff;font-weight:600;font-size:13px;text-align:center}
+.vx-toast.err{background:#be123c}
+
+/* responsive: follows the content width, so it also works with the sidebar open */
+@container (max-width:1150px){
+  #vx .vx-bar{grid-template-columns:repeat(4,1fr)}
+  #vx .vx-bar .q{grid-column:span 2}
+  #vx .vx-head{grid-template-columns:1fr 1fr}
+}
+@container (max-width:980px){
+  #vx table,#vx tbody,#vx tfoot,#vx tr,#vx td{display:block;width:auto}
+  #vx thead{display:none}
+  #vx tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px;padding:14px;border:1px solid var(--line);border-radius:12px}
+  #vx tbody td,#vx .vx-lines tbody td,#vx .vx-lines tbody td:first-child{min-width:0;padding:0;border:0;text-align:left}
+  #vx tbody td::before{content:attr(data-l);display:block;margin-bottom:4px;color:var(--mut);font-size:11.5px;font-weight:600}
+  #vx tbody td.full{grid-column:1/-1}
+  #vx .vx-list tbody tr:hover td{background:transparent}
+  #vx .vx-list tfoot tr{display:flex;justify-content:space-between;flex-wrap:wrap;padding:6px 14px;background:var(--soft)}
+  #vx .vx-list tfoot td{padding:6px 0;border:0}
+  #vx .vx-list tfoot td:empty{display:none}
+  #vx .vx-lines td.act{grid-column:1/-1;text-align:right}
+  #vx .vx-lines td.act::before{display:none}
+  #vx .vx-x{width:auto;padding:0 12px;border:1px solid var(--line);font-size:13px;font-weight:700}
+  #vx .vx-x::after{content:" Remove line"}
+  #vx .vx-lines td[data-l=Taka]{align-self:center}
+}
+@container (max-width:620px){
+  #vx .vx-sum{grid-template-columns:1fr 1fr}
+  #vx .vx-sum>div{padding:12px 14px}
+  #vx .vx-sum>div:nth-child(3){border-left:0}
+  #vx .vx-sum>div:nth-child(n+3){border-top:1px solid var(--line)}
+  #vx .vx-sum b{font-size:17px}
+  #vx .vx-bar{grid-template-columns:1fr 1fr}
+  #vx .vx-bar .vx-btn{width:100%}
+  #vx .vx-head{grid-template-columns:1fr}
+  #vx .vx-foot{position:static}
+  #vx .vx-foot b{font-size:16px}
+  #vx .vx-acts{width:100%;margin:0}#vx .vx-acts .vx-btn{flex:1;padding:0 10px}
+}
+@media (max-width:767px){#vx input:not([type=hidden]),#vx select{font-size:16px}}
+@media print{#vx .vx-bar,#vx .vx-tabs,#vx .vx-acts,#vx .vx-x{display:none!important}#vx .vx-foot{position:static;box-shadow:none}}
+/* shared scripts add their own "Today" under each date; this screen has its own */
+#vx .today-btn{display:none!important}
+#vx thead th{border-top:0!important}
+#vx .vx-btn[hidden]{display:none}
+@container (max-width:980px){#vx tbody td.num{text-align:left}}
+@container (max-width:420px){#vx .vx-bar select{padding:0 4px!important}}

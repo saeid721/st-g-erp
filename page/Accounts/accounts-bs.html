@@ -86,52 +86,131 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Balance Sheet</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">801</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">70</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">24</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">11,249</b></div></div>
+<main class="content">
 <style>
-.pk-only{display:none}
+.bs{--a:var(--accent,#4f46e5);--ink:#0f172a;--mu:#64748b;--ln:#e6eaf2;color:var(--ink);font-variant-numeric:tabular-nums}
+.bs *{box-sizing:border-box}
+.bs-box{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px}
+.bs-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.bs select,.bs input{height:36px;border:1px solid #d8dde5;border-radius:8px;padding:0 10px;background:#fff}
+.bs .bs-d{display:flex;gap:4px}.bs .bs-d input{width:128px;min-width:0}
+.bs button.b,.pa-cal button{border:1px solid #d8dde5;background:#fff!important;color:#0f172a!important;border-radius:8px;min-height:36px;min-width:30px;padding:0 12px;font-weight:600;font-size:13px}
+.bs button.soft,.pa-cal button.soft{background:#eef0ff!important;border-color:#eef0ff;color:#4f46e5!important}
+.bs button.dark{background:#0f172a!important;color:#fff!important;border-color:#0f172a}
+.bs :focus-visible,.pa-cal :focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.bs-act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.bs-k{display:grid;grid-template-columns:1fr auto 1fr auto auto;gap:10px;align-items:center;margin-bottom:8px}
+.bs-k>div{border:1px solid var(--ln);border-radius:12px;padding:10px 16px;min-width:0}
+.bs-k small{display:block;color:var(--mu);font-size:12px}
+.bs-k b{font-size:clamp(17px,2.2vw,26px);overflow-wrap:anywhere}
+.bs-k i{font:700 22px system-ui;color:var(--mu);text-align:center}
+.bs-k .ok{background:#ecfdf3;border-color:#bbf0cf;color:#127a40}
+.bs-note{font-size:12px;color:#92400e;background:#fef3c7;border-radius:8px;padding:7px 11px;margin-top:8px}
+.bs details{margin-top:18px}
+.bs summary{font-weight:800;font-size:15px;cursor:pointer;padding:6px 0;border-bottom:2px solid var(--ink)}
+.bs .ln{display:flex;justify-content:space-between;gap:12px;padding:10px 6px;border-bottom:1px solid var(--ln);font-size:13px}
+.bs .ln span:last-child{white-space:nowrap;font-weight:600}
+.bs .ln:hover{background:#f6f7ff}.bs .tot{font-weight:800;background:#f8fafc}
+.bs .neg{color:#d91c4b}
+.bs-sign,.bs-ph{display:none}
+.pa-cal{position:fixed;z-index:10000;width:290px;background:#fff;border:1px solid #e6eaf2;border-radius:16px;box-shadow:0 18px 45px #0f172a33;padding:12px;color:#0f172a}
+.pa-cal header,.pa-cal footer{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pa-cal footer{border-top:1px solid #e6eaf2;padding-top:10px;margin-top:8px}
+.pa-cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-top:8px}
+.pa-cal .days span{font-size:11px;font-weight:700;color:#8491a7;padding:4px 0}
+.pa-cal .days button{border:2px solid transparent;padding:0;font-weight:500;min-width:0}
+.pa-cal .days button.fri{color:#e11d48!important}.pa-cal .days .out{opacity:.3}
+.pa-cal .days .now{background:#eef0ff}.pa-cal .days button.sel{border-color:#4f46e5!important;font-weight:800}
+@media(max-width:700px){
+.bs-box{padding:12px}.bs-k{grid-template-columns:1fr}.bs-k i{line-height:.8}
+.bs-f>select,.bs-f>.bs-d,.bs-act{width:100%}.bs .bs-d input{flex:1;width:auto}
+.bs-f>.b,.bs-act .b{flex:1}
+}
 @media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
+@page{size:A4 portrait;margin:12mm}
+.bs-f,.bs-note{display:none!important}.bs-ph{display:block;text-align:center;font-weight:800;font-size:14px}.bs-box{border:0;padding:0}
+.bs-k{grid-template-columns:1fr auto 1fr auto auto}.bs-k b{font-size:15px}
+.bs-sign{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px;break-inside:avoid}
+.bs-sign div{border-top:1px solid #111;padding-top:4px;text-align:center;font-size:10px}
 }
 </style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<div class="bs"><div class="bs-box">
+<div class="bs-f no-print">
+<select id="bsCo" aria-label="Company"><option value="all">Both companies</option><option value="fkcl">FKCL</option><option value="val">VAL</option></select>
+<div class="bs-d"><button type="button" class="b" data-s="-1" aria-label="Previous day">‹</button><input type="text" id="bsDate" placeholder="mm/dd/yyyy" autocomplete="off" inputmode="numeric" aria-label="As on date"><button type="button" class="b" data-s="1" aria-label="Next day">›</button></div>
+<button type="button" class="b soft" id="bsToday">Today</button>
+<button type="button" class="b dark" id="bsShow">Show</button>
+<div class="bs-act"><button type="button" class="b" id="bsX">Export Excel</button><button type="button" class="b dark" id="bsP">A4 print (with signatures)</button></div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by (Accounts)</div><div>Account Officer</div><div>CFO</div><div>Director</div></div></template>
-<div class="card"><div class="card-b"><form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select name="company"><option value="">Both companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<input name="date" type="date" value="2026-12-22"/>
-<button class="btn" type="submit">Show</button><span style="flex:1"></span>
-<a class="btn btn-primary" href="#" target="_blank">🖨 A4 print (with signatures)</a></form></div>
-<div class="card-b" style="display:flex;gap:10px;flex-wrap:wrap"></div>
-</div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Balance Sheet — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>07-Dec-2026</td><td>SG-26-1200</td><td>Fashion Linq</td><td>ST-4100</td><td>Sewing Thread</td><td>4,570</td><td>26,402.00</td><td>Completed</td></tr><tr><td>2</td><td>21-Dec-2026</td><td>SG-26-1213</td><td>Pull&amp;Bear</td><td>ST-4107</td><td>Zipper</td><td>5,612</td><td>2,629.00</td><td>Pending</td></tr><tr><td>3</td><td>02-Dec-2026</td><td>SG-26-1226</td><td>Reliance</td><td>ST-4114</td><td>Main Label</td><td>8,254</td><td>39,681.00</td><td>Completed</td></tr><tr><td>4</td><td>01-Dec-2026</td><td>SG-26-1239</td><td>Fashion Linq</td><td>ST-4121</td><td>Zipper</td><td>9,148</td><td>31,880.00</td><td>Completed</td></tr><tr><td>5</td><td>08-Dec-2026</td><td>SG-26-1252</td><td>Fashion Linq</td><td>ST-4128</td><td>Rib 1x1</td><td>3,029</td><td>11,165.00</td><td>Approved</td></tr><tr><td>6</td><td>21-Dec-2026</td><td>SG-26-1265</td><td>Pull&amp;Bear</td><td>ST-4135</td><td>Single Jersey 160 GSM</td><td>9,535</td><td>3,791.00</td><td>Approved</td></tr><tr><td>7</td><td>05-Dec-2026</td><td>SG-26-1278</td><td>UCM Sportswear</td><td>ST-4142</td><td>Poly Bag</td><td>1,115</td><td>43,503.00</td><td>Running</td></tr><tr><td>8</td><td>05-Dec-2026</td><td>SG-26-1291</td><td>Pearltex</td><td>ST-4149</td><td>Poly Bag</td><td>10,924</td><td>29,867.00</td><td>Approved</td></tr><tr><td>9</td><td>04-Dec-2026</td><td>SG-26-1304</td><td>Fashion Linq</td><td>ST-4156</td><td>Sewing Thread</td><td>9,092</td><td>39,400.00</td><td>Pending</td></tr><tr><td>10</td><td>13-Dec-2026</td><td>SG-26-1317</td><td>Pearltex</td><td>ST-4163</td><td>Rib 1x1</td><td>10,347</td><td>1,275.00</td><td>Approved</td></tr><tr><td>11</td><td>18-Dec-2026</td><td>SG-26-1330</td><td>Pearltex</td><td>ST-4170</td><td>Zipper</td><td>5,064</td><td>21,932.00</td><td>Pending</td></tr><tr><td>12</td><td>16-Dec-2026</td><td>SG-26-1343</td><td>UCM Sportswear</td><td>ST-4177</td><td>Poly Bag</td><td>4,547</td><td>3,118.00</td><td>Completed</td></tr></tbody></table></div></div></main>
+<p class="bs-ph" id="bsPh"></p>
+<div class="bs-k" id="bsK"></div>
+<div id="bsMsg"></div>
+<div id="bsBody"></div>
+<div class="bs-sign"><div>Prepared by (Accounts)</div><div>Account Officer</div><div>CFO</div><div>Director</div></div>
+</div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},SNAP='12/29/2026',shown;
+/* current assets, current liabilities, profit/loss. "all" is from the report; company split is sample data */
+var C={all:['Both companies',-17732862,-17979445.62,246583.62],fkcl:['FKCL',-11250000,-11420300,170300],val:['VAL',-6482862,-6559145.62,76283.62]};
+function n(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function pad(v){return('0'+v).slice(-2)}
+function us(d){return pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear()}
+function parse(s){var m=/^(\d\d?)\/(\d\d?)\/(\d{4})$/.exec(s.trim());if(!m)return null;var d=new Date(+m[3],m[1]-1,+m[2]);return d.getMonth()===m[1]-1?d:null}
+function iso(s){var d=parse(s);return d?d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()):''}
+var cal=null,inp,view;
+function shut(){if(cal){cal.remove();cal=null}}
+function paint(){
+ var y=view.getFullYear(),m=view.getMonth(),start=1-(new Date(y,m,1).getDay()+1)%7,now=us(new Date()),h='';
+ ['SAT','SUN','MON','TUE','WED','THU','FRI'].forEach(function(w){h+='<span class="'+(w==='FRI'?'fri':'')+'">'+w+'</span>'});
+ for(var i=0;i<42;i++){var d=new Date(y,m,start+i),v=us(d);h+='<button type="button" data-v="'+v+'" class="'+(d.getDay()===5?'fri ':'')+(d.getMonth()!==m?'out ':'')+(v===now?'now ':'')+(v===inp.value?'sel':'')+'">'+d.getDate()+'</button>'}
+ cal.innerHTML='<header><button type="button" data-m="-1" aria-label="Previous month">‹</button><b>'+view.toLocaleString('en-US',{month:'long',year:'numeric'})+'</b><button type="button" data-m="1" aria-label="Next month">›</button></header><div class="days">'+h+'</div><footer><span><button type="button" class="soft" data-q="0">Today</button> <button type="button" class="soft" data-q="-1">Yesterday</button></span><button type="button" data-v="">Clear</button></footer>';
+}
+function show(el){
+ shut();inp=el;view=parse(el.value)||new Date();view.setDate(1);
+ cal=document.createElement('div');cal.className='pa-cal';document.body.appendChild(cal);paint();
+ var b=el.getBoundingClientRect(),h=cal.offsetHeight;
+ cal.style.left=Math.max(8,Math.min(b.left,innerWidth-298))+'px';
+ cal.style.top=Math.max(8,Math.min(b.bottom+6,innerHeight-h-8))+'px';
+ cal.onclick=function(e){e.stopPropagation();var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.m){view.setMonth(view.getMonth()+ +t.dataset.m);paint();return}
+  if(t.dataset.q!==undefined){var d=new Date();d.setDate(d.getDate()+ +t.dataset.q);inp.value=us(d)}else inp.value=t.dataset.v;
+  shut()};
+}
+
+function money(v){return n(v,2)}
+function cls(v){return v<0?'neg':''}
+function line(t,v,tot){return'<div class="ln'+(tot?' tot':'')+'"><span>'+t+'</span><span class="'+cls(v)+'">'+money(v)+'</span></div>'}
+function sec(t,l,total,v){return'<details open><summary>'+t+'</summary>'+line(l,v)+line(total,v,1)+'</details>'}
+function draw(){
+ var k=$('bsCo').value,c=C[k],a=c[1],l=c[2],e=c[3],diff=Math.round((a-l-e)*100)/100;
+ function card(t,v,x){return'<div class="'+(x||'')+'"><small>'+t+'</small><b class="'+cls(v)+'">'+money(v)+'</b></div>'}
+ $('bsK').innerHTML=card('Total assets',a)+'<i>=</i>'+card('Liabilities + equity',l+e)+'<i></i>'+card(diff?'Difference':'✓ Balanced',diff,diff?'':'ok');
+ var msg=[];
+ if(k!=='all')msg.push('The '+c[0]+' figures are sample data, not from the report.');
+ if(shown!==SNAP)msg.push('This static page only holds figures for 29-Dec-2026, so those are shown, not figures for '+shown+'.');
+ $('bsMsg').innerHTML=msg.length?'<div class="bs-note">'+msg.join(' ')+'</div>':'';
+ $('bsPh').innerHTML='ST G-ERP<br>Balance Sheet<br>'+c[0]+', as on 29-Dec-2026';
+ $('bsBody').innerHTML=sec('Assets','Current Assets','Total assets',a)+sec('Liabilities','Current Liabilities','Total liabilities',l)+sec('Equity','Profit / loss to date (not yet closed)','Total equity',e);
+}
+function show_(){if(!parse($('bsDate').value))$('bsDate').value=SNAP;shown=us(parse($('bsDate').value));draw()}
+$('bsDate').value=shown=SNAP;
+$('bsDate').onclick=function(ev){ev.stopPropagation();show(this)};$('bsDate').oninput=shut;
+$('bsDate').onkeydown=function(ev){if(ev.key==='Enter'){shut();show_()}};
+document.addEventListener('click',shut);document.addEventListener('keydown',function(ev){if(ev.key==='Escape')shut()});addEventListener('resize',shut);
+[].forEach.call(document.querySelectorAll('.bs [data-s]'),function(b){b.onclick=function(){var d=parse($('bsDate').value)||new Date();d.setDate(d.getDate()+ +b.dataset.s);$('bsDate').value=us(d);show_()}});
+$('bsToday').onclick=function(){$('bsDate').value=us(new Date());show_()};
+$('bsShow').onclick=show_;$('bsCo').onchange=draw;
+$('bsP').onclick=function(){[].forEach.call(document.querySelectorAll('.bs details'),function(d){d.open=true});window.print()};
+$('bsX').onclick=function(){
+ var c=C[$('bsCo').value],rows=[['Company',c[0]],['As on','29-Dec-2026'],['Note',$('bsCo').value==='all'?'':'Sample company split'],['Current Assets',c[1]],['Total assets',c[1]],['Current Liabilities',c[2]],['Total liabilities',c[2]],['Profit / loss to date',c[3]],['Total equity',c[3]]];
+ var csv=rows.map(function(r){return'"'+r[0]+'","'+r[1]+'"'}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='balance-sheet.csv';a.click();
+};
+draw();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

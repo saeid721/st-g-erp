@@ -75,6 +75,8 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/vouchers.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,8 +88,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Vouchers</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">328</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">75</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">30</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">86,524</b></div></div>
-<style>
+<main class="content"><style>
 .pk-only{display:none}
 @media print{
   html.pk .pk-only{display:block}
@@ -124,22 +125,56 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by (Accounts)</div><div>Account Officer</div><div>CFO</div><div>Director</div></div></template>
-<div class="card"><div class="card-b" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<form method="get" style="display:flex;gap:8px;flex-wrap:wrap">
-<select name="company"><option value="">Both companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<select name="status"><option value="">Any status</option><option value="1">Draft</option><option value="2">Posted</option><option value="0">Cancelled</option></select>
-<input data-dn-ready="1" data-today-btn="1" name="from" type="date" value="2026-12-22"/><input data-dn-ready="1" data-today-btn="1" name="to" type="date" value="2026-12-22"/><button class="btn" type="submit">Show</button></form>
-<span style="flex:1"></span>
+<div id="vx">
+<div class="vx-panel vx-sum">
+<div><small>Vouchers shown</small><b id="sCount">0</b></div>
+<div class="d"><small>Total debit (Tk)</small><b id="sDr">0.00</b></div>
+<div class="c"><small>Total credit (Tk)</small><b id="sCr">0.00</b></div>
+<div><small>Drafts to post</small><b id="sPend">0</b></div>
 </div>
-<div class="card-b flush"><div class="tablewrap"><table class="grid"><thead><tr><th>Date</th><th>Voucher No</th><th>Type</th><th>Co</th><th>Narration</th><th class="num">Debit</th><th class="num">Credit</th><th>Status</th><th>By</th></tr></thead><tbody>
-<tr><td class="muted" colspan="9">No voucher in this range. The old system kept no vouchers; start with an Opening Balance voucher.</td></tr></tbody></table></div></div></div>
+<div class="vx-panel">
+<div class="vx-bar">
+<label class="vx-f">Company<select id="fCo"><option value="">Both companies</option><option>FKCL</option><option>SAL</option></select></label>
+<label class="vx-f">Voucher type<select id="fType"><option value="">All types</option><option value="BT">BT · Bill Voucher</option><option value="DV">DV · Debit Voucher</option><option value="CV">CV · Credit Voucher</option><option value="JV">JV · Journal Voucher</option><option value="CT">CT · Contra Voucher</option><option value="OB">OB · Opening Balance</option></select></label>
+<label class="vx-f">From<input id="fFrom" type="date" value="2026-12-01" data-dn-ready="1"/></label>
+<label class="vx-f">To<input id="fTo" type="date" value="2026-12-29" data-dn-ready="1"/></label>
+<label class="vx-f q">Search<input id="fQ" type="search" placeholder="Voucher no or narration"/></label>
+<button type="button" class="vx-btn alt" id="fShow">Show</button>
+<a class="vx-btn" href="accounts-voucher-new.html">+ New voucher</a>
+</div>
+<div class="vx-tabs" role="group" aria-label="Filter by status">
+<button type="button" class="vx-tab" data-s="" aria-pressed="true">Any status</button>
+<button type="button" class="vx-tab" data-s="Draft" aria-pressed="false">Draft</button>
+<button type="button" class="vx-tab" data-s="Posted" aria-pressed="false">Posted</button>
+<button type="button" class="vx-tab" data-s="Cancelled" aria-pressed="false">Cancelled</button>
+<button type="button" class="vx-btn alt" id="fReset" style="margin-left:auto;height:32px">Clear filters</button>
+</div>
+<table class="vx-list" id="vxList"><thead><tr><th>Date</th><th>Voucher no</th><th>Type</th><th>Company</th><th>Narration</th><th class="num">Debit</th><th class="num">Credit</th><th>Status</th><th>By</th></tr></thead>
+<tbody>
+<tr data-date="2026-12-01" data-company="FKCL" data-status="Posted" data-type="OB" data-debit="4850000" data-credit="4850000"><td data-l="Date">01/12/2026</td><td data-l="Voucher no" class="vx-no">OB-26-0001</td><td data-l="Type">OB</td><td data-l="Company">FKCL</td><td data-l="Narration" class="full">Opening balance brought forward</td><td data-l="Debit" class="num">48,50,000.00</td><td data-l="Credit" class="num">48,50,000.00</td><td data-l="Status"><span class="vx-st Posted">Posted</span></td><td data-l="By">Admin</td></tr>
+<tr data-date="2026-12-03" data-company="SAL" data-status="Posted" data-type="DV" data-debit="786500" data-credit="786500"><td data-l="Date">03/12/2026</td><td data-l="Voucher no" class="vx-no">DV-26-0114</td><td data-l="Type">DV</td><td data-l="Company">SAL</td><td data-l="Narration" class="full">Fabric supplier payment against PI</td><td data-l="Debit" class="num">7,86,500.00</td><td data-l="Credit" class="num">7,86,500.00</td><td data-l="Status"><span class="vx-st Posted">Posted</span></td><td data-l="By">Rahim</td></tr>
+<tr data-date="2026-12-07" data-company="FKCL" data-status="Posted" data-type="CV" data-debit="1925400" data-credit="1925400"><td data-l="Date">07/12/2026</td><td data-l="Voucher no" class="vx-no">CV-26-0089</td><td data-l="Type">CV</td><td data-l="Company">FKCL</td><td data-l="Narration" class="full">Export proceeds received from bank</td><td data-l="Debit" class="num">19,25,400.00</td><td data-l="Credit" class="num">19,25,400.00</td><td data-l="Status"><span class="vx-st Posted">Posted</span></td><td data-l="By">Karim</td></tr>
+<tr data-date="2026-12-10" data-company="FKCL" data-status="Posted" data-type="BT" data-debit="148750" data-credit="148750"><td data-l="Date">10/12/2026</td><td data-l="Voucher no" class="vx-no">BT-26-0231</td><td data-l="Type">BT</td><td data-l="Company">FKCL</td><td data-l="Narration" class="full">Sewing thread and accessories bill</td><td data-l="Debit" class="num">1,48,750.00</td><td data-l="Credit" class="num">1,48,750.00</td><td data-l="Status"><span class="vx-st Posted">Posted</span></td><td data-l="By">Rahim</td></tr>
+<tr data-date="2026-12-14" data-company="SAL" data-status="Draft" data-type="JV" data-debit="212300" data-credit="212300"><td data-l="Date">14/12/2026</td><td data-l="Voucher no" class="vx-no">JV-26-0057</td><td data-l="Type">JV</td><td data-l="Company">SAL</td><td data-l="Narration" class="full">Depreciation for December</td><td data-l="Debit" class="num">2,12,300.00</td><td data-l="Credit" class="num">2,12,300.00</td><td data-l="Status"><span class="vx-st Draft">Draft</span></td><td data-l="By">Karim</td></tr>
+<tr data-date="2026-12-18" data-company="FKCL" data-status="Posted" data-type="CT" data-debit="100000" data-credit="100000"><td data-l="Date">18/12/2026</td><td data-l="Voucher no" class="vx-no">CT-26-0032</td><td data-l="Type">CT</td><td data-l="Company">FKCL</td><td data-l="Narration" class="full">Cash withdrawn from bank for petty cash</td><td data-l="Debit" class="num">1,00,000.00</td><td data-l="Credit" class="num">1,00,000.00</td><td data-l="Status"><span class="vx-st Posted">Posted</span></td><td data-l="By">Admin</td></tr>
+<tr data-date="2026-12-21" data-company="FKCL" data-status="Posted" data-type="DV" data-debit="364820" data-credit="364820"><td data-l="Date">21/12/2026</td><td data-l="Voucher no" class="vx-no">DV-26-0121</td><td data-l="Type">DV</td><td data-l="Company">FKCL</td><td data-l="Narration" class="full">Electricity bill, November</td><td data-l="Debit" class="num">3,64,820.00</td><td data-l="Credit" class="num">3,64,820.00</td><td data-l="Status"><span class="vx-st Posted">Posted</span></td><td data-l="By">Rahim</td></tr>
+<tr data-date="2026-12-24" data-company="SAL" data-status="Cancelled" data-type="BT" data-debit="92600" data-credit="92600"><td data-l="Date">24/12/2026</td><td data-l="Voucher no" class="vx-no">BT-26-0244</td><td data-l="Type">BT</td><td data-l="Company">SAL</td><td data-l="Narration" class="full">Carton bill, duplicate entry</td><td data-l="Debit" class="num">92,600.00</td><td data-l="Credit" class="num">92,600.00</td><td data-l="Status"><span class="vx-st Cancelled">Cancelled</span></td><td data-l="By">Karim</td></tr>
+<tr data-date="2026-12-27" data-company="SAL" data-status="Draft" data-type="BT" data-debit="431200" data-credit="431200"><td data-l="Date">27/12/2026</td><td data-l="Voucher no" class="vx-no">BT-26-0251</td><td data-l="Type">BT</td><td data-l="Company">SAL</td><td data-l="Narration" class="full">Washing subcontract bill</td><td data-l="Debit" class="num">4,31,200.00</td><td data-l="Credit" class="num">4,31,200.00</td><td data-l="Status"><span class="vx-st Draft">Draft</span></td><td data-l="By">Rahim</td></tr>
+<tr data-date="2026-12-29" data-company="FKCL" data-status="Draft" data-type="DV" data-debit="58940" data-credit="58940"><td data-l="Date">29/12/2026</td><td data-l="Voucher no" class="vx-no">DV-26-0130</td><td data-l="Type">DV</td><td data-l="Company">FKCL</td><td data-l="Narration" class="full">Staff transport and fuel</td><td data-l="Debit" class="num">58,940.00</td><td data-l="Credit" class="num">58,940.00</td><td data-l="Status"><span class="vx-st Draft">Draft</span></td><td data-l="By">Admin</td></tr>
+</tbody>
+<tfoot><tr><td colspan="5">Total (cancelled not counted)</td><td class="num" id="tDr"></td><td class="num" id="tCr"></td><td></td><td></td></tr></tfoot></table>
+<div class="vx-empty"><b>No voucher in this range</b>Change the dates or filters, or add a new voucher.</div>
+</div>
+</div>
 </main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
 <script src="../../assets/js/premium-ui.js"></script>
 <script src="../../assets/js/head-colors.js"></script>
-<script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
+<script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/vouchers.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 </html>

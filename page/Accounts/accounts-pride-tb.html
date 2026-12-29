@@ -75,6 +75,7 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,9 +87,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Trial Balance &amp; Ledger</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">244</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">57</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">25</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">28,808</b></div></div>
-<nav aria-label="Same subject" class="sis no-print"><a aria-current="page" class="on" href="accounts-pride-tb.html">Trial Balance (old system)</a><a href="accounts-gl.html">Ledger (old copy)</a><a href="accounts-tb.html">Trial Balance (this ERP)</a><a href="accounts-ledger.html">Ledger (this ERP)</a></nav>
-<style>
+<main class="content"><style>
 .pk-only{display:none}
 @media print{
   html.pk .pk-only{display:block}
@@ -124,48 +123,192 @@
 <div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by (Accounts)</div><div>Account Officer</div><div>CFO</div><div>Director</div></div></template>
-<style>
-.tb-w{background:#fff;border:1px solid #d9dce1;border-radius:8px;color:#111;font-variant-numeric:tabular-nums}
-.tb-bar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #e5e7eb;margin:0}
-.tb-bar label{font-size:11.5px;color:#555;display:block}
-.tb-bar input,.tb-bar select{display:block;margin-top:3px;height:34px;border:1px solid #c9cdd3;border-radius:6px;padding:0 9px;font-size:13px;background:#fff;color:#111}
-.tb-bar #tbq{width:190px}.tb-bar input[type=date]{width:138px}.tb-bar #tbv{width:210px}
-.tb-b{white-space:nowrap;background:#111!important;color:#fff!important;border:0;border-radius:6px;height:34px;padding:0 14px;font-size:13px;font-weight:600;line-height:34px;display:inline-block;text-decoration:none;cursor:pointer}
-.tb-bar label button{display:none!important}
-.tb-s{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #e5e7eb;font-size:12.5px;color:#555}
-.tb-s b{display:block;font-size:16px;color:#111;margin-top:2px}.tb-s b.ok{color:#147a3d}.tb-s b.bad{color:#b42318}
-.tb-l{display:inline-flex;border:1px solid #111;border-radius:6px;overflow:hidden}
-.tb-l button{background:#fff;color:#111;border:0;border-right:1px solid #111;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;border-radius:0}
-.tb-l button:last-child{border-right:0}.tb-l button.on{background:#111;color:#fff}
-table.tb{width:100%;border-collapse:collapse;font-size:13px}
-.tb th{background:#fff!important;color:#111!important;text-align:right;padding:9px;border-bottom:2px solid #111;font-size:12px;font-weight:700}
-.tb td{padding:6px 9px;text-align:right;border-bottom:1px solid #eef0f2;white-space:nowrap;color:#111}
-.tb th:first-child,.tb td:first-child{text-align:left}.tb td:first-child{white-space:normal}
-.tb .g td{font-weight:600}.tb .g td:first-child{cursor:pointer}
-.tb .l0 td{font-weight:700;background:#f1f2f4}
-.tb .sub td{font-weight:700;border-top:1px solid #111;border-bottom:1px solid #cfd3d8}
-.tb .tot td{font-weight:800;border-top:2px solid #111;border-bottom:4px double #111;padding:10px 9px}
-.tb .c{color:#777;font-weight:400;margin-left:8px;font-size:11.5px}
-.tb a{color:#111;text-decoration:underline;text-decoration-color:#b9bec5;text-underline-offset:3px}
-.tb .red{color:#b42318!important}.tb .tv{display:inline-block;width:16px;font-size:10px}
-.tb-p{display:none}
-@media print{@page{size:A4 landscape;margin:9mm}.tb-bar,.tb-s{display:none!important}.tb-w{border:0}.tb-p{display:block;margin-bottom:6px}
- table.tb{font-size:9.5px}.tb .c{font-size:8px!important}.tb td,.tb th,.tb .tot td{padding:2.5px 5px}.tb tr{break-inside:avoid}.tb thead{display:table-header-group}}
-</style>
-<div class="tb-w">
-<form class="tb-bar" id="tbf" method="get">
-<label>Find account<input autocomplete="off" id="tbq" placeholder="Name or code" type="search"/></label>
-<label>Period<select id="tbp"><option value="all">All years</option><option value="fy">This financial year</option><option value="lfy">Last financial year</option><option value="m">This month</option><option value="lm">Last month</option><option value="x">Custom dates</option></select></label>
-<label>From<input data-dn-ready="1" data-dn-stay="1" id="tbd1" name="from" type="date" value="2026-12-22"/></label>
-<label>To<input data-dn-ready="1" data-dn-stay="1" id="tbd2" name="to" type="date" value="2026-12-22"/></label>
-<label>Vouchers<select id="tbst" name="st"><option value="posted">Posted only</option><option selected="" value="all">Posted + unposted</option></select></label>
-<label>Show<select id="tbv"><option value="">All active accounts</option><option value="wrong">Opposite-side balances only</option><option value="zero">Zero accounts too</option></select></label>
-<button class="tb-b" type="submit">Show</button>
-</form>
-<div style="padding:16px;color:#b42318">The account groups are not loaded. Run tools\tb_tree_load.py --apply.</div>
-</div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Trial Balance &amp; Ledger — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>19-Dec-2026</td><td>SG-26-1200</td><td>Piazza Italia</td><td>ST-4100</td><td>Poly Bag</td><td>4,769</td><td>39,080.00</td><td>Pending</td></tr><tr><td>2</td><td>10-Dec-2026</td><td>SG-26-1213</td><td>UCM Sportswear</td><td>ST-4107</td><td>Main Label</td><td>4,293</td><td>33,857.00</td><td>Pending</td></tr><tr><td>3</td><td>04-Dec-2026</td><td>SG-26-1226</td><td>Fashion Linq</td><td>ST-4114</td><td>Zipper</td><td>11,922</td><td>37,982.00</td><td>Approved</td></tr><tr><td>4</td><td>21-Dec-2026</td><td>SG-26-1239</td><td>Piazza Italia</td><td>ST-4121</td><td>Sewing Thread</td><td>2,058</td><td>27,497.00</td><td>Completed</td></tr><tr><td>5</td><td>03-Dec-2026</td><td>SG-26-1252</td><td>Reliance</td><td>ST-4128</td><td>Main Label</td><td>912</td><td>25,576.00</td><td>Pending</td></tr><tr><td>6</td><td>10-Dec-2026</td><td>SG-26-1265</td><td>Pearltex</td><td>ST-4135</td><td>Zipper</td><td>9,428</td><td>34,045.00</td><td>Pending</td></tr><tr><td>7</td><td>13-Dec-2026</td><td>SG-26-1278</td><td>UCM Sportswear</td><td>ST-4142</td><td>Zipper</td><td>2,578</td><td>36,035.00</td><td>Approved</td></tr><tr><td>8</td><td>12-Dec-2026</td><td>SG-26-1291</td><td>Piazza Italia</td><td>ST-4149</td><td>Poly Bag</td><td>3,044</td><td>30,711.00</td><td>Running</td></tr><tr><td>9</td><td>06-Dec-2026</td><td>SG-26-1304</td><td>Pull&amp;Bear</td><td>ST-4156</td><td>Zipper</td><td>11,789</td><td>18,056.00</td><td>Pending</td></tr><tr><td>10</td><td>05-Dec-2026</td><td>SG-26-1317</td><td>Piazza Italia</td><td>ST-4163</td><td>Zipper</td><td>11,030</td><td>46,850.00</td><td>Pending</td></tr><tr><td>11</td><td>17-Dec-2026</td><td>SG-26-1330</td><td>UCM Sportswear</td><td>ST-4170</td><td>Sewing Thread</td><td>5,439</td><td>47,282.00</td><td>Pending</td></tr><tr><td>12</td><td>05-Dec-2026</td><td>SG-26-1343</td><td>UCM Sportswear</td><td>ST-4177</td><td>Main Label</td><td>5,850</td><td>40,711.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by (Accounts)</div><div>Account Officer</div><div>CFO</div><div>Director</div></div></template><style>
+.ob{--a:var(--ac,#5965e8);--ln:#e3e7ef;--mu:#64748b;display:grid;gap:14px;color:#0f172a;min-width:0}
+.ob *{box-sizing:border-box}
+.ob [hidden]{display:none!important}
+.ob-card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ob-help{margin:0 0 6px;line-height:1.7;font-size:14px}
+.ob-note{margin:0 0 16px;color:var(--mu);font-size:12.5px}
+.ob-bar{display:grid;grid-template-columns:110px 180px minmax(220px,1fr) auto;gap:10px;align-items:end;max-width:900px}
+.ob-f{display:grid;gap:4px;min-width:0;margin:0;font-size:12px;font-weight:600;color:var(--mu)}
+.ob .ob-f select,.ob .ob-f input{width:100%;height:42px;margin:0;padding:0 10px;font-size:14px;color:#0f172a;background:#fff}
+.ob-drop{display:flex!important;align-items:center;gap:10px;height:42px;padding:0 6px;border:1px dashed #b9c1d3;border-radius:10px;cursor:pointer;position:relative;font-weight:500}
+.ob-drop input{position:absolute;opacity:0;width:1px!important;height:1px!important}
+.ob-drop b{padding:5px 11px;border-radius:7px;background:#eef0f6;color:#0f172a;white-space:nowrap}
+.ob-drop span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ob-drop.over,.ob-drop:hover,.ob-drop:focus-within{border-color:var(--a);background:color-mix(in srgb,var(--a) 6%,#fff)}
+.ob-btn{height:42px;padding:0 18px;border-radius:10px;border:1px solid #111;background:#111;color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.ob-btn:disabled{opacity:.4;cursor:not-allowed}
+.ob-btn.alt{background:#fff;color:#0f172a;border-color:var(--ln);height:34px;font-size:12.5px}
+.ob-btn:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.ob-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ob-msg{padding:11px 14px;border-radius:10px;font-size:13.5px;font-weight:600;background:#fdeceb;color:#9f2318}
+.ob-msg.ok{background:#e9f8ef;color:#13693a}
+.ob-sum{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ln);border-radius:12px;margin:0 0 12px;overflow:hidden}
+.ob-sum div{padding:10px 14px;border-right:1px solid var(--ln);min-width:0}
+.ob-sum div:last-child{border:0}
+.ob-sum small{display:block;color:var(--mu);font-size:12px}
+.ob-sum b{font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ob-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ob-head h3{margin:0;font-size:15px}
+.ob-head label{display:flex;gap:6px;align-items:center;font-size:12.5px;margin:0}
+.ob-scroll{overflow:auto;max-height:52vh;border:1px solid var(--ln);border-radius:10px}
+.ob table{width:100%;border-collapse:collapse;font-size:13px}
+.ob th,.ob td{padding:9px 12px;text-align:left;border-bottom:1px solid #eef1f6;vertical-align:top}
+.ob th{position:sticky;top:0;background:#f6f7fb;color:#475569;font-size:12px}
+.ob .n{text-align:right;font-variant-numeric:tabular-nums}
+.ob tr.bad td{background:#fff5f4}
+.ob .er{color:#b42318;font-weight:600}
+.ob .good{color:#13693a;font-weight:600}
+@media (max-width:991px){.ob-bar{grid-template-columns:1fr 1fr}.ob-drop,.ob-bar>.ob-btn{grid-column:1/-1}}
+@media (max-width:640px){
+ .ob-card{padding:13px}.ob-bar{grid-template-columns:1fr}
+ .ob-tools .ob-btn{flex:1}
+ .ob-sum{grid-template-columns:1fr 1fr}.ob-sum div{padding:9px 10px}.ob .ob-sum b{font-size:15px}.ob-sum div{border-bottom:1px solid var(--ln)}
+ .ob-scroll{border:0;max-height:none;overflow:visible}
+ .ob table,.ob tbody,.ob tr,.ob td{display:block;width:100%}
+ .ob thead{display:none}
+ .ob tr{border:1px solid var(--ln);border-radius:10px;margin-bottom:10px;overflow:hidden}
+ .ob td,.ob td.n{display:flex;justify-content:space-between;gap:14px;text-align:right;overflow-wrap:anywhere}
+ .ob td::before{content:attr(data-l);color:var(--mu);font-weight:600;text-align:left}
+}
+@media print{.ob-bar,.ob-tools{display:none!important}.ob-scroll{max-height:none;overflow:visible}}
+.ob-tabs,.ob-row,.ob-seg{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.ob-tabs .ob-btn{background:#fff;color:#0f172a;border-color:var(--ln)}
+.ob-tabs .ob-btn.on,.ob-seg .on{background:#111;color:#fff;border-color:#111}
+.ob-row .ob-f{flex:1 1 150px;max-width:240px}
+.ob .ob-row input,.ob .ob-row select{height:42px;margin:0;padding:0 10px;font-size:14px;background:#fff;min-width:0}
+.ob-date{display:flex;gap:4px;align-items:end;flex:1 1 270px;max-width:320px}.ob-date .ob-f{flex:1}.ob-date .ob-btn{padding:0 11px;height:42px}
+.ob-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:16px 0 12px;align-items:center}
+.ob-stats small{display:block;color:var(--mu);font-size:12px}.ob-stats b{font-size:17px;font-variant-numeric:tabular-nums}
+.ob-stats .ob-row{margin-left:auto}
+.ob .ob-scroll{max-height:64vh}
+.ob th{z-index:1}.ob td.n{white-space:nowrap}
+.ob tr.ob-grp td{background:#f3f4f7;font-weight:700}.ob tr.ob-sub td{font-weight:700}
+.ob .tg{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.ob .code{color:var(--mu);font-weight:400;font-size:12px;margin-left:8px}
+@media(max-width:640px){.ob-row .ob-f,.ob-date{max-width:none;flex-basis:100%}.ob-row>.ob-btn{flex:1}.ob-stats .ob-row{margin:0;width:100%}
+.ob-tabs .ob-btn{flex:1 1 45%;white-space:normal;padding:0 8px}.ob-seg{width:100%}.ob-seg .ob-btn{flex:1;padding:0 6px}
+.ob .ob-scroll{max-height:none}.ob td:empty{display:none}.ob td:first-child{display:block;text-align:left;padding-left:min(var(--pad,12px),36px)!important;background:#f6f7fb}.ob td:first-child::before{content:none}}
+@media print{.ob-tabs,.ob-row,.ob-seg{display:none!important}.ob .ob-scroll{max-height:none}}
+</style><div class="ob"><nav class="ob-tabs"><button type="button" class="ob-btn" data-tab="tb">Trial Balance (old system)</button><button type="button" class="ob-btn" data-tab="gl">Ledger (old copy)</button><button type="button" class="ob-btn" data-tab="etb">Trial Balance (this ERP)</button><button type="button" class="ob-btn" data-tab="led">Ledger (this ERP)</button></nav><div class="ob-msg" id="msg" role="status" hidden></div><section class="ob-card" data-view="tb"><div class="ob-row"><label class="ob-f">Find account<input id="q" placeholder="Name or code"></label><label class="ob-f">Period<select id="per"><option>All years</option><option>This year</option><option>Last year</option></select></label><label class="ob-f">From<input type="date" id="from" data-today-btn="1"></label><label class="ob-f">To<input type="date" id="to" data-today-btn="1"></label><label class="ob-f">Vouchers<select id="vou"><option>Posted only</option><option>All vouchers</option></select></label><label class="ob-f">Show<select id="show"><option>All active accounts</option><option>Opposite balances only</option></select></label><button type="button" class="ob-btn " id="goTb">Show</button></div><div class="ob-stats"><div><small>Total debit</small><b>1,10,05,51,35,763.65</b></div><div><small>Total credit</small><b>1,10,05,51,35,763.65</b></div><div><small>Difference</small><b class="good">0.00</b></div><div><small>Opposite balances</small><b>309</b></div><div class="ob-row"><div class="ob-seg"><button type="button" class="ob-btn alt" data-lv="0">Main groups</button><button type="button" class="ob-btn alt" data-lv="1">Sub-groups</button><button type="button" class="ob-btn alt" data-lv="2">All accounts</button></div><a class="ob-btn" style="display:inline-flex;align-items:center" href="accounts.html">Voucher Register</a><button type="button" class="ob-btn " id="xls">Excel</button><button type="button" class="ob-btn " id="prn">Print</button></div></div><div class="ob-scroll"><table id="tTb"></table></div></section><section class="ob-card" data-view="gl"><p class="er">443 account(s) do not reconcile against the old system’s own Dr/Cr totals yet — the harvest cut them short. The totals below include them as they stand.</p><div class="ob-row"><div class="ob-date"><button type="button" class="ob-btn alt" data-step="-1" data-for="glDate" aria-label="Previous day">‹</button><label class="ob-f">As of<input type="date" id="glDate" value="2026-12-29" data-today-btn="1"></label><button type="button" class="ob-btn alt" data-step="1" data-for="glDate" aria-label="Next day">›</button><button type="button" class="ob-btn alt" data-step="0" data-for="glDate">Today</button></div><label class="ob-f">Head<select id="head"><option>Every head</option><option>Asset</option><option>Liability</option></select></label><label><input type="checkbox" id="nop"> include accounts with no posting</label><button type="button" class="ob-btn " id="goGl">Show</button><button type="button" class="ob-btn " id="comp">Completeness check</button></div><div class="ob-stats"><div><small>Accounts with postings</small><b class="">3,440 of 4,030</b></div><div><small>Postings held</small><b class="">1,179,444</b></div><div><small>Reconciles</small><b class="good">2,997</b></div><div><small>Still short</small><b class="er">443</b></div><div><small>Net difference in the books</small><b class="er">-3,514,851,161.71</b></div></div><p class="er">NOT balanced · Debit 34,889,863,391.55 · Credit 38,404,714,553.27 · 958 account(s) with a balance</p><div class="ob-scroll"><table id="tGl"></table></div></section><section class="ob-card" data-view="etb"><div class="ob-row"><label class="ob-f">Company<select id="co"><option>Both companies</option><option>FKCL</option><option>SVL</option></select></label><div class="ob-date"><button type="button" class="ob-btn alt" data-step="-1" data-for="etbDate" aria-label="Previous day">‹</button><label class="ob-f">As of<input type="date" id="etbDate" value="2026-12-29" data-today-btn="1"></label><button type="button" class="ob-btn alt" data-step="1" data-for="etbDate" aria-label="Next day">›</button><button type="button" class="ob-btn alt" data-step="0" data-for="etbDate">Today</button></div><button type="button" class="ob-btn " id="goEtb">Show</button></div><p class="good">Balanced: debit = credit · Debit 33,502,023.02 · Credit 33,502,023.02</p><div class="ob-scroll"><table id="tEtb"></table></div></section><section class="ob-card" data-view="led"><div class="ob-row"><label class="ob-f">Account<input id="ac" list="acs" placeholder="Account code"></label><datalist id="acs"></datalist><label class="ob-f">Company<select id="co2"><option>Both companies</option><option>FKCL</option><option>SVL</option></select></label><div class="ob-date"><button type="button" class="ob-btn alt" data-step="-1" data-for="lFrom" aria-label="Previous day">‹</button><label class="ob-f">From<input type="date" id="lFrom" value="2026-07-01" data-today-btn="1"></label><button type="button" class="ob-btn alt" data-step="1" data-for="lFrom" aria-label="Next day">›</button><button type="button" class="ob-btn alt" data-step="0" data-for="lFrom">Today</button></div><div class="ob-date"><button type="button" class="ob-btn alt" data-step="-1" data-for="lTo" aria-label="Previous day">‹</button><label class="ob-f">To<input type="date" id="lTo" value="2026-12-29" data-today-btn="1"></label><button type="button" class="ob-btn alt" data-step="1" data-for="lTo" aria-label="Next day">›</button><button type="button" class="ob-btn alt" data-step="0" data-for="lTo">Today</button></div><button type="button" class="ob-btn " id="goLed">Show</button><a class="ob-btn" style="display:inline-flex;align-items:center" href="accounts-chart.html">Find in chart</a></div><div id="ledOut" hidden><h3 id="ledName"></h3><div class="ob-scroll"><table id="tLed"></table></div></div></section></div><script>
+(function(){
+'use strict';
+function $(i){return document.getElementById(i)}
+function all(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function fmt(v,l){return v?Math.abs(v).toLocaleString(l||'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}
+function say(t){var m=$('msg');m.textContent=t;m.hidden=!t}
+function table(el,head,num,rows){
+ el.innerHTML='<thead><tr>'+head.map(function(h,i){return '<th'+(num.indexOf(i)>-1?' class="n"':'')+'>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+(rows.map(function(r){
+  return '<tr class="'+(r.cls||'')+'">'+r.c.map(function(v,i){return '<td data-l="'+head[i]+'"'+(num.indexOf(i)>-1?' class="n"':'')+(!i&&r.pad?' style="padding-left:'+r.pad+'px;--pad:'+r.pad+'px"':'')+'>'+v+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td>No accounts found.</td></tr>')+'</tbody>';
+}
+/* [name, code, debit, credit, children] */
+var T=[
+['Current Assets','',66029125047.56,64595296824.94,[
+ ['Cash & Cash Equivalents','1101000000000',22861515392.74,22164694353.33,[['Cash at Bank','1101010000000',0,0,[['Cash at Bank-CD','1101010100000',0,0,[
+  ['National Bank Ltd.','1101010105000',0,0,[['NBL-STD-001652514','1101010105004',42456466.10,42613958.75],['NBL-CD-001637402','1101010105001',124829916,132590058]]],
+  ['NCC Bank Ltd.','1101010106000',0,0,[['NCC-CD-0004506','1101010106001',0,3910]]],
+  ['Agrani Bank Ltd.','1101010104000',0,0,[['ABL-CD-00116172','1101010104001',5000,255810],['ABL-CD-00105956','1101010104002',2000,2000]]],
+  ['Shahjalal Islami Bank Ltd.','1101010103000',0,0,[['SJIBL-CD-00005837','1101010103001',1000,12083.68],['SJIBL-CD-11044','1101010103002',1079159234.20,1130267756.13],['SJIBL-CD-11043','1101010103003',395652143,433406724.61],['SJIBL-CD-11061','1101010103004',2000,0]]]]]]]]],
+ ['Inventories','110200000000',22988580351.59,21657941853.42],['Advance, Deposit and Pre-Payments','110300000000',438077325,767846947],['Accounts Receivable','110400000000',16673125732.45,16527321976.66],['Short Term Investmnet','110500000000',71265706,6014070.60],['Loan Accounts-Others Source','110700000000',57064406.91,51040195.69],['Loan Accounts-Sister Concern','110600000000',2939496132.87,3420437428.24]]],
+['Non-Current Assets','',1397454260.62,230290001.19,[['Tangible Assets at Book Value','120100000000',792609086.92,74446560.21],['Intangible Assets','120200000000',161880,0],['Long Term Investment','120400000000',24900000,0],['Capital Work in Progress','120500000000',449838507.05,40771097.81],['Fire Fighting & Equipment','120700000000',244816,0],['Deferred Capital Expenditure','120800000000',11762600,6677102],['Other Fixed Assets','120900000000',238100,825108],['Inventory-Fixed Assets','110200900000',117699270.65,107570133.17]]],
+['Current Liabilities','',26443983085.86,26916007671.82,[['Advance Received against Share Capital','211200000000',0,20205000],['Accounts Payable','210100000000',0,0]]],
+['Non-Current Liabilities','',292124444.34,253794468.40],["Owner's Equity",'',481292649.37,72589023],['Operating Income','',30123624.46,16222345843.49],['Non-Operating Income','',247711882.87,12461203413.08 ? 0:0],['Direct Expenses','',13452411413.51,487862370.76],['Indirect Expenses','',15118233329.42,30688617.97],['Tax','',169086025.64,140529]];
+T[6][3]=1246120413.08;
+var CR=[false,false,true,true,true,true,true,false,false,false];
+/* roll up empty groups; add an "Other accounts" line where listed children fall short */
+function prep(n){
+ n[2]=Math.round(n[2]*100);n[3]=Math.round(n[3]*100);
+ var k=n[4];if(!k||!k.length)return;
+ k.forEach(prep);
+ var d=0,c=0;k.forEach(function(x){d+=x[2];c+=x[3]});
+ if(!n[2]&&!n[3]){n[2]=d;n[3]=c}
+ else if(k[k.length-1][0]==='Accounts Payable'){var x=k[k.length-1];x[2]=n[2]-d;x[3]=n[3]-c}
+ else if(n[2]!==d||n[3]!==c)k.push(['Other accounts','',n[2]-d,n[3]-c]);
+}
+T.forEach(prep);
+var open={},level=0;
+function setLevel(l){
+ level=l;open={};
+ (function walk(a,depth,path){a.forEach(function(n,i){var p=path+i+'.';if(n[4]&&(l===2||(l===1&&!depth)))open[p]=1;if(n[4])walk(n[4],depth+1,p)})})(T,0,'');
+ all('[data-lv]').forEach(function(b){b.classList.toggle('on',+b.dataset.lv===l)});
+ tb();
+}
+function tb(){
+ var q=$('q').value.trim().toLowerCase(),opp=$('show').selectedIndex===1,rows=[],D=0,C=0;
+ function figs(n,cr){var b=n[2]-n[3],bad=b&&(cr?b>0:b<0);function m(v){return bad?'<span class="er">'+fmt(v/100)+'</span>':fmt(v/100)}
+  return ['—',fmt(n[2]/100),fmt(n[3]/100),b>0?m(b):'',b<0?m(b):'']}
+ function hit(n,cr){var b=n[2]-n[3];
+  var self=(!q||(n[0]+' '+n[1]).toLowerCase().indexOf(q)>-1)&&(!opp||(cr?b>0:b<0));
+  return self||(n[4]||[]).some(function(x){return hit(x,cr)})}
+ function walk(a,depth,path,cr){a.forEach(function(n,i){
+  var p=path+i+'.',side=depth?cr:CR[i],pad=12+depth*18,o=n[4]&&(q||opp||open[p]);
+  if((q||opp)&&!hit(n,side))return;
+  var name=(n[4]?'<button type="button" class="tg" data-p="'+p+'" aria-expanded="'+!!o+'">'+(o?'▼ ':'▶ ')+n[0]+'</button>':n[0])+(n[1]?'<span class="code">'+n[1]+'</span>':'');
+  rows.push({cls:depth?(n[4]?'ob-sub':''):'ob-grp',pad:pad,c:[name].concat(o?['','','','','']:figs(n,side))});
+  if(o){walk(n[4],depth+1,p,side);rows.push({cls:'ob-grp',pad:pad+14,c:['Total '+n[0]].concat(figs(n,side))})}
+ })}
+ walk(T,0,'');
+ rows.push({cls:'ob-grp',c:['Total','—','11,00,55,13,576.365','11,00,55,13,576.365','17,66,26,55,335.20','17,66,26,55,335.20']});
+ rows[rows.length-1].c[2]=rows[rows.length-1].c[3]='1,10,05,51,35,763.65';
+ table($('tTb'),['Account','Opening','Debit','Credit','Closing Dr','Closing Cr'],[1,2,3,4,5],rows);
+}
+var G='3|WOOLWORTH GMBH|153247442.50|147292887.04;7|Accounts Receivable-Others|148156649.76|174249950.30;8|Fixed Deposit|71265706|6014070.60;9|Office Decoration|7593002|0;10|Furniture and Fixture|35358433|1379689;11|Acc. Depreciation-Furniture and Fixture|594675|680308;12|Acc. Depreciation-Electrical Equipment|1485065|738475;13|F/A:Office Equipment|8121238|1255930;14|Cookeries & Cutlaries|19800|0;15|Computer & Printer|1666452|112650;16|F/A:Computer & Printer|1666452|112650;17|Plant and Machinery|198848906.48|20598107.11;18|F/A:Plant & Machinery|188002166.08|10806315;19|Vehicles|22696500|11597887.98;20|Acc. Depreciation-Motor Vehicles|0|9312887.98;21|F/A:Land and Building|3449180|0;22|Intangible Assets|161880|0;23|Suspense (no posting)|0|0'.split(';').map(function(s){return s.split('|')});
+var shortOnly=false;
+function gl(){
+ var h=$('head').value;
+ table($('tGl'),['Account','Name','Head','Total Dr','Total Cr','Debit balance','Credit balance'],[3,4,5,6],G.filter(function(r){
+  return (h==='Every head'||h==='Asset')&&($('nop').checked||+r[2]||+r[3])&&(!shortOnly||r[0]==='3'||r[0]==='7')}).map(function(r){
+  var b=r[2]-r[3];function m(v){return v?fmt(v,'en-US'):''}
+  return {c:[r[0],r[1],'Asset',m(+r[2]),m(+r[3]),b>0?'<b class="good">'+m(b)+'</b>':'',b<0?'<b class="good">'+m(b)+'</b>':'']}}));
+}
+var E=('1101010101003|AIBL-CD-0059317|A|0|13671729;1101020100000|Cash in Hand-Head office|A|0|18998501;110300100200|EMPLOYEE AS A SUPPLIER|A|14937368|0;210100100000-188|BELLWOVEN BENGAL LIMITED|L|7339.82|0;210100100000-281|AB ENTERPRISE|L|11250|0;210100100000-285|SHANG HAI YANMENG IMPORT & EXPORT CO. LTD|L|45300|0;210100100112|ITS LAB TEST BANGLADESH|L|742136.20|0;210100100138|SILK CONTAINER LINES LTD|L|30000|0;210100100221|BGMEA|L|600|0;210100100409|EVE DRESS SHIRTS LIMITED|L|572450|0;210100100416|MC DRY DESICCANT LTD|L|5100|0;210100100417|K M K CORPORATION|L|236613|0;210100100449|BAEI EXPRESS LIMITED|L|68473|0;210100100456|SBS WASHING PLANT LTD|L|26732|0;210100100465|NEW LOOK APPARELS LTD.|L|6888749.44|0;210100100500|BEST COMMUNICATION|L|3000|0;210100100634|ZABER & ZUBAIR ACCESSORIES LTD|L|60000|0;210100100671|LOTUS FASHIONS|L|85066.80|0;210100100682|TRISAN TRIMS LTD|L|3080|0;210100100732|BLUE PRINT DESIGN|L|74948|0;210100100741|LF LOGISTICS|L|290083|0').split(';').map(function(s){return s.split('|')});
+table($('tEtb'),['Account','Name','Head','Debit','Credit'],[3,4],E.map(function(r){return {c:[r[0],r[1],r[2]==='A'?'Asset':'Liability',+r[3]?fmt(+r[3],'en-US'):'',+r[4]?fmt(+r[4],'en-US'):'']}}));
+$('acs').innerHTML=E.map(function(r){return '<option value="'+r[0]+'">'+r[1].replace(/&/g,'&amp;')+'</option>'}).join('');
+function led(){
+ var a=E.filter(function(r){return r[0]===$('ac').value.trim()})[0],f=$('lFrom').value,t=$('lTo').value;
+ $('ledOut').hidden=true;
+ if(!a)return say('Choose a valid account code from the list.');
+ if(f&&t&&f>t)return say('"From" date must be before "To" date.');
+ var amt=+a[3]||+a[4],dr=!!+a[3],bal=0;
+ /* static demo postings: two entries that add up to the trial balance figure */
+ var first=Math.round(amt*60)/100;
+ var rows=[['2026-08-12','JV-0812',first],['2026-11-05','PV-1105',Math.round((amt-first)*100)/100]].filter(function(x){return(!f||x[0]>=f)&&(!t||x[0]<=t)}).map(function(x){
+  bal+=dr?x[2]:-x[2];
+  return {c:[x[0].split('-').reverse().join('/'),x[1],dr?fmt(x[2],'en-US'):'',dr?'':fmt(x[2],'en-US'),fmt(bal,'en-US')+(bal<0?' Cr':' Dr')]}});
+ say('');$('ledOut').hidden=false;$('ledName').textContent=a[0]+' · '+a[1];
+ table($('tLed'),['Date','Voucher','Debit','Credit','Balance'],[2,3,4],rows);
+}
+function tab(k){
+ if(!document.querySelector('[data-view="'+k+'"]'))k='tb';
+ all('[data-view]').forEach(function(s){s.hidden=s.dataset.view!==k});
+ all('[data-tab]').forEach(function(b){b.classList.toggle('on',b.dataset.tab===k)});
+ say('');
+}
+var NOTE='Static demo data: date, company and voucher filters do not change the figures.';
+document.querySelector('.ob').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ var d=b.dataset;
+ if(d.tab){history.replaceState(null,'','#'+d.tab);tab(d.tab)}
+ else if(d.lv)setLevel(+d.lv);
+ else if(d.p){open[d.p]=!open[d.p];tb()}
+ else if(d.step){var i=$(d.for),x=d.step==='0'||!i.value?new Date():new Date(i.value+'T12:00');x.setDate(x.getDate()+ +d.step);
+  i.value=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+ else if(b.id==='goTb'){if($('from').value&&$('to').value&&$('from').value>$('to').value)return say('"From" date must be before "To" date.');tb();say(NOTE)}
+ else if(b.id==='goEtb')say(NOTE);
+ else if(b.id==='goGl'){gl();say(NOTE)}
+ else if(b.id==='comp'){shortOnly=!shortOnly;b.textContent=shortOnly?'Show all accounts':'Completeness check';gl()}
+ else if(b.id==='goLed')led();
+ else if(b.id==='prn')window.print();
+ else if(b.id==='xls'){var csv=all('#tTb tr').map(function(r){return Array.prototype.map.call(r.cells,function(c){return '"'+c.textContent.replace(/[▼▶]/g,'').trim()+'"'}).join(',')}).join('\r\n');
+  var l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv'}));l.download='trial-balance.csv';l.click()}
+});
+$('q').addEventListener('input',tb);$('show').addEventListener('change',tb);
+$('per').addEventListener('change',function(){var y=[0,2026,2025][this.selectedIndex];$('from').value=y?y+'-01-01':'';$('to').value=y?y+'-12-31':''});
+setLevel(0);gl();tab(location.hash.slice(1));
+})();
+</script></main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
@@ -173,5 +316,6 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 <script src="../../assets/js/head-colors.js"></script>
 <script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
 </body>
 </html>

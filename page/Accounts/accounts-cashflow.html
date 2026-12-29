@@ -86,8 +86,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Cash Flow</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">533</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">55</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">11</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">4,376</b></div></div>
-<style>
+<main class="content"><style>
 .pk-only{display:none}
 @media print{
   html.pk .pk-only{display:block}
@@ -124,10 +123,140 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by (Accounts)</div><div>Account Officer</div><div>CFO</div><div>Director</div></div></template>
-<div class="card"><div class="card-b" style="color:#b42318">
-  Nothing loaded yet. Run <code>python tools/import_cashflow.py</code> once.
-</div></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Cash Flow — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>01-Dec-2026</td><td>SG-26-1200</td><td>UCM Sportswear</td><td>ST-4100</td><td>Zipper</td><td>11,550</td><td>43,612.00</td><td>Completed</td></tr><tr><td>2</td><td>03-Dec-2026</td><td>SG-26-1213</td><td>Pearltex</td><td>ST-4107</td><td>Rib 1x1</td><td>11,433</td><td>29,008.00</td><td>Running</td></tr><tr><td>3</td><td>08-Dec-2026</td><td>SG-26-1226</td><td>Pull&amp;Bear</td><td>ST-4114</td><td>Single Jersey 160 GSM</td><td>11,900</td><td>23,354.00</td><td>Completed</td></tr><tr><td>4</td><td>12-Dec-2026</td><td>SG-26-1239</td><td>Reliance</td><td>ST-4121</td><td>Rib 1x1</td><td>610</td><td>20,343.00</td><td>Approved</td></tr><tr><td>5</td><td>07-Dec-2026</td><td>SG-26-1252</td><td>Pull&amp;Bear</td><td>ST-4128</td><td>Rib 1x1</td><td>5,607</td><td>13,909.00</td><td>Pending</td></tr><tr><td>6</td><td>15-Dec-2026</td><td>SG-26-1265</td><td>UCM Sportswear</td><td>ST-4135</td><td>Sewing Thread</td><td>5,332</td><td>8,343.00</td><td>Completed</td></tr><tr><td>7</td><td>20-Dec-2026</td><td>SG-26-1278</td><td>Deltex</td><td>ST-4142</td><td>Rib 1x1</td><td>8,447</td><td>28,530.00</td><td>Approved</td></tr><tr><td>8</td><td>20-Dec-2026</td><td>SG-26-1291</td><td>Deltex</td><td>ST-4149</td><td>Zipper</td><td>1,390</td><td>15,155.00</td><td>Approved</td></tr><tr><td>9</td><td>20-Dec-2026</td><td>SG-26-1304</td><td>Deltex</td><td>ST-4156</td><td>Zipper</td><td>1,349</td><td>47,721.00</td><td>Approved</td></tr><tr><td>10</td><td>06-Dec-2026</td><td>SG-26-1317</td><td>Reliance</td><td>ST-4163</td><td>Zipper</td><td>5,647</td><td>8,619.00</td><td>Approved</td></tr><tr><td>11</td><td>06-Dec-2026</td><td>SG-26-1330</td><td>Piazza Italia</td><td>ST-4170</td><td>Rib 1x1</td><td>3,539</td><td>43,960.00</td><td>Completed</td></tr><tr><td>12</td><td>02-Dec-2026</td><td>SG-26-1343</td><td>Pearltex</td><td>ST-4177</td><td>Main Label</td><td>6,703</td><td>25,702.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<style>
+.cf{--a:var(--accent,#4f46e5);--ink:#0f172a;--mu:#64748b;--ln:#e8ecf3;color:var(--ink);font-variant-numeric:tabular-nums}
+.cf *{box-sizing:border-box}
+.cf-box{background:#fff;border:1px solid var(--ln);border-radius:14px;margin-bottom:12px}
+.cf-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--ln);overflow:hidden}
+.cf-flow button{background:#fff;border:0;text-align:left;padding:14px 16px;color:inherit;min-width:0}
+.cf-flow button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--a);background:#f6f7ff}
+.cf-flow small{display:block;color:var(--mu);font-size:12px}
+.cf-flow b{font-size:clamp(15px,1.55vw,22px);overflow-wrap:anywhere}
+.cf-note{padding:10px 14px;color:#b42318;background:#fff5f4;border-color:#fecdca;font-size:13px;font-weight:600}
+.cf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}
+.cf-bar input[type=search]{flex:1;min-width:180px}
+.cf-bar label{display:flex;gap:6px;align-items:center;font-size:13px;margin:0}
+.cf-b{border:1px solid #d8dde5;background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;min-height:36px}
+.cf-b:hover{border-color:var(--a);color:var(--a)}
+.cf :focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.cf-scroll{max-height:65vh;overflow:auto;border-radius:14px}
+.cf table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.cf th{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--ink);padding:10px 14px;font-size:12px;color:var(--mu);z-index:1;text-align:left}
+.cf td{padding:8px 14px;border-bottom:1px solid var(--ln)}
+.cf tbody tr:hover td{background:#f8faff}
+.cf .n{text-align:right;white-space:nowrap;font-weight:600}
+.cf .ac{color:var(--mu);width:130px}
+.cf .neg{color:#d91c4b}
+.cf .sec td{background:#f4f5fb;font-weight:800}
+.cf .tot td{font-weight:800;border-bottom:2px solid #cbd5e1}
+.cf .grp td:first-child{font-weight:700}
+.cf-t{border:0;background:none;width:22px;padding:0;color:var(--a)}
+.cf-s{font-size:10px;color:#92400e;background:#fef3c7;border-radius:4px;padding:1px 5px;margin-left:6px}
+.cf tr.cf-h{display:none}
+.cf-foot{color:var(--mu);font-size:12px;margin:0 4px}
+@media(max-width:900px){.cf-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.cf-flow button:last-child{grid-column:1/-1}}
+@media(max-width:600px){
+.cf-scroll{max-height:none;overflow:visible}
+.cf table,.cf tbody{display:block}.cf thead{display:none}
+.cf tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--ln)}
+.cf tbody td{border:0!important;padding:8px 10px}
+.cf tbody td:first-child{grid-row:span 2;overflow-wrap:anywhere}
+.cf .ac{width:auto;text-align:right;font-size:11px;padding-top:0!important;grid-column:2}
+.cf .ac:empty{display:none}
+.cf tbody tr.cf-h{display:none}
+.cf-bar .cf-b{flex:1}
+}
+@media print{.cf-bar,.cf-t,.cf-flow{display:none!important}.cf-scroll{max-height:none;overflow:visible}.cf tr.cf-h{display:table-row!important}}
+</style>
+<div class="cf">
+<div class="cf-box cf-flow" id="cfFlow"></div>
+<div class="cf-box cf-note" id="cfNote"></div>
+<div class="cf-box cf-bar no-print">
+<input type="search" id="cfQ" placeholder="Search particulars or account no." aria-label="Search">
+<label><input type="checkbox" id="cfZ"> Hide zero lines</label>
+<button type="button" class="cf-b" id="cfAll">Collapse all</button>
+<button type="button" class="cf-b" id="cfX">Export Excel</button>
+<button type="button" class="cf-b" id="cfP">Print</button>
+</div>
+<div class="cf-box cf-scroll"><table><thead><tr><th>Particulars</th><th>Account</th><th class="n">Amount</th></tr></thead><tbody id="cfBody"></tbody></table></div>
+<p class="cf-foot">Period 01-Jul-2025 to 13-Dec-2026. Static demo data. Lines marked “sample” are placeholders, not figures from AC_2072.</p>
+</div>
+<script>
+(function(){
+/* [name, account, amount, children, isSample]  amount null = printed as ##### in old system */
+var OPEN=234238218.18;
+var S=[
+{k:'op',t:'Operating',h:'Cash flow from operating activities',tl:'Net cash from operating activities',r:[
+ ['Net Profit before Tax','',412350000,0,1],
+ ['Depreciation','',38420500,0,1],
+ ['Inventories','',-96215340,0,1],
+ ['Advances, Deposits & Prepayments','',-21480275,0,1],
+ ['Accounts Receivable','',null],
+ ['Accounts Receivable-Export','',null],
+ ['Accounts Payable','',187604120,0,1],
+ ['Liabilities for Expenses','',54310600,0,1],
+ ['Other operating lines (balancing figure)','',87023949.87,0,1]]},
+{k:'in',t:'Investing',h:'Cash flow from investing activities',tl:'Net cash used by investing activities',r:[
+ ['Equipment and Decoration','419',-1915059,[
+  ['Office Decoration','9',-149500,[['F/A:Office Decoration','420',-149500]]],
+  ['Furniture and Fixture','10',-1486299,[['F/A:Furniture and Fixture','422',-1486299]]],
+  ['Cookeries & Cutlaries','14',0],
+  ['Electrical Equipment and Installation','423',-12260,[['F/A:Electrical Equipment and Installation','424',-12260]]],
+  ['Office Equipment','425',-215000,[['F/A:Office Equipment','13',-215000]]],
+  ['Air Conditioner','601',-52000,[['F/A:Air Conditioner','517',-52000]]]]],
+ ['Water Tank','2810',0],
+ ['Land and Building','433',-1765000,[['F/A:Land and Building','21',-1765000]]],
+ ['Fire Fighting & Equipment','478',0],
+ ['Other investing lines (balancing figure)','',-6874800,0,1]]},
+{k:'fi',t:'Financing',h:'Cash flow from financing activities',tl:'Net cash from financing activities',r:[
+ ['Reserve & Surpluse','72',0],['Retained Earnings','344',0],['Capital Accounts','359',0]]}
+];
+/* balancing investing line so that section total is exactly -10,554,859.00 */
+var inv=S[1].r;inv[inv.length-1][2]=-10554859-inv.slice(0,-1).reduce(function(a,x){return a+x[2]},0);
+var $=function(i){return document.getElementById(i)},view='all',closed={},uid=0,rows=[];
+function money(v){return v===null?'Not printed':v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+S.forEach(function(s){
+ s.sum=s.r.reduce(function(a,x){return a+(x[2]||0)},0);
+ (function walk(list,d,up){list.forEach(function(x){var id=++uid;rows.push({id:id,s:s.k,n:x[0],a:x[1],v:x[2],d:d,up:up,g:!!x[3],x:x[4]});if(x[3])walk(x[3],d+1,up.concat(id))})})(s.r,0,[]);
+});
+var close=OPEN+S.reduce(function(a,s){return a+s.sum},0);
+var flow=[['all','Opening cash',OPEN]].concat(S.map(function(s){return[s.k,s.t+' activities',s.sum]}),[['all','Closing cash',close]]);
+$('cfFlow').innerHTML=flow.map(function(f){return'<button type="button" data-v="'+f[0]+'"><small>'+f[1]+'</small><b class="'+(f[2]<0?'neg':'')+'">'+money(f[2])+'</b></button>'}).join('');
+var miss=rows.filter(function(r){return r.v===null}).map(function(r){return r.n});
+$('cfNote').textContent=miss.length+' line(s) print as ############### in the old system (column too narrow), so the figure is left blank, not guessed: '+miss.join(', ')+'.';
+function draw(){
+ var q=$('cfQ').value.trim().toLowerCase(),z=$('cfZ').checked,h='',keep={};
+ rows.forEach(function(r){if(q&&(r.n+' '+r.a).toLowerCase().indexOf(q)>-1)r.up.concat(r.id).forEach(function(i){keep[i]=1})});
+ S.forEach(function(s){
+  if(view!=='all'&&view!==s.k)return;
+  h+='<tr class="sec"><td colspan="3">'+s.h+'</td></tr>';
+  var n=0;
+  rows.forEach(function(r){
+   if(r.s!==s.k||(q&&!keep[r.id])||(z&&r.v===0))return;n++;
+   var hid=!q&&r.up.some(function(i){return closed[i]});
+   h+='<tr class="'+(r.g?'grp ':'')+(hid?'cf-h':'')+'"><td style="padding-left:'+(10+r.d*18)+'px">'+(r.g?'<button type="button" class="cf-t" data-g="'+r.id+'" aria-expanded="'+!closed[r.id]+'" aria-label="Toggle '+r.n+'">'+(closed[r.id]?'▸':'▾')+'</button>':'<span style="display:inline-block;width:22px"></span>')+r.n+(r.x?'<span class="cf-s">sample</span>':'')+'</td><td class="ac">'+r.a+'</td><td class="n '+(r.v<0?'neg':'')+'">'+money(r.v)+'</td></tr>';
+  });
+  if(q&&!n)h+='<tr><td colspan="3">No match in this section. Try another name or account no.</td></tr>';
+  if(!q)h+='<tr class="tot"><td>'+s.tl+'</td><td class="ac"></td><td class="n '+(s.sum<0?'neg':'')+'">'+money(s.sum)+'</td></tr>';
+ });
+ $('cfBody').innerHTML=h;
+ [].forEach.call($('cfFlow').children,function(b,i){b.setAttribute('aria-pressed',view!=='all'&&b.dataset.v===view)});
+}
+$('cfFlow').onclick=function(e){var b=e.target.closest('button');if(b){view=view===b.dataset.v?'all':b.dataset.v;draw()}};
+$('cfBody').onclick=function(e){var b=e.target.closest('[data-g]');if(b){closed[b.dataset.g]=!closed[b.dataset.g];draw()}};
+$('cfQ').oninput=$('cfZ').onchange=draw;
+$('cfAll').onclick=function(){var open=this.textContent==='Expand all';closed={};if(!open)rows.forEach(function(r){if(r.g)closed[r.id]=1});this.textContent=open?'Collapse all':'Expand all';draw()};
+$('cfP').onclick=function(){window.print()};
+$('cfX').onclick=function(){
+ var out=[['Section','Particulars','Account','Amount','Note']];
+ rows.forEach(function(r){out.push([r.s,r.n,r.a,r.v===null?'':r.v.toFixed(2),r.x?'sample':''])});
+ var csv=out.map(function(l){return l.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='cash-flow.csv';a.click();
+};
+draw();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
