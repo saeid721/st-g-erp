@@ -75,6 +75,8 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/gate-pass-receive.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,82 +88,66 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Gate Pass Receive</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">529</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">75</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">12</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">89,339</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<div class="gpr" id="gpr">
+
+  <section class="gpr-card" id="gprList">
+    <div class="gpr-filters">
+      <select id="fUnit" aria-label="Unit"><option value="">All units</option></select>
+      <select id="fPurpose" aria-label="Purpose"><option value="">All Purpose</option></select>
+      <span class="gpr-label">Date</span>
+      <input type="date" id="fFrom" aria-label="Date from">
+      <input type="date" id="fTo" aria-label="Date to">
+      <input type="search" class="gpr-search" id="fSearch" placeholder="Search" aria-label="Search">
+      <button type="button" class="gpr-btn" id="fShow">Show</button>
+      <div class="gpr-right">
+        <button type="button" class="gpr-btn" id="gprExcel">Excel</button>
+        <button type="button" class="gpr-btn" id="gprNew">+ New Gate Pass Receive (Goods In)</button>
+      </div>
+    </div>
+    <div class="gpr-tabs" id="gprTabs" role="tablist" aria-label="Status"></div>
+    <div class="gpr-scroll">
+      <table><thead><tr id="gprHead"></tr></thead><tbody id="gprRows"></tbody></table>
+    </div>
+    <div class="gpr-foot"><span id="gprCount" aria-live="polite"></span></div>
+  </section>
+
+  <section id="gprForm" hidden>
+    <div class="gpr-bar">
+      <h2 id="formTitle">New Gate Pass Receive (Goods In)</h2>
+      <span class="gpr-bar" id="formActions"></span>
+    </div>
+    <p class="gpr-error" id="formError" role="alert" hidden></p>
+
+    <div class="gpr-panel gpr-fields">
+      <div><label for="company">Company <em>*</em></label><select id="company" data-req><option value=""></option></select></div>
+      <div><label for="date">Date <em>*</em></label><input type="date" id="date" data-req></div>
+      <div><label for="time">Time <em>*</em></label><input type="time" id="time" data-req></div>
+      <div><label for="from">Came From <em>*</em></label><input type="text" id="from" data-req></div>
+      <div><label for="address">Address</label><input type="text" id="address"></div>
+      <div><label for="challan">Party Challan No <em>*</em></label><input type="text" id="challan" data-req></div>
+      <div><label for="ref">Booking / Work Order / Gate Pass No</label><input type="text" id="ref"></div>
+      <div><label for="purpose">Purpose <em>*</em></label><select id="purpose" data-req><option value=""></option></select></div>
+      <div><label for="goesBack">Goes Back <em>*</em></label><select id="goesBack"><option>No</option><option>Yes</option></select></div>
+      <div><label for="backBy">Back By</label><input type="date" id="backBy"></div>
+      <div><label for="vehicle">Vehicle No</label><input type="text" id="vehicle"></div>
+      <div><label for="driver">Driver</label><input type="text" id="driver"></div>
+      <div class="gpr-wide"><label for="remarks">Remarks</label><textarea id="remarks"></textarea></div>
+    </div>
+
+    <div class="gpr-panel gpr-goods">
+      <div class="gpr-head"><h3>Goods</h3><button type="button" class="gpr-btn" id="addLine">+ Add line</button></div>
+      <table>
+        <thead><tr><th>SL</th><th>Goods *</th><th>Unit *</th><th class="gpr-num">Qty *</th><th>Remarks</th><th></th></tr></thead>
+        <tbody id="lines"></tbody>
+      </table>
+    </div>
+    <div class="gpr-panel gpr-total">Quantity<b id="total">0.00</b></div>
+    <datalist id="units"><option>Pcs</option><option>Kg</option><option>Yds</option><option>Roll</option><option>Carton</option><option>Set</option></datalist>
+  </section>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Merchandiser</div><div>Sr. Merchandiser</div><div>Head of Merchandising</div><div>Approved by</div></div></template>
-<style>
-.mr,.mf .card{background:#fff;padding:0;margin:0 0 14px;overflow:hidden}
-.mr .btn,.mf .btn,.mm-ask .btn,.mr-b{background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:8px;padding:0 13px;height:34px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;box-shadow:none!important;white-space:nowrap}
-.mf .btn[disabled],.mm-ask .btn[disabled]{opacity:.45;cursor:default}.mr-b,.mf .btn.sm{height:26px;padding:0 9px;font-size:11.5px;border-radius:6px}
-.mr-setup{display:flex;gap:2px;overflow-x:auto;margin-bottom:10px;border-bottom:1px solid #e5e7eb}.mr-setup a{padding:8px 12px;font-size:12.5px;font-weight:600;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.mr-setup a.on{color:#111;border-color:#111}
-.topbar a[href^="/export.xlsx"]{display:none}
-.mr-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px}.mr-setup+.mr .mr-w{max-height:calc(100vh - 302px)}.mr-f select,.mr-f input{height:34px;font-size:12.5px;max-width:160px;min-width:0;width:auto}.mr-f .mr-q{flex:1 1 180px;max-width:280px}.mr-l{font-size:12px;color:#64748b}.mr-sp{flex:1}
-.mr-tabs{display:flex;gap:2px;overflow-x:auto;padding:0 10px;border-bottom:1px solid #e5e7eb}.mr-tabs a{padding:8px 11px;font-size:12.5px;font-weight:600;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.mr-tabs a.on{color:#111;border-color:#111}.mr-tabs i{font-style:normal;font-weight:500;color:#94a3b8;font-size:11.5px}
-.mr-w{max-height:calc(100vh - 258px);overflow:auto}.mr-t{width:100%;border-collapse:separate;border-spacing:0}.mr-t th{position:sticky;top:0;z-index:2;white-space:nowrap}.mr-t td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;font-size:12.5px;padding:6px 9px}.mr-t .num{text-align:right;font-variant-numeric:tabular-nums}.mr-t a{color:#111;text-decoration:none}.mr-t a:hover{text-decoration:underline}.na{color:#b6bdc8}.mr-none{text-align:center!important;color:#64748b;padding:34px!important}
-.mr-foot{display:flex;gap:14px;align-items:center;padding:10px 14px;font-size:12px;color:#64748b;border-top:1px solid #eef0f3}.mr-note{font-size:11.5px}
-.mr-chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#eef0f3;color:#475569}.mr-chip.g{background:#dcfce7;color:#166534}.mr-chip.y{background:#fef3c7;color:#92400e}.mr-chip.r{background:#fee2e2;color:#991b1b}
-.mf-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.mf-no{font-size:16px;font-weight:700;color:#111}.mf h3{margin:0;padding:11px 14px;font-size:13px;font-weight:700;border-bottom:1px solid #eef0f3;display:flex;align-items:center;gap:10px}
-.mf-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px 14px;padding:14px}.mf-g .w{grid-column:span 2}@media(max-width:1100px){.mf-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.mf-g{grid-template-columns:1fr}.mf-g .w{grid-column:auto}}
-.mf label{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-bottom:3px}.mf label b,.mm-ask label b{color:#c62828}.mf input,.mf select,.mf textarea,.mm-ask input,.mm-ask textarea{width:100%;box-sizing:border-box;height:34px;font-size:13px;border:1px solid #d8dde5;border-radius:8px;padding:0 9px;background:#fff;color:#111}.mf textarea,.mm-ask textarea{height:62px;padding:7px 9px;resize:vertical}.mf input[disabled],.mf select[disabled],.mf textarea[disabled]{background:#f6f7f9;color:#334155;opacity:1;-webkit-text-fill-color:#334155}.mf .err{border-color:#c62828!important}
-.mf-t{width:100%;border-collapse:collapse}.mf-t th{font-size:11.5px;text-align:left;white-space:nowrap;padding:7px 8px}.mf-t td{padding:4px 5px;border-bottom:1px solid #eef0f3;font-size:12.5px}.mf-t td input,.mf-t td select{height:30px;border-radius:6px;font-size:12.5px;padding:0 7px}.mf-t .num,.mf-t .num input{text-align:right}.mf-t .ro{color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.mf-sum{display:flex;gap:26px;flex-wrap:wrap;padding:12px 14px}.mf-sum div{font-size:11.5px;color:#64748b}.mf-sum b{display:block;font-size:16px;color:#111;font-variant-numeric:tabular-nums}
-.mf-steps{display:flex;margin:0 0 12px;flex-wrap:wrap}.mf-steps i{font-style:normal;font-size:11.5px;font-weight:600;padding:5px 12px;background:#eef0f3;color:#64748b;border-right:2px solid #fff}.mf-steps .d{background:#dcfce7;color:#166534}.mf-steps .n{background:#111;color:#fff}
-.mf-back{background:#fee2e2;color:#991b1b;border-radius:8px;padding:9px 13px;font-size:13px;margin-bottom:12px}.mf-lock{font-size:12px;color:#64748b}
-.mm-lov{position:fixed;z-index:9999;background:#fff;border:1px solid #d8dde5;border-radius:8px;box-shadow:0 12px 34px rgba(0,0,0,.16);max-height:290px;overflow:auto;min-width:300px;max-width:640px}.mm-lov div{display:flex;gap:14px;padding:7px 11px;font-size:12.5px;cursor:pointer;border-bottom:1px solid #f3f4f6}.mm-lov div.on,.mm-lov div:hover{background:#f1f5f9}.mm-lov span{color:#64748b;white-space:nowrap}.mm-lov b{flex:1}.mm-lov p{margin:0;padding:12px;font-size:12.5px;color:#64748b}
-.mm-ask{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:9990;display:grid;place-items:center}.mm-ask>div{background:#fff;border-radius:12px;padding:18px;width:min(430px,92vw)}.mm-ask h4{margin:0 0 12px;font-size:15px}.mm-ask label{display:block;font-size:12px;font-weight:600;color:#475569;margin:8px 0 3px}.mm-ask .x{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.mm-ask p{color:#c62828;font-size:12.5px;margin:8px 0 0}
-.mm-toast{position:fixed;right:22px;bottom:22px;z-index:9999;background:#111;color:#fff;border-radius:9px;padding:11px 16px;font-size:13px;max-width:480px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.mm-toast.r{background:#b91c1c}
-@media print{.mr-w{max-height:none;overflow:visible}.mr-t th{position:static}.mf .btn{display:none!important}.mf-g{grid-template-columns:repeat(4,1fr)}}
-</style>
-<div class="card mr">
-<form class="mr-f no-print" method="get">
-<input class="mr-q" name="q" placeholder="Search" value=""/>
-<button class="btn" type="submit">Show</button>
-<span class="mr-sp"></span>
-<a class="btn" href="#">Excel</a>
-</form>
-<div class="tablewrap mr-w"><table class="grid mr-t">
-<thead><tr></tr></thead>
-<tbody></tbody>
-</table></div>
-<div class="mr-foot"><span class="mr-sp"></span>
-</div>
-</div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Gate Pass Receive — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>04-Dec-2026</td><td>SG-26-1200</td><td>Fashion Linq</td><td>ST-4100</td><td>Poly Bag</td><td>9,395</td><td>26,013.00</td><td>Running</td></tr><tr><td>2</td><td>16-Dec-2026</td><td>SG-26-1213</td><td>Fashion Linq</td><td>ST-4107</td><td>Sewing Thread</td><td>3,338</td><td>36,539.00</td><td>Pending</td></tr><tr><td>3</td><td>16-Dec-2026</td><td>SG-26-1226</td><td>Piazza Italia</td><td>ST-4114</td><td>Sewing Thread</td><td>11,350</td><td>20,805.00</td><td>Pending</td></tr><tr><td>4</td><td>15-Dec-2026</td><td>SG-26-1239</td><td>Pearltex</td><td>ST-4121</td><td>Zipper</td><td>5,532</td><td>36,535.00</td><td>Pending</td></tr><tr><td>5</td><td>06-Dec-2026</td><td>SG-26-1252</td><td>Deltex</td><td>ST-4128</td><td>Sewing Thread</td><td>8,429</td><td>25,015.00</td><td>Completed</td></tr><tr><td>6</td><td>03-Dec-2026</td><td>SG-26-1265</td><td>Pearltex</td><td>ST-4135</td><td>Zipper</td><td>1,472</td><td>18,706.00</td><td>Running</td></tr><tr><td>7</td><td>04-Dec-2026</td><td>SG-26-1278</td><td>Fashion Linq</td><td>ST-4142</td><td>Single Jersey 160 GSM</td><td>8,466</td><td>10,962.00</td><td>Running</td></tr><tr><td>8</td><td>02-Dec-2026</td><td>SG-26-1291</td><td>Reliance</td><td>ST-4149</td><td>Zipper</td><td>11,390</td><td>14,831.00</td><td>Pending</td></tr><tr><td>9</td><td>03-Dec-2026</td><td>SG-26-1304</td><td>Pull&amp;Bear</td><td>ST-4156</td><td>Rib 1x1</td><td>11,363</td><td>21,508.00</td><td>Running</td></tr><tr><td>10</td><td>04-Dec-2026</td><td>SG-26-1317</td><td>Pull&amp;Bear</td><td>ST-4163</td><td>Zipper</td><td>2,606</td><td>26,367.00</td><td>Approved</td></tr><tr><td>11</td><td>22-Dec-2026</td><td>SG-26-1330</td><td>Piazza Italia</td><td>ST-4170</td><td>Zipper</td><td>1,146</td><td>18,014.00</td><td>Approved</td></tr><tr><td>12</td><td>21-Dec-2026</td><td>SG-26-1343</td><td>Piazza Italia</td><td>ST-4177</td><td>Rib 1x1</td><td>8,511</td><td>17,071.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<div class="gpr-toast no-print" id="toast" role="status" hidden></div>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
@@ -169,5 +155,222 @@
 <script src="../../assets/js/head-colors.js"></script>
 <script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+/* Gate Pass Receive: static data kept in memory, resets on reload. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var COMPANIES = ['Farseeing Knit Composite Ltd.', 'Shangu Apparels'];
+  var PURPOSES = ['Raw Material', 'Accessories', 'Machine Repair', 'Sample', 'Sub-contract', 'Others'];
+  var FIELDS = ['company', 'date', 'time', 'from', 'address', 'challan', 'ref', 'purpose', 'goesBack', 'backBy', 'vehicle', 'driver', 'remarks'];
+
+  function sample(i, c, date, time, from, challan, purpose, goes, backBy, vehicle, by, status, goods, unit, qty) {
+    return { doc: 'GPR-26-' + String(i).padStart(4, '0'), company: COMPANIES[c], date: date, time: time, from: from, address: '', challan: challan,
+      ref: '', purpose: PURPOSES[purpose], goesBack: goes, backBy: backBy, vehicle: vehicle, driver: '', remarks: '', by: by, status: status,
+      lines: [{ goods: goods, unit: unit, qty: qty, note: '' }] };
+  }
+  var rows = [
+    sample(45, 0, '2026-12-30', '09:20', 'Padma Textile Mills', 'PTM-5521', 0, 'No', '', 'DM-TA-11-2045', '', 'Draft', 'Cotton fabric', 'Kg', 850),
+    sample(44, 0, '2026-12-29', '15:05', 'Meghna Knit Fabrics', 'MKF-902', 1, 'No', '', 'DM-MA-14-8812', '', 'Waiting Store', 'Sewing thread', 'Carton', 24),
+    sample(43, 1, '2026-12-28', '11:40', 'Karim Engineering', 'KE-177', 2, 'Yes', '2027-01-06', 'DM-NA-19-3310', 'Store Keeper', 'Has to go back', 'Sewing machine motor', 'Pcs', 3),
+    sample(42, 0, '2026-12-24', '10:15', 'Jamuna Dyeing', 'JD-3308', 0, 'No', '', 'DM-TA-13-6640', 'Store Keeper', 'Done', 'Dyed fabric', 'Roll', 36),
+    sample(41, 1, '2026-12-21', '17:30', 'Karnaphuli Trading', 'KT-64', 5, 'No', '', '', '', 'Cancelled', 'Poly bag', 'Pcs', 5000)
+  ];
+  var COLS = [['company', 'Unit'], ['doc', 'Doc No'], ['date', 'Date'], ['time', 'Time'], ['from', 'Came From'], ['challan', 'Party Challan'], ['purpose', 'Purpose'],
+    ['items', 'Items', 1], ['qty', 'Quantity', 1], ['vehicle', 'Vehicle'], ['goesBack', 'Goes Back'], ['backBy', 'Back By'], ['by', 'Store Received By'], ['status', 'Status']];
+  var TABS = ['All', 'Draft', 'Waiting Store', 'Has to go back', 'Done', 'Cancelled'];
+  var tab = 'All', sortKey = 'date', sortDir = -1, shown = [], open = null, dirty = false, nextNo = 46, timer;
+
+  function esc(v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function day(v) { if (!v) return ''; var p = v.split('-'); return p[2] + '-' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1] - 1] + '-' + p[0]; }
+  function sum(lines) { return lines.reduce(function (t, l) { return t + (Number(l.qty) || 0); }, 0); }
+  function value(r, k) { return k === 'items' ? r.lines.length : k === 'qty' ? sum(r.lines) : r[k]; }
+  function cell(r, k) {
+    var v = value(r, k);
+    return k === 'date' || k === 'backBy' ? day(v) : k === 'qty' ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : v;
+  }
+  function toast(text) { $('toast').textContent = text; $('toast').hidden = false; clearTimeout(timer); timer = setTimeout(function () { $('toast').hidden = true; }, 2500); }
+
+  /* ---------- register ---------- */
+  function filtered() {
+    var u = $('fUnit').value, p = $('fPurpose').value, a = $('fFrom').value, b = $('fTo').value, q = $('fSearch').value.trim().toLowerCase();
+    if (a && b && a > b) { var x = a; a = b; b = x; }
+    return rows.filter(function (r) {
+      return (!u || r.company === u) && (!p || r.purpose === p) && (!a || r.date >= a) && (!b || r.date <= b) &&
+        (!q || COLS.map(function (c) { return cell(r, c[0]); }).join(' ').toLowerCase().indexOf(q) > -1);
+    });
+  }
+  function inTab(r, t) { return t === 'All' || r.status === t; }
+  function render() {
+    var base = filtered();
+    $('gprTabs').innerHTML = TABS.map(function (t) {
+      return '<button type="button" class="gpr-tab" role="tab" aria-selected="' + (t === tab) + '" data-tab="' + t + '">' + t + '<i>' +
+        base.filter(function (r) { return inTab(r, t); }).length + '</i></button>';
+    }).join('');
+    $('gprHead').innerHTML = COLS.map(function (c) {
+      return '<th class="' + (c[2] ? 'gpr-num' : '') + '"' + (c[0] === sortKey ? ' aria-sort="' + (sortDir > 0 ? 'ascending' : 'descending') + '"' : '') +
+        '><button type="button" data-sort="' + c[0] + '">' + c[1] + '</button></th>';
+    }).join('');
+    shown = base.filter(function (r) { return inTab(r, tab); }).sort(function (a, b) {
+      var x = value(a, sortKey), y = value(b, sortKey);
+      return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * sortDir;
+    });
+    $('gprRows').innerHTML = shown.length ? shown.map(function (r) {
+      return '<tr data-doc="' + r.doc + '">' + COLS.map(function (c) {
+        var v = esc(cell(r, c[0]));
+        if (c[0] === 'doc') v = '<button type="button" class="gpr-doc">' + v + '</button>';
+        if (c[0] === 'status') v = '<span class="gpr-chip" data-s="' + v + '">' + v + '</span>';
+        return '<td class="' + (c[2] ? 'gpr-num' : '') + '" data-label="' + c[1] + '">' + (v === '' ? '–' : v) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') : '<tr><td class="gpr-none" colspan="' + COLS.length + '">Nothing to show.</td></tr>';
+    $('gprCount').textContent = shown.length + (shown.length === 1 ? ' row' : ' rows');
+  }
+
+  /* ---------- form ---------- */
+  function addLine(l, locked) {
+    l = l || { goods: '', unit: '', qty: '', note: '' };
+    var tr = document.createElement('tr'), off = locked ? ' disabled' : '';
+    tr.innerHTML = '<td data-label="SL"></td>' +
+      '<td class="gpr-wide" data-label="Goods *"><input type="text" data-k="goods" aria-label="Goods" value="' + esc(l.goods) + '"' + off + '></td>' +
+      '<td data-label="Unit *"><input type="text" data-k="unit" aria-label="Unit" list="units" value="' + esc(l.unit) + '"' + off + '></td>' +
+      '<td data-label="Qty *"><input type="number" data-k="qty" aria-label="Quantity" min="0" step="0.01" inputmode="decimal" value="' + esc(l.qty) + '"' + off + '></td>' +
+      '<td class="gpr-wide" data-label="Remarks"><input type="text" data-k="note" aria-label="Line remarks" value="' + esc(l.note) + '"' + off + '></td>' +
+      '<td><button type="button" class="gpr-del" aria-label="Remove line"' + off + '>×</button></td>';
+    $('lines').appendChild(tr);
+    refresh();
+  }
+  function readLines() {
+    return Array.from($('lines').rows).map(function (tr) {
+      var l = {};
+      tr.querySelectorAll('[data-k]').forEach(function (i) { l[i.getAttribute('data-k')] = i.value.trim(); });
+      return l;
+    });
+  }
+  function refresh() {
+    Array.from($('lines').rows).forEach(function (tr, i) { tr.cells[0].textContent = i + 1; });
+    $('total').textContent = sum(readLines()).toFixed(2);
+  }
+  function backByState(locked) {
+    var on = $('goesBack').value === 'Yes';
+    if (!on) $('backBy').value = '';
+    $('backBy').disabled = locked || !on;
+    $('backBy').min = $('date').value;
+    $('backBy').dispatchEvent(new Event('dn:refresh'));
+  }
+  function button(act, text, cls) { return '<button type="button" class="gpr-btn ' + (cls || '') + '" data-act="' + act + '">' + text + '</button>'; }
+
+  function showForm(rec) {
+    var now = new Date(), locked = !!rec && rec.status !== 'Draft';
+    open = rec; dirty = false;
+    FIELDS.forEach(function (k) {
+      var el = $(k);
+      el.value = rec ? rec[k] : k === 'date' ? now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate())
+        : k === 'time' ? pad(now.getHours()) + ':' + pad(now.getMinutes()) : k === 'goesBack' ? 'No' : '';
+      el.disabled = locked;
+      el.removeAttribute('aria-invalid');
+    });
+    backByState(locked);
+    $('lines').innerHTML = '';
+    (rec ? rec.lines : [null]).forEach(function (l) { addLine(l, locked); });
+    $('addLine').hidden = locked;
+    $('formError').hidden = true;
+    $('formTitle').textContent = rec ? rec.doc + ' (' + rec.status + ')' : 'New Gate Pass Receive (Goods In)';
+    var h = button('register', 'Register', 'gpr-ghost');
+    if (rec && rec.status !== 'Done' && rec.status !== 'Cancelled') h += button('cancel', 'Cancel pass', 'gpr-danger');
+    if (!locked) h += button('save', 'Save');
+    if (rec && rec.status === 'Draft') h += button('send', 'Send to Store');
+    if (rec && rec.status === 'Waiting Store') h += button('receive', 'Store receive');
+    if (rec && rec.status === 'Has to go back') h += button('returned', 'Mark returned');
+    $('formActions').innerHTML = h;
+    $('gprList').hidden = true; $('gprForm').hidden = false;
+    window.scrollTo(0, 0);
+  }
+  function showList() { dirty = false; $('gprForm').hidden = true; $('gprList').hidden = false; render(); }
+
+  function invalid(el) { el.setAttribute('aria-invalid', 'true'); return el; }
+  function save() {
+    var bad = [];
+    document.querySelectorAll('#gprForm [aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    document.querySelectorAll('#gprForm [data-req]').forEach(function (el) { if (!el.value.trim()) bad.push(invalid(el)); });
+    if ($('goesBack').value === 'Yes' && (!$('backBy').value || $('backBy').value < $('date').value)) bad.push(invalid($('backBy')));
+    Array.from($('lines').rows).forEach(function (tr) {
+      ['goods', 'unit', 'qty'].forEach(function (k) {
+        var el = tr.querySelector('[data-k="' + k + '"]');
+        if (k === 'qty' ? !(Number(el.value) > 0) : !el.value.trim()) bad.push(invalid(el));
+      });
+    });
+    if (bad.length) {
+      $('formError').textContent = 'Lal chinho dewa ghor gulo thik vabe puron korun.';
+      $('formError').hidden = false;
+      bad[0].focus();
+      return false;
+    }
+    var rec = open || { doc: 'GPR-26-' + String(nextNo++).padStart(4, '0'), status: 'Draft', by: '' };
+    FIELDS.forEach(function (k) { rec[k] = $(k).value.trim(); });
+    rec.lines = readLines();
+    if (!open) rows.unshift(rec);
+    open = rec; dirty = false;
+    return true;
+  }
+
+  function act(name) {
+    if (name === 'register') { if (!dirty || confirm('Save na kora poriborton muche jabe. Register e jaben?')) showList(); return; }
+    if (name === 'save') { if (save()) { tab = 'All'; showList(); toast('Saved as draft: ' + open.doc); } return; }
+    if (name === 'send') { if (!save()) return; open.status = 'Waiting Store'; }
+    else if (name === 'receive') { open.status = open.goesBack === 'Yes' ? 'Has to go back' : 'Done'; open.by = 'System Administrator'; }
+    else if (name === 'returned') { if (!confirm('Mal ferot geche, confirm korben?')) return; open.status = 'Done'; }
+    else if (name === 'cancel') { if (!confirm('Ei gate pass cancel korben?')) return; open.status = 'Cancelled'; }
+    var msg = open.doc + ': ' + open.status;
+    showList(); toast(msg);
+  }
+
+  function exportCsv() {
+    if (!shown.length) { alert('Export korar moto data nei'); return; }
+    var data = [COLS.map(function (c) { return c[1]; })].concat(shown.map(function (r) { return COLS.map(function (c) { return cell(r, c[0]); }); }));
+    var csv = data.map(function (l) {
+      return l.map(function (v) { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'gate-pass-receive.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function options(id, list) { list.forEach(function (v) { $(id).add(new Option(v, v)); }); }
+  options('fUnit', COMPANIES); options('company', COMPANIES);
+  options('fPurpose', PURPOSES); options('purpose', PURPOSES);
+
+  $('gprList').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tab]'), s = e.target.closest('[data-sort]'), row = e.target.closest('tr[data-doc]');
+    if (t) { tab = t.getAttribute('data-tab'); render(); }
+    else if (s) { var k = s.getAttribute('data-sort'); sortDir = k === sortKey ? -sortDir : 1; sortKey = k; render(); }
+    else if (row) showForm(rows.find(function (r) { return r.doc === row.getAttribute('data-doc'); }));
+  });
+  $('gprForm').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-act]'), d = e.target.closest('.gpr-del');
+    if (a) act(a.getAttribute('data-act'));
+    else if (d) {
+      if ($('lines').rows.length > 1) d.closest('tr').remove();
+      else d.closest('tr').querySelectorAll('input').forEach(function (i) { i.value = ''; });
+      dirty = true; refresh();
+    }
+  });
+  $('gprForm').addEventListener('input', function (e) { dirty = true; e.target.removeAttribute('aria-invalid'); refresh(); });
+  $('gprForm').addEventListener('change', function () { dirty = true; });
+  $('goesBack').addEventListener('change', function () { backByState(false); });
+  $('date').addEventListener('change', function () { backByState(false); });
+  $('addLine').addEventListener('click', function () { addLine(); dirty = true; $('lines').lastElementChild.querySelector('input').focus(); });
+  ['fUnit', 'fPurpose', 'fFrom', 'fTo'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('fSearch').addEventListener('input', render);
+  $('fShow').addEventListener('click', render);
+  $('gprNew').addEventListener('click', function () { showForm(null); });
+  $('gprExcel').addEventListener('click', exportCsv);
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  render();
+})();
+</script>
+
 </body>
 </html>

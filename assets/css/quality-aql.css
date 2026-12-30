@@ -1,0 +1,38 @@
+/* AQL Setup - form and tables (tabs and cards come from quality.css) */
+.qa [hidden]{display:none!important}
+.qa [data-scroll]{overflow-x:auto;margin:12px 0;border:1px solid var(--ln);border-radius:10px}
+html body main .qa table{width:100%;margin:0;border-collapse:collapse;font-size:13px}
+html body main .qa th{padding:7px 8px;background:#f8fafc;border:1px solid var(--ln);text-align:center;font-size:12.5px;color:#475569}
+html body main .qa td{padding:6px 8px;border:1px solid var(--ln);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body main .qa table[data-ref] td:first-child{text-align:left}
+html body main .qa table[data-code] td:first-child{text-align:center}
+html body main .qa table[data-code] td:nth-child(2){text-align:right}
+html body main .qa table[data-ref] tbody tr:hover td{background:#eef2ff}
+html body main .qa #none td{text-align:left;color:#6b7280;white-space:normal}
+.qa form{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.qa label{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;font-size:12px;color:#6b7280}
+html body main .qa select{width:100%;height:36px;margin:0;padding:0 11px;border:1px solid var(--ln);border-radius:10px;background-color:#fff;color:#111827;font-size:13px}
+.qa [data-actions]{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+html body main .qa button{min-height:34px;padding:6px 16px;border:1px solid var(--ac);border-radius:10px;background:#fff;color:#111827;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+html body main .qa button[data-main]{background:var(--ac)!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.qa output{font-size:12.5px;font-weight:600;color:#166534}
+.qa output[data-bad]{color:#b91c1c}
+.qa [data-two]{align-items:start}
+@media screen and (max-width:1199px){
+.qa [data-two]{grid-template-columns:1fr}
+.qa form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:767px){
+.qa form{grid-template-columns:1fr}
+html body main .qa select{font-size:16px}
+html body main .qa [data-actions] button{width:100%}
+html body main .qa table[data-ref] th,html body main .qa table[data-ref] td{padding:6px 4px;font-size:12px}
+html body main .qa table[data-ref] th:first-child,html body main .qa table[data-ref] td:first-child{position:sticky;left:0;z-index:1;background:#fff}
+.qa [data-scroll]:has([data-kept]){border:0;overflow:visible}
+.qa [data-kept] thead{display:none}
+.qa [data-kept],.qa [data-kept] tbody{display:block}
+.qa [data-kept] tr{display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px;padding:5px;border:1px solid var(--ln);border-radius:12px}
+html body main .qa [data-kept] td{display:block;border:0;text-align:left;white-space:normal}
+html body main .qa [data-kept] #none td,html body main .qa [data-kept] td:first-child{grid-column:1/-1}
+.qa [data-kept] td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:10px;text-transform:uppercase;color:#6b7280}
+}

@@ -1,0 +1,29 @@
+/* Quality Desk - content only */
+main .qd{--ac:var(--th,#111);--ln:#e5e7eb;display:flex;flex-direction:column;gap:13px;min-width:0;color:#111827;font-family:Inter,system-ui,sans-serif}
+.qd *{box-sizing:border-box}
+.qd [data-nav]{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.qd nav{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;background:none;border:0}
+html body main .qd a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;border:1px solid var(--ac);border-radius:10px;background:#fff;color:#111827;font-size:13px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+html body main .qd a:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(17,24,39,.12)}
+html body main .qd a[aria-current]{background:var(--ac)!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.qd :focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+.qd [data-stats]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.qd article,.qd section{min-width:0;margin:0;background:#fff;border:1px solid var(--ln);border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.qd article{padding:13px 15px}
+.qd article span,.qd article small{display:block;font-size:13px;color:#6b7280}
+.qd article b{display:block;margin:2px 0 4px;font-size:23px;font-weight:800}
+.qd article strong{color:#374151}
+.qd section{padding:14px 17px 18px}
+.qd section header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:0;background:none;border:0}
+html body main .qd h2{margin:0;font-size:17px;font-weight:800;color:#111827}
+html body main .qd section p{margin:0;font-size:13px;color:#6b7280}
+.qd [data-two]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+@media screen and (max-width:1199px){.qd [data-stats]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:767px){
+.qd [data-stats]{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.qd article:last-child{grid-column:1/-1}
+.qd [data-two]{grid-template-columns:1fr}
+.qd [data-nav],.qd nav{width:100%}
+html body main .qd nav a{flex:1 1 calc(50% - 4px);text-align:center}
+}
+@media print{.qd article,.qd section{box-shadow:none;break-inside:avoid}}

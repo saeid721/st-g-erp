@@ -1,0 +1,118 @@
+/* Gate Pass Receive: content area only. Header, sidebar and footer are not touched. */
+
+.gpr-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gpr-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px}
+.gpr .gpr-filters input,.gpr .gpr-filters select{height:36px;border:1px solid #d8dde5;border-radius:10px;background-color:#fff;color:var(--ink);font-size:13px;padding:0 10px;margin:0;width:auto;min-width:0}
+.gpr .gpr-filters input[type=date]{width:148px}
+.gpr .gpr-filters select{max-width:170px}
+.gpr .gpr-filters .gpr-search{flex:1 1 180px;max-width:280px}
+.gpr-label{font-size:12px;color:var(--mute)}
+.gpr-right{display:flex;gap:8px;margin-left:auto}
+
+.gpr-tabs{display:flex;gap:2px;overflow-x:auto;padding:0 10px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.gpr .gpr-tab{flex:0 0 auto;border:0;border-bottom:2px solid transparent;background:none;color:#475569;font-size:13px;font-weight:700;padding:9px 11px;white-space:nowrap}
+.gpr .gpr-tab i{font-style:normal;font-weight:600;color:#94a3b8;margin-left:4px}
+.gpr .gpr-tab[aria-selected="true"]{color:var(--th,#111);border-bottom-color:var(--th,#111)}
+
+.gpr-scroll{overflow-x:auto;margin-top:10px}
+.gpr table{width:100%;border-collapse:collapse;margin:0;font-size:12.5px}
+.gpr table thead th{position:static!important;background:#fff!important;color:#64748b!important;border-top:2px solid #111!important;border-bottom:1px solid var(--line)!important;padding:0!important;text-align:left;white-space:nowrap}
+.gpr table thead th button{width:100%;border:0;background:none;color:inherit;font-size:11.5px;font-weight:700;text-transform:uppercase;text-align:inherit;padding:11px 9px}
+.gpr table th[aria-sort="ascending"] button::after{content:" ▲";font-size:9px}
+.gpr table th[aria-sort="descending"] button::after{content:" ▼";font-size:9px}
+.gpr table td{padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gpr table .gpr-num{text-align:right}
+.gpr table tbody tr[data-doc]:hover td{background:#f8fafc;cursor:pointer}
+.gpr .gpr-doc{border:0;background:none;padding:0;font-size:12.5px;font-weight:700;color:#1d4ed8}
+.gpr table .gpr-none{text-align:center;padding:14px}
+.gpr-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px 14px;font-size:12px;color:var(--mute)}
+
+.gpr-chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:#eef0f3;color:#475569}
+.gpr-chip[data-s="Waiting Store"]{background:#fef3c7;color:#92400e}
+.gpr-chip[data-s="Accepted"]{background:#dcfce7;color:#166534}
+.gpr-chip[data-s="Cancelled"]{background:#fee2e2;color:#991b1b}
+
+
+@media (max-width:767px){
+  .gpr-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gpr .gpr-filters input,.gpr .gpr-filters select,.gpr .gpr-filters input[type=date]{width:100%;max-width:none;height:42px;font-size:16px}
+  .gpr-label,.gpr .gpr-filters .gpr-search,.gpr-filters>.gpr-btn,.gpr-right{grid-column:1/-1}
+  .gpr .gpr-filters .gpr-search{max-width:none}
+  .gpr-right{margin:0;display:grid;grid-template-columns:1fr 2fr}
+  .gpr .gpr-btn{height:42px}
+  /* rows become cards on phones */
+  .gpr table,.gpr table tbody,.gpr table tr,.gpr table td{display:block;width:100%}
+  .gpr table thead{display:none}
+  .gpr table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:8px solid #eef2f7}
+  .gpr table td,.gpr table .gpr-num{display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;border:0;padding:6px 14px}
+  .gpr table td::before{content:attr(data-label);font-size:10.5px;font-weight:700;color:var(--mute);text-transform:uppercase}
+  .gpr table .gpr-none{grid-column:1/-1;align-items:center}
+  .gpr table .gpr-none::before{content:none}
+}
+@media print{
+  @page{size:A4 landscape;margin:7mm}
+  html,body,.main,main.content{background:#fff!important}
+  html body .shell>.main{padding:0!important}
+  .gpr-card{border:0}.gpr-scroll{overflow:visible}
+  .gpr table{font-size:8.5px}.gpr table td{padding:3px 4px}.gpr table thead th button{font-size:8px;padding:4px}
+}
+.gpr{--ink:#0f172a;--mute:#64748b;--line:#e5e7eb;color:var(--ink);min-width:0}
+.gpr *{box-sizing:border-box}
+.gpr [hidden]{display:none!important}
+.gpr button{font-family:inherit;cursor:pointer}
+.gpr .gpr-btn{height:36px;padding:0 16px;border-radius:10px;border:1px solid var(--th,#111);background:var(--th,#111);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.gpr .gpr-ghost{background:#fff;color:#0f172a;border-color:#d8dde5}
+.gpr .gpr-danger{background:#b91c1c;border-color:#b91c1c}
+.gpr-chip[data-s="Has to go back"]{background:#ffedd5;color:#9a3412}
+.gpr-chip[data-s="Done"]{background:#dcfce7;color:#166534}
+
+.gpr-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:12px}
+.gpr .gpr-bar h2{margin:0 auto 0 0;font-size:16px;font-weight:800}
+.gpr-panel{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.gpr-fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 14px;padding:14px}
+.gpr-fields>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gpr-fields .gpr-wide{grid-column:span 2}
+.gpr .gpr-panel label{margin:0;font-size:12px;font-weight:600;color:#475569}
+.gpr label em{font-style:normal;color:#c62828}
+.gpr .gpr-panel input,.gpr .gpr-panel select,.gpr .gpr-panel textarea{width:100%;min-width:0;height:36px;margin:0;border:1px solid #d8dde5;border-radius:10px;background-color:#fff;color:var(--ink);font-size:13px;padding:0 10px}
+.gpr .gpr-panel textarea{height:64px;padding:8px 10px;resize:vertical}
+.gpr .gpr-panel :disabled{background:#f8fafc;color:#475569}
+.gpr .gpr-panel [aria-invalid="true"]{border-color:#dc2626;background:#fef2f2}
+.gpr .dn-wrap{display:flex;width:100%;gap:4px}
+.gpr .dn-wrap input{flex:1 1 0}
+.gpr-error{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#fee2e2;color:#991b1b;font-size:13px;font-weight:600}
+
+.gpr-head{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.gpr .gpr-head h3{margin:0;font-size:14px;font-weight:800}
+.gpr .gpr-head .gpr-btn{height:30px;padding:0 11px;font-size:12px}
+.gpr .gpr-goods table td{padding:6px}
+.gpr .gpr-goods table thead th{padding:9px 8px!important;font-size:11.5px;font-weight:700;text-transform:uppercase;border-top:1px solid var(--line)!important}
+.gpr .gpr-goods table thead th.gpr-num{text-align:right}
+.gpr .gpr-goods input[type=number]{text-align:right}
+.gpr .gpr-del{width:28px;height:28px;border:0;border-radius:8px;background:var(--th,#111);color:#fff;font-size:15px}
+.gpr .gpr-del:disabled{opacity:.3;cursor:default}
+.gpr-total{padding:12px 16px;font-size:12px;color:var(--mute)}
+.gpr-total b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.gpr-toast{position:fixed;right:16px;bottom:86px;z-index:1300;background:#0f172a;color:#fff;border-radius:10px;padding:11px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+@media (max-width:1399px){.gpr-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){
+  .gpr-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gpr .gpr-panel input,.gpr .gpr-panel select,.gpr .gpr-panel textarea{font-size:16px;height:42px}
+  .gpr .gpr-panel textarea{height:80px}
+  .gpr .gpr-bar h2{width:100%}
+  .gpr .gpr-bar .gpr-btn{flex:1 1 auto;height:42px}
+  .gpr .gpr-goods table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 8px}
+  .gpr .gpr-goods table td{align-items:stretch;padding:5px 6px}
+  .gpr .gpr-goods table td:first-child,.gpr .gpr-goods table td.gpr-wide{grid-column:1/-1}
+  .gpr .gpr-goods table td:last-child{grid-column:1/-1;align-items:flex-end}
+}
+@media (max-width:520px){.gpr-fields{grid-template-columns:minmax(0,1fr)}.gpr-fields .gpr-wide{grid-column:auto}}
+@media print{.gpr-bar,.gpr-head button,.gpr-del,.gpr-toast{display:none!important}.gpr-fields{grid-template-columns:repeat(4,1fr)}}
+.gpr :focus-visible{outline:3px solid #60a5fa;outline-offset:1px}
+.gpr .gpr-btn:not(.gpr-ghost):hover{filter:brightness(1.25)}
+@media print{.copyright-footer,.gpr-filters,.gpr-tabs{display:none!important}}
+.gpr .today-btn{display:none!important}
+.gpr .gpr-filters .dn-btn{display:none!important}
+.gpr .gpr-filters .dn-wrap{width:auto}
+@media (max-width:767px){.gpr .gpr-filters .dn-wrap{width:100%}}

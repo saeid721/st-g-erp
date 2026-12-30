@@ -75,6 +75,8 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/quality.css" rel="stylesheet"/>
+<link href="../../assets/css/quality-defects.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,86 +88,81 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Defect List</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">647</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">66</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">5</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">16,126</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<div class="qd qf">
+<div data-nav class="no-print"><nav aria-label="Quality pages"><a href="quality.html">Quality Desk</a><a href="quality-register.html">Inspection Register</a><a href="quality-analysis.html">Defect Analysis</a><a href="quality-defects.html" aria-current="page">Defect List</a><a href="quality-aql.html">AQL Setup</a></nav><nav aria-label="Related reports"><a href="quality-page.html">Line QC Report</a><a href="../Store/merch-m-fabric-qc.html">Fabric QC</a><a href="../Sample-Setup/merch-m-sample-qc.html">Sample QC</a></nav></div>
+<section><header><h2 id="title">Defect list</h2><div data-tools class="no-print"><input type="search" id="find" placeholder="Search code, group or name" aria-label="Search defects"><select id="only" aria-label="Filter by class"><option value="">All classes</option><option>Critical</option><option>Major</option><option>Minor</option></select></div></header>
+<p>The class is what the inspector's line starts with; it can still be changed on the line. A code is never deleted: one that is no longer wanted is switched off. Saved inspections keep their own name and class.</p>
+<output id="msg" role="status"></output>
+<div data-scroll><table><thead><tr><th>Code</th><th>Group</th><th>Name</th><th>Class</th><th>In use</th><th>Used in lines</th><th></th></tr></thead><tbody id="list"></tbody><tfoot><tr id="addRow"><td data-label="Code"><input id="nCode" placeholder="e.g. S-12" aria-label="New code" maxlength="8"></td><td data-label="Group"><input id="nGroup" placeholder="Group" aria-label="New group"></td><td data-label="Name"><input id="nName" placeholder="Name of the defect" aria-label="New name"></td><td data-label="Class"><select id="nCls" aria-label="New class"><option>Critical</option><option selected>Major</option><option>Minor</option></select></td><td data-label="In use"><input type="checkbox" id="nUse" checked aria-label="New in use"></td><td data-label="Used in lines"></td><td data-label=""><button type="button" id="add" data-main>Add</button></td></tr></tfoot></table></div></section>
+<template id="rowT"><tr><td data-label="Code"><b></b></td><td data-label="Group"><input data-f="group" aria-label="Group"></td><td data-label="Name"><input data-f="name" aria-label="Name"></td><td data-label="Class"><select data-f="cls" aria-label="Class"><option>Critical</option><option>Major</option><option>Minor</option></select></td><td data-label="In use"><input type="checkbox" data-f="use" aria-label="In use"></td><td data-label="Used in lines">0</td><td data-label=""><button type="button" data-save>Save</button></td></tr></template>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Supervisor / In-charge</div><div>Production Manager</div><div>Approved by</div></div></template>
-<div class="ck">
-<style>
-.ck{color:#111;font-size:14px}.ck *{box-sizing:border-box}.ck .bx{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:15px 17px;margin-bottom:13px}.ck .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ck h3{font-size:16.5px;font-weight:700;margin:0 auto 0 0}
-.ck .b{background:#fff;color:#111;border:1px solid #111;border-radius:8px;padding:8px 15px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.ck .b.k,.ck a.b.k{background:#111!important;color:#fff!important}.ck td.w{white-space:normal;text-align:left}.ck td.w .b{margin:1px 0}.ck .b:disabled{opacity:.45;cursor:default}.ck .b.sm{padding:4px 10px;font-size:13px}
-.ck .g{display:grid;gap:11px 14px;margin-top:12px;grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}.ck label{display:block;font-size:12px;font-weight:600;color:#4b5563}.ck input,.ck select{width:100%;border:1px solid #9ca3af;border-radius:7px;padding:7px 9px;font-size:14px;font-weight:600;color:#111;background:#fff;height:37px;margin-top:4px}.ck input:disabled,.ck select:disabled,.ck .ro{background:#f3f4f6;border-color:#e5e7eb;font-weight:500}
-.ck .ro{border:1px solid #e5e7eb;border-radius:7px;padding:8px 10px;height:37px;margin-top:4px;color:#111;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:13px}.ck .kp>div{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:11px 15px}.ck .kp b{display:block;font-size:22px;margin:2px 0}.ck .kp span{color:#6b7280;font-size:12.5px}
-.ck .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ck .two.w{grid-template-columns:5fr 4fr}.ck .sc{overflow-x:auto}
-.ck table{border-collapse:collapse;width:100%;margin-top:11px}.ck th,.ck td{border:1px solid #e5e7eb;padding:7px 9px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ck th{background:#f3f4f6;color:#374151;font-size:12.5px;text-align:center;position:static}.ck td.a{text-align:left}.ck td input{margin:0;height:32px;text-align:right;min-width:52px;padding:5px 7px}.ck td.a input{text-align:left}.ck tr.tt td{background:#002060;color:#fff;font-weight:700}
-.ck .ok{color:#047857;font-weight:700}.ck .bad{color:#b91c1c;font-weight:700}.ck .s{color:#6b7280;font-size:12.5px}.ck .pk{position:relative}.ck .dd{position:absolute;z-index:60;top:64px;left:0;width:520px;max-height:340px;overflow:auto;background:#fff;border:1px solid #9ca3af;border-radius:9px;box-shadow:0 10px 28px rgba(0,0,0,.16)}.ck .dd div{padding:8px 12px;cursor:pointer;border-bottom:1px solid #f1f3f5}.ck .dd div:hover{background:#f3f4f6}
-.ck .bar{height:26px;display:flex;border-radius:7px;overflow:hidden;margin:12px 0 5px;font-size:12px;font-weight:700;color:#fff}.ck .bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}.ck .msg{padding:10px 14px;border-radius:9px;margin-bottom:12px;font-weight:600;border:1px solid}.ck .msg.e{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.ck .msg.g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-.ck .msg.g{display:block;margin-top:0}.ck .kp b span{font-size:inherit;color:inherit}.ck .kp b span.ok{color:#047857}.ck .kp b span.bad{color:#b91c1c}
-.ck .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
-@media(max-width:1100px){.ck .two,.ck .two.w{grid-template-columns:1fr}.ck .g{grid-template-columns:repeat(3,minmax(0,1fr))}.ck .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ck .dd{width:90vw;max-width:520px}}
-</style>
-<style>
-.ck .qn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}.ck .qn a{border:1px solid #111;border-radius:8px;padding:7px 14px;font-weight:600;font-size:13.5px;color:#111;text-decoration:none;background:#fff}
-.ck .qn a.on{background:#111!important;color:#fff!important}.ck .two>.bx{min-width:0}.ck .two>.bx .sc{overflow-x:auto}.ck .qn .sp{flex:1}
-.ck .pass{color:#15803d;font-weight:700}.ck .fail{color:#b91c1c;font-weight:700}.ck .wait{color:#9a6700;font-weight:700}
-.ck td.c,.ck th.c{text-align:center}.ck a.lk{color:#111;font-weight:700}
-.ck .fl{display:grid;gap:10px 12px;grid-template-columns:repeat(7,minmax(0,1fr)) auto;align-items:end}.ck .fl .bt{display:flex;gap:6px}
-.ck .pc{display:inline-block;height:10px;background:#111;border-radius:3px;vertical-align:middle}
-@media print{.ck .qn,.ck .fl,.no-print,.sidebar,header{display:none!important}.ck .bx{border:0;padding:0}}
-</style>
-<div class="qn no-print">
-<a class="" href="quality.html">Quality Desk</a>
-<a class="" href="quality-register.html">Inspection Register</a>
-<a class="" href="quality-analysis.html">Defect Analysis</a>
-<a class="on" href="quality-defects.html">Defect List</a>
-<a class="" href="quality-aql.html">AQL Setup</a>
-<span class="sp"></span>
-<a href="#">Line QC Report</a><a href="../Store/merch-m-fabric-qc.html">Fabric QC</a><a href="../Sample-Setup/merch-m-sample-qc.html">Sample QC</a>
-</div>
-<div id="msg"></div>
-<div class="bx"><div class="hd"><h3>Defect list (0)</h3><span class="s">Only the Quality Manager can change it.</span></div>
-<p class="s" style="margin:6px 0 0">The class is what the inspector's line starts with; it can still be changed on the line. A code is never deleted: one that is no longer wanted is switched off. Saved inspections keep their own name and class.</p>
-<div class="sc"><table id="t"><tr><th>Code</th><th>Group</th><th>Name</th><th>Class</th><th>In use</th><th>Used in lines</th></tr>
-</table></div>
-<datalist id="grps"></datalist>
-</div>
-</div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Defect List — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>15-Dec-2026</td><td>SG-26-1200</td><td>Fashion Linq</td><td>ST-4100</td><td>Single Jersey 160 GSM</td><td>6,840</td><td>13,516.00</td><td>Running</td></tr><tr><td>2</td><td>02-Dec-2026</td><td>SG-26-1213</td><td>UCM Sportswear</td><td>ST-4107</td><td>Poly Bag</td><td>10,978</td><td>28,622.00</td><td>Completed</td></tr><tr><td>3</td><td>18-Dec-2026</td><td>SG-26-1226</td><td>PEPCO</td><td>ST-4114</td><td>Rib 1x1</td><td>9,263</td><td>11,342.00</td><td>Approved</td></tr><tr><td>4</td><td>08-Dec-2026</td><td>SG-26-1239</td><td>Deltex</td><td>ST-4121</td><td>Zipper</td><td>3,372</td><td>4,901.00</td><td>Pending</td></tr><tr><td>5</td><td>16-Dec-2026</td><td>SG-26-1252</td><td>PEPCO</td><td>ST-4128</td><td>Sewing Thread</td><td>1,009</td><td>31,502.00</td><td>Pending</td></tr><tr><td>6</td><td>09-Dec-2026</td><td>SG-26-1265</td><td>Piazza Italia</td><td>ST-4135</td><td>Sewing Thread</td><td>6,086</td><td>42,722.00</td><td>Pending</td></tr><tr><td>7</td><td>10-Dec-2026</td><td>SG-26-1278</td><td>Pull&amp;Bear</td><td>ST-4142</td><td>Main Label</td><td>9,432</td><td>19,225.00</td><td>Pending</td></tr><tr><td>8</td><td>12-Dec-2026</td><td>SG-26-1291</td><td>Reliance</td><td>ST-4149</td><td>Main Label</td><td>563</td><td>21,239.00</td><td>Completed</td></tr><tr><td>9</td><td>04-Dec-2026</td><td>SG-26-1304</td><td>Pearltex</td><td>ST-4156</td><td>Sewing Thread</td><td>3,824</td><td>15,938.00</td><td>Completed</td></tr><tr><td>10</td><td>05-Dec-2026</td><td>SG-26-1317</td><td>Piazza Italia</td><td>ST-4163</td><td>Poly Bag</td><td>8,879</td><td>11,025.00</td><td>Running</td></tr><tr><td>11</td><td>20-Dec-2026</td><td>SG-26-1330</td><td>Pearltex</td><td>ST-4170</td><td>Rib 1x1</td><td>8,761</td><td>7,170.00</td><td>Completed</td></tr><tr><td>12</td><td>08-Dec-2026</td><td>SG-26-1343</td><td>Deltex</td><td>ST-4177</td><td>Rib 1x1</td><td>9,400</td><td>42,332.00</td><td>Approved</td></tr></tbody></table></div></div></main>
+<script>
+(function () {
+  var DATA = `
+F-01|Fabric|Fabric hole / cut / tear|Major
+F-02|Fabric|Fabric flaw (slub, thick yarn, missing yarn)|Major
+F-03|Fabric|Shade variation within garment|Major
+F-04|Fabric|Shade variation between garments|Minor
+F-05|Fabric|Bowing / skewing / twisting|Major
+F-06|Fabric|Pilling / abrasion mark|Minor
+S-01|Stitching|Open seam|Major
+S-02|Stitching|Broken stitch|Major
+S-03|Stitching|Skipped stitch|Major
+S-04|Stitching|Puckering / pleated seam|Minor
+S-05|Stitching|Uneven / wavy stitch|Minor
+S-06|Stitching|Raw edge visible|Major
+K-05|Packing|Carton damaged / wrong carton marking|Major
+X-01|Safety|Broken needle / sharp metal part|Critical
+X-02|Safety|Sharp edge or point|Critical
+X-03|Safety|Insect / mould / blood stain|Critical
+X-04|Safety|Insecure small part on children's wear|Critical
+O-99|Other|Other (describe)|Major`;
+  var $ = function (i) { return document.getElementById(i); };
+  var list = $('list');
+  function say(t, bad) { $('msg').textContent = t; $('msg').toggleAttribute('data-bad', !!bad); }
+  function count() { $('title').textContent = 'Defect list (' + list.rows.length + ')'; }
+  function field(row, k) { return row.querySelector('[data-f="' + k + '"]'); }
+  function addRow(code, group, name, cls, use) {
+    var row = $('rowT').content.firstElementChild.cloneNode(true);
+    row.querySelector('b').textContent = code;
+    field(row, 'group').value = group;
+    field(row, 'name').value = name;
+    field(row, 'cls').value = cls;
+    field(row, 'use').checked = use;
+    list.appendChild(row);
+  }
+  DATA.trim().split('\n').forEach(function (l) { var d = l.split('|'); addRow(d[0], d[1], d[2], d[3], true); });
+  function filter() {
+    var s = $('find').value.trim().toLowerCase(), c = $('only').value;
+    [].forEach.call(list.rows, function (r) {
+      var text = (r.cells[0].textContent + ' ' + field(r, 'group').value + ' ' + field(r, 'name').value).toLowerCase();
+      r.hidden = text.indexOf(s) < 0 || (!!c && field(r, 'cls').value !== c);
+    });
+  }
+  $('find').oninput = $('only').onchange = filter;
+  list.addEventListener('input', function (e) { e.target.closest('tr').setAttribute('data-dirty', ''); });
+  list.addEventListener('click', function (e) {
+    if (!e.target.matches('[data-save]')) return;
+    var r = e.target.closest('tr');
+    if (!field(r, 'group').value.trim() || !field(r, 'name').value.trim()) { say('Group and name cannot be empty.', true); return; }
+    r.removeAttribute('data-dirty');
+    say(r.cells[0].textContent + ' saved.');
+  });
+  $('add').onclick = function () {
+    var code = $('nCode').value.trim().toUpperCase(), group = $('nGroup').value.trim(), name = $('nName').value.trim();
+    if (!code || !group || !name) { say('Give the code, group and name.', true); return; }
+    if ([].some.call(list.rows, function (r) { return r.cells[0].textContent === code; })) { say(code + ' is already in the list.', true); return; }
+    addRow(code, group, name, $('nCls').value, $('nUse').checked);
+    $('nCode').value = $('nGroup').value = $('nName').value = '';
+    count();
+    filter();
+    say(code + ' added.');
+  };
+  count();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
