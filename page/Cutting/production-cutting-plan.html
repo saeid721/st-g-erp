@@ -151,13 +151,27 @@
 }
 @media(max-width:420px){.cp-f,.cp-f.five{grid-template-columns:minmax(0,1fr)}.cp-k div{padding:11px 12px}.cp-k b{font-size:19px}}
 @media print{.cp-ly{max-height:none;overflow:visible}}
+.cp .cb>label{margin:0 0 4px}.cp .cb-box{position:relative;display:block}
+.cp .cb-box>i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#98a2b3;pointer-events:none}
+.cp .cb-box input{height:42px;padding:0 30px;font-weight:600;text-overflow:ellipsis;border-radius:10px}
+.cp .cb-x{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:28px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:#667085;cursor:pointer}
+.cp .cb-x:hover{background:#f2f4f7;color:#111}
+.cp .cb-pop{max-height:min(340px,50vh);overscroll-behavior:contain;scrollbar-width:thin}
+.cp .cb-o{white-space:normal;font-weight:600;line-height:1.45}.cp .cb-o b span{display:inline-block;margin-left:8px;font-weight:600}
+.cp p.cp-hint{display:none;margin:0;font-size:13px}
+.cp.idle .cp-f{grid-template-columns:minmax(0,380px)}
+.cp.idle .cp-f>.cb{grid-column:1/-1}
+.cp.idle .cp-f>label,.cp.idle .cp-f.five,.cp.idle .cp-mode,.cp.idle .cp-h .cp-btns,.cp.idle>section~*:not(.cp-hint):not(.cp-toast){display:none!important}
+.cp.idle p.cp-hint{display:block}
+@media(max-width:767px){.cp.idle .cp-f{grid-template-columns:minmax(0,1fr)}.cp .cb-box input:not([type=checkbox]){height:46px}.cp .cb-pop{width:100%;max-width:100%}}
+@media print{.cp .cb-x,.cp .cb-box>i,.cp p.cp-hint{display:none!important}}
 </style>
-<div class="cp" id="cp">
+<div class="cp idle" id="cp">
 <nav class="cp-tabs no-print"><a class="on" href="production-cutting-plan.html">Cut Plan</a><a href="production-cutting-markers.html">Markers</a></nav>
 <section class="cp-box">
 <div class="cp-h"><h2>Cut Plan</h2><div class="cp-btns"><small id="state">New plan</small><button type="button" class="b" id="calc">Calculate</button><button type="button" class="b" id="save">Save</button><button type="button" class="b on" id="appr" disabled>Shade &amp; approval</button></div></div>
 <div class="cp-f">
-<div class="cb" id="cb"><label>Job No<input id="job" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pop"></label><div class="cb-pop" id="pop" hidden></div></div>
+<div class="cb" id="cb"><label for="job">Job No</label><span class="cb-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="job" placeholder="Job No, style or buyer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pop"><button type="button" class="cb-x" id="jobX" aria-label="Clear job" hidden><i class="fa-solid fa-xmark"></i></button></span><div class="cb-pop" id="pop" hidden></div></div>
 <label>Buyer<input id="buyer" readonly></label><label>Style<input id="style" readonly></label><label>Colour<select id="colour"></select></label><label>PO<select id="po"></select></label><label>Fabric<select id="fabric"></select></label><label>Budget<input id="budget" readonly></label><label>Fabric price<input id="price" readonly></label>
 </div>
 <div class="cp-btns cp-mode"><button type="button" class="b on" data-roll="0">Without Roll and Shade</button><button type="button" class="b" data-roll="1">With Roll and Shade</button></div>
@@ -167,6 +181,7 @@
 <label>Most pieces in a marker<input id="pcs" inputmode="numeric" value="10"></label><label>Extra cut allowed, %<input id="extra" inputmode="decimal" value="3"></label>
 </div>
 </section>
+<p class="cp-hint no-print">Choose a Job No to begin.</p>
 <div class="cp-ok" id="taken" role="status" hidden></div>
 <div class="cp-k" id="kpi"></div>
 <section class="cp-box" id="planbox" hidden>
@@ -208,7 +223,7 @@ function pcsOf(m){return Math.floor(num(m.plies))*add(m.r.map(num))}
 function len(m){var y=num(m.yd)+num(m.in)/36;return y?y+num(m.loss):0}
 function table(cls,head,body){return '<table class="'+cls+'"><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+body+'</tbody></table>'}
 function setJob(j){
- job=j;var main=j===JOBS[0],u=Math.floor(j[3]/8);
+ job=j;$('cp').classList.remove('idle');$('jobX').hidden=false;var main=j===JOBS[0],u=Math.floor(j[3]/8);
  order=main?[10620,10620,21240,21240,21240]:[u,u,2*u,2*u,j[3]-6*u];
  marks=[];rolls=[];used=null;seq=2;plans=[];
  $('job').value=j[0];$('buyer').value=j[2];$('style').value=j[1];
@@ -384,18 +399,31 @@ $('appr').onclick=function(){if(saved)location.href='production-cutting-plan-app
 var inp=$('job'),pop=$('pop');
 function show(q){
  var l=JOBS.filter(function(j){return j.join(' ').toLowerCase().indexOf(q.toLowerCase())>-1});
- pop.innerHTML=l.length?l.map(function(j){return '<button type="button" class="cb-o" data-i="'+JOBS.indexOf(j)+'"><b>'+j[0]+' &nbsp;'+esc(j[1])+'</b>'+esc(j[2])+', '+f(j[3])+' pcs</button>'}).join(''):'<div class="cb-o">No job found</div>';
+ pop.innerHTML=l.length?l.map(function(j){return '<button type="button" class="cb-o" data-i="'+JOBS.indexOf(j)+'"><b>'+j[0]+'<span>'+esc(j[1])+'</span></b>'+esc(j[2])+', '+f(j[3])+' pcs</button>'}).join(''):'<div class="cb-o">No job found</div>';
  pop.hidden=false;inp.setAttribute('aria-expanded','true');
 }
-function hide(){pop.hidden=true;inp.value=job[0];inp.setAttribute('aria-expanded','false')}
+function hide(){pop.hidden=true;inp.value=job?job[0]:'';inp.setAttribute('aria-expanded','false')}
 function pick(b){var j=JOBS[b.dataset.i];if(j!==job)setJob(j);hide();inp.blur()}
 inp.onfocus=inp.onclick=function(){inp.select();show('')};
 inp.oninput=function(){show(inp.value.trim())};
 inp.onkeydown=function(e){var o=pop.querySelector('button');if(e.key==='Escape')hide();if(e.key==='Enter'&&o){e.preventDefault();pick(o)}if(e.key==='ArrowDown'&&o){e.preventDefault();o.focus()}};
 pop.onclick=function(e){var o=e.target.closest('button');if(o)pick(o)};
-pop.onkeydown=function(e){if(e.key==='Escape'){hide();e.target.blur()}};
+pop.onmousedown=function(e){if(e.target.closest('button'))e.preventDefault()};
+pop.onkeydown=function(e){
+ if(e.key==='Escape'){hide();e.target.blur();return}
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ e.preventDefault();
+ var n=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;
+ (n||(e.key==='ArrowUp'?inp:e.target)).focus();
+};
+/* clear: back to the first screen */
+$('jobX').onclick=function(){
+ job=null;plans=[];roll=false;$('rollbox').hidden=true;
+ [].forEach.call(document.querySelectorAll('[data-roll]'),function(x){x.classList.toggle('on',x.dataset.roll==='0')});
+ ['marks','rolls','cpbal','fab','lays','plans','kpi'].forEach(function(i){$(i).innerHTML=''});
+ $('cp').classList.add('idle');this.hidden=true;inp.value='';inp.focus();
+};
 $('cb').addEventListener('focusout',function(e){if(!$('cb').contains(e.relatedTarget))hide()});
-setJob(JOBS[0]);
 })();
 </script>
 </main>

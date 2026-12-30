@@ -75,6 +75,8 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/commercial-bank.css" rel="stylesheet"/>
+<link href="../../assets/css/commercial-file-list.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,36 +88,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Export Files &amp; BTB Limit</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">847</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">54</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">33</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">16,712</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
+<main class="content">
 <div class="pk-only pk-head" style="display:none">
 <img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
 <div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
@@ -124,38 +97,66 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<div class="card"><div class="card-b cm-top">
-<a class="btn" href="commercial-lc-list.html">Export LC / SC</a>
-<a class="btn" href="commercial-settings.html">BTB limit settings</a>
-<span class="small muted">BTB limit = approved LC value of the file × the file's BTB %. BBLC opened comes from the BBLC list; old BBLCs whose value the old list did not keep are counted but not added.</span>
-</div></div>
-<div class="card">
-<div class="card-b"><form class="cm-f" method="get">
-<select aria-label="Company" name="company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<select aria-label="File status" name="status"><option value="">Open and closed</option><option>Open</option><option>Closed</option></select>
-<select aria-label="BTB state" name="state"><option value="">Any BTB state</option><option value="WARN">Near the limit</option><option value="OVER">Over the limit</option></select>
-<input aria-label="Year" inputmode="numeric" name="year" placeholder="Year" style="max-width:80px" value=""/>
-<input aria-label="Search" name="q" placeholder="File, LC no, buyer" style="min-width:220px" value=""/>
-<button class="btn" type="submit">Show</button>
-</form></div>
-<div class="card-b cm-k">
-<div><span>Files</span><b>0</b></div>
-<div><span>Approved LC value</span><b>0</b></div>
-<div><span>BTB limit</span><b>0</b></div>
-<div><span>BBLC opened</span><b>0</b></div>
-<div><span>Still available</span><b>0</b></div>
+<div class="cbk">
+<section class="cbk-card cbk-bar no-print"><a class="cbk-btn" href="commercial-lc-list.html">Export LC / SC</a><a class="cbk-btn" href="commercial-settings.html">BTB limit settings</a><p>BTB limit = approved LC value of the file × the file's BTB %. BBLC opened comes from the BBLC list; old BBLCs whose value the old list did not keep are counted but not added.</p></section>
+<section class="cbk-card cbk-list cbk-files"><form class="cbk-bar no-print" id="flt"><select id="co" aria-label="Company"><option value="">All companies</option><option>VAL</option><option>FKCL</option></select><select id="st" aria-label="Status"><option value="">Open and closed</option><option>Open</option><option>Closed</option></select><select id="btb" aria-label="BTB state"><option value="">Any BTB state</option><option value="ok">Within limit</option><option value="over">Over limit</option></select><input id="yr" aria-label="Year" placeholder="Year" inputmode="numeric" maxlength="4" value="2026"><input id="q" type="search" aria-label="Search" placeholder="File, LC no, buyer"><button class="cbk-btn">Show</button><button type="reset" class="cbk-btn alt">Clear</button></form>
+<div class="cbk-stats"><div class="cbk-stat"><span>Files</span><b id="s0">87</b></div><div class="cbk-stat"><span>Approved LC value</span><b id="s1">32,055,899</b></div><div class="cbk-stat"><span>BTB limit</span><b id="s2">24,041,924</b></div><div class="cbk-stat"><span>BBLC opened</span><b id="s3">13,983,588</b></div><div class="cbk-stat"><span>Still available</span><b id="s4">10,058,336</b></div></div>
+<div class="cbk-scroll"><table class="cbk-table" id="tb"><thead><tr><th>File</th><th>Date</th><th>Co.</th><th>Buyer</th><th>Bank</th><th>LCs</th><th class=cbk-num>LC Value</th><th>BTB %</th><th class=cbk-num>BTB Limit</th><th>BBLC</th><th class=cbk-num>BBLC Opened</th><th class=cbk-num>Available</th><th>Used</th><th>Status</th></tr></thead><tbody>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="331569" data-l="248676" data-o="123465"><td data-label="File"><b>SIB-FAR-26-056</b></td><td data-label="Date">2026-11-18</td><td data-label="Co.">FKCL</td><td data-label="Buyer">TAKKO HOLDING GMBH</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>331,569</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>248,676</td><td data-label="BBLC">1</td><td data-label="BBLC Opened" class=cbk-num>123,465</td><td data-label="Available" class=cbk-num>125,211</td><td data-label="Used"><progress max="100" value="49.6"></progress> 37.2%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="VAL" data-st="Open" data-btb="ok" data-yr="2026" data-v="117769" data-l="88327" data-o="64524"><td data-label="File"><b>SIB-VOY-26-019</b></td><td data-label="Date">2026-11-16</td><td data-label="Co.">VAL</td><td data-label="Buyer">EUROFILE CONFECCION S.A</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>117,769</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>88,327</td><td data-label="BBLC">1</td><td data-label="BBLC Opened" class=cbk-num>64,524</td><td data-label="Available" class=cbk-num>23,803</td><td data-label="Used"><progress max="100" value="73.1"></progress> 54.8%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="19063" data-l="14297" data-o="8755"><td data-label="File"><b>SIB-FAR-26-055</b></td><td data-label="Date">2026-11-11</td><td data-label="Co.">FKCL</td><td data-label="Buyer">SHANGHAI TEXTILE IMPORT &amp; EXPORT CO. LTD</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>19,063</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>14,297</td><td data-label="BBLC">1</td><td data-label="BBLC Opened" class=cbk-num>8,755</td><td data-label="Available" class=cbk-num>5,542</td><td data-label="Used"><progress max="100" value="61.2"></progress> 45.9%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="177785" data-l="133339" data-o="102837"><td data-label="File"><b>AIB-FAR-26-014</b></td><td data-label="Date">2026-11-10</td><td data-label="Co.">FKCL</td><td data-label="Buyer">DE NITTIS MICHELE &amp; C.SAS</td><td data-label="Bank">AIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>177,785</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>133,339</td><td data-label="BBLC">2</td><td data-label="BBLC Opened" class=cbk-num>102,837</td><td data-label="Available" class=cbk-num>30,502</td><td data-label="Used"><progress max="100" value="77.1"></progress> 57.8%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="56205" data-l="42153" data-o="28280"><td data-label="File"><b>SIB-FAR-26-054</b></td><td data-label="Date">2026-11-03</td><td data-label="Co.">FKCL</td><td data-label="Buyer">(TAG) PIAZZA ITALIA S.P.A</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>56,205</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>42,153</td><td data-label="BBLC">2</td><td data-label="BBLC Opened" class=cbk-num>28,280</td><td data-label="Available" class=cbk-num>13,873</td><td data-label="Used"><progress max="100" value="67.1"></progress> 50.3%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="327200" data-l="245400" data-o="154388"><td data-label="File"><b>AIB-FAR-26-012</b></td><td data-label="Date">2026-11-02</td><td data-label="Co.">FKCL</td><td data-label="Buyer">LPP SA</td><td data-label="Bank">AIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>327,200</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>245,400</td><td data-label="BBLC">5</td><td data-label="BBLC Opened" class=cbk-num>154,388</td><td data-label="Available" class=cbk-num>91,012</td><td data-label="Used"><progress max="100" value="62.9"></progress> 47.2%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="329877" data-l="247407" data-o="169372"><td data-label="File"><b>SIB-FAR-26-053</b></td><td data-label="Date">2026-11-01</td><td data-label="Co.">FKCL</td><td data-label="Buyer">ATLAS</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>329,877</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>247,407</td><td data-label="BBLC">2</td><td data-label="BBLC Opened" class=cbk-num>169,372</td><td data-label="Available" class=cbk-num>78,035</td><td data-label="Used"><progress max="100" value="68.5"></progress> 51.3%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="over" data-yr="2026" data-v="184540" data-l="138405" data-o="145484"><td data-label="File"><b>AIB-FAR-26-013</b></td><td data-label="Date">2026-10-28</td><td data-label="Co.">FKCL</td><td data-label="Buyer">INTICOM S.P.A.</td><td data-label="Bank">AIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>184,540</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>138,405</td><td data-label="BBLC">2</td><td data-label="BBLC Opened" class=cbk-num>145,484</td><td data-label="Available" class=cbk-num><em>-7,079</em></td><td data-label="Used"><progress max="100" value="100.0" data-over></progress> 78.8%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="252395" data-l="189296" data-o="106900"><td data-label="File"><b>SIB-FAR-26-052</b></td><td data-label="Date">2026-10-14</td><td data-label="Co.">FKCL</td><td data-label="Buyer">MARUBENI FASHION LINK, LTD (JAP)</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>252,395</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>189,296</td><td data-label="BBLC">5</td><td data-label="BBLC Opened" class=cbk-num>106,900</td><td data-label="Available" class=cbk-num>82,396</td><td data-label="Used"><progress max="100" value="56.5"></progress> 42.4%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="713185" data-l="534889" data-o="61696"><td data-label="File"><b>SIB-FAR-26-051</b></td><td data-label="Date">2026-09-20</td><td data-label="Co.">FKCL</td><td data-label="Buyer">PULL &amp; BEAR</td><td data-label="Bank">SIB</td><td data-label="LCs">4</td><td data-label="LC Value" class=cbk-num>713,185</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>534,889</td><td data-label="BBLC">6</td><td data-label="BBLC Opened" class=cbk-num>61,696</td><td data-label="Available" class=cbk-num>473,193</td><td data-label="Used"><progress max="100" value="11.5"></progress> 8.7%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="853745" data-l="640309" data-o="493948"><td data-label="File"><b>SIB-FAR-26-048</b></td><td data-label="Date">2026-09-09</td><td data-label="Co.">FKCL</td><td data-label="Buyer">CHICCA BODY-FASHION GMBH &amp; CO. KG</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>853,745</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>640,309</td><td data-label="BBLC">5</td><td data-label="BBLC Opened" class=cbk-num>493,948</td><td data-label="Available" class=cbk-num>146,361</td><td data-label="Used"><progress max="100" value="77.1"></progress> 57.9%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="368685" data-l="276514" data-o="211304"><td data-label="File"><b>SIB-FAR-26-047</b></td><td data-label="Date">2026-09-09</td><td data-label="Co.">FKCL</td><td data-label="Buyer">REEBOK- USA LEGWEAR</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>368,685</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>276,514</td><td data-label="BBLC">11</td><td data-label="BBLC Opened" class=cbk-num>211,304</td><td data-label="Available" class=cbk-num>65,210</td><td data-label="Used"><progress max="100" value="76.4"></progress> 57.3%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="176498" data-l="132374" data-o="93670"><td data-label="File"><b>SIB-FAR-26-049</b></td><td data-label="Date">2026-09-04</td><td data-label="Co.">FKCL</td><td data-label="Buyer">MAX FASHION</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>176,498</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>132,374</td><td data-label="BBLC">10</td><td data-label="BBLC Opened" class=cbk-num>93,670</td><td data-label="Available" class=cbk-num>38,704</td><td data-label="Used"><progress max="100" value="70.8"></progress> 53.1%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="35104" data-l="26328" data-o="13621"><td data-label="File"><b>SIB-FAR-26-050</b></td><td data-label="Date">2026-08-27</td><td data-label="Co.">FKCL</td><td data-label="Buyer">SOL CO.</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>35,104</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>26,328</td><td data-label="BBLC">2</td><td data-label="BBLC Opened" class=cbk-num>13,621</td><td data-label="Available" class=cbk-num>12,707</td><td data-label="Used"><progress max="100" value="51.7"></progress> 38.8%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="1658972" data-l="1244229" data-o="691976"><td data-label="File"><b>SIB-FAR-26-046</b></td><td data-label="Date">2026-08-25</td><td data-label="Co.">FKCL</td><td data-label="Buyer">(TAG) PIAZZA ITALIA S.P.A</td><td data-label="Bank">SIB</td><td data-label="LCs">3</td><td data-label="LC Value" class=cbk-num>1,658,972</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>1,244,229</td><td data-label="BBLC">21</td><td data-label="BBLC Opened" class=cbk-num>691,976</td><td data-label="Available" class=cbk-num>552,253</td><td data-label="Used"><progress max="100" value="55.6"></progress> 41.7%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="60163" data-l="45122" data-o="10192"><td data-label="File"><b>AIB-FAR-26-010</b></td><td data-label="Date">2026-08-15</td><td data-label="Co.">FKCL</td><td data-label="Buyer">DIAL TRANSPORT</td><td data-label="Bank">AIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>60,163</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>45,122</td><td data-label="BBLC">1</td><td data-label="BBLC Opened" class=cbk-num>10,192</td><td data-label="Available" class=cbk-num>34,930</td><td data-label="Used"><progress max="100" value="22.6"></progress> 16.9%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+<tr data-co="FKCL" data-st="Open" data-btb="ok" data-yr="2026" data-v="226354" data-l="169765" data-o="129668"><td data-label="File"><b>SIB-FAR-26-045</b></td><td data-label="Date">2026-08-12</td><td data-label="Co.">FKCL</td><td data-label="Buyer">ATLAS</td><td data-label="Bank">SIB</td><td data-label="LCs">1</td><td data-label="LC Value" class=cbk-num>226,354</td><td data-label="BTB %">75.0</td><td data-label="BTB Limit" class=cbk-num>169,765</td><td data-label="BBLC">9</td><td data-label="BBLC Opened" class=cbk-num>129,668</td><td data-label="Available" class=cbk-num>40,097</td><td data-label="Used"><progress max="100" value="76.4"></progress> 57.3%</td><td data-label="Status"><span class="cbk-pill">Open</span></td></tr>
+</tbody></table></div>
+<p id="none" hidden>No export file matches these filters.</p></section>
 </div>
-<div class="card-b flush"><div class="tablewrap"><table class="grid">
-<thead><tr><th>File</th><th>Date</th><th>Co.</th><th>Buyer</th><th>Bank</th><th class="num">LCs</th><th class="num">LC value</th><th class="num">BTB %</th>
-<th class="num">BTB limit</th><th class="num">BBLC</th><th class="num">BBLC opened</th><th class="num">Available</th><th style="min-width:120px">Used</th><th>Status</th></tr></thead>
-<tbody><tr><td>587</td><td>12-Dec-2026</td><td>422</td><td>Deltex</td><td>262</td><td>SG-26-1200</td><td>SG-26-1200</td><td>54.0%</td><td>515</td><td>SG-26-1200</td><td>SG-26-1200</td><td>393</td><td>897</td><td>Approved</td></tr><tr><td>390</td><td>21-Dec-2026</td><td>484</td><td>Fashion Linq</td><td>169</td><td>SG-26-1213</td><td>SG-26-1213</td><td>65.9%</td><td>41</td><td>SG-26-1213</td><td>SG-26-1213</td><td>363</td><td>297</td><td>Approved</td></tr><tr><td>106</td><td>02-Dec-2026</td><td>219</td><td>Pull&amp;Bear</td><td>610</td><td>SG-26-1226</td><td>SG-26-1226</td><td>77.0%</td><td>277</td><td>SG-26-1226</td><td>SG-26-1226</td><td>807</td><td>296</td><td>Completed</td></tr><tr><td>109</td><td>15-Dec-2026</td><td>795</td><td>Deltex</td><td>270</td><td>SG-26-1239</td><td>SG-26-1239</td><td>89.1%</td><td>356</td><td>SG-26-1239</td><td>SG-26-1239</td><td>215</td><td>195</td><td>Completed</td></tr><tr><td>95</td><td>01-Dec-2026</td><td>62</td><td>PEPCO</td><td>580</td><td>SG-26-1252</td><td>SG-26-1252</td><td>68.3%</td><td>732</td><td>SG-26-1252</td><td>SG-26-1252</td><td>479</td><td>508</td><td>Approved</td></tr><tr><td>893</td><td>20-Dec-2026</td><td>665</td><td>Reliance</td><td>132</td><td>SG-26-1265</td><td>SG-26-1265</td><td>83.1%</td><td>102</td><td>SG-26-1265</td><td>SG-26-1265</td><td>273</td><td>336</td><td>Pending</td></tr><tr><td>666</td><td>03-Dec-2026</td><td>695</td><td>Reliance</td><td>197</td><td>SG-26-1278</td><td>SG-26-1278</td><td>71.7%</td><td>173</td><td>SG-26-1278</td><td>SG-26-1278</td><td>389</td><td>250</td><td>Pending</td></tr><tr><td>186</td><td>02-Dec-2026</td><td>272</td><td>Piazza Italia</td><td>70</td><td>SG-26-1291</td><td>SG-26-1291</td><td>91.7%</td><td>936</td><td>SG-26-1291</td><td>SG-26-1291</td><td>38</td><td>867</td><td>Approved</td></tr><tr><td>274</td><td>17-Dec-2026</td><td>736</td><td>Pull&amp;Bear</td><td>67</td><td>SG-26-1304</td><td>SG-26-1304</td><td>56.4%</td><td>335</td><td>SG-26-1304</td><td>SG-26-1304</td><td>783</td><td>15</td><td>Pending</td></tr><tr><td>703</td><td>10-Dec-2026</td><td>613</td><td>Pull&amp;Bear</td><td>786</td><td>SG-26-1317</td><td>SG-26-1317</td><td>80.7%</td><td>492</td><td>SG-26-1317</td><td>SG-26-1317</td><td>341</td><td>390</td><td>Running</td></tr><tr><td>409</td><td>04-Dec-2026</td><td>393</td><td>Pull&amp;Bear</td><td>398</td><td>SG-26-1330</td><td>SG-26-1330</td><td>59.4%</td><td>254</td><td>SG-26-1330</td><td>SG-26-1330</td><td>836</td><td>156</td><td>Approved</td></tr><tr><td>489</td><td>07-Dec-2026</td><td>828</td><td>PEPCO</td><td>170</td><td>SG-26-1343</td><td>SG-26-1343</td><td>92.8%</td><td>235</td><td>SG-26-1343</td><td>SG-26-1343</td><td>89</td><td>643</td><td>Running</td></tr></tbody>
-</table></div></div>
-</div>
-<style>.cm-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cm-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nowrap{white-space:nowrap}
-.cm-k{display:flex;gap:10px;flex-wrap:wrap}.cm-k>div{background:#eef2ff;border-radius:8px;padding:8px 14px}.cm-k span{display:block;font-size:12px;color:#64748b}.cm-k b{font-size:18px}
-.cm-bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;display:inline-block;width:80px;vertical-align:middle;margin-right:6px}.cm-bar i{display:block;height:100%;background:#16a34a}
-.cm-bar.warn i{background:#f59e0b}.cm-bar.over i{background:#dc2626}.bad{color:#b91c1c;font-weight:600}
-.pill{padding:2px 8px;border-radius:10px;font-size:12px;background:#eef2ff;color:#3730a3;white-space:nowrap}.pill.st3{background:#dcfce7;color:#166534}.pill.old{background:#f1f5f9;color:#64748b}</style>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var t = $('tb'), rows = [].slice.call(t.tBodies[0].rows), f = $('flt');
+  var ids = [0, 1, 2, 3, 4], first = ids.map(function (i) { return $('s' + i).textContent; });
+  function apply() {
+    var co = $('co').value, st = $('st').value, btb = $('btb').value, yr = $('yr').value.trim(), q = $('q').value.trim().toLowerCase();
+    var n = 0, v = 0, l = 0, o = 0;
+    rows.forEach(function (r) {
+      var d = r.dataset;
+      r.hidden = !((!co || d.co === co) && (!st || d.st === st) && (!btb || d.btb === btb) && d.yr.indexOf(yr) === 0 && r.textContent.toLowerCase().indexOf(q) > -1);
+      if (!r.hidden) { n++; v += +d.v; l += +d.l; o += +d.o; }
+    });
+    var all = !co && !st && !btb && !q && yr === '2026';
+    [n, v, l, o, l - o].forEach(function (x, i) { $('s' + i).textContent = all ? first[i] : x.toLocaleString('en-US'); });
+    $('none').hidden = n > 0;
+  }
+  f.oninput = apply;
+  f.onsubmit = function (e) { e.preventDefault(); apply(); };
+  f.onreset = function () { setTimeout(apply); };
+  [].forEach.call(t.tHead.rows[0].cells, function (th, i) {
+    th.tabIndex = 0;
+    function go() {
+      var d = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+      [].forEach.call(th.parentNode.cells, function (c) { c.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', d > 0 ? 'ascending' : 'descending');
+      rows.slice().sort(function (a, b) {
+        return d * a.cells[i].textContent.replace(/,/g, '').localeCompare(b.cells[i].textContent.replace(/,/g, ''), 'en', { numeric: true });
+      }).forEach(function (r) { t.tBodies[0].appendChild(r); });
+    }
+    th.onclick = go;
+    th.onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  });
+})();
+</script>
 </main>
 </div>
 </div>

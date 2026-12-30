@@ -1,0 +1,30 @@
+/* Commercial Settings - extra styles on top of commercial-bank.css */
+.cbk-set .cbk-scroll{max-height:74vh}
+html body main .cbk .cbk-set .cbk-table th{cursor:default}
+html body main .cbk .cbk-set .cbk-table td{padding:14px 10px;vertical-align:middle;overflow-wrap:anywhere}
+html body main .cbk .cbk-set .cbk-table td:first-child{width:20%}
+html body main .cbk .cbk-set .cbk-table td:nth-child(2),html body main .cbk .cbk-set .cbk-table td:nth-child(3){width:8%;color:#0f2444}
+html body main .cbk .cbk-set .cbk-table td:last-child{width:300px}
+.cbk-set small{display:block;margin-top:2px;font-size:11.5px;color:#8b93a3}
+.cbk .cbk-set form{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px}
+html body main .cbk .cbk-set .cbk-table form input,html body main .cbk .cbk-set .cbk-table form select{width:100%}
+html body main .cbk .cbk-set .cbk-table form [name=from],html body main .cbk .cbk-set .cbk-table form [name=why]{grid-column:1/-1}
+html body main .cbk .cbk-set .cbk-table form .cbk-btn{grid-column:2;justify-self:end;min-width:90px}
+.cbk-set output{grid-column:1/-1;font-size:12px;color:#166534}
+.cbk-set output:empty{display:none}
+@media screen and (min-width:768px) and (max-width:1199px){
+html body main .cbk .cbk-set .cbk-table thead{display:none}
+html body main .cbk .cbk-set .cbk-table,html body main .cbk .cbk-set .cbk-table tbody{display:block}
+html body main .cbk .cbk-set .cbk-table tr{display:grid;grid-template-columns:1fr 1fr 300px;border-bottom:1px solid var(--ln);padding:8px}
+html body main .cbk .cbk-set .cbk-table td{display:block;width:auto;border:0;padding:6px 8px}
+html body main .cbk .cbk-set .cbk-table td:first-child,html body main .cbk .cbk-set .cbk-table td:nth-child(4){width:auto;grid-column:1/3}
+html body main .cbk .cbk-set .cbk-table td:last-child{width:auto;grid-column:3;grid-row:1/4}
+html body main .cbk .cbk-set .cbk-table td:nth-child(2)::before,html body main .cbk .cbk-set .cbk-table td:nth-child(3)::before{content:attr(data-label);display:block;font-size:10px;text-transform:uppercase;color:var(--mu)}
+}
+@media screen and (max-width:767px){
+.cbk-set .cbk-scroll{max-height:none;padding:10px}
+html body main .cbk .cbk-set .cbk-table td:first-child,html body main .cbk .cbk-set .cbk-table td:nth-child(4),html body main .cbk .cbk-set .cbk-table td:last-child{width:auto;grid-column:1/-1}
+html body main .cbk .cbk-set .cbk-table td:nth-child(2),html body main .cbk .cbk-set .cbk-table td:nth-child(3){width:auto}
+html body main .cbk .cbk-set .cbk-table form input,html body main .cbk .cbk-set .cbk-table form select{font-size:16px}
+html body main .cbk .cbk-set .cbk-table form .cbk-btn{grid-column:1/-1;justify-self:stretch}
+}

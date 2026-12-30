@@ -75,6 +75,7 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/cut-entry.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -87,60 +88,7 @@
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Cut Entry</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
 <main class="content">
-<style>
-.ce{--a:#111;--n:#0b1f5c;--l:#e6e8ee;--m:#667085;--s:#f5f6f9;display:grid;gap:14px;color:#111;font-size:13px;min-width:0}
-[data-st]:not([data-st=indigo]) .ce{--a:var(--ac);--n:var(--ac)}
-.ce *{box-sizing:border-box}.ce h2{font-size:17px;font-weight:700;margin:0}
-.ce-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;border-bottom:1px solid var(--l);scrollbar-width:none}
-.ce-tabs a,.ce .ce-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border:1px solid var(--a);border-radius:9px;background:#fff;color:#111!important;font:600 13px inherit;font-family:inherit;text-decoration:none!important;white-space:nowrap;cursor:pointer}
-.ce-tabs a.on,.ce .ce-btn.p{background:var(--a);color:#fff!important}
-.ce a:focus-visible,.ce button:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
-.ce-box{background:#fff;border:1px solid var(--l);border-radius:12px;padding:16px;min-width:0}
-.ce-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ce-h>div{display:flex;gap:8px}
-.ce-f{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}.ce-f.m{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ce label{display:grid;gap:4px;margin:0;font-size:11.5px;font-weight:600;color:var(--m);min-width:0}
-.ce input,.ce select{width:100%;min-width:0;height:36px;padding:0 10px;background:#fff;color:#111;font-size:13px;font-weight:500}
-.ce label{align-content:start}
-.ce .today-btn{display:none!important}.ce .dn-wrap{display:flex}.ce .dn-wrap input{flex:1;width:0;min-width:0!important;padding:0 6px}.ce .dn-btn{height:36px}
-.ce .w{grid-column:1/-1}
-.ce-2{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:14px;align-items:stretch}
-.ce-x{overflow-x:auto}
-.ce table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.ce th,.ce td{border:1px solid var(--l);padding:6px 9px;text-align:right;white-space:nowrap}
-.ce th{text-transform:none!important;letter-spacing:0!important}.ce tbody th{border:1px solid var(--l)!important;background:#fff;color:#111;font-size:13px}
-.ce thead th{border:1px solid var(--l)!important;background:var(--s);text-align:center;font-size:12px;color:#344054;position:static}
-.ce .lf td,.ce td.lf,.ce tbody th{text-align:left;font-weight:500}
-.ce tfoot td,.ce tr.tot td{background:var(--n)!important;color:#fff;font-weight:700}
-.ce td input{height:31px;text-align:right}.ce td.lf input,.ce td.lf select{text-align:left}
-.ce #ceCuts td:nth-child(-n+7){text-align:left}
-.ce .neg{color:#b42318!important;font-weight:700}.ce .pos{color:#067647;font-weight:700}
-.ce input.err{border-color:#d92d20!important;background:#fef3f2!important}
-.ce-scan{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 13px;margin-bottom:14px;border:2px solid #2563eb;border-radius:10px;background:#eff6ff}
-.ce-scan input{max-width:240px}.ce small{color:var(--m);font-size:12px}
-.ce p{margin:8px 0 0;color:var(--m);font-size:12px}
-.ce-toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);width:max-content;max-width:92vw;background:#0f172a;color:#fff;padding:11px 18px;border-radius:10px;z-index:9999}
-.ce-toast[hidden]{display:none}
-.ce [hidden]{display:none!important}
-.ce-lock{padding:13px 15px;border:1px solid #a6f4c5;border-radius:10px;background:#ecfdf3;color:#067647;font-weight:600}
-.ce-bar{display:flex;height:26px;margin:12px 0 0;border-radius:7px;overflow:hidden;background:#b42318;color:#fff;font:700 12px/26px inherit;text-align:center}.ce-bar span{white-space:nowrap;overflow:hidden}
-.ce-h>#ceBunBtns{display:flex;flex-wrap:wrap;align-items:center}.ce .ce-btn.d{border-color:#d92d20;color:#b42318!important}
-.ce-bf{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
-.ce .bt th:first-child{position:sticky;left:0;background:#fff;text-align:left;z-index:1}
-@media(max-width:767px){.ce-bf{grid-template-columns:repeat(3,minmax(0,1fr))}.ce-bf label:first-child{grid-column:1/-1}}
-@media(max-width:1399px){.ce-f{grid-template-columns:repeat(4,minmax(0,1fr))}.ce-2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:767px){
-.ce-f,.ce-f.m{grid-template-columns:repeat(2,minmax(0,1fr))}.ce-box{padding:12px}.ce input,.ce select{height:40px;font-size:16px}
-.ce-h>div{width:100%}.ce-h>div .ce-btn{flex:1}
-.ce table.st thead{display:none}.ce table.st,.ce table.st tbody,.ce table.st tfoot{display:block}
-.ce table.st tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--l);border-radius:10px;overflow:hidden;margin-bottom:10px}
-.ce table.st td{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;white-space:normal}
-.ce table.st td::before{content:attr(data-l);font-size:11px;font-weight:600;opacity:.65}
-.ce #ceTot td:nth-child(2),.ce #ceTot td:last-child{display:none}.ce-toast{bottom:96px}
-.ce table.st td input{text-align:left;height:38px}
-}
-@media print{.ce-tabs,.ce .ce-btn,.ce-scan,.ce-toast{display:none!important}.ce-box{break-inside:avoid}}
-</style>
-<div class="ce" id="ce">
+<div class="ce is-start" id="ce">
 <nav class="ce-tabs no-print">
 <a class="on" href="production-cutting-entry.html">Cut Entry</a><a href="production-cutting-register.html">Cutting Register</a><a href="production-cutting-bundles.html">Bundle Cards</a><a href="production-cutting-register-bundle.html">Bundle Register</a><a href="production-cutting-line.html">Bundle to Line</a>
 </nav>
@@ -148,9 +96,9 @@
 <section class="ce-box">
 <div class="ce-h"><h2 id="ceTitle">Cut Entry</h2><div><button type="button" class="ce-btn" id="ceNew" hidden>New cut</button><button type="button" class="ce-btn" id="ceCopy">Copy last cut</button><button type="button" class="ce-btn p" id="ceSave">Save</button></div></div>
 <div class="ce-f">
-<label>Job No<input id="ceJob" value="25168024" inputmode="numeric"></label>
-<label>Buyer<input value="PEPCO (POLAND)" readonly></label>
-<label>Style<input value="SS27LO386-SL" readonly></label>
+<div class="ce-job"><label for="ceJob">Job No</label><input id="ceJob" placeholder="Job No, style or buyer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ceJobs" aria-autocomplete="list"><ul id="ceJobs" role="listbox" aria-label="Jobs" hidden></ul></div>
+<label>Buyer<input id="ceBuyer" readonly></label>
+<label>Style<input id="ceStyle" readonly></label>
 <label>Colour<select><option>MD PINK (14-3205) TCX</option></select></label>
 <label>PO<select><option>SS27LO386-SL</option></select></label>
 <label>Fabric<select><option>Shell, 80% VISCOSE 20% NYLON</option></select></label>
@@ -167,6 +115,8 @@
 <label class="w">Remarks<input></label>
 </div>
 </section>
+<p class="ce-hint" id="ceHint">Choose a Job No to begin.</p>
+<div class="ce-rest" id="ceRest" hidden>
 <div class="ce-lock" id="ceLock" role="status" hidden>The bundles of this cut are created, so the cut is locked. To change it, delete its bundles first.</div>
 
 <div class="ce-2">
@@ -203,8 +153,9 @@
 
 <section class="ce-box"><div class="ce-h"><h2>Cuts of this colour</h2></div>
 <div class="ce-x"><table class="st"><thead><tr><th>Cut No</th><th>Date</th><th>PO</th><th>Fabric</th><th>Type</th><th>Table</th><th>Marker</th><th>Layers</th><th>Pieces</th><th>Fabric (yds)</th><th>Yds/dz</th><th>Saved $</th><th>Bundles</th><th>Status</th><th></th></tr></thead><tbody id="ceCuts"></tbody></table></div></section>
-<div class="ce-toast" id="ceToast" role="status" hidden></div>
 </div>
+</div>
+<div class="ce-toast" id="ceToast" role="status" hidden></div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},root=$('ce');
@@ -239,12 +190,12 @@ function calc(){
  if(cut.some(function(v,i){return v+BEFORE[i]>MAX[i]}))bad='This cut is over the most allowed quantity.';
  function sum(a,b){return a+b}
  function row(label,vals,bold){var t=vals.reduce(sum,0);return '<tr><th>'+label+'</th>'+vals.map(function(v){return '<td>'+f(v)+'</td>'}).join('')+'<td><b>'+f(t)+'</b></td></tr>'}
- $('ceSize').innerHTML='<tr><th>Ratio</th>'+m.r.map(function(r){return '<td><input readonly value="'+r+'" aria-label="Ratio" style="min-width:42px"></td>'}).join('')+'<td><b>'+m.r.reduce(sum,0)+'</b></td></tr>'+row('This cut ('+T.l+' layers)',cut)+row('Order',ORDER)+row('Most allowed',MAX)+row('Cut before',BEFORE)+row('<b>Still to cut after this</b>',left);
+ $('ceSize').innerHTML='<tr><th>Ratio</th>'+m.r.map(function(r){return '<td><input readonly value="'+r+'" aria-label="Ratio" ></td>'}).join('')+'<td><b>'+m.r.reduce(sum,0)+'</b></td></tr>'+row('This cut ('+T.l+' layers)',cut)+row('Order',ORDER)+row('Most allowed',MAX)+row('Cut before',BEFORE)+row('<b>Still to cut after this</b>',left);
  var bf=pcs*BUD/12,dz=pcs?take*12/pcs:0;
  function res(l,b,t,d,pre,dp){var x=function(v){return pcs?(v<0?'-':'')+(pre||'')+f(Math.abs(v),dp||2):'—'};return '<tr><th>'+l+'</th><td>'+(b===BUD?'14.40':x(b))+'</td><td>'+x(t)+'</td><td class="'+(pcs?(d<0?'neg':'pos'):'')+'">'+x(d)+'</td></tr>'}
  $('ceRes').innerHTML=res('Yards per dozen',BUD,dz,BUD-dz)+res('Fabric, '+f(pcs)+' pcs (yds)',bf,take,bf-take,'',1)+res('Value',bf*PRICE,take*PRICE,(bf-take)*PRICE,'$');
  var still=Math.max(0,BASE-pcs);
- $('ceLive').innerHTML=[['Booked','101,704'],['Booking yds/dz','<b>14.40</b>'],['Received','102,932.5'],['In store now',f(STORE,1)],['This cut takes',take?'− '+f(take,1):'—'],['In store after',f(STORE-take,1),'tot'],['Still to cut after',f(still)+' pcs · needs '+f(still*BUD/12)+' yds']].map(function(r){return '<tr class="'+(r[2]||'')+'"><td class="lf">'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
+ $('ceLive').innerHTML=[['Booked',f(J?J.booked:0)],['Booking yds/dz','<b>14.40</b>'],['Received',f(J?J.received:0,1)],['In store now',f(STORE,1)],['This cut takes',take?'− '+f(take,1):'—'],['In store after',f(STORE-take,1),'tot'],['Still to cut after',f(still)+' pcs · needs '+f(still*BUD/12)+' yds']].map(function(r){return '<tr class="'+(r[2]||'')+'"><td class="lf">'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
  waste(T,pcs,take,m);
  state={cut:cut,pcs:pcs,l:T.l,take:take,bad:bad};
 }
@@ -261,11 +212,14 @@ $('ceScan').onkeydown=function(e){
  if(!free){addRoll();free=$('ceRolls').lastChild.querySelector('input')}
  var tr=free.closest('tr');free.value=id;tr.querySelector('[data-k=sh]').value=d[0];tr.querySelector('[data-k=yd]').value=d[1];this.value='';tr.querySelector('[data-k=ly]').focus();calc();
 };
-$('ceCopy').onclick=function(){$('ceFloor').value=1;$('ceTable').value=5;$('ceType').value='Bulk';$('ceMarker').value=0;marker();toast('Cut 1 setup copied. Add the rolls.')};
+$('ceCopy').onclick=function(){
+ var c=cuts[cuts.length-1];if(!c)return toast('This job has no saved cut to copy.');
+ var v=c.snap.v;$('ceFloor').value=v[5];$('ceTable').value=v[6];$('ceType').value=v[8];$('ceMarker').value=c.snap.m;marker();toast('Cut '+c.row[0]+' setup copied. Add the rolls.');
+};
 function waste(T,pcs,take,m){
  if(!pcs){$('ceWaste').innerHTML='';return}
  var inside=T.in*(100-m.f)/100,all=take+T.r,g=(T.in-inside)/all*100,w=inside/all*100,red=Math.max(0,100-g-w);
- $('ceWaste').innerHTML='<div class="ce-bar"><span style="width:'+g+'%;background:#067647">In garment '+g.toFixed(1)+'%</span><span style="width:'+w+'%;background:#b54708">'+w.toFixed(1)+'%</span></div><p>Green: in the garment. Brown: waste inside the marker. Red: end loss, fault and remnant '+red.toFixed(1)+'%.</p><div class="ce-x" style="margin-top:8px"><table><thead><tr><th>Waste</th><th>Inside marker</th><th>End loss</th><th>Fault</th><th>Remnant</th><th>Total</th></tr></thead><tbody><tr><th>Yards</th>'+[inside,T.e,T.f,T.r+T.w].map(function(v){return '<td>'+f(v,1)+'</td>'}).join('')+'<td><b>'+f(inside+T.e+T.f+T.r+T.w,1)+'</b></td></tr></tbody></table></div>';
+ $('ceWaste').innerHTML='<div class="ce-bar"><span style="width:'+g+'%;background:#067647">In garment '+g.toFixed(1)+'%</span><span style="width:'+w+'%;background:#b54708">'+w.toFixed(1)+'%</span></div><p>Green: in the garment. Brown: waste inside the marker. Red: end loss, fault and remnant '+red.toFixed(1)+'%.</p><div class="ce-x ce-mt"><table><thead><tr><th>Waste</th><th>Inside marker</th><th>End loss</th><th>Fault</th><th>Remnant</th><th>Total</th></tr></thead><tbody><tr><th>Yards</th>'+[inside,T.e,T.f,T.r+T.w].map(function(v){return '<td>'+f(v,1)+'</td>'}).join('')+'<td><b>'+f(inside+T.e+T.f+T.r+T.w,1)+'</b></td></tr></tbody></table></div>';
 }
 var cuts=[],cur=null,blank,draft={before:BEFORE.slice(),store:STORE,base:BASE};
 var F=[].slice.call(root.querySelector('.ce-f').querySelectorAll('input:not([readonly]),select'));
@@ -339,15 +293,73 @@ $('ceSave').onclick=function(){
  var i=cur===null?cuts.length:cur,old=cuts[i]||{before:draft.before,store:draft.store,base:draft.base,parts:'Front, Back, Sleeve',qty:20,min:5,max:24},val=(s.pcs*BUD/12-s.take)*PRICE;
  var diff=s.pcs-(old.pcs||0),took=s.take-(old.take||0);
  draft={before:draft.before.map(function(v,k){return v+s.cut[k]-(old.cut?old.cut[k]:0)}),store:draft.store-took,base:draft.base-diff};
- cuts[i]=Object.assign(old,{snap:snap(),layers:s.l,cut:s.cut,pcs:s.pcs,take:s.take,locked:false,row:[i+1,nice(F[4].value),'SS27LO386-SL','Shell',$('ceType').value,$('ceTable').value.replace(/</g,''),mk().n,f(s.l),'<b>'+f(s.pcs)+'</b>',f(s.take,1),(s.take*12/s.pcs).toFixed(2),'<span class="'+(val<0?'neg':'pos')+'">'+(val<0?'-':'')+'$'+f(Math.abs(val),2)+'</span>']});
+ cuts[i]=Object.assign(old,{snap:snap(),layers:s.l,cut:s.cut,pcs:s.pcs,take:s.take,locked:false,row:[i+1,nice(F[4].value),J.style,'Shell',$('ceType').value,$('ceTable').value.replace(/</g,''),mk().n,f(s.l),'<b>'+f(s.pcs)+'</b>',f(s.take,1),(s.take*12/s.pcs).toFixed(2),'<span class="'+(val<0?'neg':'pos')+'">'+(val<0?'-':'')+'$'+f(Math.abs(val),2)+'</span>']});
  list();open(i);toast('Cut '+(i+1)+' saved (demo). Now create its bundles.');
 };
-addRoll();addRoll();addRoll();marker();blank=snap();
-cuts.push({before:[0,0,0,0,0],store:23916.2,base:4956,parts:'Front, Back, Sleeve',qty:20,min:5,max:24,locked:true,printed:true,layers:200,cut:[400,800,800,800,400],pcs:3200,take:4034.22,
- row:[1,'17-Dec-2026','SS27LO386-SL','Shell','Bulk','5','M-01','200','<b>3,200</b>','4,034.2','15.13','<span class="neg">-$242.77</span>'],
- snap:{v:['25168024',F[1].value,F[2].value,F[3].value,'2026-12-17','1','5','Manual','Bulk','','','1','test'],m:'0',rolls:[['1','A','4034.22','200','0','r']]}});
-list();
-if(location.hash==='#cut-1')open(0);
+addRoll();addRoll();addRoll();marker();
+var pristine=snap(),J=null,memory={};
+var PEPCO='PEPCO (POLAND)';
+var JOBS=[['25168024','SS27LO386-SL',PEPCO,84960,'MD PINK (14-3205) TCX'],['26390002','3668/500','PULL&BEAR',457980],['26168001','SS27LO70- GRANADA SKY',PEPCO,101040,'GRANADA SKY'],['26168004','SS27LO388-GRANADA SKY',PEPCO,92000,'GRANADA SKY'],['25168025','SS27LO089-SL',PEPCO,97040],['26168002','SS27LO70-WINETESTING',PEPCO,88280,'WINETESTING'],['26168003','SS27LO388-WINETESTING',PEPCO,79040,'WINETESTING']]
+ .map(function(j){return {no:j[0],style:j[1],buyer:j[2],qty:j[3],colour:j[4]||'As per order'}});
+
+function fresh(j){
+ var order=[1,1,2,2,2].map(function(r){return Math.round(j.qty*r/8)}),sample=j.no==='25168024',need=Math.round(j.qty*BUD/12);
+ j.booked=sample?101704:need;j.received=sample?102932.5:need;
+ var m={order:order,max:order.map(function(o){return Math.floor(o*1.03)}),cuts:[],cur:null,
+  draft:sample?{before:[400,800,800,800,400],store:23916.2,base:4956}:{before:[0,0,0,0,0],store:need,base:j.qty},
+  blank:{v:pristine.v.slice(),m:pristine.m,rolls:pristine.rolls}};
+ [j.no,j.colour,j.style].forEach(function(v,i){m.blank.v[i]=v});
+ m.work=m.blank;
+ if(sample)m.cuts.push({before:[0,0,0,0,0],store:23916.2,base:4956,parts:'Front, Back, Sleeve',qty:20,min:5,max:24,locked:true,printed:true,layers:200,cut:[400,800,800,800,400],pcs:3200,take:4034.22,
+  row:[1,'17-Dec-2026',j.style,'Shell','Bulk','5','M-01','200','<b>3,200</b>','4,034.2','15.13','<span class="neg">-$242.77</span>'],
+  snap:{v:[j.no,j.colour,j.style,pristine.v[3],'2026-12-17','1','5','Manual','Bulk','','','1','test'],m:'0',rolls:[['1','A','4034.22','200','0','r']]}});
+ return m;
+}
+function choose(j){
+ closeList();
+ if(J===j){$('ceJob').value=j.no;return}
+ if(J)Object.assign(memory[J.no],{cuts:cuts,draft:draft,cur:cur,work:cur===null?snap():memory[J.no].work});
+ J=j;var m=memory[j.no]||(memory[j.no]=fresh(j));
+ ORDER=m.order;MAX=m.max;cuts=m.cuts;draft=m.draft;blank=m.work;
+ F[1].innerHTML='';F[1].add(new Option(j.colour));F[2].innerHTML='';F[2].add(new Option(j.style));
+ $('ceBuyer').value=j.buyer;$('ceStyle').value=j.style;
+ root.classList.remove('is-start');$('ceHint').hidden=true;$('ceRest').hidden=false;
+ list();open(m.cur);blank=m.blank;$('ceJob').value=j.no;
+}
+
+/* Job No search box */
+var box=$('ceJobs'),inp=$('ceJob'),shown=[],at=-1;
+function esc(t){return t.replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function hit(t,q){var i=q?t.toLowerCase().indexOf(q):-1;return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.substr(i,q.length))+'</mark>'+esc(t.slice(i+q.length))}
+function show(q){
+ q=q.trim().toLowerCase();
+ shown=JOBS.filter(function(j){return (j.no+' '+j.style+' '+j.buyer).toLowerCase().indexOf(q)>=0});
+ box.innerHTML=shown.length?shown.map(function(j,i){return '<li role="option" id="ceOpt'+i+'" data-i="'+i+'"><b>'+hit(j.no,q)+'</b> <strong>'+hit(j.style,q)+'</strong><small>'+hit(j.buyer,q)+', '+f(j.qty)+' pcs</small></li>'}).join(''):'<li class="none">No job found. Try a Job No, style or buyer.</li>';
+ box.hidden=false;inp.setAttribute('aria-expanded','true');mark(q&&shown.length?0:-1);box.scrollTop=0;
+}
+function mark(i){
+ at=i;[].forEach.call(box.children,function(li,k){li.setAttribute('aria-selected',k===i)});
+ if(i<0)return inp.removeAttribute('aria-activedescendant');
+ inp.setAttribute('aria-activedescendant','ceOpt'+i);box.children[i].scrollIntoView({block:'nearest'});
+}
+function closeList(){box.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')}
+inp.addEventListener('focus',function(){inp.select();show('')});
+inp.addEventListener('click',function(){if(box.hidden)show('')});
+inp.addEventListener('input',function(e){e.stopPropagation();show(inp.value)});
+inp.addEventListener('change',function(e){e.stopPropagation()});
+inp.addEventListener('blur',function(){closeList();inp.value=J?J.no:''});
+inp.addEventListener('keydown',function(e){
+ var n=shown.length;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(box.hidden)show('');else if(n)mark(e.key==='ArrowDown'?(at+1)%n:(at<1?n:at)-1)}
+ else if(e.key==='Enter'){e.preventDefault();if(!box.hidden&&shown[at])choose(shown[at])}
+ else if(e.key==='Escape'){closeList();inp.value=J?J.no:''}
+});
+box.addEventListener('mousedown',function(e){e.preventDefault()});
+box.addEventListener('click',function(e){var li=e.target.closest('[data-i]');if(li){choose(shown[li.dataset.i]);inp.blur()}});
+
+var want=new URLSearchParams(location.search).get('job')||(location.hash==='#cut-1'?'25168024':'');
+JOBS.forEach(function(j){if(j.no===want)choose(j)});
+if(J&&location.hash==='#cut-1')open(0);
 })();
 </script>
 <link href="../../assets/css/datepicker.css" rel="stylesheet">

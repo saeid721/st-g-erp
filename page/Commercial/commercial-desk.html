@@ -75,6 +75,7 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/commercial-desk.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,130 +87,127 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Commercial Desk</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">797</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">59</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">28</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">79,742</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<div class="cdk" id="cdk">
+
+<div class="cdk-print">
+<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg">
+<div><b>ST G-ERP</b><span>Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</span></div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<link href="../../assets/css/store-desk.css" rel="stylesheet"/>
-<div class="sd-wrap">
-<div class="sd-head">
+
+<div class="cdk-head">
 <div>
 <h1>Commercial Desk</h1>
-<div class="sub">Everything the commercial desk answers in a morning meeting</div>
+<p>Everything the commercial desk answers in a morning meeting</p>
 </div>
-<div class="stamp">
-      0 back-to-back LC<br/>
-      0 export invoice
-    </div>
+<ul class="cdk-stamp">
+<li><b>5,309</b> back-to-back LC</li>
+<li><b>3,820</b> export invoice</li>
+</ul>
 </div>
-<div class="sd-kpis">
-<div class="sd-kpi">
-<div class="k">Back-to-back LC opened</div>
-<div class="v">0</div>
-<div class="n">0 LCs · currency not recorded</div>
+
+<section class="cdk-kpis" aria-label="Summary">
+<article class="cdk-kpi ">
+<span class="cdk-kpi-ic"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+<h2>Back-to-back LC opened</h2>
+<strong>110,166,642</strong>
+<p>5,309 LCs · currency not recorded</p>
+</article>
+<article class="cdk-kpi is-good">
+<span class="cdk-kpi-ic"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i></span>
+<h2>Export invoiced (USD)</h2>
+<strong>145,727,236</strong>
+<p>3,820 invoices · all in US Dollar</p>
+</article>
+<article class="cdk-kpi ">
+<span class="cdk-kpi-ic"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+<h2>Submitted to bank</h2>
+<strong>145,068,286</strong>
+<p>2,227 submissions · no currency column</p>
+</article>
+<article class="cdk-kpi is-warn">
+<span class="cdk-kpi-ic"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span>
+<h2>Realised</h2>
+<strong>75,866,069</strong>
+<p>on 1,264 of 1,587 records</p>
+<div class="cdk-meter" role="img" aria-label="79.6% of records have a realisation value"><span style="--w:79.6%"></span></div>
+</article>
+</section>
+
+<aside class="cdk-note">
+<i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+<p><b>Only the invoice figure is provably US Dollar.</b> The LC and submission totals carry no currency in the capture, so they are printed exactly as recorded, never converted. Invoiced minus realised is <mark>69,861,168</mark> — that is arithmetic on the two totals, not a settlement statement: realisation exists for 1,264 of 1,587 records.</p>
+</aside>
+
+<div class="cdk-cols">
+<div class="cdk-col">
+
+<section class="cdk-card">
+<div class="cdk-card-h">
+<h2>Year by year</h2>
+<a href="commercial-inv-list.html">Export invoices →</a>
 </div>
-<div class="sd-kpi is-good">
-<div class="k">Export invoiced (USD)</div>
-<div class="v">0</div>
-<div class="n">0 invoices · all in US Dollar</div>
-</div>
-<div class="sd-kpi">
-<div class="k">Submitted to bank</div>
-<div class="v">0</div>
-<div class="n">0 submissions · no currency column</div>
-</div>
-<div class="sd-kpi is-warn">
-<div class="k">Realised</div>
-<div class="v">0</div>
-<div class="n">on 0 of 0 records</div>
-</div>
-</div>
-<div class="sd-banner">
-<b>Only the invoice figure is provably US Dollar.</b> The LC and submission totals carry no currency in
-    the capture, so they are printed exactly as recorded, never converted. Invoiced minus realised is
-    <b>0</b> — that is arithmetic on the two totals, not a settlement
-    statement: realisation exists for 0 of 0 records.
-  </div>
-<div class="sd-cols">
-<div>
-<div class="sd-card">
-<h2>Year by year <a href="#">Export invoices →</a></h2>
-<div class="body flush" style="overflow-x:auto">
-<table class="sd-table">
-<thead><tr>
-<th>Year</th><th class="num">Invoices</th><th class="num">Invoiced value</th>
-<th class="num">Submissions</th><th class="num">Submitted value</th><th class="num">Difference</th>
-</tr></thead>
-<tbody><tr><td>576</td><td>SG-26-1200</td><td>SG-26-1200</td><td>506</td><td>26,217.00</td><td>215</td></tr><tr><td>816</td><td>SG-26-1213</td><td>SG-26-1213</td><td>778</td><td>16,537.00</td><td>326</td></tr><tr><td>631</td><td>SG-26-1226</td><td>SG-26-1226</td><td>68</td><td>45,611.00</td><td>414</td></tr><tr><td>486</td><td>SG-26-1239</td><td>SG-26-1239</td><td>735</td><td>14,738.00</td><td>270</td></tr><tr><td>610</td><td>SG-26-1252</td><td>SG-26-1252</td><td>779</td><td>1,814.00</td><td>820</td></tr><tr><td>404</td><td>SG-26-1265</td><td>SG-26-1265</td><td>480</td><td>36,626.00</td><td>99</td></tr><tr><td>559</td><td>SG-26-1278</td><td>SG-26-1278</td><td>835</td><td>24,472.00</td><td>800</td></tr><tr><td>74</td><td>SG-26-1291</td><td>SG-26-1291</td><td>248</td><td>27,295.00</td><td>603</td></tr><tr><td>543</td><td>SG-26-1304</td><td>SG-26-1304</td><td>928</td><td>18,209.00</td><td>916</td></tr><tr><td>863</td><td>SG-26-1317</td><td>SG-26-1317</td><td>544</td><td>22,236.00</td><td>498</td></tr><tr><td>528</td><td>SG-26-1330</td><td>SG-26-1330</td><td>613</td><td>14,429.00</td><td>203</td></tr><tr><td>227</td><td>SG-26-1343</td><td>SG-26-1343</td><td>206</td><td>7,241.00</td><td>195</td></tr></tbody>
+<div class="cdk-scroll">
+<table class="cdk-table">
+<thead><tr><th scope="col" aria-sort="descending"><button type="button" data-sort="0">Year</button></th><th scope="col"><button type="button" data-sort="1">Invoices</button></th><th scope="col"><button type="button" data-sort="2">Invoiced value</button></th><th scope="col"><button type="button" data-sort="3">Submissions</button></th><th scope="col"><button type="button" data-sort="4">Submitted value</button></th><th scope="col"><button type="button" data-sort="5">Difference</button></th></tr></thead>
+<tbody>
+<tr><th scope="row" data-v="2026">2026</th><td data-label="Invoices" data-v="691">691</td><td data-label="Invoiced value" data-v="23084910">23,084,910</td><td data-label="Submissions" data-v="356">356</td><td data-label="Submitted value" data-v="24480570">24,480,570</td><td data-label="Difference" data-v="-1395660" class="cdk-neg">-1,395,660</td></tr>
+<tr><th scope="row" data-v="2025">2025</th><td data-label="Invoices" data-v="634">634</td><td data-label="Invoiced value" data-v="25168247">25,168,247</td><td data-label="Submissions" data-v="369">369</td><td data-label="Submitted value" data-v="25567094">25,567,094</td><td data-label="Difference" data-v="-398847" class="cdk-neg">-398,847</td></tr>
+<tr><th scope="row" data-v="2024">2024</th><td data-label="Invoices" data-v="603">603</td><td data-label="Invoiced value" data-v="22368103">22,368,103</td><td data-label="Submissions" data-v="354">354</td><td data-label="Submitted value" data-v="20709534">20,709,534</td><td data-label="Difference" data-v="1658570">1,658,570</td></tr>
+<tr><th scope="row" data-v="2023">2023</th><td data-label="Invoices" data-v="404">404</td><td data-label="Invoiced value" data-v="18330641">18,330,641</td><td data-label="Submissions" data-v="281">281</td><td data-label="Submitted value" data-v="20821154">20,821,154</td><td data-label="Difference" data-v="-2490513" class="cdk-neg">-2,490,513</td></tr>
+<tr><th scope="row" data-v="2022">2022</th><td data-label="Invoices" data-v="402">402</td><td data-label="Invoiced value" data-v="20720364">20,720,364</td><td data-label="Submissions" data-v="233">233</td><td data-label="Submitted value" data-v="19187324">19,187,324</td><td data-label="Difference" data-v="1533039">1,533,039</td></tr>
+<tr><th scope="row" data-v="2021">2021</th><td data-label="Invoices" data-v="372">372</td><td data-label="Invoiced value" data-v="12829639">12,829,639</td><td data-label="Submissions" data-v="210">210</td><td data-label="Submitted value" data-v="11769052">11,769,052</td><td data-label="Difference" data-v="1060587">1,060,587</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">2021–26</th><td data-label="Invoices">3,106</td><td data-label="Invoiced value">122,501,904</td><td data-label="Submissions">1,803</td><td data-label="Submitted value">122,534,728</td><td data-label="Difference" class="cdk-neg">-32,824</td></tr></tfoot>
 </table>
 </div>
-<div class="card-b small muted">Difference is invoice value minus submission value for the same year.
-          The two are different documents, so a negative figure means a year's submissions carried earlier invoices — not a loss.</div>
-</div>
-<div class="sd-card">
+<p class="cdk-foot">Difference is invoice value minus submission value for the same year. The two are different documents, so a negative figure means a year's submissions carried earlier invoices — not a loss.</p>
+</section>
+
+<section class="cdk-card">
+<div class="cdk-card-h">
 <h2>Top buyers by invoiced value</h2>
-<div class="body">
+<div class="cdk-seg" role="group" aria-label="Rank buyers by">
+<button type="button" data-rank="value" aria-pressed="true">Value</button>
+<button type="button" data-rank="inv" aria-pressed="false">Invoices</button>
 </div>
 </div>
+<ol class="cdk-buyers">
+<li data-value="16711331" data-inv="292" data-wv="100.0%" data-wi="47.2%"><span class="cdk-buyer">PIAZZA ITALIA S.P.A <small>292 inv</small></span><span class="cdk-track"><span style="--w:100.0%"></span></span><b>16,711,331</b></li>
+<li data-value="15965886" data-inv="210" data-wv="95.5%" data-wi="34.0%"><span class="cdk-buyer">NEW YORKER <small>210 inv</small></span><span class="cdk-track"><span style="--w:95.5%"></span></span><b>15,965,886</b></li>
+<li data-value="15457667" data-inv="420" data-wv="92.5%" data-wi="68.0%"><span class="cdk-buyer">PEPCO (POLAND) <small>420 inv</small></span><span class="cdk-track"><span style="--w:92.5%"></span></span><b>15,457,667</b></li>
+<li data-value="10230109" data-inv="618" data-wv="61.2%" data-wi="100.0%"><span class="cdk-buyer">EUROFILE CONFECCION <small>618 inv</small></span><span class="cdk-track"><span style="--w:61.2%"></span></span><b>10,230,109</b></li>
+<li data-value="7988022" data-inv="409" data-wv="47.8%" data-wi="66.2%"><span class="cdk-buyer">WAREHOUSE <small>409 inv</small></span><span class="cdk-track"><span style="--w:47.8%"></span></span><b>7,988,022</b></li>
+<li data-value="7241640" data-inv="127" data-wv="43.3%" data-wi="20.6%"><span class="cdk-buyer">TAKKO <small>127 inv</small></span><span class="cdk-track"><span style="--w:43.3%"></span></span><b>7,241,640</b></li>
+<li data-value="4758112" data-inv="79" data-wv="28.5%" data-wi="12.8%"><span class="cdk-buyer">PIAZZA (TAG) <small>79 inv</small></span><span class="cdk-track"><span style="--w:28.5%"></span></span><b>4,758,112</b></li>
+<li data-value="4417015" data-inv="60" data-wv="26.4%" data-wi="9.7%"><span class="cdk-buyer">WEATHERPROOF <small>60 inv</small></span><span class="cdk-track"><span style="--w:26.4%"></span></span><b>4,417,015</b></li>
+</ol>
+</section>
+
 </div>
-<div>
-<div class="sd-card">
-<h2>What the capture does not have</h2>
-<div class="body">
-<div class="row"><span class="l">LC expiry date empty</span><span class="r">0 / 0</span></div>
-<div class="row"><span class="l">LC opening bank empty</span><span class="r">0 / 0</span></div>
-<div class="row"><span class="l">Invoice submit date empty</span><span class="r">0 / 0</span></div>
-<div class="row"><span class="l">Realisation with no value</span><span class="r">0 / 0</span></div>
-<div class="row"><span class="l">LC statuses present</span><span class="r"></span></div>
-</div>
-<div class="card-b small muted">
-          Because expiry, bank and dates are missing, an "LC expiring this month" or "dues by bank" list
-          cannot be built from this data — it would be invented. Those screens start working when the
-          Forms layer is harvested (the expiry and bank fields exist in the old-system form, not in the extract).
-        </div>
-</div>
-<div class="sd-card">
-<h2>Shipment value on record</h2>
-<div class="body">
-<div class="row"><span class="l">Documents</span><span class="r">0</span></div>
-<div class="row"><span class="l">Ship value</span><span class="r">0</span></div>
-<div class="row"><span class="l">Pending on realisation</span><span class="r">0</span></div>
-</div>
-</div>
+<div class="cdk-col">
+
+<section class="cdk-card">
+<div class="cdk-card-h"><h2>What the capture does not have</h2></div>
+<dl class="cdk-facts">
+<div><dt>LC expiry date empty</dt><dd>5,309 / 5,309</dd></div>
+<div><dt>LC opening bank empty</dt><dd>5,309 / 5,309</dd></div>
+<div><dt>Invoice submit date empty</dt><dd>3,820 / 3,820</dd></div>
+<div><dt>Realisation with no value</dt><dd>323 / 1,587</dd></div>
+<div><dt>LC statuses present</dt><dd>Opened (old system)</dd></div>
+</dl>
+<p class="cdk-foot">Because expiry, bank and dates are missing, an "LC expiring this month" or "dues by bank" list cannot be built from this data — it would be invented. Those screens start working when the Forms layer is harvested (the expiry and bank fields exist in the old-system form, not in the extract).</p>
+</section>
+
+<section class="cdk-card">
+<div class="cdk-card-h"><h2>Shipment value on record</h2></div>
+<dl class="cdk-facts">
+<div><dt>Documents</dt><dd>17,922</dd></div>
+<div><dt>Ship value</dt><dd>170,024,669</dd></div>
+<div><dt>Pending on realisation</dt><dd>1,081,312</dd></div>
+</dl>
+</section>
+
 </div>
 </div>
 </div>
@@ -221,5 +219,42 @@
 <script src="../../assets/js/head-colors.js"></script>
 <script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+/* Commercial Desk: year table sort + buyer ranking */
+(function () {
+  var root = document.getElementById('cdk');
+  var body = root.querySelector('.cdk-table tbody');
+  var sorters = root.querySelectorAll('[data-sort]');
+  sorters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var col = +btn.dataset.sort, th = btn.parentNode;
+      var dir = th.getAttribute('aria-sort') === 'descending' ? 'ascending' : 'descending';
+      sorters.forEach(function (b) { b.parentNode.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir);
+      Array.from(body.rows)
+        .sort(function (a, b) {
+          var d = a.cells[col].dataset.v - b.cells[col].dataset.v;
+          return dir === 'ascending' ? d : -d;
+        })
+        .forEach(function (r) { body.appendChild(r); });
+    });
+  });
+
+  var list = root.querySelector('.cdk-buyers');
+  var ranks = root.querySelectorAll('[data-rank]');
+  ranks.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.dataset.rank;
+      ranks.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+      Array.from(list.children)
+        .sort(function (a, b) { return b.dataset[key] - a.dataset[key]; })
+        .forEach(function (li) {
+          li.querySelector('.cdk-track span').style.setProperty('--w', key === 'inv' ? li.dataset.wi : li.dataset.wv);
+          list.appendChild(li);
+        });
+    });
+  });
+})();
+</script>
 </body>
 </html>

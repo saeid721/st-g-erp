@@ -109,33 +109,53 @@
 @media(max-width:1099px){.pe-f{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){.pe-f{grid-template-columns:minmax(0,1fr)}.pe-box{padding:12px}.pe input{height:40px;font-size:16px}}
 @media print{.pe-tabs,.pe .cb-pop{display:none!important}}
+.pe .cb>label{margin:0 0 4px}.pe .cb-box{position:relative;display:block}
+.pe .cb-box>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#98a2b3;pointer-events:none}
+.pe .cb-box input{height:42px;padding:0 36px;border:1px solid #d0d5dd!important;border-radius:10px;font-weight:600;text-overflow:ellipsis;transition:border-color .15s,box-shadow .15s}
+.pe .cb-box input:focus{outline:0;border-color:var(--a)!important;box-shadow:0 0 0 4px rgba(99,102,241,.16)}
+.pe .cb-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:#667085;cursor:pointer}
+.pe .cb-x:hover{background:#f2f4f7;color:#111}
+.pe .cb-o{white-space:normal;font-weight:600}.pe .cb-o b span{display:inline-block;margin-left:8px;font-weight:600}
+.pe-hint{display:none;margin:0;color:var(--m);font-size:13px}
+.pe.idle .pe-f{grid-template-columns:minmax(0,530px)}
+.pe.idle .pe-f>label,.pe.idle .pe-none{display:none!important}
+.pe.idle .pe-hint{display:block}
+@media(max-width:767px){.pe.idle .pe-f{grid-template-columns:minmax(0,1fr)}.pe .cb-box input{height:46px}}
+@media print{.pe .cb-x,.pe .cb-box>i,.pe-hint{display:none!important}}
 </style>
-<div class="pe">
+<div class="pe idle" id="pe">
 <nav class="pe-tabs no-print"><a href="production-cutting-bundles.html">Bundle Cards</a><a href="production-cutting-register-bundle.html">Bundle Register</a><a class="on" href="production-cutting-outside.html">Print &amp; Embroidery</a><a href="production-cutting-line.html">Bundle to Line</a></nav>
 <section class="pe-box">
 <div class="pe-h"><h2>Print &amp; Embroidery</h2><small>Bundles leave by a Store gate pass and come back after Security Return In.</small></div>
 <div class="pe-f">
-<div class="cb" id="cb"><label>Job<input id="job" value="25168024, SS27LO386-SL" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pop"></label><div class="cb-pop" id="pop" hidden></div></div>
+<div class="cb" id="cb"><label for="job">Job</label><span class="cb-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="job" placeholder="Job No, style or buyer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pop"><button type="button" class="cb-x" id="jobX" aria-label="Clear job" hidden><i class="fa-solid fa-xmark"></i></button></span><div class="cb-pop" id="pop" hidden></div></div>
 <label>Buyer<input id="buyer" readonly></label>
 <label>Order Qty<input id="oqty" readonly></label>
 <label>Outside work in the order's process<input id="work" readonly></label>
 </div>
 </section>
+<p class="pe-hint no-print">Choose a job that has bundle cards.</p>
 <div class="pe-none" id="none" role="status" hidden>The process of this order has no print, embroidery or wash. Merchandising adds it in <a href="../Merchandising-Masters/masters-kind-orderprocess.html">Order Entry → Order Process</a>; then its bundles can go out here.</div>
 </div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
+/* small screens: bring the active tab into view */
+var tabs=document.querySelector('.pe-tabs'),on=tabs.querySelector('.on');
+tabs.scrollLeft=on.getBoundingClientRect().left-tabs.getBoundingClientRect().left-(tabs.clientWidth-on.offsetWidth)/2;
 /* static data: work lists the print / embroidery / wash steps of the order */
 var JOBS=[{id:'25168024, SS27LO386-SL',buyer:'PEPCO (POLAND)',qty:84960,work:[]}];
-var job=$('job'),pop=$('pop'),cur=JOBS[0];
-function draw(){job.value=cur.id;$('buyer').value=cur.buyer;$('oqty').value=cur.qty.toLocaleString('en-US');$('work').value=cur.work.join(', ')||'none';$('none').hidden=cur.work.length>0}
+var job=$('job'),pop=$('pop'),cur=null;
+function draw(){
+ job.value=cur?cur.id:'';$('pe').classList.toggle('idle',!cur);$('jobX').hidden=!cur;
+ if(!cur)return;
+ $('buyer').value=cur.buyer;$('oqty').value=cur.qty.toLocaleString('en-US');$('work').value=cur.work.join(', ')||'none';$('none').hidden=cur.work.length>0}
 function show(q){
  var m=JOBS.filter(function(j){return (j.id+' '+j.buyer).toLowerCase().indexOf(q.toLowerCase())>-1});
- pop.innerHTML=m.length?m.map(function(j){return '<button type="button" class="cb-o" data-i="'+JOBS.indexOf(j)+'"><b>'+j.id+'</b>'+j.buyer+', '+j.qty.toLocaleString('en-US')+' pcs</button>'}).join(''):'<div class="cb-o">No job found</div>';
+ pop.innerHTML=m.length?m.map(function(j){var p=j.id.split(', ');return '<button type="button" class="cb-o" data-i="'+JOBS.indexOf(j)+'"><b>'+p[0]+'<span>'+p[1]+'</span></b>'+j.buyer+' \u00b7 '+(j.work.length?j.work.join(', '):'no outside work in its process')+'</button>'}).join(''):'<div class="cb-o">No job found</div>';
  pop.hidden=false;job.setAttribute('aria-expanded','true');
 }
-function hide(){pop.hidden=true;job.value=cur.id;job.setAttribute('aria-expanded','false')}
+function hide(){pop.hidden=true;job.value=cur?cur.id:'';job.setAttribute('aria-expanded','false')}
 function pick(b){cur=JOBS[b.dataset.i];draw();hide();job.blur()}
 job.onfocus=job.onclick=function(){job.select();show('')};
 job.oninput=function(){show(job.value.trim())};
@@ -145,11 +165,11 @@ job.onkeydown=function(e){
  if(e.key==='Enter'&&o){e.preventDefault();pick(o)}
  if(e.key==='ArrowDown'&&o){e.preventDefault();o.focus()}
 };
+$('jobX').onclick=function(){cur=null;draw();job.focus()};
 pop.onmousedown=function(e){e.preventDefault()};
 pop.onclick=function(e){var o=e.target.closest('button');if(o)pick(o)};
 pop.onkeydown=function(e){if(e.key==='Escape'){hide();e.target.blur()}};
 $('cb').addEventListener('focusout',function(e){if(!$('cb').contains(e.relatedTarget))hide()});
-draw();
 })();
 </script>
 </main>

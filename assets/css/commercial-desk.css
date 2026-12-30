@@ -1,0 +1,156 @@
+/* Commercial Desk – content area only. Header, sidebar and footer are not touched.
+   Layout follows the width of the content box (container queries), so it stays right
+   with the sidebar open, hidden, or in full screen. */
+
+.cdk{
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e5e7eb; --card:#fff;
+  --good:#0f6b5c; --good-soft:#e8f4f0; --warn:#b45f06; --warn-soft:#fdf3e6; --bad:#dc1f45;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px -14px rgba(15,23,42,.18);
+  container:cdk / inline-size;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  padding-bottom:44px; /* clears the fixed footer */
+}
+.cdk *,.cdk *::before,.cdk *::after{box-sizing:border-box}
+.cdk h1,.cdk h2,.cdk p,.cdk ul,.cdk ol,.cdk dl,.cdk dd{margin:0;padding:0}
+.cdk ul,.cdk ol{list-style:none}
+.cdk :focus-visible{outline:2px solid var(--good);outline-offset:2px}
+.cdk .cdk-print{display:none}
+
+/* heading */
+.cdk .cdk-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:18px}
+.cdk .cdk-head h1{font-size:clamp(21px,2.4vw,27px);font-weight:750;letter-spacing:-.025em;line-height:1.15}
+.cdk .cdk-head p{margin-top:5px;font-size:13px;color:var(--muted)}
+.cdk .cdk-stamp{text-align:right;font-size:12px;line-height:1.7;color:var(--muted)}
+.cdk .cdk-stamp b{color:var(--ink-2);font-weight:650}
+
+/* summary figures */
+.cdk .cdk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.cdk .cdk-kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px 15px;box-shadow:var(--shadow)}
+.cdk .cdk-kpi h2{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-right:38px;line-height:1.4}
+.cdk .cdk-kpi strong{display:block;margin:9px 0 6px;font-size:clamp(21px,2.6cqi,29px);font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.cdk .cdk-kpi p{font-size:12px;color:var(--muted)}
+.cdk .cdk-kpi-ic{position:absolute;top:13px;right:13px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f1f5f9;color:var(--ink-2);font-size:13px}
+.cdk .cdk-kpi.is-good{background:var(--good-soft);border-color:#cbe4dd}
+.cdk .cdk-kpi.is-good strong{color:var(--good)}
+.cdk .cdk-kpi.is-good .cdk-kpi-ic{background:#fff;color:var(--good)}
+.cdk .cdk-kpi.is-warn{background:var(--warn-soft);border-color:#f2d9b5}
+.cdk .cdk-kpi.is-warn strong{color:var(--warn)}
+.cdk .cdk-kpi.is-warn .cdk-kpi-ic{background:#fff;color:var(--warn)}
+.cdk .cdk-meter{height:4px;margin-top:10px;border-radius:9px;background:#f4e0c4;overflow:hidden}
+.cdk .cdk-meter span{display:block;width:var(--w);height:100%;background:var(--warn)}
+
+/* note */
+.cdk .cdk-note{display:flex;gap:12px;background:var(--warn-soft);border:1px solid #f2d9b5;border-radius:12px;padding:13px 16px;margin-bottom:16px;color:#6b3d05;font-size:13px;line-height:1.6}
+.cdk .cdk-note>i{margin-top:3px;color:var(--warn)}
+.cdk .cdk-note mark{background:#fff;color:#6b3d05;font-weight:750;padding:1px 7px;border-radius:6px}
+
+/* columns and cards */
+.cdk .cdk-cols{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;align-items:start}
+.cdk .cdk-col{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.cdk .cdk-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.cdk .cdk-card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;min-height:47px;padding:9px 16px;border-bottom:1px solid var(--line)}
+.cdk .cdk-card-h h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cdk .cdk-card-h a{font-size:12px;font-weight:650;color:var(--ink);text-decoration:none}
+.cdk .cdk-card-h a:hover{color:var(--good);text-decoration:underline}
+.cdk .cdk-foot{padding:12px 16px 14px;font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* year table */
+.cdk .cdk-scroll{overflow-x:auto}
+.cdk .cdk-table{width:100%;border-collapse:collapse;font-size:13px;margin:0}
+.cdk .cdk-table th,.cdk .cdk-table td{padding:10px 16px;text-align:right;white-space:nowrap;border-bottom:1px solid #eef0f3}
+.cdk .cdk-table th:first-child{text-align:left}
+.cdk .cdk-table thead th{padding-top:6px;padding-bottom:6px;background:#fafbfc}
+.cdk .cdk-table thead button{all:unset;cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);padding:4px 0}
+.cdk .cdk-table thead button::after{content:"↕";display:inline-block;width:12px;margin-left:3px;text-align:center;opacity:.35}
+.cdk .cdk-table th[aria-sort] button{color:var(--ink)}
+.cdk .cdk-table th[aria-sort="ascending"] button::after{content:"↑";opacity:1}
+.cdk .cdk-table th[aria-sort="descending"] button::after{content:"↓";opacity:1}
+.cdk .cdk-table thead button:focus-visible{outline:2px solid var(--good)}
+.cdk .cdk-table tbody th{font-weight:750;color:var(--ink)}
+.cdk .cdk-table tbody tr:hover>*{background:#f6faf9}
+.cdk .cdk-table tfoot>tr>*{background:#f8fafc;font-weight:750;border-top:2px solid var(--line)}
+.cdk .cdk-table .cdk-neg{color:var(--bad);font-weight:700}
+
+/* buyers */
+.cdk .cdk-seg{display:flex;gap:2px;padding:2px;border-radius:9px;background:#f1f5f9}
+.cdk .cdk-seg button{border:0;background:none;border-radius:7px;padding:5px 12px;font:600 12px/1.3 inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.cdk .cdk-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.cdk .cdk-buyers{padding:8px 16px 10px}
+.cdk .cdk-buyers li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;grid-template-areas:"name bar val";align-items:center;gap:6px 14px;padding:8px 0;border-bottom:1px solid #eef0f3;font-size:12.5px}
+.cdk .cdk-buyers li:last-child{border-bottom:0}
+.cdk .cdk-buyer{grid-area:name;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cdk .cdk-buyer small{font-size:11.5px;color:var(--muted);margin-left:4px}
+.cdk .cdk-track{grid-area:bar;height:7px;border-radius:9px;background:#eef0ec;overflow:hidden}
+.cdk .cdk-track span{display:block;width:var(--w);height:100%;border-radius:9px;background:var(--good);transition:width .35s ease}
+.cdk .cdk-buyers b{grid-area:val;min-width:82px;text-align:right}
+
+/* label / value lists */
+.cdk .cdk-facts{padding:6px 16px}
+.cdk .cdk-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.cdk .cdk-facts div:last-child{border-bottom:0}
+.cdk .cdk-facts dt{font-weight:400;color:var(--ink-2)}
+.cdk .cdk-facts dd{font-weight:700;text-align:right}
+
+/* laptop with sidebar, tablet landscape */
+@container cdk (max-width:1080px){
+  .cdk .cdk-cols{grid-template-columns:minmax(0,1fr)}
+}
+/* tablet */
+@container cdk (max-width:860px){
+  .cdk .cdk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cdk .cdk-kpi strong{font-size:25px}
+}
+/* large phone: each year becomes a small card, no sideways scroll */
+@container cdk (max-width:640px){
+  .cdk .cdk-table,.cdk .cdk-table tbody,.cdk .cdk-table tfoot{display:block;min-width:0}
+  .cdk .cdk-table thead{display:block}
+  .cdk .cdk-table thead tr{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;border-bottom:1px solid var(--line)}
+  .cdk .cdk-table thead th{display:block;flex:none;padding:0;border:0;background:none}
+  .cdk .cdk-table thead button{display:block;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:11px}
+  .cdk .cdk-table tbody tr,.cdk .cdk-table tfoot tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .cdk .cdk-table tbody th,.cdk .cdk-table tbody td,.cdk .cdk-table tfoot th,.cdk .cdk-table tfoot td{display:block;padding:0;border:0;background:none;text-align:left}
+  .cdk .cdk-table tbody th,.cdk .cdk-table tfoot th{grid-column:1/-1;font-size:15px}
+  .cdk .cdk-table td::before{content:attr(data-label);display:block;font-size:11px;font-weight:500;color:var(--muted)}
+  .cdk .cdk-table tfoot tr{background:#f8fafc;border-bottom:0}
+
+  .cdk .cdk-buyers li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name val" "bar bar"}
+}
+/* phone */
+@container cdk (max-width:440px){
+  .cdk .cdk-kpis{grid-template-columns:minmax(0,1fr);gap:10px}
+  .cdk .cdk-stamp{text-align:left}
+}
+
+@media (prefers-reduced-motion:reduce){.cdk .cdk-track span{transition:none}}
+
+@media print{
+  .cdk{padding:0}
+  .cdk .cdk-print{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px solid #111;padding-bottom:6px;margin-bottom:10px;font-size:8pt}
+  .cdk .cdk-print img{width:88px;height:34px;object-fit:contain}
+  .cdk .cdk-print b,.cdk .cdk-print span{display:block}
+  .cdk .cdk-print b{font-size:14pt}
+  .cdk .cdk-seg,.cdk .cdk-card-h a,.cdk .cdk-table thead button::after{display:none}
+  .cdk .cdk-card,.cdk .cdk-kpi{box-shadow:none}
+  .cdk .cdk-kpi,.cdk .cdk-buyers li,.cdk tr{break-inside:avoid}
+  .cdk *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* the theme styles every table header cell; keep the year column looking like its row */
+html body .content .cdk .cdk-table tbody th,
+html body .content .cdk .cdk-table tfoot th{position:static;background-color:transparent;border:0!important;border-bottom:1px solid #eef0f3!important;box-shadow:none!important;text-transform:none;color:var(--ink)}
+html body .content .cdk .cdk-table thead th{border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;background-color:#fafbfc}
+html body .content .cdk .cdk-table tbody tr:hover>th{background-color:#f6faf9}
+@container cdk (max-width:640px){
+  html body .content .cdk .cdk-table tbody th,
+  html body .content .cdk .cdk-table tfoot th,
+  html body .content .cdk .cdk-table thead th{border:0!important}
+  html body .content .cdk .cdk-table thead th{background-color:transparent}
+}
+
+/* two columns on a laptop: tighter table so no column is cut off */
+@container cdk (min-width:1081px) and (max-width:1320px){
+  html body .content .cdk .cdk-table th,html body .content .cdk .cdk-table td{padding-left:9px;padding-right:9px}
+  .cdk .cdk-table thead button{letter-spacing:0;font-size:11px}
+}
+html body .content .cdk .cdk-table tfoot th{background-color:transparent!important}

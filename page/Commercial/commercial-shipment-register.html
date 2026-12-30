@@ -75,6 +75,7 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/commercial-shipment-register.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,37 +87,9 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Shipment Register (FOB / CM)</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">168</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">72</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">16</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">34,351</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
+<main class="content">
+<link href="../../assets/css/datepicker.css" rel="stylesheet">
+<div class="pk-only pk-head">
 <img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
 <div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
 <div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
@@ -124,44 +97,130 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<div class="card"><div class="card-b sr-top">
-<form class="sr-f" method="get">
-<select aria-label="Company" name="company"><option value="">All companies</option>
-<option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<input aria-label="Buyer" name="buyer" placeholder="Buyer" style="max-width:150px" value=""/>
-<input aria-label="Ship from" name="frm" placeholder="Ship from" style="max-width:130px" value=""/>
-<input aria-label="Ship to" name="to" placeholder="Ship to" style="max-width:130px" value=""/>
-<input aria-label="Search" name="q" placeholder="Job No, style, PO, colour, LC, merchandiser" style="min-width:240px" value=""/>
-<button class="btn" type="submit">Show</button>
-<a class="btn" href="commercial-shipment-register.html">Excel</a>
-</form>
-<span class="small muted">FOB comes from the shipment line. CM comes from the order budget of the same Job No; a line with no budget shows no CM.</span>
-</div></div>
-<div class="card"><div class="card-b sr-sum">
-<div class="sr-stat"><span>Lines</span><b>0</b></div>
-<div class="sr-stat"><span>Quantity</span><b>0</b></div>
-<div class="sr-stat"><span>FOB value</span><b>0.00</b></div>
-<div class="sr-stat"><span>CM value</span><b>0.00</b></div>
-</div></div>
-<div class="card"><div class="card-b flush"><div class="tablewrap"><table class="grid sr">
-<thead><tr><th>Job No</th><th>Co.</th><th>Buyer</th><th>Style / PO</th><th>Colour</th><th>Item</th>
-<th class="num">Qty</th><th class="num">FOB</th><th class="num">FOB value</th><th class="num">CM / pc</th>
-<th class="num">CM value</th><th>LC</th><th>Ship date</th><th>Merch.</th></tr></thead>
-<tbody><tr><td>SG-26-1200</td><td>648</td><td>Reliance</td><td>ST-4100</td><td>Black</td><td>Single Jersey 160 GSM</td><td>4,105</td><td>27,151.00</td><td>39,385.00</td><td>4,078.00</td><td>30,012.00</td><td>SG-26-1200</td><td>02-Dec-2026</td><td>645</td></tr><tr><td>SG-26-1213</td><td>254</td><td>UCM Sportswear</td><td>ST-4107</td><td>Navy</td><td>Single Jersey 160 GSM</td><td>3,111</td><td>39,669.00</td><td>12,572.00</td><td>21,830.00</td><td>1,603.00</td><td>SG-26-1213</td><td>15-Dec-2026</td><td>320</td></tr><tr><td>SG-26-1226</td><td>438</td><td>Pearltex</td><td>ST-4114</td><td>Grey Melange</td><td>Single Jersey 160 GSM</td><td>4,480</td><td>45,586.00</td><td>26,745.00</td><td>45,430.00</td><td>39,526.00</td><td>SG-26-1226</td><td>08-Dec-2026</td><td>433</td></tr><tr><td>SG-26-1239</td><td>326</td><td>Reliance</td><td>ST-4121</td><td>Grey Melange</td><td>Single Jersey 160 GSM</td><td>4,487</td><td>6,932.00</td><td>12,568.00</td><td>12,336.00</td><td>24,687.00</td><td>SG-26-1239</td><td>13-Dec-2026</td><td>201</td></tr><tr><td>SG-26-1252</td><td>17</td><td>Pearltex</td><td>ST-4128</td><td>Grey Melange</td><td>Poly Bag</td><td>6,446</td><td>8,729.00</td><td>23,155.00</td><td>36,179.00</td><td>26,470.00</td><td>SG-26-1252</td><td>11-Dec-2026</td><td>422</td></tr><tr><td>SG-26-1265</td><td>676</td><td>Fashion Linq</td><td>ST-4135</td><td>Black</td><td>Zipper</td><td>6,254</td><td>37,496.00</td><td>17,252.00</td><td>26,586.00</td><td>13,730.00</td><td>SG-26-1265</td><td>15-Dec-2026</td><td>300</td></tr><tr><td>SG-26-1278</td><td>362</td><td>UCM Sportswear</td><td>ST-4142</td><td>Grey Melange</td><td>Single Jersey 160 GSM</td><td>5,073</td><td>44,733.00</td><td>2,857.00</td><td>23,575.00</td><td>11,416.00</td><td>SG-26-1278</td><td>08-Dec-2026</td><td>732</td></tr><tr><td>SG-26-1291</td><td>142</td><td>Fashion Linq</td><td>ST-4149</td><td>Navy</td><td>Sewing Thread</td><td>9,427</td><td>9,575.00</td><td>37,570.00</td><td>30,252.00</td><td>31,808.00</td><td>SG-26-1291</td><td>08-Dec-2026</td><td>173</td></tr><tr><td>SG-26-1304</td><td>386</td><td>Piazza Italia</td><td>ST-4156</td><td>Navy</td><td>Main Label</td><td>7,138</td><td>25,900.00</td><td>42,444.00</td><td>39,259.00</td><td>14,835.00</td><td>SG-26-1304</td><td>10-Dec-2026</td><td>497</td></tr><tr><td>SG-26-1317</td><td>526</td><td>UCM Sportswear</td><td>ST-4163</td><td>Navy</td><td>Zipper</td><td>11,564</td><td>9,781.00</td><td>47,499.00</td><td>18,289.00</td><td>40,256.00</td><td>SG-26-1317</td><td>15-Dec-2026</td><td>611</td></tr><tr><td>SG-26-1330</td><td>386</td><td>UCM Sportswear</td><td>ST-4170</td><td>Grey Melange</td><td>Poly Bag</td><td>8,859</td><td>15,129.00</td><td>9,425.00</td><td>9,247.00</td><td>45,623.00</td><td>SG-26-1330</td><td>17-Dec-2026</td><td>103</td></tr><tr><td>SG-26-1343</td><td>565</td><td>Pearltex</td><td>ST-4177</td><td>Grey Melange</td><td>Single Jersey 160 GSM</td><td>11,272</td><td>38,403.00</td><td>10,707.00</td><td>21,567.00</td><td>2,183.00</td><td>SG-26-1343</td><td>13-Dec-2026</td><td>737</td></tr></tbody>
-</table></div></div></div>
-<style>
-.sr-top{display:flex;flex-direction:column;gap:6px}
-.sr-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.sr-sum{display:flex;gap:8px;flex-wrap:wrap}
-.sr-stat{border:1px solid #e2e8f0;border-radius:8px;padding:5px 11px;min-width:110px;background:#fff}
-.sr-stat span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#64748b}
-.sr-stat b{display:block;font-size:14px;color:#0f172a}
-.sr-stat i{display:block;font-size:11px;color:#64748b;font-style:normal}
-.sr-stat.co{background:#f8fafc}
-table.sr td{vertical-align:top}
-.sr-wrap{max-width:220px;white-space:normal!important}
-.nowrap{white-space:nowrap}
-</style>
+<div class="sr">
+<section class="sr-card no-print">
+<div class="sr-filters">
+<select class="sr-ctl" id="srCo" aria-label="Company"><option value="">All companies</option><option>FKCL</option><option>VAL</option><option>OTHER</option></select>
+<input class="sr-ctl sr-buyer" id="srBuyer" list="srBuyers" aria-label="Buyer" placeholder="Buyer" autocomplete="off">
+<datalist id="srBuyers"><option>NEW YORKER FASHION LOGISTICS</option><option>RG PUBLICIDAD Y REGALOS DE EMPRESA</option></datalist>
+<label class="sr-date">Ship from <input class="sr-ctl" type="date" id="srFrom" data-dn-ready="1" data-today-btn="1"></label>
+<label class="sr-date">Ship to <input class="sr-ctl" type="date" id="srTo" data-dn-ready="1" data-today-btn="1"></label>
+<input class="sr-ctl sr-q" id="srQ" type="search" aria-label="Search" placeholder="Job No, style, PO, colour, LC, merchandiser">
+<button type="button" class="sr-btn" id="srShow">Show</button>
+<button type="button" class="sr-btn" id="srExcel">Excel</button>
+<button type="button" class="sr-btn sr-clear" id="srClear" hidden>Clear</button>
+</div>
+<p class="sr-note">FOB comes from the shipment line. CM comes from the order budget of the same Job No; a line with no budget shows no CM.</p>
+</section>
+<section class="sr-card sr-sum" id="srSum" aria-live="polite"><div class="sr-stat" data-stat="lines"><span>Lines</span><b>17,922</b></div><div class="sr-stat" data-stat="qty"><span>Quantity</span><b>46,009,541</b></div><div class="sr-stat" data-stat="fob"><span>FOB value</span><b>170,024,668.69</b></div><div class="sr-stat" data-stat="cm"><span>CM value</span><b>29,741,974.97</b></div><div class="sr-stat sr-co" data-stat="VAL"><span>VAL</span><b>22,015,474 pcs</b><i>80,344,505 FOB · 9,583,063 CM · 6739 without CM</i></div><div class="sr-stat sr-co" data-stat="FKCL"><span>FKCL</span><b>23,813,638 pcs</b><i>89,048,234 FOB · 19,919,624 CM · 1873 without CM</i></div><div class="sr-stat sr-co sr-last" data-stat="OTHER"><span>Other</span><b>180,429 pcs</b><i>631,929 FOB · 239,288 CM · 6 without CM</i></div></section>
+<section class="sr-card sr-table-card">
+<div class="sr-scroll" id="srScroll">
+<table class="sr-table" id="srTable">
+<thead><tr><th scope="col"><button type="button" class="sr-sort">Job No</button></th><th scope="col"><button type="button" class="sr-sort">Co.</button></th><th scope="col"><button type="button" class="sr-sort">Buyer</button></th><th scope="col"><button type="button" class="sr-sort">Style / PO</button></th><th scope="col"><button type="button" class="sr-sort">Colour</button></th><th scope="col"><button type="button" class="sr-sort">Item</button></th><th scope="col" class="sr-qty"><button type="button" class="sr-sort">Qty</button></th><th scope="col" class="sr-money"><button type="button" class="sr-sort">FOB</button></th><th scope="col" class="sr-money"><button type="button" class="sr-sort">FOB value</button></th><th scope="col" class="sr-money"><button type="button" class="sr-sort">CM / pc</button></th><th scope="col" class="sr-money"><button type="button" class="sr-sort">CM value</button></th><th scope="col"><button type="button" class="sr-sort">LC</button></th><th scope="col"><button type="button" class="sr-sort">Ship date</button></th><th scope="col"><button type="button" class="sr-sort">Merch.</button></th></tr></thead>
+<tbody>
+<tr><td data-label="Job No" class="sr-job"><b>1912012</b><small>835330</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">NEW YORKER FASHION LOGISTICS</td><td data-label="Style / PO">835330</td><td data-label="Colour">BLACK</td><td data-label="Item" class="sr-item">MENS L/S SHIRT</td><td data-label="Qty">14,000</td><td data-label="FOB">2.50</td><td data-label="FOB value">35,000.00</td><td data-label="CM / pc">—</td><td data-label="CM value">—</td><td data-label="LC" class="sr-lc">FKCL/NY/F3/19-20</td><td data-label="Ship date" class="sr-nw">2020-06-30</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816017</b><small>5185-2</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5185<small>PO 5185-2</small></td><td data-label="Colour">WHITE</td><td data-label="Item" class="sr-item">MENS L/S SHIRT</td><td data-label="Qty">680</td><td data-label="FOB">3.19</td><td data-label="FOB value">2,169.20</td><td data-label="CM / pc">1.50</td><td data-label="CM value">1,020.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358443</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816020</b><small>5188-4</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5188<small>PO 5188-4</small></td><td data-label="Colour">BLACK</td><td data-label="Item" class="sr-item">MENS S/S SHIRT</td><td data-label="Qty">6,160</td><td data-label="FOB">3.14</td><td data-label="FOB value">19,342.40</td><td data-label="CM / pc">1.40</td><td data-label="CM value">8,624.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358233</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816020</b><small>5188-3</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5188<small>PO 5188-3</small></td><td data-label="Colour">BLUISH BLUE</td><td data-label="Item" class="sr-item">MENS S/S SHIRT</td><td data-label="Qty">1,200</td><td data-label="FOB">5.39</td><td data-label="FOB value">6,468.00</td><td data-label="CM / pc">1.40</td><td data-label="CM value">1,680.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358233</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816020</b><small>5188-3</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5188<small>PO 5188-3</small></td><td data-label="Colour">CEMENT GREY</td><td data-label="Item" class="sr-item">MENS S/S SHIRT</td><td data-label="Qty">1,320</td><td data-label="FOB">5.39</td><td data-label="FOB value">7,114.80</td><td data-label="CM / pc">1.40</td><td data-label="CM value">1,848.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358233</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816020</b><small>5188-3</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5188<small>PO 5188-3</small></td><td data-label="Colour">OCEAN NAVY BLUE</td><td data-label="Item" class="sr-item">MENS S/S SHIRT</td><td data-label="Qty">1,160</td><td data-label="FOB">5.39</td><td data-label="FOB value">6,252.40</td><td data-label="CM / pc">1.40</td><td data-label="CM value">1,624.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358233</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816020</b><small>5188-2</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5188<small>PO 5188-2</small></td><td data-label="Colour">WHITE</td><td data-label="Item" class="sr-item">MENS S/S SHIRT</td><td data-label="Qty">5,320</td><td data-label="FOB">3.99</td><td data-label="FOB value">21,226.80</td><td data-label="CM / pc">1.40</td><td data-label="CM value">7,448.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358233</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816020</b><small>5188-2</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5188<small>PO 5188-2</small></td><td data-label="Colour">SKY BLUE</td><td data-label="Item" class="sr-item">MENS S/S SHIRT</td><td data-label="Qty">3,160</td><td data-label="FOB">3.99</td><td data-label="FOB value">12,608.40</td><td data-label="CM / pc">1.40</td><td data-label="CM value">4,424.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358233</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816020</b><small>5188-1</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5188<small>PO 5188-1</small></td><td data-label="Colour">SKY BLUE</td><td data-label="Item" class="sr-item">MENS S/S SHIRT</td><td data-label="Qty">2,080</td><td data-label="FOB">3.39</td><td data-label="FOB value">7,051.20</td><td data-label="CM / pc">1.40</td><td data-label="CM value">2,912.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358233</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816020</b><small>5188-1</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5188<small>PO 5188-1</small></td><td data-label="Colour">WHITE</td><td data-label="Item" class="sr-item">MENS S/S SHIRT</td><td data-label="Qty">5,160</td><td data-label="FOB">3.39</td><td data-label="FOB value">17,492.40</td><td data-label="CM / pc">1.40</td><td data-label="CM value">7,224.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358233</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816025</b><small>5189-2</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5189<small>PO 5189-2</small></td><td data-label="Colour">SKY BLUE</td><td data-label="Item" class="sr-item">LADIES S/S SHIRT</td><td data-label="Qty">1,200</td><td data-label="FOB">3.21</td><td data-label="FOB value">3,852.00</td><td data-label="CM / pc">1.60</td><td data-label="CM value">1,920.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358232</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816025</b><small>5189-2</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5189<small>PO 5189-2</small></td><td data-label="Colour">LOTTO RED</td><td data-label="Item" class="sr-item">LADIES S/S SHIRT</td><td data-label="Qty">3,840</td><td data-label="FOB">3.21</td><td data-label="FOB value">12,326.40</td><td data-label="CM / pc">1.60</td><td data-label="CM value">6,144.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358232</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816025</b><small>5189-2</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5189<small>PO 5189-2</small></td><td data-label="Colour">WHITE</td><td data-label="Item" class="sr-item">LADIES S/S SHIRT</td><td data-label="Qty">8,760</td><td data-label="FOB">3.21</td><td data-label="FOB value">28,119.60</td><td data-label="CM / pc">1.60</td><td data-label="CM value">14,016.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358232</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+<tr><td data-label="Job No" class="sr-job"><b>1816025</b><small>5189-2</small></td><td data-label="Co.">OTHER</td><td data-label="Buyer" class="sr-buy">RG PUBLICIDAD Y REGALOS DE EMPRESA</td><td data-label="Style / PO">5189<small>PO 5189-2</small></td><td data-label="Colour">BLACK</td><td data-label="Item" class="sr-item">LADIES S/S SHIRT</td><td data-label="Qty">3,280</td><td data-label="FOB">3.21</td><td data-label="FOB value">10,528.80</td><td data-label="CM / pc">1.60</td><td data-label="CM value">5,248.00</td><td data-label="LC" class="sr-lc">XXX7654CI0358232</td><td data-label="Ship date" class="sr-nw">2018-12-31</td><td data-label="Merch.">monjurul</td></tr>
+</tbody>
+</table>
+<div class="sr-empty" id="srEmpty" hidden><b>No shipment line matches these filters</b>Change the filters or press Clear.</div>
+</div>
+<div class="sr-foot"><span>First 800 lines shown. Narrow the filters or use Excel for the full list.</span><span id="srCount"></span></div>
+</section>
+</div>
+<script src="../../assets/js/datepicker.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var table = $('srTable'), body = table.tBodies[0], order = [].slice.call(body.rows), list = order;
+  var ids = ['srCo', 'srBuyer', 'srFrom', 'srTo', 'srQ'];
+  var stats = [].slice.call(document.querySelectorAll('[data-stat]'));
+  var full = stats.map(function (s) { return s.innerHTML; });   // whole register totals, shown while no filter is set
+
+  /* a cell as text: the second line is kept apart from the first */
+  var text = function (r, i) { return [].map.call(r.cells[i].childNodes, function (n) { return n.textContent; }).join(' '); };
+  var num = function (v) { return parseFloat(v.replace(/,/g, '')) || 0; };
+  var fmt = function (v, d) { return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  var add = function (rows, i) { return rows.reduce(function (t, r) { return t + num(text(r, i)); }, 0); };
+
+  function totals(filtered) {
+    stats.forEach(function (box, k) {
+      if (!filtered) { box.innerHTML = full[k]; box.hidden = false; return; }
+      var key = box.dataset.stat, b = box.querySelector('b');
+      if (key === 'lines') b.textContent = fmt(list.length, 0);
+      else if (key === 'qty') b.textContent = fmt(add(list, 6), 0);
+      else if (key === 'fob') b.textContent = fmt(add(list, 8), 2);
+      else if (key === 'cm') b.textContent = fmt(add(list, 10), 2);
+      else {
+        var rows = list.filter(function (r) { return text(r, 1) === key; });
+        box.hidden = !rows.length;
+        b.textContent = fmt(add(rows, 6), 0) + ' pcs';
+        box.querySelector('i').textContent = fmt(add(rows, 8), 0) + ' FOB · ' + fmt(add(rows, 10), 0) + ' CM · ' +
+          rows.filter(function (r) { return text(r, 10) === '—'; }).length + ' without CM';
+      }
+    });
+  }
+
+  function show() {
+    var co = $('srCo').value, buyer = $('srBuyer').value.trim().toLowerCase(), from = $('srFrom').value,
+        to = $('srTo').value, q = $('srQ').value.trim().toLowerCase();
+    var filtered = !!(co || buyer || from || to || q);
+    $('srTo').min = from; $('srFrom').max = to;
+    list = order.filter(function (r) {
+      var d = text(r, 12);
+      return (!co || text(r, 1) === co) && (!buyer || text(r, 2).toLowerCase().indexOf(buyer) > -1) &&
+        (!from || d >= from) && (!to || d <= to) &&
+        (!q || [0, 3, 4, 11, 13].some(function (i) { return text(r, i).toLowerCase().indexOf(q) > -1; }));
+    });
+    body.replaceChildren.apply(body, list);
+    table.hidden = !list.length;
+    $('srEmpty').hidden = !!list.length;
+    $('srClear').hidden = !filtered;
+    $('srCount').textContent = list.length + ' lines in this view';
+    totals(filtered);
+  }
+
+  function excel() {
+    var head = [].map.call(table.tHead.rows[0].cells, function (c) { return c.textContent; });
+    var data = [head].concat(list.map(function (r) { return head.map(function (h, i) { return text(r, i); }); }));
+    var csv = data.map(function (r) { return r.map(function (v) { return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
+    a.download = 'Shipment-Register.csv';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  [].forEach.call(table.tHead.rows[0].cells, function (th, i) {
+    th.querySelector('button').onclick = function () {
+      var dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+      [].forEach.call(th.parentNode.cells, function (c) { c.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+      order.sort(function (a, b) {
+        return dir * (i >= 6 && i <= 10 ? num(text(a, i)) - num(text(b, i)) : text(a, i).localeCompare(text(b, i), undefined, { numeric: true }));
+      });
+      show();
+    };
+  });
+  ids.forEach(function (id) { $(id).addEventListener(id === 'srBuyer' || id === 'srQ' ? 'input' : 'change', show); });
+  $('srShow').onclick = show;
+  $('srExcel').onclick = excel;
+  $('srClear').onclick = function () { ids.forEach(function (id) { $(id).value = ''; }); show(); };
+  window.addEventListener('load', function () { var x = $('stExport'); if (x) x.onclick = excel; });
+  show();
+})();
+</script>
 </main>
 </div>
 </div>

@@ -117,19 +117,34 @@
 @media(max-width:1399px){.bc-f{grid-template-columns:repeat(4,minmax(0,1fr))}.bc .s3{grid-column:span 4}.bc .s2{grid-column:span 4}}
 @media(max-width:1199px){.bc-2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){
-.bc-f{grid-template-columns:repeat(2,minmax(0,1fr))}.bc .s3,.bc .s2,.bc .cb,.bc-f>label:nth-child(4){grid-column:1/-1}.bc-box{padding:12px}
+.bc-f{grid-template-columns:repeat(2,minmax(0,1fr))}.bc .s3,.bc .s2,.bc .cb,.bc-f>label:nth-child(-n+4){grid-column:1/-1}.bc-box{padding:12px}
 .bc input,.bc select{height:40px;font-size:16px}.bc-btns{width:100%}.bc-btns .b{flex:1}.bc-btns small{width:100%}
 .bc th,.bc td{padding:6px;font-size:12px}.bc-toast{bottom:96px}
 }
 @media print{.bc-tabs,.bc .b,.bc-toast{display:none!important}.bc-x.sc{max-height:none;overflow:visible}.bc thead th{position:static}.bc-2{grid-template-columns:minmax(0,1fr)}body.bc-sum .bc-g{display:none!important}}
+.bc .cb-box{position:relative;display:block}
+.bc .cb-box>i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#98a2b3;font-size:13px;pointer-events:none}
+.bc .cb-box input{height:42px;padding:0 30px;text-overflow:ellipsis;border:1px solid #d0d5dd!important;border-radius:10px;font-size:13px;font-weight:600;transition:border-color .15s,box-shadow .15s}
+.bc .cb-box input:focus{outline:0;border-color:var(--a)!important;box-shadow:0 0 0 4px rgba(99,102,241,.16)}
+.bc .cb-x{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:28px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:#667085;cursor:pointer}
+.bc .cb-x:hover{background:#f2f4f7;color:#111}
+.bc .cb-o b span{display:inline-block}
+.bc .cb-o{white-space:normal}
+.bc-hint{display:none}
+.bc.idle .bc-f{grid-template-columns:minmax(0,380px)}
+.bc.idle .bc-f>.cb{grid-column:1/-1}
+.bc.idle .bc-f>label,.bc.idle .bc-btns,.bc.idle #body,.bc.idle #empty{display:none!important}
+.bc.idle .bc-hint{display:block;margin:0;font-size:13px}
+@media(max-width:767px){.bc.idle .bc-f{grid-template-columns:minmax(0,1fr)}.bc .cb-box input{height:46px;font-size:16px}.bc .cb-pop{width:100%;max-width:100%}}
+@media print{.bc .cb-x,.bc .cb-box>i,.bc-hint{display:none!important}}
 </style>
-<div class="bc" id="bc">
+<div class="bc idle" id="bc">
 <nav class="bc-tabs no-print"><a class="on" href="production-cutting-bundles.html">Bundle Cards</a><a href="production-cutting-register-bundle.html">Bundle Register</a><a href="production-cutting-outside.html">Print &amp; Embroidery</a><a href="production-cutting-line.html">Bundle to Line</a></nav>
 <section class="bc-box">
 <div class="bc-h"><h2>Bundle Cards</h2><div class="bc-btns"><small id="printed"></small>
 <button type="button" class="b" id="del">Delete Bundles</button><button type="button" class="b" id="sum">Print Summary</button><button type="button" class="b p" id="cards">Print Cards</button><button type="button" class="b p" id="make" hidden>Create Bundles</button></div></div>
 <div class="bc-f">
-<div class="cb" id="cb"><label>Cut<input id="cut" value="25168024, Cut 1" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cutPop"></label>
+<div class="cb" id="cb"><label for="cut">Cut</label><span class="cb-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="cut" placeholder="Job No, style or buyer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cutPop"><button type="button" class="cb-x" id="cutX" aria-label="Clear cut" hidden><i class="fa-solid fa-xmark"></i></button></span>
 <div class="cb-pop" id="cutPop" hidden></div></div>
 <label>Buyer<input value="PEPCO (POLAND)" readonly></label><label>Style<input value="SS27LO386-SL" readonly></label><label>Colour<input value="MD PINK (14-3205) TCX" readonly></label><label>PO<input value="SS27LO386-SL" readonly></label><label>Cut Date<input value="17-Dec-2026" readonly></label><label>Layers<input value="200" readonly></label><label>Pieces<input value="3,200" readonly></label>
 <label class="s3">Parts<input id="parts" value="Front, Back, Sleeve" disabled></label>
@@ -137,6 +152,7 @@
 <label class="s2">Reprint bundle no<input id="re" placeholder="5, 17, 40-44"></label>
 </div>
 </section>
+<p class="bc-hint no-print">Choose a cut. Its bundles are created on the Cut Entry page, or here.</p>
 <div class="bc-2" id="body">
 <section class="bc-box"><div class="bc-h"><h2>Bundle summary</h2></div><div class="bc-x" id="summary"></div></section>
 <section class="bc-box bc-g"><div class="bc-h"><h2>Bundles of garments</h2></div><p id="note"></p><div class="bc-x sc" id="list"></div></section>
@@ -213,14 +229,20 @@ $('del').onclick=function(){
 };
 $('make').onclick=function(){if(!read())return;plan();live=true;$('re').value='';draw();toast('Bundles created.')};
 /* Cut field dropdown */
-var CUTS=[{id:'25168024, Cut 1',style:'SS27LO386-SL',info:'PEPCO (POLAND), MD PINK (14-3205) TCX, Shell, 3,200 pcs'}],cut=$('cut'),pop=$('cutPop'),chosen=CUTS[0].id;
+var CUTS=[{id:'25168024, Cut 1',style:'SS27LO386-SL',info:'PEPCO (POLAND), MD PINK (14-3205) TCX, Shell, 3,200 pcs'}],cut=$('cut'),pop=$('cutPop'),chosen='';
 function show(q){
  var m=CUTS.filter(function(c){return (c.id+' '+c.style+' '+c.info).toLowerCase().indexOf(q.toLowerCase())>-1});
  pop.innerHTML=m.length?m.map(function(c){return '<button type="button" class="cb-o" data-id="'+c.id+'"><b>'+c.id+'<span>'+c.style+'</span></b>'+c.info+'</button>'}).join(''):'<div class="cb-o">No cut found</div>';
  pop.hidden=false;cut.setAttribute('aria-expanded','true');
 }
 function hide(){pop.hidden=true;cut.value=chosen;cut.setAttribute('aria-expanded','false')}
-function pick(id){chosen=id;hide();cut.blur()}
+function setCut(id){
+ chosen=id;cut.value=id;$('bc').classList.toggle('idle',!id);$('cutX').hidden=!id;
+ if(id){draw();return}
+ $('summary').innerHTML=$('list').innerHTML=$('note').textContent=$('printed').textContent='';$('re').value='';
+}
+function pick(id){setCut(id);hide();cut.blur()}
+$('cutX').onclick=function(){setCut('');cut.focus()};
 cut.onfocus=cut.onclick=function(){cut.select();show('')};
 cut.oninput=function(){show(cut.value.trim())};
 cut.onkeydown=function(e){
@@ -234,7 +256,7 @@ $('cb').addEventListener('focusout',function(e){if(!$('cb').contains(e.relatedTa
 pop.onmousedown=function(e){e.preventDefault()};
 pop.onkeydown=function(e){if(e.key==='Escape'){hide();e.target.blur()}};
 
-read();plan();draw();
+read();plan();
 })();
 </script>
 </main>

@@ -127,18 +127,33 @@
 }
 @media(max-width:767px){.mp-f{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-cb,.mp-f .w{grid-column:1/-1}.mp input,.mp select{height:40px;font-size:16px}.mp-box{padding:12px}.mp td:last-child .b{width:100%}}
 @media print{.mp-tabs,.mp .b,.mp-toast{display:none}}
+.mp .mp-cb>label{margin:0 0 4px}.mp .cb-box{position:relative;display:block}
+.mp .cb-box>i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#98a2b3;pointer-events:none}
+.mp .cb-box input{height:42px;padding:0 30px;font-weight:600;text-overflow:ellipsis;border-radius:10px}
+.mp .cb-x{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:28px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:#667085;cursor:pointer}
+.mp .cb-x:hover{background:#f2f4f7;color:#111}.mp .cb-x:focus-visible{outline:3px solid #6366f1}
+.mp .mp-pop{max-height:min(340px,50vh);scrollbar-width:thin}
+.mp .o{white-space:normal;font-weight:600}.mp .o b span{display:inline-block;margin-left:8px;font-weight:600}
+.mp .mp-hint{display:none;margin:0;color:var(--m);font-size:13px}
+.mp.idle .mp-f{grid-template-columns:minmax(0,380px)}
+.mp.idle .mp-f>.mp-cb{grid-column:1/-1}
+.mp.idle .mp-f>label,.mp.idle #add,.mp.idle>section~section{display:none!important}
+.mp.idle .mp-hint{display:block}
+@media(max-width:767px){.mp.idle .mp-f{grid-template-columns:minmax(0,1fr)}.mp .cb-box input{height:46px}.mp .mp-pop{min-width:100%;width:100%;max-width:100%}}
+@media print{.mp .cb-x,.mp .cb-box>i,.mp .mp-hint{display:none!important}}
 </style>
-<div class="mp">
+<div class="mp idle" id="mp">
 <nav class="mp-tabs no-print"><a class="b" href="production-cutting-plan.html">Cut Plan</a><a class="b on" href="production-cutting-markers.html" aria-current="page">Markers</a></nav>
 <section class="mp-box">
 <div class="mp-h"><h2>Markers</h2><button type="button" class="b on" id="add">+ Marker</button></div>
 <div class="mp-f">
-<div class="mp-cb" id="cb"><label>Job No<input id="job" autocomplete="off"></label><div class="mp-pop" id="pop" hidden></div></div>
+<div class="mp-cb" id="cb"><label for="job">Job No</label><span class="cb-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="job" placeholder="Job No, style or buyer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pop"><button type="button" class="cb-x" id="jobX" aria-label="Clear job" hidden><i class="fa-solid fa-xmark"></i></button></span><div class="mp-pop" id="pop" hidden></div></div>
 <label>Buyer<input id="buyer" readonly></label><label>Style<input id="style" readonly></label>
 <label class="w">Colour<select id="colour"></select></label><label class="w">Fabric<select id="fabric"></select></label>
 <label>Budget<input id="budget" readonly></label><label>Fabric price<input id="price" readonly></label>
 </div>
 </section>
+<p class="mp-hint no-print">Choose a Job No to begin.</p>
 <section class="mp-box"><div class="mp-h"><h2>Markers of this job</h2></div><div id="list"></div><p id="note"></p></section>
 <div class="mp-toast" id="toast" role="status" hidden></div>
 </div>
@@ -149,7 +164,7 @@ var P='PEPCO (POLAND)';
 var JOBS=[['25168024','SS27LO386-SL',P,84960],['26390002','3668/500','PULL&BEAR',457980],['26168001','SS27LO70- GRANADA SKY',P,101040],['26168004','SS27LO388-GRANADA SKY',P,92000],['25168025','SS27LO089-SL',P,97040],['26168002','SS27LO70-WINETESTING',P,88280],['26168003','SS27LO388-WINETESTING',P,72040]];
 var DATA={'25168024':[{no:'M-01',v:[2,4,4,4,2,20,4,0.06,53,86],plies:200,cuts:1,saved:true}]};
 var H=['Marker','XS','S','M','L','XL','Yards','Inches','End loss','Width','Eff. %','Pcs','Yds/dz','Plies cut','Cuts',''];
-var job,rows;
+var job=null,rows=[];
 function n(x){return Math.max(0,parseFloat(x)||0)}
 function calc(m){var p=0,i;for(i=0;i<5;i++)p+=n(m.v[i]);var y=n(m.v[5])+n(m.v[6])/36;return{p:p,d:p&&y?((y+n(m.v[7]))*12/p).toFixed(2):'—'}}
 function toast(t){var x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(x.t);x.t=setTimeout(function(){x.hidden=true},3000)}
@@ -162,7 +177,7 @@ function draw(){
  $('list').innerHTML=rows.length?'<table><thead><tr>'+H.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+body+'</tbody></table>':'<p>No marker for this job yet. Press + Marker to add one.</p>';
 }
 function setJob(j){
- job=j;rows=DATA[j[0]]=DATA[j[0]]||[];var main=j===JOBS[0];
+ job=j;$('mp').classList.remove('idle');$('jobX').hidden=false;rows=DATA[j[0]]=DATA[j[0]]||[];var main=j===JOBS[0];
  $('job').value=j[0];$('style').value=j[1];$('buyer').value=j[2];
  $('colour').innerHTML='<option>'+(main?'MD PINK (14-3205) TCX':'—')+'</option>';
  $('fabric').innerHTML='<option>'+(main?'Shell, 80% VISCOSE 20% NYLON':'—')+'</option>';
@@ -171,13 +186,33 @@ function setJob(j){
  draw();
 }
 function show(q){
- var h=JOBS.map(function(j,i){return j.join(' ').toLowerCase().indexOf(q)<0?'':'<button type="button" class="o" data-j="'+i+'"><b>'+j[0]+' &nbsp;'+j[1]+'</b>'+j[2]+', '+j[3].toLocaleString('en-US')+' pcs</button>'}).join('');
- $('pop').innerHTML=h||'<span class="o">No job found</span>';$('pop').hidden=false;
+ var h=JOBS.map(function(j,i){return j.join(' ').toLowerCase().indexOf(q)<0?'':'<button type="button" class="o" data-j="'+i+'"><b>'+j[0]+'<span>'+j[1]+'</span></b>'+j[2]+', '+j[3].toLocaleString('en-US')+' pcs</button>'}).join('');
+ $('pop').innerHTML=h||'<span class="o">No job found</span>';$('pop').hidden=false;$('job').setAttribute('aria-expanded','true');
 }
-$('job').onfocus=function(){this.select();show('')};
+function hide(){$('pop').hidden=true;$('job').value=job?job[0]:'';$('job').setAttribute('aria-expanded','false')}
+function pick(b){setJob(JOBS[b.dataset.j]);hide();$('job').blur()}
+$('job').onfocus=$('job').onclick=function(){this.select();show('')};
 $('job').oninput=function(){show(this.value.trim().toLowerCase())};
-$('pop').onclick=function(e){var b=e.target.closest('[data-j]');if(b){$('pop').hidden=true;setJob(JOBS[b.dataset.j])}};
-$('cb').addEventListener('focusout',function(e){if(!this.contains(e.relatedTarget)){$('pop').hidden=true;$('job').value=job[0]}});
+$('job').onkeydown=function(e){
+ var o=$('pop').querySelector('button');
+ if(e.key==='Escape')hide();
+ if(e.key==='Enter'&&o){e.preventDefault();pick(o)}
+ if(e.key==='ArrowDown'&&o){e.preventDefault();o.focus()}
+};
+$('pop').onmousedown=function(e){if(e.target.closest('button'))e.preventDefault()};
+$('pop').onclick=function(e){var o=e.target.closest('button');if(o)pick(o)};
+$('pop').onkeydown=function(e){
+ if(e.key==='Escape'){hide();e.target.blur();return}
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ e.preventDefault();
+ var n=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;
+ (n||(e.key==='ArrowUp'?$('job'):e.target)).focus();
+};
+$('cb').addEventListener('focusout',function(e){if(!this.contains(e.relatedTarget))hide()});
+/* clear: back to the first screen */
+$('jobX').onclick=function(){
+ job=null;rows=[];$('list').innerHTML='';$('mp').classList.add('idle');this.hidden=true;$('job').value='';$('job').focus();
+};
 $('add').onclick=function(){
  if(rows.some(function(m){return !m.saved}))return toast('Save the new marker first.');
  rows.push({no:'New',v:['','','','','','','',0.06,53,''],plies:0,cuts:0,saved:false});draw();
@@ -193,7 +228,6 @@ $('list').onclick=function(e){
  if(c.d==='—')return toast('Write the marker length.');
  m.no='M-'+String(+x+1).padStart(2,'0');m.saved=true;draw();toast(m.no+' saved.');
 };
-setJob(JOBS[0]);
 })();
 </script>
 </main>
