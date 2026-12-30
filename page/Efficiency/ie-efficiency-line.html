@@ -23,6 +23,7 @@
 <link href="../../assets/css/entry-pop.css" rel="stylesheet"/>
 <link href="../../assets/css/date-nav.css" rel="stylesheet"/>
 <link href="../../assets/css/theme.css" rel="stylesheet"/>
+<link href="../../assets/css/efficiency-line.css" rel="stylesheet"/>
 <script src="../../assets/js/theme.js"></script>
 <script>
 /* Filters stay put: a report / list opened again (reload, menu, back) shows the last filter, search and date range used on
@@ -86,7 +87,7 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Line-wise</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">259</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">72</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">27</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">59,183</b></div></div>
+<main class="content">
 <style>
 .pk-only{display:none}
 @media print{
@@ -124,50 +125,124 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<form class="toolbar no-print" method="get">
-<div class="fld"><label>Month</label><input name="month" type="month" value="2026-12"/></div>
-<div class="fld"><label>Factory</label>
-<select name="factory">
-<option>Shangu Apparels</option><option>Shangu Knit</option></select>
+<div id="lwe">
+<div class="lw-box lw-bar">
+<div class="lw-month"><button class="lw-btn" type="button" id="lwPrev" aria-label="Previous month">‹</button>
+<label>Month<input class="lw-field" type="month" id="lwMonth" value="2026-12"></label>
+<button class="lw-btn" type="button" id="lwNext" aria-label="Next month">›</button></div>
+<label>Factory<select class="lw-field" id="lwFactory"><option>Farseeing Knit Composite Ltd.</option><option>Shangu Apparels</option></select></label>
+<label>Floor<select class="lw-field" id="lwFloor"><option value="">All floors</option><option>1F</option><option>2F</option><option>3F</option></select></label>
+<button class="lw-btn primary" type="button" id="lwApply">Apply</button>
+<nav><a class="lw-btn" aria-current="page" href="ie-efficiency-line.html">Line-wise</a><a class="lw-btn" href="ie-efficiency-floor.html">Floor-wise</a><a class="lw-btn" href="ie-efficiency-rank.html">Ranking</a></nav>
 </div>
-<div class="fld"><label>Floor</label>
-<select name="floor" onchange="this.form.submit()">
-<option value="">All floors</option>
-<option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option></select></div>
-<button class="btn" type="submit">Apply</button>
-<div class="spacer"></div>
-<a class="btn" href="ie-efficiency-line.html">Line-wise</a>
-<a class="btn" href="ie-efficiency-floor.html">Floor-wise</a>
-<a class="btn" href="ie-efficiency-rank.html">Ranking</a>
-</form>
-<div class="card"><div class="tablewrap">
-<table class="grid">
-<thead>
-<tr>
-<th style="width:56px">Rank</th><th class="w80">Line</th>
-<th class="r">Total Target</th>
-<th class="r">Total Production</th>
-<th class="r">Achieve %</th>
-<th class="r">Available Min</th>
-<th class="r">Produce Min</th>
-<th class="r">Efficiency %</th>
-<th class="r">Eff. On Standard %</th>
-<th class="r">Avg WH</th>
-<th class="r">Avg MP</th>
-<th class="r">Earn $</th>
-<th class="r">Cost $</th>
-<th class="r">P / L $</th>
-</tr>
-</thead>
-<tbody><tr><td>237</td><td>2F-9</td><td>45,210.00</td><td>Rib 1x1</td><td>74.0%</td><td>929</td><td>299</td><td>91.5%</td><td>84.7%</td><td>850</td><td>674</td><td>400</td><td>20,040.00</td><td>144</td></tr><tr><td>672</td><td>2F-7</td><td>47,344.00</td><td>Main Label</td><td>68.9%</td><td>927</td><td>291</td><td>83.3%</td><td>85.9%</td><td>629</td><td>854</td><td>531</td><td>19,093.00</td><td>632</td></tr><tr><td>228</td><td>2F-12</td><td>15,871.00</td><td>Sewing Thread</td><td>56.1%</td><td>702</td><td>592</td><td>94.9%</td><td>87.3%</td><td>378</td><td>33</td><td>726</td><td>35,099.00</td><td>83</td></tr><tr><td>134</td><td>2F-3</td><td>22,508.00</td><td>Rib 1x1</td><td>52.2%</td><td>654</td><td>792</td><td>58.1%</td><td>64.1%</td><td>70</td><td>466</td><td>614</td><td>37,566.00</td><td>619</td></tr><tr><td>836</td><td>1F-12</td><td>3,314.00</td><td>Single Jersey 160 GSM</td><td>75.7%</td><td>488</td><td>123</td><td>73.3%</td><td>64.9%</td><td>358</td><td>348</td><td>553</td><td>38,454.00</td><td>245</td></tr><tr><td>233</td><td>1F-5</td><td>37,677.00</td><td>Rib 1x1</td><td>64.4%</td><td>838</td><td>601</td><td>75.6%</td><td>53.3%</td><td>806</td><td>187</td><td>39</td><td>34,274.00</td><td>284</td></tr><tr><td>444</td><td>2F-14</td><td>25,737.00</td><td>Single Jersey 160 GSM</td><td>94.0%</td><td>290</td><td>751</td><td>55.9%</td><td>56.9%</td><td>409</td><td>534</td><td>612</td><td>28,006.00</td><td>241</td></tr><tr><td>692</td><td>2F-15</td><td>4,786.00</td><td>Sewing Thread</td><td>94.3%</td><td>347</td><td>683</td><td>95.4%</td><td>55.1%</td><td>499</td><td>599</td><td>146</td><td>29,467.00</td><td>474</td></tr><tr><td>709</td><td>2F-10</td><td>47,626.00</td><td>Poly Bag</td><td>72.0%</td><td>359</td><td>640</td><td>60.4%</td><td>69.7%</td><td>299</td><td>787</td><td>208</td><td>6,210.00</td><td>763</td></tr><tr><td>928</td><td>2F-2</td><td>35,030.00</td><td>Single Jersey 160 GSM</td><td>71.3%</td><td>212</td><td>819</td><td>83.0%</td><td>60.7%</td><td>281</td><td>216</td><td>583</td><td>47,155.00</td><td>868</td></tr><tr><td>313</td><td>2F-8</td><td>2,701.00</td><td>Main Label</td><td>83.8%</td><td>746</td><td>26</td><td>54.8%</td><td>61.0%</td><td>23</td><td>865</td><td>894</td><td>43,246.00</td><td>749</td></tr><tr><td>775</td><td>2F-6</td><td>42,500.00</td><td>Poly Bag</td><td>63.6%</td><td>373</td><td>652</td><td>59.2%</td><td>79.8%</td><td>373</td><td>323</td><td>117</td><td>4,099.00</td><td>767</td></tr></tbody>
-</table>
-</div></div>
+<div class="lw-kpis" id="lwKpis"></div>
+<div class="lw-box"><div class="lw-scroll"><table><thead><tr></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="lw-empty" id="lwEmpty" hidden>No production data for this month and floor. Choose another month or floor.</div></div>
+</div>
 </main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
 <script src="../../assets/js/premium-ui.js"></script>
 <script src="../../assets/js/head-colors.js"></script>
+<script>
+(function () {
+  /* factory index, floor, line, target, production, SAM, manpower, hours a day, days, CM $ per piece */
+  var lines = [
+    [0,'1F','1F-01',31200,27450,11.5,52,10,26,1.15],[0,'1F','1F-02',28600,23100,12.8,50,10,26,1.20],
+    [0,'1F','1F-03',33800,31900,9.6,48,10,26,0.95],[0,'2F','2F-01',24700,17350,15.2,55,10,26,1.45],
+    [0,'2F','2F-02',29900,26010,10.9,49,10,26,1.05],[0,'3F','3F-01',26000,18980,13.4,54,10,25,1.25],
+    [1,'1F','1F-01',27300,24100,10.4,46,10,26,1.00],[1,'2F','2F-01',23400,19200,14.1,53,10,26,1.35],
+    [1,'3F','3F-01',30500,25900,11.2,51,10,25,1.10]
+  ];
+  /* month, label, production factor against December */
+  var months = [['2026-10','October 2026',0.93],['2026-11','November 2026',0.97],['2026-12','December 2026',1]];
+  var DAY_COST = 14, STANDARD_HOURS = 8;
+  var cols = [['rank','Rank'],['line','Line'],['target','Total target'],['prod','Total production'],['ach','Achieve %'],['avail','Available min'],['made','Produce min'],['eff','Efficiency %'],['std','Eff. on standard %'],['wh','Avg WH'],['mp','Avg MP'],['earn','Earn $'],['cost','Cost $'],['pl','P / L $']];
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('lwe'), sortKey = 'rank', dir = 1, rows = [];
+  var div = function (a, b) { return b ? a / b : 0; };
+  var num = function (v, d) { return v.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+  var money = function (v) { return (v < 0 ? '-$' : '$') + num(Math.abs(v)); };
+
+  function ratios(r) {
+    r.ach = div(r.prod, r.target) * 100; r.eff = div(r.made, r.avail) * 100; r.std = div(r.made, r.stdMin) * 100;
+    r.wh = div(r.hrs, r.n); r.mp = div(r.men, r.n); r.pl = r.earn - r.cost;
+    return r;
+  }
+  function calc() {
+    var m = months.filter(function (x) { return x[0] === $('lwMonth').value; })[0], floor = $('lwFloor').value, f = $('lwFactory').selectedIndex;
+    rows = !m ? [] : lines.filter(function (l) { return l[0] === f && (!floor || l[1] === floor); }).map(function (l) {
+      var prod = Math.round(l[4] * m[2]);
+      return ratios({ line: l[2], target: l[3], prod: prod, made: prod * l[5], avail: l[6] * l[7] * l[8] * 60,
+        stdMin: l[6] * STANDARD_HOURS * l[8] * 60, hrs: l[7], men: l[6], n: 1, earn: prod * l[9], cost: l[6] * l[8] * DAY_COST });
+    });
+    rows.slice().sort(function (a, b) { return b.eff - a.eff; }).forEach(function (r, i) { r.rank = i + 1; });
+    draw();
+  }
+  function tone(key, v) {
+    if (key === 'pl') return v < 0 ? 'bad' : 'good';
+    if (key === 'ach') return v >= 85 ? 'good' : v >= 75 ? 'mid' : 'bad';
+    if (key === 'eff') return v >= 55 ? 'good' : v >= 45 ? 'mid' : 'bad';
+    return '';
+  }
+  function text(key, v) {
+    if (key === 'rank' || key === 'line') return v;
+    if (key === 'earn' || key === 'cost' || key === 'pl') return money(v);
+    if (key === 'ach' || key === 'mp') return num(v, 1) + (key === 'ach' ? '%' : '');
+    if (key === 'eff' || key === 'std') return num(v, 2) + '%';
+    return num(v, key === 'wh' ? 2 : 0);
+  }
+  function fill(tr, r, total) {
+    cols.forEach(function (c, i) {
+      var td = tr.insertCell();
+      if (total && i < 2) { td.textContent = i ? '' : 'Total (' + rows.length + ' lines)'; return; }
+      td.setAttribute('data-label', c[1]);
+      td.textContent = text(c[0], r[c[0]]);
+      var t = tone(c[0], r[c[0]]);
+      if (t && rows.length) td.className = t;
+    });
+  }
+  function draw() {
+    var head = root.querySelector('thead tr'), body = root.querySelector('tbody'), foot = root.querySelector('tfoot');
+    [].forEach.call(head.children, function (th, i) {
+      if (cols[i][0] === sortKey) th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+      else th.removeAttribute('aria-sort');
+    });
+    body.textContent = ''; foot.textContent = '';
+    rows.slice().sort(function (a, b) { return dir * (sortKey === 'line' ? a.line.localeCompare(b.line) : a[sortKey] - b[sortKey]); })
+      .forEach(function (r) { fill(body.insertRow(), r); });
+    var sum = { target: 0, prod: 0, made: 0, avail: 0, stdMin: 0, hrs: 0, men: 0, n: 0, earn: 0, cost: 0 };
+    rows.forEach(function (r) { for (var k in sum) sum[k] += r[k]; });
+    ratios(sum);
+    fill(foot.insertRow(), sum, true);
+    $('lwEmpty').hidden = rows.length > 0;
+    var kpis = [['Total production', num(sum.prod)], ['Achievement', num(sum.ach, 1) + '%'], ['Efficiency', num(sum.eff, 2) + '%'], ['Profit / loss', money(sum.pl)]];
+    $('lwKpis').innerHTML = kpis.map(function (k) { return '<div class="lw-box"><span>' + k[0] + '</span><b>' + k[1] + '</b></div>'; }).join('');
+  }
+
+  cols.forEach(function (c) {
+    var th = document.createElement('th');
+    th.textContent = c[1]; th.tabIndex = 0;
+    function sort() { dir = sortKey === c[0] ? -dir : 1; sortKey = c[0]; draw(); }
+    th.addEventListener('click', sort);
+    th.addEventListener('keydown', function (e) { if (e.key === 'Enter') sort(); });
+    root.querySelector('thead tr').appendChild(th);
+  });
+  function step(by) {
+    var p = ($('lwMonth').value || '2026-12').split('-');
+    var d = new Date(+p[0], +p[1] - 1 + by, 1);
+    $('lwMonth').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+    calc();
+  }
+  $('lwMonth').addEventListener('change', calc);
+  $('lwMonth').addEventListener('click', function () { try { this.showPicker(); } catch (e) {} });
+  $('lwPrev').addEventListener('click', function () { step(-1); });
+  $('lwNext').addEventListener('click', function () { step(1); });
+  $('lwApply').addEventListener('click', calc);
+  calc();
+})();
+</script>
 <script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 </body>
