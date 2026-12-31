@@ -1,0 +1,13 @@
+/* Store Location: shared register and form layout */
+@import url("merch-m-store-transfer.css");
+
+.rq .sl-list :is(th,td){text-align:left}
+.rq .sl-list td a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.rq .sl-fields{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr)}
+
+@container (max-width:1100px){
+.rq .sl-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:600px){
+.rq .sl-fields{grid-template-columns:minmax(0,1fr)}
+}

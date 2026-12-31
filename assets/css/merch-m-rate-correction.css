@@ -1,0 +1,19 @@
+/* Rate Correction: Store Transfer layout with its own columns */
+@import url("merch-m-store-transfer.css");
+
+.rq .rr-fields input[readonly]{background:#f1f3f5;cursor:default}
+.rq .rr-fields .sa-wide{grid-column:span 2}
+.rq .rr-items th:nth-child(2){width:11%}
+.rq .rr-items th:nth-child(3){width:19%}
+.rq .rr-items :is(th,td){text-align:left}
+.rq .rr-items :is(th,td):is(:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9)){text-align:right}
+.rq .rr-items select{width:100%}
+.rq .sa-list :is(th,td){text-align:left}
+.rq .sa-list :is(th,td):nth-child(9){text-align:right}
+
+@container (max-width:900px){
+.rq .rr-items td,.rq .sa-list td{text-align:left!important}
+}
+@container (max-width:600px){
+.rq .rr-fields .sa-wide{grid-column:auto}
+}

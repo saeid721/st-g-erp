@@ -1,0 +1,16 @@
+/* Material Loan: Store Transfer layout with its own columns */
+@import url("merch-m-store-transfer.css");
+
+.rq .ml-fields .sa-wide{grid-column:span 2}
+.rq .ml-items th:nth-child(2){width:24%}
+.rq .ml-items :is(th,td):nth-child(7){text-align:right}
+.rq .ml-items :is(th,td):nth-child(8){text-align:left}
+.rq .sa-list :is(th,td):is(:nth-child(6),:nth-child(7)){text-align:left}
+.rq .sa-list :is(th,td):is(:nth-child(8),:nth-child(9)){text-align:right}
+
+@container (max-width:900px){
+.rq .ml-items td{text-align:left!important}
+}
+@container (max-width:600px){
+.rq .ml-fields .sa-wide{grid-column:auto}
+}

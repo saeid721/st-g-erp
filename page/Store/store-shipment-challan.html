@@ -86,37 +86,8 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Shipment by Store</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">765</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">59</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">9</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">73,533</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
+<main class="content">
+<div class="pk-only pk-head">
 <img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
 <div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
 <div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
@@ -124,26 +95,108 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Store Keeper</div><div>Store In-charge</div><div>Head of Store</div><div>Approved by</div></div></template>
-<style>
-.ck{color:#111;font-size:14px}.ck *{box-sizing:border-box}.ck .bx{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:15px 17px;margin-bottom:13px}.ck .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ck h3{font-size:16.5px;font-weight:700;margin:0 auto 0 0}
-.ck .b{background:#fff;color:#111;border:1px solid #111;border-radius:8px;padding:8px 15px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.ck .b.k,.ck a.b.k{background:#111!important;color:#fff!important}.ck td.w{white-space:normal;text-align:left}.ck td.w .b{margin:1px 0}.ck .b:disabled{opacity:.45;cursor:default}.ck .b.sm{padding:4px 10px;font-size:13px}
-.ck .g{display:grid;gap:11px 14px;margin-top:12px;grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}.ck label{display:block;font-size:12px;font-weight:600;color:#4b5563}.ck input,.ck select{width:100%;border:1px solid #9ca3af;border-radius:7px;padding:7px 9px;font-size:14px;font-weight:600;color:#111;background:#fff;height:37px;margin-top:4px}.ck input:disabled,.ck select:disabled,.ck .ro{background:#f3f4f6;border-color:#e5e7eb;font-weight:500}
-.ck .ro{border:1px solid #e5e7eb;border-radius:7px;padding:8px 10px;height:37px;margin-top:4px;color:#111;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:13px}.ck .kp>div{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:11px 15px}.ck .kp b{display:block;font-size:22px;margin:2px 0}.ck .kp span{color:#6b7280;font-size:12.5px}
-.ck .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ck .two.w{grid-template-columns:5fr 4fr}.ck .sc{overflow-x:auto}
-.ck table{border-collapse:collapse;width:100%;margin-top:11px}.ck th,.ck td{border:1px solid #e5e7eb;padding:7px 9px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ck th{background:#f3f4f6;color:#374151;font-size:12.5px;text-align:center;position:static}.ck td.a{text-align:left}.ck td input{margin:0;height:32px;text-align:right;min-width:52px;padding:5px 7px}.ck td.a input{text-align:left}.ck tr.tt td{background:#002060;color:#fff;font-weight:700}
-.ck .ok{color:#047857;font-weight:700}.ck .bad{color:#b91c1c;font-weight:700}.ck .s{color:#6b7280;font-size:12.5px}.ck .pk{position:relative}.ck .dd{position:absolute;z-index:60;top:64px;left:0;width:520px;max-height:340px;overflow:auto;background:#fff;border:1px solid #9ca3af;border-radius:9px;box-shadow:0 10px 28px rgba(0,0,0,.16)}.ck .dd div{padding:8px 12px;cursor:pointer;border-bottom:1px solid #f1f3f5}.ck .dd div:hover{background:#f3f4f6}
-.ck .bar{height:26px;display:flex;border-radius:7px;overflow:hidden;margin:12px 0 5px;font-size:12px;font-weight:700;color:#fff}.ck .bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}.ck .msg{padding:10px 14px;border-radius:9px;margin-bottom:12px;font-weight:600;border:1px solid}.ck .msg.e{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.ck .msg.g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-.ck .msg.g{display:block;margin-top:0}.ck .kp b span{font-size:inherit;color:inherit}.ck .kp b span.ok{color:#047857}.ck .kp b span.bad{color:#b91c1c}
-.ck .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
-@media(max-width:1100px){.ck .two,.ck .two.w{grid-template-columns:1fr}.ck .g{grid-template-columns:repeat(3,minmax(0,1fr))}.ck .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ck .dd{width:90vw;max-width:520px}}
-</style>
-<style>.ck .two.w{grid-template-columns:5fr 3fr}.ck .two>div{min-width:0}.ck .sd td,.ck .sd th{white-space:normal;padding:6px 8px;font-size:13px}.ck .sd td.n{white-space:nowrap}.ck tr.pk{cursor:pointer}.ck tr.pk:hover td{background:#f3f4f6}.ck tr.on td{background:#eef2ff}
-.ck .st,.ck .pill{display:inline-block;border:1px solid #9ca3af;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}.ck .st{margin-left:6px}.ck .st.out,.ck .p-Shipped{background:#15803d;color:#fff;border-color:#15803d}.ck .st.void{color:#b91c1c;border-color:#b91c1c}
-.ck .p-Pass{color:#15803d;border-color:#15803d}.ck .p-Fail{color:#b91c1c;border-color:#b91c1c}.ck .p-Inspection{color:#9a6700;border-color:#9a6700}.ck .p-Final{background:#111;color:#fff;border-color:#111}.ck .p-Re-check{color:#b45309;border-color:#b45309;background:#fff7ed}
-.ck input[type=checkbox]{width:17px;height:17px}.ck .gpl{border:1px solid #d1d5db;border-radius:8px;padding:9px 12px;margin-top:10px;background:#fafafa}</style>
-<div class="ck" id="ck"></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Shipment by Store — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>08-Dec-2026</td><td>SG-26-1200</td><td>Pearltex</td><td>ST-4100</td><td>Rib 1x1</td><td>9,341</td><td>29,025.00</td><td>Running</td></tr><tr><td>2</td><td>13-Dec-2026</td><td>SG-26-1213</td><td>UCM Sportswear</td><td>ST-4107</td><td>Rib 1x1</td><td>9,199</td><td>13,258.00</td><td>Completed</td></tr><tr><td>3</td><td>10-Dec-2026</td><td>SG-26-1226</td><td>UCM Sportswear</td><td>ST-4114</td><td>Main Label</td><td>11,024</td><td>42,467.00</td><td>Approved</td></tr><tr><td>4</td><td>05-Dec-2026</td><td>SG-26-1239</td><td>Deltex</td><td>ST-4121</td><td>Rib 1x1</td><td>11,044</td><td>2,702.00</td><td>Approved</td></tr><tr><td>5</td><td>09-Dec-2026</td><td>SG-26-1252</td><td>PEPCO</td><td>ST-4128</td><td>Main Label</td><td>9,119</td><td>40,318.00</td><td>Approved</td></tr><tr><td>6</td><td>12-Dec-2026</td><td>SG-26-1265</td><td>Pearltex</td><td>ST-4135</td><td>Main Label</td><td>4,883</td><td>47,263.00</td><td>Completed</td></tr><tr><td>7</td><td>09-Dec-2026</td><td>SG-26-1278</td><td>Fashion Linq</td><td>ST-4142</td><td>Main Label</td><td>9,933</td><td>28,650.00</td><td>Running</td></tr><tr><td>8</td><td>02-Dec-2026</td><td>SG-26-1291</td><td>UCM Sportswear</td><td>ST-4149</td><td>Main Label</td><td>8,398</td><td>3,990.00</td><td>Running</td></tr><tr><td>9</td><td>20-Dec-2026</td><td>SG-26-1304</td><td>PEPCO</td><td>ST-4156</td><td>Poly Bag</td><td>11,325</td><td>45,968.00</td><td>Running</td></tr><tr><td>10</td><td>08-Dec-2026</td><td>SG-26-1317</td><td>Fashion Linq</td><td>ST-4163</td><td>Zipper</td><td>4,538</td><td>31,208.00</td><td>Approved</td></tr><tr><td>11</td><td>18-Dec-2026</td><td>SG-26-1330</td><td>Fashion Linq</td><td>ST-4170</td><td>Sewing Thread</td><td>3,733</td><td>15,025.00</td><td>Running</td></tr><tr><td>12</td><td>10-Dec-2026</td><td>SG-26-1343</td><td>PEPCO</td><td>ST-4177</td><td>Zipper</td><td>3,933</td><td>46,987.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/store-shipment.css" rel="stylesheet"/>
+<div class="sh-wrap">
+<section class="sh-card">
+<header><h2>New shipment challan</h2><div class="sh-actions no-print"><button type="button" id="new">New</button><a href="store-shipment-register.html">Register</a><button type="button" id="save">Save draft</button></div></header>
+<p id="msg" role="alert" hidden></p>
+<div class="sh-grid">
+<div class="sh-field"><label for="sdate">Shipment date <em>*</em></label><div class="sh-date"><button type="button" data-step="-1" data-for="sdate" aria-label="Previous day">‹</button><input type="date" id="sdate" data-today-btn="1"/><button type="button" data-step="1" data-for="sdate" aria-label="Next day">›</button><button type="button" id="today">Today</button></div></div><div class="sh-field"><label for="unit">Prod. Unit <em>*</em></label><select id="unit" data-combo><option value="">Choose</option><option>FKCL</option><option>VAL</option></select></div><div class="sh-field"><label for="buyer">Buyer <em>*</em></label><select id="buyer" data-combo><option value="">Choose</option><option>Demo Buyer A</option><option>Demo Buyer B</option></select></div><div class="sh-field"><label for="mode">Ship mode</label><select id="mode" data-combo><option value="">—</option><option>Sea</option><option>Air</option><option>Road</option><option>Sea-Air</option><option>Courier</option></select></div><div class="sh-field"><label for="port">Port / place of loading <em>*</em></label><input type="text" id="port"/></div><div class="sh-field"><label for="depot">Depot / forwarder (C&amp;F)</label><input type="text" id="depot"/></div>
+<div class="sh-field"><label for="vehicle">Vehicle No <em>*</em></label><input type="text" id="vehicle"/></div><div class="sh-field"><label for="driver">Driver name <em>*</em></label><input type="text" id="driver"/></div><div class="sh-field"><label for="mobile">Driver mobile</label><input type="text" id="mobile"/></div><div class="sh-field"><label for="transport">Transport company</label><input type="text" id="transport"/></div><div class="sh-field"><label for="seal">Seal / lock No</label><input type="text" id="seal"/></div><div class="sh-field"><label for="remarks">Remarks</label><input type="text" id="remarks"/></div>
+</div>
+<p class="sh-note">Choose the unit and the buyer: the packing lists that passed Final Inspection appear below.</p>
+</section>
+<div class="sh-cols">
+<section class="sh-card">
+<header><h2>Packing lists ready for shipment (PASS, not yet shipped)</h2></header>
+<table class="sh-table" id="ready"><thead><tr><th><input type="checkbox" id="tickAll" aria-label="Select all"/></th><th>Packing List No</th><th>Job No</th><th>PO No</th><th>Style</th><th>Destination</th><th>Del Date</th><th>Cartons</th><th>Quantity</th><th>G.W. kg</th><th>CBM</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-key="FKCL|Demo Buyer A" data-ct="120" data-q="2400" data-kg="1320.5" data-cbm="8.4" hidden><td data-label="Select"><input type="checkbox" aria-label="Ship PL-DEMO-01"/></td><td data-label="Packing List No">PL-DEMO-01</td><td data-label="Job No">DEMO-001</td><td data-label="PO No">PO-1001</td><td data-label="Style">Demo Polo</td><td data-label="Destination">Hamburg</td><td data-label="Del Date">2027-01-10</td><td data-label="Cartons">120</td><td data-label="Quantity">2,400</td><td data-label="G.W. kg">1320.5</td><td data-label="CBM">8.40</td><td data-label="Status"><span>Pass</span></td></tr>
+<tr data-key="FKCL|Demo Buyer A" data-ct="80" data-q="1600" data-kg="880.0" data-cbm="5.6" hidden><td data-label="Select"><input type="checkbox" aria-label="Ship PL-DEMO-02"/></td><td data-label="Packing List No">PL-DEMO-02</td><td data-label="Job No">DEMO-001</td><td data-label="PO No">PO-1002</td><td data-label="Style">Demo Polo</td><td data-label="Destination">Rotterdam</td><td data-label="Del Date">2027-01-18</td><td data-label="Cartons">80</td><td data-label="Quantity">1,600</td><td data-label="G.W. kg">880.0</td><td data-label="CBM">5.60</td><td data-label="Status"><span>Pass</span></td></tr>
+<tr data-key="VAL|Demo Buyer B" data-ct="150" data-q="3000" data-kg="1410.0" data-cbm="9.75" hidden><td data-label="Select"><input type="checkbox" aria-label="Ship PL-DEMO-04"/></td><td data-label="Packing List No">PL-DEMO-04</td><td data-label="Job No">DEMO-002</td><td data-label="PO No">PO-2001</td><td data-label="Style">Demo T-Shirt</td><td data-label="Destination">New York</td><td data-label="Del Date">2027-02-05</td><td data-label="Cartons">150</td><td data-label="Quantity">3,000</td><td data-label="G.W. kg">1410.0</td><td data-label="CBM">9.75</td><td data-label="Status"><span>Pass</span></td></tr>
+<tr data-empty><td colspan="12">Choose the unit and the buyer.</td></tr>
+</tbody></table>
+<div class="sh-sum"><b id="sN">This challan: 0 packing lists</b><span>Cartons <b id="sCt">0</b></span><span>Quantity <b id="sQ">0</b></span><span>G.W. kg <b id="sKg">0.0</b></span><span>CBM <b id="sCbm">0.00</b></span></div>
+<p class="sh-note">Cartons, quantity, weight and CBM come from the packing lists. A list is shipped whole, never a part of it.</p>
+</section>
+<aside class="sh-card">
+<header><h2>Not ready</h2></header>
+<table class="sh-table" id="wait"><thead><tr><th>Packing List No</th><th>Job No</th><th>Quantity</th><th>Status</th><th>Why it cannot be shipped</th></tr></thead>
+<tbody>
+<tr data-key="FKCL|Demo Buyer A" hidden><td data-label="Packing List No">PL-DEMO-03</td><td data-label="Job No">DEMO-001</td><td data-label="Quantity">1,200</td><td data-label="Status">Pending</td><td data-label="Why it cannot be shipped">Final Inspection not done</td></tr>
+<tr data-empty><td colspan="5">—</td></tr>
+</tbody></table>
+<p class="sh-note">Only a list with a PASS of Final Inspection can be ticked.<br/>Goods out needs the vehicle, the driver and the place of loading.<br/>At Goods out the lists become Shipped and the quantity goes to the Shipment column of the Finishing sheet of that day, job by job. It can then be changed only here.<br/>Cancel needs a reason; the lists go back to Pass and the quantity is taken back.</p>
+</aside>
+</div>
+</div>
+<script src="../../assets/js/combo.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var all=function(s){return Array.from(document.querySelectorAll(s))};
+  var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  function steps(after){all('[data-step]').forEach(function(b){b.onclick=function(){
+    var el=$(b.dataset.for),d=el.value?new Date(el.value+'T00:00'):new Date();
+    d.setDate(d.getDate()+Number(b.dataset.step));
+    if(el.max&&iso(d)>el.max)return;
+    el.value=iso(d);if(after)after();
+  }})}
+
+  var today=iso(new Date());
+  function sum(){
+    var n=0,t={ct:0,q:0,kg:0,cbm:0};
+    all('#ready tbody input:checked').forEach(function(c){
+      var d=c.closest('tr').dataset;n++;
+      Object.keys(t).forEach(function(k){t[k]+=Number(d[k])});
+    });
+    $('sN').textContent='This challan: '+n+' packing list'+(n===1?'':'s');
+    $('sCt').textContent=t.ct.toLocaleString('en-US');$('sQ').textContent=t.q.toLocaleString('en-US');
+    $('sKg').textContent=t.kg.toFixed(1);$('sCbm').textContent=t.cbm.toFixed(2);
+    var shown=all('#ready tbody tr:not([data-empty]):not([hidden]) input');
+    $('tickAll').checked=shown.length>0&&shown.every(function(c){return c.checked});
+    return n;
+  }
+  function show(){
+    var u=$('unit').value,b=$('buyer').value;
+    ['ready','wait'].forEach(function(id){
+      var n=0;
+      all('#'+id+' tbody tr:not([data-empty])').forEach(function(r){
+        r.hidden=r.dataset.key!==u+'|'+b;
+        if(!r.hidden)n++;else{var c=r.querySelector('input');if(c)c.checked=false}
+      });
+      var e=document.querySelector('#'+id+' [data-empty]');
+      e.hidden=n>0;
+      if(id==='ready')e.cells[0].textContent=u&&b?'No passed packing list for this unit and buyer.':'Choose the unit and the buyer.';
+    });
+    sum();
+  }
+  function say(text,ok){var m=$('msg');m.textContent=text;m.dataset.ok=ok?'1':'0';m.hidden=false;m.scrollIntoView({block:'nearest'})}
+  $('unit').addEventListener('change',show);$('buyer').addEventListener('change',show);
+  $('ready').addEventListener('change',function(e){
+    if(e.target.id==='tickAll')all('#ready tbody tr:not([hidden]) input').forEach(function(c){c.checked=e.target.checked});
+    sum();
+  });
+  $('tickAll').addEventListener('change',sum);
+  $('save').onclick=function(){
+    var need=[['sdate','Shipment date'],['unit','Prod. Unit'],['buyer','Buyer'],['port','Port / place of loading'],['vehicle','Vehicle No'],['driver','Driver name']].filter(function(x){return !$(x[0]).value.trim()});
+    if(need.length){say('Fill in: '+need.map(function(x){return x[1]}).join(', ')+'.');$(need[0][0]).focus();return}
+    if(!sum()){say('Tick at least one packing list.');return}
+    say('All fields are valid. This is a static demo, so nothing was saved.',true);
+  };
+  function reset(){
+    all('.sh-grid input,.sh-grid select').forEach(function(x){x.value=''});
+    $('sdate').value=today;$('msg').hidden=true;show();
+  }
+  $('new').onclick=reset;
+  $('today').onclick=function(){$('sdate').value=today};
+  $('sdate').max=today;
+  steps();reset();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

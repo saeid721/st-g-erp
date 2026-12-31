@@ -1,0 +1,85 @@
+/* New Purchase Return (Debit Note) */
+.nf-wrap{container-type:inline-size;--mute:#667085;--line:#e4e7ec;--acc:var(--th,#4f46e5);color:#101828;font-variant-numeric:tabular-nums}
+.nf-wrap *{box-sizing:border-box;min-width:0}
+.nf-wrap :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.nf-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
+.nf-wrap .nf-actions>*,.nf-wrap #add{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 18px;border:1px solid #111827;border-radius:9px;background:#111827;color:#fff!important;font-size:13px;font-weight:650;text-decoration:none;cursor:pointer}
+.nf-wrap .nf-actions a{background:#fff;color:#111827!important;border-color:var(--line)}
+.nf-wrap .nf-actions #save{background:var(--acc);border-color:var(--acc)}
+.nf-wrap .nf-actions #save *{color:#fff!important}
+.nf-wrap #msg{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:13px;font-weight:600}
+.nf-wrap #msg[data-ok="1"]{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.nf-wrap #msg[hidden]{display:none}
+.nf-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.05);margin-bottom:12px}
+.nf-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 14px;padding:14px 16px}
+.nf-field{display:grid;gap:4px;align-content:start}
+.nf-field label{margin:0;font-size:12px;font-weight:600;color:var(--mute)}
+.nf-field em{font-style:normal;color:#dc2626}
+.nf-wide{grid-column:span 2}
+.nf-wrap input,.nf-wrap select,.nf-wrap textarea{width:100%;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background-color:#fff;font-size:13px}
+.nf-wrap textarea{height:auto;padding:8px 10px;resize:vertical}
+.nf-wrap input[readonly]{background:#f3f4f6}
+.nf-wrap input[data-bad="1"]{border-color:#dc2626;background:#fef2f2}
+.nf-date{display:flex;gap:4px}
+.nf-date button{height:36px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
+.nf-lines header{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.nf-lines h2{margin:0;font-size:14px;font-weight:750}
+.nf-wrap #add{height:30px;padding:0 12px;font-size:12px}
+.nf-lines table{width:100%;border-collapse:collapse;font-size:12.5px}
+.nf-lines th,.nf-lines td{padding:8px 6px;border-top:1px solid var(--line);text-align:left}
+.nf-lines th{background:#f9fafb;font-size:11.5px;color:var(--mute);text-transform:uppercase}
+.nf-wrap td input[data-k="qty"]{min-width:90px;text-align:right}
+.nf-wrap td button{width:32px;height:32px;border:0;border-radius:8px;background:#111827;color:#fff!important;cursor:pointer}
+.nf-total{display:flex;flex-wrap:wrap;gap:12px 36px;padding:14px 16px}
+.nf-total div{display:grid}
+.nf-total span{font-size:12px;color:var(--mute)}
+.nf-total b{font-size:20px}
+@container (max-width:1100px){
+.nf-grid{grid-template-columns:repeat(3,1fr)}
+.nf-lines table,.nf-lines tbody,.nf-lines td{display:block}
+.nf-lines thead{display:none}
+.nf-lines tr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px;border-top:1px solid var(--line)}
+.nf-lines td{border:0}
+.nf-lines td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:11px;font-weight:600;color:var(--mute)}
+.nf-lines td:nth-child(10){grid-column:span 3}
+.nf-lines td:last-child{justify-self:end;align-self:end}
+}
+@container (max-width:640px){
+.nf-grid{grid-template-columns:1fr}
+.nf-wide{grid-column:auto}
+.nf-wrap input,.nf-wrap select,.nf-date button{font-size:16px;height:42px}
+.nf-wrap textarea{font-size:16px}
+.nf-actions>*{flex:1}
+.nf-lines tr{grid-template-columns:1fr 1fr}
+.nf-lines td:nth-child(10){grid-column:1/-1}
+.nf-lines td:last-child{grid-column:1/-1}
+}
+
+/* Shared print layout */
+.pk-only{display:none}
+@media print{
+  html.pk .pk-only{display:block}
+  html.pk body{background:#fff;color:#111}
+  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
+  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
+  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
+  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
+  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
+  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
+  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
+  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
+    position:static!important;box-shadow:none!important}
+  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
+  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
+  html.pk a{color:#111!important;text-decoration:none!important}
+  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
+    box-shadow:none!important;color:#111!important;padding:0!important}
+  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
+  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
+  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
+  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
+  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
+  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
+  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
+  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
+}

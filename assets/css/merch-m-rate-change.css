@@ -1,0 +1,10 @@
+/* Rate Changed After Receive: shared register layout, 14 columns */
+@import url("merch-m-store-transfer.css");
+
+.rq .rc-list :is(th,td){padding-left:5px;padding-right:5px;text-align:left}
+.rq .rc-list :is(th,td):is(:nth-child(9),:nth-child(11),:nth-child(12),:nth-child(13),:nth-child(14)){text-align:right}
+.rq .rc-list td:nth-child(n+13){font-weight:800}
+
+@container (max-width:1000px){
+.rq .rc-list td{text-align:left!important}
+}

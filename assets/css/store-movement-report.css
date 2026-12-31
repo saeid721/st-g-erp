@@ -1,0 +1,54 @@
+/* Stock Movement register. Shared card, button, input and table styles come from store-requisition.css */
+@import url("store-requisition.css");
+
+.mv-filter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.6fr) minmax(0,1.1fr) repeat(2,minmax(0,1fr)) auto auto;gap:8px;padding:14px 16px 0}
+.mv-date{position:relative;display:block;margin:0}
+.mv-date span{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:13px;pointer-events:none}
+.rq .mv-date input:not([data-filled]):not(:focus),.rq .mv-date input:not([data-filled]):not(:focus)::-webkit-datetime-edit{color:transparent}
+.mv-date input:focus+span,.mv-date input[data-filled]+span{display:none}
+
+.mv-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:10px 16px 12px;font-size:13px}
+.mv-sum b{margin-left:3px;font-size:15px;font-weight:800}
+.mv-sum small{color:var(--mute);font-size:12.5px}
+.rq [data-tone=in]{color:#047857}
+.rq [data-tone=out]{color:#b91c1c}
+.rq [data-tone=old]{color:#98a2b3}
+
+.mv-card{overflow:hidden}
+.rq .mv-scroll{margin:0;max-height:calc(100vh - 270px)}
+.rq .mv-list td{vertical-align:middle}
+.rq .mv-list td:first-child{font-weight:500;color:var(--ink)}
+.rq .mv-list :is(th,td):is(:nth-child(5),:nth-child(6),:nth-child(7)){text-align:right}
+.rq .mv-list th:nth-child(4){width:30%}
+.rq .mv-list td:nth-child(4){white-space:normal;overflow-wrap:anywhere}
+.rq .mv-list td button{display:block;margin:0;padding:0;border:0;background:none;color:#14284b;font:inherit;font-weight:750;text-align:left;cursor:pointer}
+.rq .mv-list td button:hover{text-decoration:underline;text-underline-offset:3px}
+.rq .mv-list td small{display:block;color:var(--mute);font-size:12px}
+
+.rq .mv-list [data-type=OPENING]{background:#f2f4f7;color:#344054}
+.rq .mv-list [data-type=RECEIVE]{background:#dcfce7;color:#166534}
+.rq .mv-list [data-type=ISSUE]{background:#fee2e2;color:#991b1b}
+.rq .mv-list [data-type=RETURN]{background:#e0f2fe;color:#075985}
+.rq .mv-list [data-type=ADJUST]{background:#fef3c7;color:#92400e}
+
+/* laptop: filter in two rows */
+@container (max-width:950px){
+.mv-filter{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* tablet: every movement becomes a card */
+@container (max-width:1000px){
+.rq .mv-scroll{max-height:none;padding-top:10px}
+.rq .mv-list td:nth-child(4){grid-column:1/-1;order:-1}
+.rq .mv-list :is(th,td):is(:nth-child(5),:nth-child(6),:nth-child(7)){text-align:left}
+}
+/* phone */
+@container (max-width:600px){
+.mv-filter{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mv-filter>:is(select,input[type=search]){grid-column:1/-1}
+.mv-date span{font-size:16px}
+.rq .mv-list tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mv-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mv-sum span{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.mv-sum b{margin:0;font-size:14px}
+.mv-sum small{grid-column:1/-1}
+}

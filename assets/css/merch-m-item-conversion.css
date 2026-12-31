@@ -1,0 +1,23 @@
+/* Item Conversion: Store Transfer layout; 13 columns, so lines become cards earlier */
+@import url("merch-m-store-transfer.css");
+
+.rq .ic-fields .sa-wide{grid-column:span 2}
+.rq .ic-items th:nth-child(2),.rq .ic-items th:nth-child(7){width:13%}
+.rq .ic-items :is(th,td){text-align:left}
+.rq .ic-items :is(th,td):is(:nth-child(6),:nth-child(11)){text-align:right}
+.rq .ic-items input{min-width:64px;width:100%}
+
+@container (max-width:1350px){
+.rq .ic-items,.rq .ic-items tbody,.rq .ic-items td{display:block}
+.rq .ic-items thead{display:none}
+.rq .ic-items tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 12px 10px;padding:8px;border:1px solid var(--line);border-radius:12px}
+.rq .ic-items td{width:auto!important;padding:4px 6px!important;border:0;text-align:left!important}
+.rq .ic-items td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:11px;font-weight:600;color:var(--mute)}
+.rq .ic-items td[data-wide]{grid-column:span 2}
+.rq .ic-items td:is(:first-child,:last-child,:nth-child(12)){grid-column:1/-1}
+.rq .ic-items input[type=number]{text-align:left}
+}
+@container (max-width:600px){
+.rq .ic-fields .sa-wide{grid-column:auto}
+.rq .ic-items tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

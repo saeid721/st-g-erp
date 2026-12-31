@@ -86,37 +86,8 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Shipment Register</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">542</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">53</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">18</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">16,809</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
+<main class="content">
+<div class="pk-only pk-head">
 <img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
 <div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
 <div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
@@ -124,24 +95,65 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Store Keeper</div><div>Store In-charge</div><div>Head of Store</div><div>Approved by</div></div></template>
-<style>
-.ck{color:#111;font-size:14px}.ck *{box-sizing:border-box}.ck .bx{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:15px 17px;margin-bottom:13px}.ck .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ck h3{font-size:16.5px;font-weight:700;margin:0 auto 0 0}
-.ck .b{background:#fff;color:#111;border:1px solid #111;border-radius:8px;padding:8px 15px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.ck .b.k,.ck a.b.k{background:#111!important;color:#fff!important}.ck td.w{white-space:normal;text-align:left}.ck td.w .b{margin:1px 0}.ck .b:disabled{opacity:.45;cursor:default}.ck .b.sm{padding:4px 10px;font-size:13px}
-.ck .g{display:grid;gap:11px 14px;margin-top:12px;grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}.ck label{display:block;font-size:12px;font-weight:600;color:#4b5563}.ck input,.ck select{width:100%;border:1px solid #9ca3af;border-radius:7px;padding:7px 9px;font-size:14px;font-weight:600;color:#111;background:#fff;height:37px;margin-top:4px}.ck input:disabled,.ck select:disabled,.ck .ro{background:#f3f4f6;border-color:#e5e7eb;font-weight:500}
-.ck .ro{border:1px solid #e5e7eb;border-radius:7px;padding:8px 10px;height:37px;margin-top:4px;color:#111;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:13px}.ck .kp>div{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:11px 15px}.ck .kp b{display:block;font-size:22px;margin:2px 0}.ck .kp span{color:#6b7280;font-size:12.5px}
-.ck .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ck .two.w{grid-template-columns:5fr 4fr}.ck .sc{overflow-x:auto}
-.ck table{border-collapse:collapse;width:100%;margin-top:11px}.ck th,.ck td{border:1px solid #e5e7eb;padding:7px 9px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ck th{background:#f3f4f6;color:#374151;font-size:12.5px;text-align:center;position:static}.ck td.a{text-align:left}.ck td input{margin:0;height:32px;text-align:right;min-width:52px;padding:5px 7px}.ck td.a input{text-align:left}.ck tr.tt td{background:#002060;color:#fff;font-weight:700}
-.ck .ok{color:#047857;font-weight:700}.ck .bad{color:#b91c1c;font-weight:700}.ck .s{color:#6b7280;font-size:12.5px}.ck .pk{position:relative}.ck .dd{position:absolute;z-index:60;top:64px;left:0;width:520px;max-height:340px;overflow:auto;background:#fff;border:1px solid #9ca3af;border-radius:9px;box-shadow:0 10px 28px rgba(0,0,0,.16)}.ck .dd div{padding:8px 12px;cursor:pointer;border-bottom:1px solid #f1f3f5}.ck .dd div:hover{background:#f3f4f6}
-.ck .bar{height:26px;display:flex;border-radius:7px;overflow:hidden;margin:12px 0 5px;font-size:12px;font-weight:700;color:#fff}.ck .bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}.ck .msg{padding:10px 14px;border-radius:9px;margin-bottom:12px;font-weight:600;border:1px solid}.ck .msg.e{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.ck .msg.g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-.ck .msg.g{display:block;margin-top:0}.ck .kp b span{font-size:inherit;color:inherit}.ck .kp b span.ok{color:#047857}.ck .kp b span.bad{color:#b91c1c}
-.ck .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
-@media(max-width:1100px){.ck .two,.ck .two.w{grid-template-columns:1fr}.ck .g{grid-template-columns:repeat(3,minmax(0,1fr))}.ck .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ck .dd{width:90vw;max-width:520px}}
-</style>
-<style>.ck tr.pick{cursor:pointer}.ck tr.pick:hover td{background:#f3f4f6}.ck .rg td,.ck .rg th{white-space:normal;padding:7px 8px;font-size:13px}.ck .rg td.n{white-space:nowrap}
-.ck .pill{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid #9ca3af;white-space:nowrap}.ck .p-Goods{background:#15803d;color:#fff;border-color:#15803d}.ck .p-Cancelled{color:#6b7280;text-decoration:line-through}</style>
-<div class="ck" id="ck"></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Shipment Register — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>16-Dec-2026</td><td>SG-26-1200</td><td>Reliance</td><td>ST-4100</td><td>Sewing Thread</td><td>5,419</td><td>32,459.00</td><td>Approved</td></tr><tr><td>2</td><td>06-Dec-2026</td><td>SG-26-1213</td><td>Pull&amp;Bear</td><td>ST-4107</td><td>Sewing Thread</td><td>10,768</td><td>8,401.00</td><td>Pending</td></tr><tr><td>3</td><td>12-Dec-2026</td><td>SG-26-1226</td><td>Fashion Linq</td><td>ST-4114</td><td>Rib 1x1</td><td>2,213</td><td>18,487.00</td><td>Running</td></tr><tr><td>4</td><td>16-Dec-2026</td><td>SG-26-1239</td><td>PEPCO</td><td>ST-4121</td><td>Rib 1x1</td><td>3,015</td><td>34,999.00</td><td>Pending</td></tr><tr><td>5</td><td>22-Dec-2026</td><td>SG-26-1252</td><td>Piazza Italia</td><td>ST-4128</td><td>Zipper</td><td>3,970</td><td>3,674.00</td><td>Pending</td></tr><tr><td>6</td><td>20-Dec-2026</td><td>SG-26-1265</td><td>PEPCO</td><td>ST-4135</td><td>Poly Bag</td><td>11,883</td><td>16,574.00</td><td>Running</td></tr><tr><td>7</td><td>09-Dec-2026</td><td>SG-26-1278</td><td>Deltex</td><td>ST-4142</td><td>Rib 1x1</td><td>4,330</td><td>38,864.00</td><td>Running</td></tr><tr><td>8</td><td>09-Dec-2026</td><td>SG-26-1291</td><td>PEPCO</td><td>ST-4149</td><td>Sewing Thread</td><td>4,676</td><td>2,708.00</td><td>Completed</td></tr><tr><td>9</td><td>11-Dec-2026</td><td>SG-26-1304</td><td>Piazza Italia</td><td>ST-4156</td><td>Zipper</td><td>7,375</td><td>18,500.00</td><td>Pending</td></tr><tr><td>10</td><td>10-Dec-2026</td><td>SG-26-1317</td><td>Piazza Italia</td><td>ST-4163</td><td>Sewing Thread</td><td>5,547</td><td>10,663.00</td><td>Pending</td></tr><tr><td>11</td><td>06-Dec-2026</td><td>SG-26-1330</td><td>Piazza Italia</td><td>ST-4170</td><td>Single Jersey 160 GSM</td><td>7,979</td><td>43,818.00</td><td>Pending</td></tr><tr><td>12</td><td>17-Dec-2026</td><td>SG-26-1343</td><td>UCM Sportswear</td><td>ST-4177</td><td>Poly Bag</td><td>6,885</td><td>16,587.00</td><td>Completed</td></tr></tbody></table></div></div></main>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/store-shipment.css" rel="stylesheet"/>
+<div class="sh-wrap">
+<section class="sh-card sh-filter no-print">
+<div class="sh-field"><label for="from">From</label><div class="sh-date"><button type="button" data-step="-1" data-for="from" aria-label="Previous day">‹</button><input type="date" id="from" data-today-btn="1"/><button type="button" data-step="1" data-for="from" aria-label="Next day">›</button></div></div><div class="sh-field"><label for="to">To</label><div class="sh-date"><button type="button" data-step="-1" data-for="to" aria-label="Previous day">‹</button><input type="date" id="to" data-today-btn="1"/><button type="button" data-step="1" data-for="to" aria-label="Next day">›</button></div></div><div class="sh-field"><label for="fBuyer">Buyer</label><select id="fBuyer" data-combo><option value="">All</option><option>Demo Buyer A</option><option>Demo Buyer B</option></select></div><div class="sh-field"><label for="fStatus">Status</label><select id="fStatus" data-combo><option value="">All</option><option>Draft</option><option>Goods out</option><option>Cancelled</option></select></div>
+<div class="sh-field sh-search"><label for="fQ">Search</label><input type="search" id="fQ" placeholder="Challan, job, packing list, buyer, vehicle"/></div>
+<div class="sh-actions"><button type="button" id="load">Load</button><button type="button" id="print">Print</button><button type="button" id="xls">Excel</button></div>
+</section>
+<section class="sh-card">
+<header><h2 id="count">0 shipment challans</h2><div class="sh-actions no-print"><a href="store-shipment-challan.html">New shipment challan</a></div></header>
+<table class="sh-table" id="reg"><thead><tr><th>Challan No</th><th>Date</th><th>Buyer</th><th>Job No</th><th>Lists</th><th>Cartons</th><th>Quantity</th><th>G.W. kg</th><th>CBM</th><th>Ship mode</th><th>Place of loading</th><th>Vehicle</th><th>Gate pass</th><th>Export invoice</th><th>Status</th></tr></thead>
+<tbody><tr data-empty><td colspan="15">No shipment challan for this choice.</td></tr></tbody></table>
+<p class="sh-note">Click a row to open the challan. Cancelled challans are shown only when Status = Cancelled. Print and Excel give the register as filtered.</p>
+</section>
+</div>
+<script src="../../assets/js/combo.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var all=function(s){return Array.from(document.querySelectorAll(s))};
+  var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  function steps(after){all('[data-step]').forEach(function(b){b.onclick=function(){
+    var el=$(b.dataset.for),d=el.value?new Date(el.value+'T00:00'):new Date();
+    d.setDate(d.getDate()+Number(b.dataset.step));
+    if(el.max&&iso(d)>el.max)return;
+    el.value=iso(d);if(after)after();
+  }})}
+
+  function load(){
+    var f=$('from').value,t=$('to').value,b=$('fBuyer').value,s=$('fStatus').value,q=$('fQ').value.trim().toLowerCase(),n=0;
+    all('#reg tbody tr:not([data-empty])').forEach(function(r){
+      var c=r.cells,d=c[1].textContent,st=c[14].textContent.trim();
+      r.hidden=!((!f||d>=f)&&(!t||d<=t)&&(!b||c[2].textContent===b)&&(s?st===s:st!=='Cancelled')&&(!q||r.textContent.toLowerCase().indexOf(q)>-1));
+      if(!r.hidden)n++;
+    });
+    $('count').textContent=n+' shipment challan'+(n===1?'':'s');
+    document.querySelector('#reg [data-empty]').hidden=n>0;
+  }
+  $('load').onclick=load;
+  $('fQ').onkeydown=function(e){if(e.key==='Enter')load()};
+  $('print').onclick=function(){load();window.print()};
+  $('xls').onclick=function(){
+    load();
+    var csv=all('#reg tr:not([hidden]):not([data-empty])').map(function(r){
+      return Array.from(r.cells).map(function(c){return '"'+c.textContent.trim().replace(/"/g,'""')+'"'}).join(',');
+    }).join('\r\n');
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+    a.download='shipment-register.csv';a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  var now=new Date();
+  $('from').value=iso(new Date(now.getFullYear(),now.getMonth(),1));
+  $('to').value=iso(now);
+  steps(load);load();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

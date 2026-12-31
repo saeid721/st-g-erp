@@ -1,0 +1,12 @@
+/* Inter-Company Transfer: Store Transfer layout, plus Value / Rate columns */
+@import url("merch-m-store-transfer.css");
+
+.rq .st-items th:nth-child(2){width:24%}
+.rq .st-items :is(th,td):is(:nth-child(7),:nth-child(8)){text-align:right}
+.rq .st-items :is(th,td):nth-child(9){text-align:left}
+.rq .sa-list :is(th,td):is(:nth-child(7),:nth-child(8)){text-align:right}
+.rq .sa-total{display:flex;flex-wrap:wrap;gap:28px}
+
+@container (max-width:900px){
+.rq .st-items td{text-align:left!important}
+}

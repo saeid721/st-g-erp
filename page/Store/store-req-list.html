@@ -86,65 +86,70 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Requisition</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">251</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">71</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">40</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">21,568</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<link href="../../assets/css/store-requisition.css" rel="stylesheet"/>
+<div class="rq">
+<section class="rq-card rq-bar no-print">
+<a class="rq-btn" href="store-req-new.html?type=order">New order requisition (Job No)</a>
+<a class="rq-btn" href="store-req-new.html?type=general">New general requisition</a>
+<p>Order: items booked under a Job No. General: general store items. Both need a cost centre and approval.</p>
+</section>
+<section class="rq-card">
+<div class="rq-bar filters no-print">
+<select id="fCompany" aria-label="Company"><option value="">All companies</option><option>FKCL</option><option>VAL</option></select>
+<select id="fStep" aria-label="Step"><option value="">Every step</option><option>Draft</option><option>Waiting approval</option><option>Approved</option><option>Approved (old system)</option><option>Cancelled</option></select>
+<select id="fType" aria-label="Type"><option value="">Both types</option><option value="General">General</option><option value="Order">Order (Job No)</option></select>
+<input type="search" id="fQ" placeholder="Number, Job No, cost centre or section" aria-label="Search requisitions"/>
+<button type="button" class="rq-btn" id="fShow">Show</button>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<div class="card"><div class="card-b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-</div></div>
-<div class="card">
-<div class="card-b">
-<form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select name="company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<select name="store"><option value="">All stores</option><option>Option A</option><option>Option B</option><option>Option C</option></select>
-<input name="start" type="date" value="2026-12-22"/><input name="end" type="date" value="2026-12-22"/>
-<input name="q" placeholder="Number, Job No, cost centre or section" style="min-width:250px" value=""/>
-<button class="btn" type="submit">Show</button>
-</form>
-</div>
-<div class="card-b flush"><div class="tablewrap">
-<table class="grid">
-<thead><tr><th>Issue No</th><th>Date</th><th>Type</th><th>Status</th><th>Store</th><th>Requisition</th><th>Section</th><th>Cost centre</th><th>Job No</th><th>Buyer</th><th>Style</th><th>GMT Item</th><th class="num">Lines</th><th>By</th></tr></thead>
-<tbody><tr><td>9,043</td><td>17-Dec-2026</td><td>488</td><td>Pending</td><td>345</td><td>SG-26-1200</td><td>586</td><td>35,061.00</td><td>SG-26-1200</td><td>Piazza Italia</td><td>ST-4100</td><td>Sewing Thread</td><td>2F-9</td><td>Karim Hossain</td></tr><tr><td>2,758</td><td>21-Dec-2026</td><td>198</td><td>Pending</td><td>727</td><td>SG-26-1213</td><td>817</td><td>32,543.00</td><td>SG-26-1213</td><td>Piazza Italia</td><td>ST-4107</td><td>Main Label</td><td>2F-7</td><td>Karim Hossain</td></tr><tr><td>4,133</td><td>13-Dec-2026</td><td>805</td><td>Running</td><td>744</td><td>SG-26-1226</td><td>269</td><td>22,186.00</td><td>SG-26-1226</td><td>UCM Sportswear</td><td>ST-4114</td><td>Poly Bag</td><td>2F-12</td><td>Sumaiya Islam</td></tr><tr><td>7,470</td><td>20-Dec-2026</td><td>96</td><td>Completed</td><td>462</td><td>SG-26-1239</td><td>381</td><td>4,644.00</td><td>SG-26-1239</td><td>Deltex</td><td>ST-4121</td><td>Sewing Thread</td><td>2F-3</td><td>Karim Hossain</td></tr><tr><td>11,342</td><td>06-Dec-2026</td><td>365</td><td>Approved</td><td>400</td><td>SG-26-1252</td><td>571</td><td>4,347.00</td><td>SG-26-1252</td><td>Piazza Italia</td><td>ST-4128</td><td>Sewing Thread</td><td>1F-12</td><td>Karim Hossain</td></tr><tr><td>10,611</td><td>17-Dec-2026</td><td>69</td><td>Pending</td><td>212</td><td>SG-26-1265</td><td>931</td><td>14,418.00</td><td>SG-26-1265</td><td>Deltex</td><td>ST-4135</td><td>Main Label</td><td>1F-5</td><td>Rahim Uddin</td></tr><tr><td>4,469</td><td>04-Dec-2026</td><td>175</td><td>Pending</td><td>449</td><td>SG-26-1278</td><td>723</td><td>18,738.00</td><td>SG-26-1278</td><td>Pearltex</td><td>ST-4142</td><td>Rib 1x1</td><td>2F-14</td><td>Nasrin Akter</td></tr><tr><td>8,259</td><td>17-Dec-2026</td><td>331</td><td>Completed</td><td>898</td><td>SG-26-1291</td><td>823</td><td>18,265.00</td><td>SG-26-1291</td><td>UCM Sportswear</td><td>ST-4149</td><td>Rib 1x1</td><td>2F-15</td><td>Sumaiya Islam</td></tr><tr><td>10,146</td><td>14-Dec-2026</td><td>413</td><td>Pending</td><td>503</td><td>SG-26-1304</td><td>366</td><td>31,361.00</td><td>SG-26-1304</td><td>Pull&amp;Bear</td><td>ST-4156</td><td>Rib 1x1</td><td>2F-10</td><td>Nasrin Akter</td></tr><tr><td>5,380</td><td>15-Dec-2026</td><td>433</td><td>Running</td><td>810</td><td>SG-26-1317</td><td>132</td><td>21,209.00</td><td>SG-26-1317</td><td>Fashion Linq</td><td>ST-4163</td><td>Poly Bag</td><td>2F-2</td><td>Sumaiya Islam</td></tr><tr><td>9,893</td><td>14-Dec-2026</td><td>324</td><td>Approved</td><td>195</td><td>SG-26-1330</td><td>598</td><td>22,963.00</td><td>SG-26-1330</td><td>Reliance</td><td>ST-4170</td><td>Main Label</td><td>2F-8</td><td>Karim Hossain</td></tr><tr><td>1,655</td><td>05-Dec-2026</td><td>55</td><td>Pending</td><td>48</td><td>SG-26-1343</td><td>502</td><td>14,569.00</td><td>SG-26-1343</td><td>UCM Sportswear</td><td>ST-4177</td><td>Zipper</td><td>2F-6</td><td>Sumaiya Islam</td></tr></tbody>
+<div class="rq-scroll">
+<table class="rq-list" id="rqList">
+<thead><tr><th>Requisition</th><th>No</th><th>Type</th><th>Status</th><th>Date</th><th>Req date</th><th>Expected</th><th>Store</th><th>Req from</th><th>Cost centre</th><th>Job No</th><th>Buyer</th><th>Style</th><th>GMT Item</th><th>Lines</th><th>Open</th><th>By</th></tr></thead>
+<tbody>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156199</td><td data-label="No">1</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">BUTTON</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156200</td><td data-label="No">2</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">SEWING</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="VAL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156210</td><td data-label="No">3</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">MAINTENANCE (MECHANICAL)</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">2</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251114108</td><td data-label="No">4</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">MAKE - 01</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">2</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156211</td><td data-label="No">5</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">BUTTON</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="VAL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156212</td><td data-label="No">6</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">SEWING</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156215</td><td data-label="No">7</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">BUTTON</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251114109</td><td data-label="No">8</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">IE DEPARTMENT</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">2</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="VAL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156216</td><td data-label="No">9</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">MAKE Section</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156217</td><td data-label="No">10</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">SEWING</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">2</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156218</td><td data-label="No">11</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">CUTTING</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">2</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="VAL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156222</td><td data-label="No">14</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">SEWING</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251114110</td><td data-label="No">15</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">QUALITY</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156232</td><td data-label="No">17</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">MAINTENANCE (ELECTRICAL)</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">2</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="VAL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156234</td><td data-label="No">18</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">SEWING</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">1</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156235</td><td data-label="No">19</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">MAINTENANCE (MECHANICAL)</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">7</td><td data-label="Open">1</td><td data-label="By">Old system</td></tr>
+<tr data-company="FKCL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251114111</td><td data-label="No">20</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">CUTTING</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">3</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+<tr data-company="VAL" data-type="General" data-step="Approved (old system)"><td data-label="Requisition">IR251156238</td><td data-label="No">21</td><td data-label="Type">General</td><td data-label="Status"><span class="rq-pill">Approved (old system)</span></td><td data-label="Date">2025-11-06</td><td data-label="Req date">2025-11-06</td><td data-label="Expected"></td><td data-label="Store"></td><td data-label="Req from">QUALITY</td><td data-label="Cost centre"></td><td data-label="Job No"></td><td data-label="Buyer"></td><td data-label="Style"></td><td data-label="GMT Item"></td><td data-label="Lines">0</td><td data-label="Open">0</td><td data-label="By">Old system</td></tr>
+</tbody>
 </table>
-</div></div>
+<div class="rq-empty" id="rqEmpty" hidden>No requisition matches these filters. Change the filters or clear the search.</div>
 </div>
-<style>.pill{padding:2px 8px;border-radius:10px;font-size:12px;background:#eef2ff;color:#3730a3;white-space:nowrap}.pill.st2{background:#dcfce7;color:#166534}.pill.st0{background:#fee2e2;color:#991b1b}
-</style>
+<div class="rq-count" id="rqCount" aria-live="polite">18 requisitions</div>
+</section>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var rows=[].slice.call(document.querySelectorAll('#rqList tbody tr'));
+  function apply(){
+    var c=$('fCompany').value,s=$('fStep').value,t=$('fType').value,q=$('fQ').value.trim().toLowerCase(),n=0;
+    rows.forEach(function(r){
+      var d=r.cells,text=[d[0],d[1],d[8],d[9],d[10]].map(function(x){return x.textContent}).join(' ').toLowerCase();
+      var ok=(!c||r.dataset.company===c)&&(!s||r.dataset.step===s)&&(!t||r.dataset.type===t)&&(!q||text.indexOf(q)>-1);
+      r.hidden=!ok;if(ok)n++;
+    });
+    $('rqEmpty').hidden=n>0;
+    $('rqCount').textContent=n+(n===1?' requisition':' requisitions');
+  }
+  ['fCompany','fStep','fType'].forEach(function(i){$(i).addEventListener('change',apply)});
+  $('fQ').addEventListener('input',apply);
+  $('fShow').addEventListener('click',apply);
+})();
+</script>
 </main>
 </div>
 </div>

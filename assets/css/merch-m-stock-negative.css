@@ -1,0 +1,10 @@
+/* Negative Stock: shared register layout */
+@import url("merch-m-store-transfer.css");
+
+.rq .ns-list :is(th,td){text-align:left}
+.rq .ns-list :is(th,td):is(:nth-child(6),:nth-child(7),:nth-child(8)){text-align:right}
+.rq .ns-list td:nth-child(8){font-weight:800;color:#b42318}
+
+@container (max-width:1000px){
+.rq .ns-list td{text-align:left!important}
+}

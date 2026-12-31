@@ -1,0 +1,11 @@
+/* Loan Opening Balance: Store Transfer layout with its own columns */
+@import url("merch-m-store-transfer.css");
+
+.rq .lo-fields .sa-wide{grid-column:span 2}
+.rq .lo-items th:nth-child(2){width:26%}
+.rq .sa-list :is(th,td):is(:nth-child(6),:nth-child(7),:nth-child(8)){text-align:left}
+.rq .sa-list :is(th,td):nth-child(9){text-align:right}
+
+@container (max-width:600px){
+.rq .lo-fields .sa-wide{grid-column:auto}
+}

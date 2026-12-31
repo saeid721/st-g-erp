@@ -1,0 +1,10 @@
+/* Requisitions Still to Issue: shared register layout, 14 columns */
+@import url("merch-m-store-transfer.css");
+
+.rq .pq-list :is(th,td){padding-left:6px;padding-right:6px;text-align:left}
+.rq .pq-list :is(th,td):is(:nth-child(4),:nth-child(11),:nth-child(12),:nth-child(13)){text-align:right}
+.rq .pq-list td:nth-child(13){font-weight:800}
+
+@container (max-width:1000px){
+.rq .pq-list td{text-align:left!important}
+}

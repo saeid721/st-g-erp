@@ -1,0 +1,19 @@
+/* Loan Return: Store Transfer layout with its own columns */
+@import url("merch-m-store-transfer.css");
+
+.rq .lr-fields input[readonly]{background:#f1f3f5;cursor:default}
+.rq .lr-fields .sa-wide{grid-column:span 2}
+.rq .lr-items th:nth-child(2){width:13%}
+.rq .lr-items th:nth-child(3){width:20%}
+.rq .lr-items :is(th,td):is(:nth-child(6),:nth-child(7)){text-align:right}
+.rq .lr-items :is(th,td):is(:nth-child(5),:nth-child(8)){text-align:left}
+.rq .lr-items select{width:100%}
+.rq .sa-list :is(th,td):is(:nth-child(6),:nth-child(7)){text-align:left}
+.rq .sa-list :is(th,td):nth-child(9){text-align:right}
+
+@container (max-width:900px){
+.rq .lr-items td{text-align:left!important}
+}
+@container (max-width:600px){
+.rq .lr-fields .sa-wide{grid-column:auto}
+}

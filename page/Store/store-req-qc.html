@@ -75,6 +75,7 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/store-req-fabric.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,66 +87,142 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Requisition Register (QC)</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">385</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">69</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">13</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">32,255</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<div class="fr" id="fr">
+
+<section id="frList">
+<div class="fr">
+<div class="fr-card fr-bar">
+<input class="fr-search" id="frQ" type="search" aria-label="Search requisitions" placeholder="Req ID, requisition no, section, style, reason">
+<select class="fr-search" id="frQc" aria-label="QC filter"><option value="">All (approved + QC)</option><option value="QC Pending">QC pending</option><option value="QC Done">QC done</option></select>
+<button class="fr-btn" id="frGo" type="button">Search</button>
+<button class="fr-btn" id="frReset" type="button">Reset</button>
+<a class="fr-btn" href="store-req-by-kind-fabric.html">Fabric</a>
+<a class="fr-btn" href="store-req-by-kind-accessories.html">Accessories</a>
+<a class="fr-btn" href="store-req-by-kind-approval.html">Approval</a>
+<a class="fr-btn on" href="store-req-qc.html">QC register</a>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<div class="card"><div class="card-b qc-f">
-<form class="qc" method="get">
-<input aria-label="Search" name="q" placeholder="Issue no, requisition no, item" style="min-width:260px" value=""/>
-<button class="btn" type="submit">Search</button>
-<a class="btn" href="store-req-qc.html">Reset</a>
-</form>
-<div class="qc-sum">
-<span>Requested <b>0.000</b></span>
-<span>Issued <b>0.000</b></span>
-<span>Balance <b>0.000</b></span>
-<span class="muted small">0 lines (max 800)</span>
+<div class="fr-card">
+<div class="fr-scroll">
+<table>
+<thead><tr><th>Req ID</th><th>Req no</th><th>Date</th><th>Expected</th><th>Req from</th><th>Store</th><th>Style</th><th>Priority</th><th>Reason</th><th class="r">Lines</th><th class="r">Requested</th><th class="r">Approved</th><th class="r">Issued</th><th>Status</th><th>QC</th><th>Issue</th><th aria-label="Action"></th></tr></thead>
+<tbody id="frRows"></tbody>
+</table>
+<div class="fr-empty" id="frEmpty" hidden>No requisition matches. Change the search or press Reset.</div>
 </div>
-</div></div>
-<div class="card"><div class="card-b flush"><div class="tablewrap"><table class="grid">
-<thead><tr><th>Issue no</th><th>Date</th><th>Requisition</th><th>Store</th><th>Issued to</th>
-<th>Item</th><th class="num">Requested</th><th class="num">Issued</th><th class="num">Balance</th></tr></thead>
-<tbody><tr><td>1,702</td><td>17-Dec-2026</td><td>SG-26-1200</td><td>216</td><td>7,418</td><td>Rib 1x1</td><td>SG-26-1200</td><td>9,990</td><td>16,452.00</td></tr><tr><td>3,299</td><td>09-Dec-2026</td><td>SG-26-1213</td><td>677</td><td>899</td><td>Zipper</td><td>SG-26-1213</td><td>11,921</td><td>24,033.00</td></tr><tr><td>5,166</td><td>10-Dec-2026</td><td>SG-26-1226</td><td>67</td><td>9,559</td><td>Single Jersey 160 GSM</td><td>SG-26-1226</td><td>10,196</td><td>20,292.00</td></tr><tr><td>9,039</td><td>20-Dec-2026</td><td>SG-26-1239</td><td>849</td><td>9,618</td><td>Single Jersey 160 GSM</td><td>SG-26-1239</td><td>6,917</td><td>1,907.00</td></tr><tr><td>3,776</td><td>16-Dec-2026</td><td>SG-26-1252</td><td>559</td><td>11,989</td><td>Zipper</td><td>SG-26-1252</td><td>6,043</td><td>46,539.00</td></tr><tr><td>2,872</td><td>17-Dec-2026</td><td>SG-26-1265</td><td>681</td><td>1,748</td><td>Rib 1x1</td><td>SG-26-1265</td><td>5,123</td><td>13,076.00</td></tr><tr><td>3,228</td><td>03-Dec-2026</td><td>SG-26-1278</td><td>901</td><td>11,618</td><td>Rib 1x1</td><td>SG-26-1278</td><td>5,185</td><td>44,336.00</td></tr><tr><td>4,539</td><td>03-Dec-2026</td><td>SG-26-1291</td><td>629</td><td>11,985</td><td>Main Label</td><td>SG-26-1291</td><td>5,598</td><td>17,946.00</td></tr><tr><td>10,837</td><td>09-Dec-2026</td><td>SG-26-1304</td><td>472</td><td>6,946</td><td>Zipper</td><td>SG-26-1304</td><td>5,533</td><td>25,124.00</td></tr><tr><td>10,340</td><td>15-Dec-2026</td><td>SG-26-1317</td><td>828</td><td>1,044</td><td>Sewing Thread</td><td>SG-26-1317</td><td>1,143</td><td>27,317.00</td></tr><tr><td>1,424</td><td>10-Dec-2026</td><td>SG-26-1330</td><td>647</td><td>6,247</td><td>Zipper</td><td>SG-26-1330</td><td>5,579</td><td>18,098.00</td></tr><tr><td>2,017</td><td>12-Dec-2026</td><td>SG-26-1343</td><td>900</td><td>7,045</td><td>Zipper</td><td>SG-26-1343</td><td>11,122</td><td>24,836.00</td></tr></tbody>
-</table></div></div></div>
-<style>.qc-f{display:flex;flex-direction:column;gap:6px}
-.qc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.qc-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#334155}
-.nowrap{white-space:nowrap}.num{text-align:right}</style>
+<div class="fr-note" id="frCount" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="frView" hidden>
+<div class="fr">
+<div class="fr-card fr-head">
+<div>
+<h2><span id="frNo"></span><span class="fr-pill">Approved (old system)</span><span class="fr-pill alt">INTERNAL</span></h2>
+<p>General store items (stationery, spares, consumables) - no Job No.</p>
+</div>
+<div class="fr-actions">
+<button class="fr-btn" id="frPrint" type="button">Print Requisition</button>
+<button class="fr-btn" type="button" disabled>Marked Issued</button>
+<a class="fr-btn" id="frBack" href="#">Register</a>
+</div>
+</div>
+<dl class="fr-card fr-fields" id="frFields"></dl>
+<div class="fr-card">
+<h3 class="fr-title">Items</h3>
+<div class="fr-over">
+<table>
+<thead><tr><th>SL</th><th>Item</th><th>Item name</th><th>Unit</th><th class="r">Req qty</th><th class="r">Issued</th><th class="r">Requested</th><th class="r">App qty</th><th class="r">Issued</th><th class="r">Balance</th></tr></thead>
+<tbody id="frItems"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<script>
+(function () {
+  // id, req no, date, expected, from, lines, requested, approved, issued, note
+  var DATA = [
+    ['IR251156199','1','2025-11-06','','BUTTON',1,2,2,2,'SEC (BUTTON), Akash, Card No-3640, REQ#'],
+    ['IR251156200','2','2025-11-06','','SEWING',1,5,5,5,''],
+    ['IR251156210','3','2025-11-06','','MAINTENANCE (MECHANICAL)',2,15,15,15,''],
+    ['IR251114108','4','2025-11-06','','MAKE - 01',2,9,9,9,''],
+    ['IR251156211','5','2025-11-06','','BUTTON',1,1,1,1,''],
+    ['IR251156212','6','2025-11-06','','SEWING',1,2,2,2,''],
+    ['IR251156215','7','2025-11-06','','BUTTON',1,1,1,1,''],
+    ['IR251114109','8','2025-11-06','','IE DEPARTMENT',2,8,8,8,''],
+    ['IR251156216','9','2025-11-06','','MAKE Section',1,1,1,1,''],
+    ['IR251156217','10','2025-11-06','','SEWING',2,7,7,7,''],
+    ['IR251156218','11','2025-11-06','','CUTTING',2,7,7,7,''],
+    ['IR251156222','14','2025-11-06','','SEWING',1,1,1,1,''],
+    ['IR251114110','15','2025-11-06','','QUALITY',1,1,1,1,''],
+    ['IR251156232','17','2025-11-06','','MAINTENANCE (ELECTRICAL)',2,150,150,150,''],
+    ['IR251156234','18','2025-11-06','','SEWING',1,1,1,1,''],
+    ['IR251156235','19','2025-11-06','','MAINTENANCE (MECHANICAL)',7,54,54,44,'']
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var cell = function (label, value, cls) { return '<td data-l="' + label + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + value + '</td>'; };
+
+  function list() {
+    var q = $('frQ').value.trim().toLowerCase();
+    var qc = $('frQc').value;
+    var rows = DATA.filter(function (d) { return (d[0] + ' ' + d[1] + ' ' + d[4]).toLowerCase().indexOf(q) > -1 && (!qc || qc === 'QC Done'); });
+    $('frRows').innerHTML = rows.map(function (d) {
+      return '<tr>' + cell('Req ID', d[0], 'fr-id') + cell('Req no', d[1]) + cell('Date', d[2]) + cell('Expected', d[3]) +
+        cell('Req from', d[4]) + cell('Store', '') + cell('Style', '') + cell('Priority', '') + cell('Reason', '') +
+        cell('Lines', d[5], 'r') + cell('Requested', num(d[6]), 'r') + cell('Approved', num(d[7]), 'r') + cell('Issued', num(d[8]), 'r') +
+        cell('Status', 'Approved (old system)') + cell('QC', 'QC Done') + cell('Issue', 'Issued') +
+        '<td class="full"><div class="fr-actions"><button class="fr-btn sm" type="button" data-qc="' + d[0] + '">QC Checked</button><a class="fr-btn sm" href="#' + d[0] + '">Open</a></div></td></tr>';
+    }).join('');
+    $('frEmpty').hidden = rows.length > 0;
+    $('frCount').textContent = 'Showing ' + rows.length + ' of ' + DATA.length + ' requisitions.';
+  }
+
+  function view(d) {
+    $('frNo').textContent = 'Requisition ' + d[0];
+    var f = [['Type','INTERNAL'],['Store'],['Date',d[2]],['Req date',d[2]],['Expected date',d[3]],['Req from',d[4]],['Section'],['Cost centre'],['Style'],['Floor name'],['Line'],['Priority'],['Reason'],['Required by'],['Buyer'],['Sample job no'],['QC status','QC Done'],['Issue status','Issued'],['Note',d[9]]];
+    $('frFields').innerHTML = f.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + (x[1] || '—') + '</dd></div>'; }).join('');
+    var html = '', left = d[8];
+    for (var i = 0; i < d[5]; i++) {
+      var req = Math.floor(d[6] / d[5]) + (i === d[5] - 1 ? d[6] % d[5] : 0);
+      var iss = Math.min(req, left);
+      left -= iss;
+      html += '<tr>' + cell('SL', i + 1) + cell('Item', '<b>' + (162 + i) + '</b>') + cell('Item name', 'BOTH SIDE TAPE') + cell('Unit', 'PCS') +
+        cell('Req qty', num(req), 'r') + cell('Issued', num(iss), 'r') + cell('Requested', num(req), 'r') +
+        cell('App qty', '<b>0.00</b>', 'r') + cell('Issued', '', 'r') + cell('Balance', '', 'r') + '</tr>';
+    }
+    $('frItems').innerHTML = html;
+  }
+
+  var listY = 0;
+  function route() {
+    var d = DATA.filter(function (x) { return '#' + x[0] === location.hash; })[0];
+    if (d) view(d);
+    $('frList').hidden = !!d;
+    $('frView').hidden = !d;
+    window.scrollTo(0, d ? 0 : listY);
+  }
+
+  $('frRows').addEventListener('click', function (e) {
+    if (e.target.closest('a')) listY = window.scrollY;
+    var b = e.target.closest('[data-qc]');
+    if (b) $('frCount').textContent = b.getAttribute('data-qc') + ' is already QC checked.';
+  });
+  $('frQc').addEventListener('change', list);
+  $('frQ').addEventListener('input', list);
+  $('frQ').addEventListener('keydown', function (e) { if (e.key === 'Enter') list(); });
+  $('frGo').addEventListener('click', list);
+  $('frReset').addEventListener('click', function () { $('frQ').value = ''; $('frQc').value = ''; list(); });
+  $('frPrint').addEventListener('click', function () { window.print(); });
+  window.addEventListener('hashchange', route);
+  list();
+  route();
+})();
+</script>
 </main>
 </div>
 </div>

@@ -1,0 +1,67 @@
+/* Requisition Register (QC): register + detail view. Shared card, button, field and table styles come from store-requisition.css */
+@import url("store-requisition.css");
+
+.qc-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px}
+.rq .qc-filter input{width:330px;max-width:100%}
+.rq .qc-filter [aria-current=page]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--acc)}
+
+.qc-card{overflow:hidden}
+.rq .qc-scroll{margin:0;min-height:0;max-height:calc(100vh - 280px)}
+.rq .qc-list th,.rq .qc-list td{padding-inline:6px}
+.rq .qc-list th:first-child,.rq .qc-list td:first-child{padding-left:14px}
+.rq .qc-list td{vertical-align:middle}
+.rq .qc-list td a:not(.rq-btn){color:#14284b;text-decoration:none}
+.rq .qc-list td a:not(.rq-btn):hover{text-decoration:underline;text-underline-offset:3px}
+.rq .qc-list :is(th,td):is(:nth-child(10),:nth-child(11),:nth-child(12),:nth-child(13)){text-align:right}
+/* Open button scroll korleo dane atke thake */
+.rq .qc-list :is(th,td):last-child{position:sticky;right:0;padding-right:12px;background:#fff;text-align:right}
+.rq .qc-list th:last-child{z-index:3}
+.rq [data-tone=ok]{background:#dcfce7;color:#166534}
+.rq [data-tone=wait]{background:#fef3c7;color:#92400e}
+.rq [data-tone=old]{background:#eef2ff;color:#3730a3}
+.qc-foot{padding:12px 16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+
+.qc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
+.qc-head h2{display:inline;margin:0 8px 0 0;font-size:19px;font-weight:800;overflow-wrap:anywhere}
+.qc-head .rq-pill{margin-right:4px}
+.qc-head p{margin:4px 0 0;font-size:12.5px;color:var(--mute)}
+.qc-actions{display:flex;flex-wrap:wrap;gap:8px}
+.rq .qc-actions button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
+.rq .qc-fields input[readonly]{margin-top:3px;background:#f2f4f7;color:#475467;text-overflow:ellipsis}
+.rq .qc-items th:first-child,.rq .qc-items td:first-child{width:56px}
+.rq .qc-items th:nth-child(2){width:10%}
+.rq .qc-items th:nth-child(3){width:22%}
+.rq .qc-items td:last-child{width:auto;text-align:left}
+
+/* laptop: tighter columns so the whole register fits */
+@container (min-width:1001px) and (max-width:1400px){
+.rq .qc-list{font-size:11px}
+.rq .qc-list th,.rq .qc-list td{padding-inline:2px}
+.rq .qc-list th{font-size:9.5px}
+.rq .qc-list th:first-child,.rq .qc-list td:first-child{padding-left:10px}
+.rq .qc-list :is(th,td):last-child{padding-right:8px}
+.rq .qc-list .rq-pill{padding:2px 6px;font-size:10.5px}
+.rq .qc-list td .rq-btn{padding:0 8px}
+}
+/* tablet: rows and lines become cards */
+@container (max-width:1000px){
+.rq .qc-scroll{max-height:none;padding-top:10px}
+.rq .qc-list :is(th,td){text-align:left}
+.rq .qc-list td:first-child{padding-left:6px!important;font-size:14px}
+.rq .qc-list :is(td):first-child,.rq .qc-list td:nth-child(14){grid-column:span 2}
+.rq .qc-list td:last-child{position:static;grid-column:1/-1;text-align:left!important}
+.rq .qc-list td:last-child::before{content:none}
+.rq .qc-list td .rq-btn{width:100%;height:36px}
+.rq .qc-items td:first-child{display:none}
+}
+/* phone */
+@container (max-width:600px){
+.rq .qc-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rq .qc-filter input{grid-column:1/-1;width:100%}
+.rq .qc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rq .qc-fields label:last-child{grid-column:1/-1}
+.qc-actions{width:100%}
+.qc-actions>*{flex:1 1 40%}
+.rq .qc-list tbody tr,.rq .qc-items tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media print{.rq .qc-fields{grid-template-columns:repeat(4,minmax(0,1fr))}}

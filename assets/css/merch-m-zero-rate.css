@@ -1,0 +1,9 @@
+/* Received Without a Rate: shared register layout */
+@import url("merch-m-store-transfer.css");
+
+.rq .nr-list :is(th,td){padding-left:6px;padding-right:6px;text-align:left}
+.rq .nr-list :is(th,td):nth-child(9){text-align:right}
+
+@container (max-width:1000px){
+.rq .nr-list td{text-align:left!important}
+}

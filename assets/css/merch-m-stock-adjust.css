@@ -1,0 +1,65 @@
+/* Stock Adjustment register + entry. Shared card, button, input and table styles come from store-requisition.css */
+@import url("store-requisition.css");
+
+.sa-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px}
+.rq .sa-filter select{width:auto;min-width:96px}
+.sa-filter>span{font-size:12.5px;color:var(--mute)}
+.rq .sa-filter input[type=date]{width:145px}
+.rq .sa-filter input[type=search]{flex:1 1 180px;max-width:280px}
+.sa-end{display:flex;gap:8px;margin-left:auto}
+
+.sa-tabs{display:flex;gap:4px;padding:0 16px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.rq .sa-tabs button{flex:0 0 auto;margin:0;padding:10px 11px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--ink);font-size:13px;font-weight:650;cursor:pointer}
+.sa-tabs b{margin-left:4px;font-weight:500;color:var(--mute)}
+.rq .sa-tabs button[aria-pressed=true]{border-bottom-color:var(--acc)}
+.rq .sa-list{margin-top:14px;white-space:normal}
+.rq .sa-list th{position:static;border-bottom-color:var(--line)}
+.rq .sa-list :is(th,td):is(:nth-child(6),:nth-child(7)){text-align:right}
+
+.sa-top{display:flex;justify-content:flex-end;gap:8px}
+.rq .sa-fields{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sa-wide{grid-column:span 2}
+.rq textarea{display:block;width:100%;min-height:62px;margin:3px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px;resize:vertical}
+
+.rq .sa-items th{padding:8px 6px}
+.rq .sa-items th:first-child,.rq .sa-items td:first-child{width:40px;padding-left:16px}
+.rq .sa-items th:nth-child(2){width:24%}
+.rq .sa-items td{padding:6px}
+.rq .sa-items td:last-child{width:46px}
+.rq .sa-items :is(th,td):is(:nth-child(6),:nth-child(7),:nth-child(8)){text-align:right}
+.sa-items input{min-width:80px}
+.sa-items input[type=number]{text-align:right}
+
+.sa-total{padding:12px 16px;font-size:12.5px;color:var(--mute)}
+.sa-total b{display:block;font-size:22px;font-weight:800;color:var(--ink)}
+.rq [data-sign=plus]{color:#047857;font-weight:750}
+.rq [data-sign=minus]{color:#b91c1c;font-weight:750}
+
+@container (max-width:1100px){
+.rq .sa-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:900px){
+.rq .sa-items,.rq .sa-items tbody,.rq .sa-items td{display:block}
+.rq .sa-items thead{display:none}
+.rq .sa-items tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 12px 10px;padding:8px;border:1px solid var(--line);border-radius:12px}
+.rq .sa-items td{width:auto!important;padding:4px 6px!important;border:0;text-align:left!important}
+.rq .sa-items td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:11px;font-weight:600;color:var(--mute)}
+.rq .sa-items td[data-wide]{grid-column:span 2}
+.sa-items input[type=number]{text-align:left}
+}
+@container (max-width:1000px){
+.rq .sa-list{display:block}
+.rq .sa-list tbody tr{margin-top:0}
+.rq .sa-list td{text-align:left!important}
+.sa-end{margin-left:0}
+}
+@container (max-width:600px){
+.rq .sa-fields{grid-template-columns:minmax(0,1fr)}
+.sa-wide{grid-column:auto}
+.rq textarea{font-size:16px}
+.sa-filter>*,.rq .sa-filter :is(select,input[type=search]){flex:1 1 100%;width:100%;max-width:none}
+.rq .sa-filter input[type=date]{flex:1 1 40%;width:auto}
+.sa-end>*,.sa-top>*{flex:1}
+.rq .sa-items tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.rq .sa-items td:nth-child(3){white-space:nowrap}

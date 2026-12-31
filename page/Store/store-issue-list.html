@@ -86,65 +86,87 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Issue</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">335</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">76</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">10</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">52,224</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/store-issue.css" rel="stylesheet"/>
+<div class="rq">
+<div class="rq-title"><div><h2>Issue Register</h2><p id="range">2018-08-19 to 2026-12-08</p></div><p>209,065 documents<br/>979,261,684 issued in total</p></div>
+<section class="rq-card is-filter no-print">
+<label>Company<select id="fCompany"><option value="">All</option><option>FKCL</option><option>VAL</option></select></label>
+<label>Store<select id="fStore"><option value="">All stores</option><option>General Store (FKCL)</option><option>Accessories Store (FKCL)</option><option>Fabric Store (FKCL)</option><option>General Store (VAL)</option><option>Accessories Store (VAL)</option><option>Fabric Store (VAL)</option></select></label>
+<div class="is-date"><span>From</span><input type="date" id="fFrom" data-today-btn="1" aria-label="From date"/><button type="button" class="is-today" data-today="fFrom">Today</button></div>
+<div class="is-date"><span>To</span><input type="date" id="fTo" data-today-btn="1" aria-label="To date"/><button type="button" class="is-today" data-today="fTo">Today</button></div>
+<label>Search<input type="search" id="fQ" placeholder="issue no, requisition, job no, section"/></label>
+<button type="button" class="rq-btn" id="fGo">Filter</button>
+<button type="button" class="rq-btn" id="fReset">Reset</button>
+<a class="rq-btn" href="store-issue-new.html">New issue</a>
+</section>
+<div class="is-kpis">
+<div class="rq-card"><span>Documents</span><b id="kDocs">209,065</b>in this filter</div>
+<div class="rq-card"><span>Quantity issued</span><b id="kQty">979,261,684</b>sum of all lines</div>
+<div class="rq-card"><span>Lines</span><b id="kLines">0</b><small id="kOn"></small></div>
+<div class="rq-card"><span>Shown</span><b id="kShown">0</b>newest first, max 400</div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<div class="card"><div class="card-b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-</div></div>
-<div class="card">
-<div class="card-b">
-<form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select name="company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<select name="store"><option value="">All stores</option><option>Option A</option><option>Option B</option><option>Option C</option></select>
-<input name="start" type="date" value="2026-12-22"/><input name="end" type="date" value="2026-12-22"/>
-<input name="q" placeholder="Number, Job No, cost centre or section" style="min-width:250px" value=""/>
-<button class="btn" type="submit">Show</button>
-</form>
-</div>
-<div class="card-b flush"><div class="tablewrap">
-<table class="grid">
-<thead><tr><th>Issue No</th><th>Date</th><th>Type</th><th>Status</th><th>Store</th><th>Requisition</th><th>Section</th><th>Cost centre</th><th>Job No</th><th>Buyer</th><th>Style</th><th>GMT Item</th><th class="num">Lines</th><th>By</th></tr></thead>
-<tbody><tr><td>11,491</td><td>16-Dec-2026</td><td>424</td><td>Completed</td><td>612</td><td>SG-26-1200</td><td>16</td><td>8,139.00</td><td>SG-26-1200</td><td>Pearltex</td><td>ST-4100</td><td>Zipper</td><td>2F-9</td><td>Rahim Uddin</td></tr><tr><td>9,559</td><td>01-Dec-2026</td><td>137</td><td>Completed</td><td>338</td><td>SG-26-1213</td><td>197</td><td>7,345.00</td><td>SG-26-1213</td><td>Deltex</td><td>ST-4107</td><td>Rib 1x1</td><td>2F-7</td><td>Jahid Hasan</td></tr><tr><td>9,692</td><td>05-Dec-2026</td><td>436</td><td>Pending</td><td>592</td><td>SG-26-1226</td><td>777</td><td>29,603.00</td><td>SG-26-1226</td><td>Pull&amp;Bear</td><td>ST-4114</td><td>Zipper</td><td>2F-12</td><td>Rahim Uddin</td></tr><tr><td>1,701</td><td>10-Dec-2026</td><td>647</td><td>Approved</td><td>931</td><td>SG-26-1239</td><td>894</td><td>7,761.00</td><td>SG-26-1239</td><td>Deltex</td><td>ST-4121</td><td>Single Jersey 160 GSM</td><td>2F-3</td><td>Karim Hossain</td></tr><tr><td>4,165</td><td>06-Dec-2026</td><td>217</td><td>Pending</td><td>233</td><td>SG-26-1252</td><td>412</td><td>17,125.00</td><td>SG-26-1252</td><td>Piazza Italia</td><td>ST-4128</td><td>Main Label</td><td>1F-12</td><td>Karim Hossain</td></tr><tr><td>8,670</td><td>13-Dec-2026</td><td>770</td><td>Pending</td><td>206</td><td>SG-26-1265</td><td>700</td><td>16,658.00</td><td>SG-26-1265</td><td>Deltex</td><td>ST-4135</td><td>Poly Bag</td><td>1F-5</td><td>Sumaiya Islam</td></tr><tr><td>3,295</td><td>03-Dec-2026</td><td>140</td><td>Running</td><td>237</td><td>SG-26-1278</td><td>102</td><td>11,454.00</td><td>SG-26-1278</td><td>Fashion Linq</td><td>ST-4142</td><td>Main Label</td><td>2F-14</td><td>Jahid Hasan</td></tr><tr><td>9,447</td><td>12-Dec-2026</td><td>643</td><td>Pending</td><td>336</td><td>SG-26-1291</td><td>406</td><td>16,349.00</td><td>SG-26-1291</td><td>UCM Sportswear</td><td>ST-4149</td><td>Rib 1x1</td><td>2F-15</td><td>Nasrin Akter</td></tr><tr><td>3,804</td><td>02-Dec-2026</td><td>372</td><td>Completed</td><td>527</td><td>SG-26-1304</td><td>242</td><td>40,245.00</td><td>SG-26-1304</td><td>UCM Sportswear</td><td>ST-4156</td><td>Rib 1x1</td><td>2F-10</td><td>Jahid Hasan</td></tr><tr><td>8,882</td><td>15-Dec-2026</td><td>441</td><td>Completed</td><td>933</td><td>SG-26-1317</td><td>922</td><td>35,078.00</td><td>SG-26-1317</td><td>Deltex</td><td>ST-4163</td><td>Rib 1x1</td><td>2F-2</td><td>Rahim Uddin</td></tr><tr><td>3,972</td><td>12-Dec-2026</td><td>425</td><td>Approved</td><td>469</td><td>SG-26-1330</td><td>319</td><td>39,674.00</td><td>SG-26-1330</td><td>Fashion Linq</td><td>ST-4170</td><td>Main Label</td><td>2F-8</td><td>Sumaiya Islam</td></tr><tr><td>4,720</td><td>13-Dec-2026</td><td>914</td><td>Running</td><td>393</td><td>SG-26-1343</td><td>559</td><td>24,140.00</td><td>SG-26-1343</td><td>Fashion Linq</td><td>ST-4177</td><td>Sewing Thread</td><td>2F-6</td><td>Rahim Uddin</td></tr></tbody>
+<section class="rq-card">
+<div class="is-tablehead"><h3>Issues</h3><a href="store-desk.html">Store desk →</a></div>
+<table class="rq-list is-table">
+<thead><tr><th>Issue no</th><th>Date</th><th>Store</th><th>Requisition</th><th>Job No</th><th>Issued to</th><th>Cost centre</th><th>Lines</th><th>Quantity</th><th>Status</th><th aria-label="Actions"></th></tr></thead>
+<tbody id="list">
+<tr><td data-label="Issue no">1597140</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216805</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">1</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597140">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597140&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597139</td><td data-label="Date">2026-12-08</td><td data-label="Store">Accessories Store (FKCL)</td><td data-label="Requisition">216810</td><td data-label="Job No"></td><td data-label="Issued to">Accessories Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">200</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597139">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597139&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597138</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216817</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">2</td><td data-label="Quantity">3</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597138">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597138&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597137</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216829</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">2</td><td data-label="Quantity">7</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597137">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597137&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597136</td><td data-label="Date">2026-12-08</td><td data-label="Store">Accessories Store (FKCL)</td><td data-label="Requisition">216831</td><td data-label="Job No"></td><td data-label="Issued to">Accessories Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">10</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597136">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597136&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597135</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216841</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">300</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597135">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597135&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597134</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216849</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">10</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597134">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597134&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597133</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216858</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">2</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597133">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597133&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597132</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216863</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">2</td><td data-label="Quantity">4</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597132">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597132&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597131</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216864</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">4</td><td data-label="Quantity">10</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597131">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597131&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597130</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216876</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">4</td><td data-label="Quantity">8</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597130">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597130&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1597129</td><td data-label="Date">2026-12-08</td><td data-label="Store">General Store (FKCL)</td><td data-label="Requisition">216877</td><td data-label="Job No"></td><td data-label="Issued to">General Store (FKCL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">3</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1597129">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1597129&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1596648</td><td data-label="Date">2026-12-07</td><td data-label="Store">General Store (VAL)</td><td data-label="Requisition">215781</td><td data-label="Job No"></td><td data-label="Issued to">General Store (VAL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">2</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1596648">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1596648&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1596647</td><td data-label="Date">2026-12-07</td><td data-label="Store">General Store (VAL)</td><td data-label="Requisition">215793</td><td data-label="Job No"></td><td data-label="Issued to">General Store (VAL)</td><td data-label="Cost centre"></td><td data-label="Lines">1</td><td data-label="Quantity">1</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1596647">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1596647&amp;print=1">Print</a></div></td></tr>
+<tr><td data-label="Issue no">1596646</td><td data-label="Date">2026-12-07</td><td data-label="Store">General Store (VAL)</td><td data-label="Requisition">215803</td><td data-label="Job No"></td><td data-label="Issued to">General Store (VAL)</td><td data-label="Cost centre"></td><td data-label="Lines">2</td><td data-label="Quantity">2</td><td data-label="Status"><span class="rq-pill">Issued (old system)</span></td><td data-label=""><div class="is-acts"><a class="rq-btn sm" href="store-issue-view.html?no=1596646">Open</a><a class="rq-btn sm" href="store-issue-view.html?no=1596646&amp;print=1">Print</a></div></td></tr>
+</tbody>
 </table>
-</div></div>
+<div class="rq-empty" id="empty" hidden>No issue matches these filters. Widen the date range or press Reset.</div>
+<div class="rq-count" id="note" aria-live="polite"></div>
+</section>
 </div>
-<style>.pill{padding:2px 8px;border-radius:10px;font-size:12px;background:#eef2ff;color:#3730a3;white-space:nowrap}.pill.st2{background:#dcfce7;color:#166534}.pill.st0{background:#fee2e2;color:#991b1b}
-</style>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var rows=[].slice.call($('list').rows),ids=['fCompany','fStore','fFrom','fTo','fQ'];
+  function num(x){return +x.textContent.replace(/,/g,'')}
+  function apply(){
+    var c=$('fCompany').value,s=$('fStore').value,f=$('fFrom').value,t=$('fTo').value,q=$('fQ').value.trim().toLowerCase();
+    var n=0,lines=0,qty=0;
+    rows.forEach(function(r){
+      var d=r.cells,day=d[1].textContent;
+      var text=[0,3,4,5].map(function(i){return d[i].textContent}).join(' ').toLowerCase();
+      var ok=(!c||d[2].textContent.indexOf('('+c+')')>-1)&&(!s||d[2].textContent===s)&&(!f||day>=f)&&(!t||day<=t)&&(!q||text.indexOf(q)>-1);
+      r.hidden=!ok;if(ok){n++;lines+=num(d[7]);qty+=num(d[8])}
+    });
+    var filtered=!!(c||s||f||t||q);
+    $('kDocs').textContent=filtered?n.toLocaleString('en-US'):'209,065';
+    $('kQty').textContent=filtered?qty.toLocaleString('en-US'):'979,261,684';
+    $('kLines').textContent=lines.toLocaleString('en-US');
+    $('kOn').textContent='on the '+n+' shown';
+    $('kShown').textContent=n;
+    $('range').textContent=(f||'2018-08-19')+' to '+(t||'2026-12-08');
+    $('empty').hidden=n>0;
+    $('note').textContent='Newest '+n+' shown — narrow the date range or search.';
+  }
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  [].forEach.call(document.querySelectorAll('[data-today]'),function(b){b.addEventListener('click',function(){var i=$(b.dataset.today);i.value=iso(new Date());i.dispatchEvent(new Event('change',{bubbles:true}))})});
+  ids.forEach(function(i){$(i).addEventListener(i==='fQ'?'input':'change',apply)});
+  $('fGo').addEventListener('click',apply);
+  $('fReset').addEventListener('click',function(){ids.forEach(function(i){$(i).value=''});apply()});
+  apply();
+})();
+</script>
 </main>
 </div>
 </div>

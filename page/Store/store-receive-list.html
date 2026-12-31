@@ -86,37 +86,8 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Receive (MRR)</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">749</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">66</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">6</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">17,108</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
+<main class="content">
+<div class="pk-only pk-head">
 <img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
 <div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
 <div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
@@ -124,25 +95,113 @@
 </div>
 <div class="pk-only pk-flt" id="pkFlt"></div>
 <template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<div class="card">
-<div class="card-b">
-<form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select name="company"><option value="">All companies</option><option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<select name="store"><option value="">All stores</option><option>Option A</option><option>Option B</option><option>Option C</option></select>
-<input name="start" title="Receive date from" type="date" value="2026-12-22"/><input name="end" title="Receive date to" type="date" value="2026-12-22"/>
-<input name="q" placeholder="MRR, booking, supplier, Job No or challan" style="min-width:250px" value=""/>
-<button class="btn" type="submit">Show</button>
-</form>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/store-receive-list.css" rel="stylesheet"/>
+<div class="rr-wrap">
+<div class="rr-head"><div><h1>Receive Register</h1><p>2018-07-18 to 2026-12-08</p></div><p>58,240 MRRs<br/>898,377,738 received in total</p></div>
+<div class="rr-banner"><b>The imported MRRs only ever had five fields.</b><p>The old system's MRR lookup carries transaction, date, supplier and quantity — nothing else. So store, booking, job no, challan and value show "—" on every legacy receipt, while supplier and quantity are complete. Receipts entered here fill every column.</p></div>
+<div class="rr-filter no-print">
+<div class="rr-field"><label for="fCompany">Company</label><select id="fCompany" data-combo><option value="">All</option><option>FKCL</option><option>VAL</option></select></div>
+<div class="rr-field"><label for="fStore">Store</label><select id="fStore" data-combo><option value="">All stores</option><option>Accessories Store (Extension)</option><option>Accessories Store (FKCL)</option><option>Accessories Store (GDAL)</option><option>Accessories Store (SDL)</option><option>Accessories Store (VAL)</option><option>CARTON WIP STORE ((FKCL)</option><option>CARTON WIP STORE (VAL)</option><option>Fabric Store (Extension)</option><option>Fabric Store (FKCL)</option><option>Fabric Store (VAL)</option><option>General Store (FKCL)</option><option>General Store (VAL)</option><option>General Head Office Store (FKCL)</option><option>General Head Office Store (VAL)</option><option>GENERAL STORE (SDL)</option></select></div>
+<div class="rr-field"><label for="fFrom">From</label><div class="rr-date"><button type="button" data-step="-1" data-for="fFrom" aria-label="Previous day">‹</button><input type="date" id="fFrom" data-today-btn="1"/><button type="button" data-step="1" data-for="fFrom" aria-label="Next day">›</button><button type="button" data-today="fFrom">Today</button></div></div>
+<div class="rr-field"><label for="fTo">To</label><div class="rr-date"><button type="button" data-step="-1" data-for="fTo" aria-label="Previous day">‹</button><input type="date" id="fTo" data-today-btn="1"/><button type="button" data-step="1" data-for="fTo" aria-label="Next day">›</button><button type="button" data-today="fTo">Today</button></div></div>
+<div class="rr-field rr-search"><label for="fQ">Search</label><input type="search" id="fQ" placeholder="MRR, booking, supplier, challan, job no"/></div>
+<div class="rr-actions"><button type="button" id="fGo">Filter</button><button type="button" id="fReset">Reset</button><a href="store-receive-new.html"><i class="fa-solid fa-plus"></i>&nbsp;New receive</a></div>
 </div>
-<div class="card-b flush"><div class="tablewrap">
-<table class="grid">
-<thead><tr><th>MRR No</th><th>Date</th><th>Status</th><th>Store</th><th>Supplier</th><th>Booking No</th><th>Job No</th><th>Challan</th><th>Receipt No</th><th class="num">Lines</th><th class="num">Value</th><th>By</th></tr></thead>
+<div class="rr-kpis">
+<article><span>MRR documents</span><strong id="kDocs">58,240</strong><small>in this filter</small></article>
+<article><span>Quantity received</span><strong id="kQty">898,377,738</strong><small>sum of all lines</small></article>
+<article><span>Lines</span><strong id="kLines">1,316</strong><small>on the 400 shown</small></article>
+<article><span>Shown</span><strong id="kShown">400</strong><small>newest first, max 400</small></article>
+</div>
+<section class="rr-card">
+<header><h2>Receipts</h2><a href="store-desk.html">Store desk <i class="fa-solid fa-arrow-right"></i></a></header>
+<table class="rr-table">
+<thead><tr><th><button type="button">MRR no</button></th><th><button type="button">Date</button></th><th><button type="button">Store</button></th><th><button type="button">Supplier</button></th><th><button type="button">Booking / WO</button></th><th><button type="button">Job no</button></th><th><button type="button">Challan</button></th><th><button type="button">Lines</button></th><th><button type="button">Quantity</button></th><th><button type="button">Value</button></th><th><button type="button">Status</button></th><th></th></tr></thead>
 <tbody>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597078</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">M/S MARS PRINTERS</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>4,220</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597081</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">PEACOCK GARMENTS &amp; PRINT</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>93</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597101</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">SEVEN SKY ACCESSORIS LTD.</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>2,928</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597103</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">SEVEN SKY ACCESSORIS LTD.</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>2,400</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597082</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">ALEYA EMBROIDERY</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>90</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597034</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">MIAH &amp; SON’S INDUSTRIES LTD.</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">8</td><td data-label="Quantity"><b>2,000</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597104</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">AFFAN INTERLININGS LTD</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">6</td><td data-label="Quantity"><b>11,200</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597105</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">ECOTRIMS BANGLADESH LTD</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>250</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597093</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">UNION LABEL &amp; ACCESSORIES LTD</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>5,600</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1597077</code></td><td data-label="Date">2026-12-08</td><td data-label="Store">—</td><td data-label="Supplier">M/S MARS PRINTERS</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>4,792</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1594443</code></td><td data-label="Date">2026-11-25</td><td data-label="Store">—</td><td data-label="Supplier">CAREFUL TRIMS SOLUTION</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>38,016</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1594431</code></td><td data-label="Date">2026-11-25</td><td data-label="Store">—</td><td data-label="Supplier">RAJ WASHING PLANT LTD</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>2,772</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1594454</code></td><td data-label="Date">2026-11-25</td><td data-label="Store">—</td><td data-label="Supplier">TRIM CARTA</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">2</td><td data-label="Quantity"><b>100</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1594376</code></td><td data-label="Date">2026-11-25</td><td data-label="Store">—</td><td data-label="Supplier">SEVEN CLASSIC INDUSTRIES LTD.</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">3</td><td data-label="Quantity"><b>1,490</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1594447</code></td><td data-label="Date">2026-11-25</td><td data-label="Store">—</td><td data-label="Supplier">MIAH &amp; SON’S INDUSTRIES LTD.</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">5</td><td data-label="Quantity"><b>1,155</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1594488</code></td><td data-label="Date">2026-11-25</td><td data-label="Store">—</td><td data-label="Supplier">SME INTERNATIONAL LIMITED</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">1</td><td data-label="Quantity"><b>2,037</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
+<tr data-company="" data-store=""><td data-label="MRR no"><code>1594480</code></td><td data-label="Date">2026-11-25</td><td data-label="Store">—</td><td data-label="Supplier">SME INTERNATIONAL LIMITED</td><td data-label="Booking / WO">—</td><td data-label="Job no">—</td><td data-label="Challan">—</td><td data-label="Lines">5</td><td data-label="Quantity"><b>6,026</b></td><td data-label="Value">—</td><td data-label="Status"><span>Received (old system)</span></td><td><button type="button" data-act="open">Open</button> <button type="button" data-act="print">Print</button></td></tr>
 </tbody>
 </table>
-</div></div>
+<p class="rr-empty" id="rrEmpty" hidden>No receipts match these filters. Change the dates or press Reset.</p>
+<p class="rr-note">Newest 400 shown — narrow the date range or search.</p>
+</section>
+<dialog class="rr-dialog" id="rrDlg"><h3></h3><dl></dl><button type="button" id="rrClose">Close</button></dialog>
 </div>
-<style>.pill{padding:2px 8px;border-radius:10px;font-size:12px;background:#dcfce7;color:#166534;white-space:nowrap}.pill.st0{background:#fee2e2;color:#991b1b}</style>
+<script src="../../assets/js/combo.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var all=function(s){return Array.from(document.querySelectorAll(s))};
+  var num=function(s){return parseFloat(s.replace(/,/g,''))||0};
+  var rows=all('.rr-table tbody tr'),ids=['kDocs','kQty','kLines','kShown'];
+  var totals=ids.map(function(i){return $(i).textContent});
+  var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  function apply(){
+    var c=$('fCompany').value,s=$('fStore').value,f=$('fFrom').value,t=$('fTo').value,q=$('fQ').value.trim().toLowerCase();
+    var n=0,qty=0,ln=0;
+    rows.forEach(function(r){
+      var d=r.cells[1].textContent;
+      var ok=(!c||r.dataset.company===c)&&(!s||r.dataset.store===s)&&(!f||d>=f)&&(!t||d<=t)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+      r.hidden=!ok;
+      if(ok){n++;qty+=num(r.cells[8].textContent);ln+=num(r.cells[7].textContent)}
+    });
+    var vals=(c||s||f||t||q)?[n,qty,ln,n].map(function(v){return v.toLocaleString('en-US')}):totals;
+    ids.forEach(function(i,k){$(i).textContent=vals[k]});
+    $('rrEmpty').hidden=n>0;
+  }
+  $('fGo').onclick=apply;
+  $('fQ').oninput=apply;
+  ['fCompany','fStore','fFrom','fTo'].forEach(function(i){$(i).addEventListener('change',apply)});
+  $('fReset').onclick=function(){
+    ['fCompany','fStore','fFrom','fTo','fQ'].forEach(function(i){$(i).value=''});
+    apply();
+  };
+  all('[data-step]').forEach(function(b){b.onclick=function(){
+    var el=$(b.dataset.for),d=el.value?new Date(el.value+'T00:00'):new Date();
+    d.setDate(d.getDate()+Number(b.dataset.step));el.value=iso(d);apply();
+  }});
+  all('[data-today]').forEach(function(b){b.onclick=function(){$(b.dataset.today).value=iso(new Date());apply()}});
+  all('.rr-table th button').forEach(function(b){b.onclick=function(){
+    var th=b.parentNode,i=th.cellIndex,up=th.getAttribute('aria-sort')!=='ascending';
+    all('.rr-table th').forEach(function(x){x.removeAttribute('aria-sort')});
+    th.setAttribute('aria-sort',up?'ascending':'descending');
+    rows.slice().sort(function(x,y){
+      return x.cells[i].textContent.replace(/,/g,'').localeCompare(y.cells[i].textContent.replace(/,/g,''),undefined,{numeric:true})*(up?1:-1);
+    }).forEach(function(r){r.parentNode.appendChild(r)});
+  }});
+  var dlg=$('rrDlg'),root=document.documentElement;
+  all('[data-act]').forEach(function(b){b.onclick=function(){
+    var r=b.closest('tr'),list=dlg.querySelector('dl');
+    dlg.querySelector('h3').textContent='MRR '+r.cells[0].textContent;
+    list.textContent='';
+    Array.from(r.cells).slice(1,11).forEach(function(td){
+      var dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=td.dataset.label;dd.textContent=td.textContent;list.append(dt,dd);
+    });
+    dlg.showModal();
+    if(b.dataset.act==='print'){root.classList.add('rr-print');window.print()}
+  }});
+  $('rrClose').onclick=function(){dlg.close()};
+  dlg.addEventListener('close',function(){root.classList.remove('rr-print')});
+})();
+</script>
 </main>
 </div>
 </div>

@@ -1,0 +1,12 @@
+/* Store Transfer register + entry. Same layout as Stock Adjustment; only the column differences are here */
+@import url("merch-m-stock-adjust.css");
+
+.rq .st-items th:nth-child(2){width:28%}
+.rq .st-items :is(th,td):is(:nth-child(7),:nth-child(8)){text-align:left}
+.rq .st-items :is(th,td):nth-child(6){text-align:right}
+
+@container (max-width:900px){
+.rq .st-items td{text-align:left!important}
+.st-items input[type=number]{text-align:left}
+}
+.rq .sa-list :is(th,td):nth-child(6){text-align:left}

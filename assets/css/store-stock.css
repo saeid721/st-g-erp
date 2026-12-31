@@ -1,0 +1,44 @@
+/* Store Item Stock. Shared card, button, input and table styles come from store-requisition.css */
+@import url("store-requisition.css");
+
+.sk-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px}
+.rq .sk-filter select{width:auto}
+.rq .sk-filter #fStore{width:232px}
+.rq .sk-filter #fJob{width:130px}
+.rq .sk-filter #fItem{width:240px}
+
+.rq .sk-scroll{margin:0;min-height:0;max-height:calc(100vh - 260px)}
+.rq .sk-list th{padding-block:11px}
+.rq .sk-list td{vertical-align:middle;white-space:normal}
+.rq .sk-list td:first-child{font-weight:500;color:var(--ink)}
+.rq .sk-list td b{color:#14284b;font-weight:750;white-space:nowrap}
+.rq .sk-list td:is(:nth-child(5),:nth-child(6)){white-space:nowrap}
+.rq .sk-list :is(th,td):is(:nth-child(7),:nth-child(8),:nth-child(9)){text-align:right;white-space:nowrap}
+.rq .sk-list [data-type=Fabric]{background:#e0f2fe;color:#075985}
+.rq .sk-list [data-type=Accessories]{background:#f3e8ff;color:#6b21a8}
+.rq .sk-list [data-type=General]{background:#f2f4f7;color:#344054}
+.rq .sk-list strong{display:inline-block;padding:2px 9px;border-radius:7px;font-weight:800}
+.rq .sk-list [data-tone=in]{background:#ecfdf3;color:#047857}
+.rq .sk-list [data-tone=out]{background:#fef2f2;color:#b91c1c}
+.rq .sk-list [data-tone=old]{background:#f2f4f7;color:#667085}
+.sk-empty{border-bottom:1px solid var(--line)}
+
+.sk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+.sk-foot b{font-weight:650;color:var(--ink)}
+
+/* tablet: every stock line becomes a card */
+@container (max-width:1000px){
+.rq .sk-scroll{max-height:none;padding-top:10px}
+.rq .sk-list tbody tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rq .sk-list td:nth-child(3){grid-column:1/-1;order:-1;font-size:14px;font-weight:750}
+.rq .sk-list :is(th,td):is(:nth-child(7),:nth-child(8),:nth-child(9)){text-align:left}
+.rq .sk-filter :is(#fCompany,#fStore,#fJob,#fItem){flex:1 1 130px;width:auto}
+}
+/* phone */
+@container (max-width:600px){
+.sk-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rq .sk-filter :is(#fCompany,#fStore,#fJob,#fItem){width:100%}
+.sk-filter>*{grid-column:1/-1}
+.rq .sk-list tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rq .sk-list td:first-child{grid-column:1/-1}
+}
