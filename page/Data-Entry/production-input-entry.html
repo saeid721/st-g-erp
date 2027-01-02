@@ -75,6 +75,8 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/production-input-entry.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,122 +88,128 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Input</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">265</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">57</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">15</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">46,145</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
-</div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<form class="toolbar no-print" method="get">
-<div class="fld"><label>From</label><input name="from" type="date" value="2026-12-22"/></div>
-<div class="fld"><label>To</label><input max="" name="to" type="date" value="2026-12-22"/></div>
-<div class="fld"><label>Factory</label>
-<select name="factory" onchange="this.form.elements.floor.value=''; this.form.elements.line.value=''; this.form.submit()">
-<option>Shangu Apparels</option><option>Shangu Knit</option></select>
-</div>
-<div class="fld"><label>Floor</label>
-<select name="floor" onchange="this.form.elements.line.value=''; this.form.submit()">
-<option value="">All floors</option>
-<option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option></select>
-</div>
-<div class="fld"><label>Line</label>
-<select name="line" onchange="this.form.submit()">
-<option value="">All lines</option>
-<option>Option A</option><option>Option B</option><option>Option C</option></select>
-</div>
-<div class="fld"><label>Search</label>
-<input autocomplete="off" data-search="" name="q" placeholder="Buyer or style…" type="search" value=""/>
-</div>
-<button class="btn btn-primary" type="submit">Load</button>
-<div class="sep"></div>
-<span class="small muted">Today: <b data-total="today"></b> pcs
-    · Cumulative: <b data-total="cum">—</b></span>
-<div class="spacer"></div>
-<span class="small muted">Input above the step before it in the style’s flow (total cutting, or e.g. print / embroidery received) is blocked.</span>
-</form>
-<form action="#" data-grid="input" method="post">
-<input name="factory" type="hidden" value=""/><input name="floor" type="hidden" value=""/>
-<input name="payload" type="hidden"/>
-<div class="toolbar no-print">
-<span class="small bad">Read-only for your role.</span>
-</div>
-<div class="card"><div class="tablewrap">
-<table class="grid" data-filterable="" data-grid="input" data-stage="input">
-<thead><tr>
-<th style="width:36px">#</th>
-<th class="w80">Line</th>
-<th class="w110">Buyer</th>
-<th class="w150">Style</th>
-<th class="w100">Item</th>
-<th class="w110" title="Input date of the style on this line - click a date to modify it">Line Input Date</th>
-<th class="w80 r" data-sum="sum">Today Input</th>
-<th class="w80 r" data-sum="sum">Total Input</th>
-<th class="w80 r">Total Cut</th>
-<th class="w90 r">Cutting In-hand</th>
-<th class="w150">Remarks</th>
-<th style="width:40px"></th>
-</tr></thead>
-<tbody><tr><td>1</td><td>2F-9</td><td>Reliance</td><td>ST-4100</td><td>Sewing Thread</td><td>01-Dec-2026</td><td>6,782</td><td>5,044.00</td><td>45,309.00</td><td>11,092</td><td>—</td><td></td></tr><tr><td>2</td><td>2F-7</td><td>Deltex</td><td>ST-4107</td><td>Poly Bag</td><td>05-Dec-2026</td><td>8,235</td><td>35,598.00</td><td>13,122.00</td><td>11,843</td><td>—</td><td></td></tr><tr><td>3</td><td>2F-12</td><td>PEPCO</td><td>ST-4114</td><td>Single Jersey 160 GSM</td><td>04-Dec-2026</td><td>1,028</td><td>17,527.00</td><td>43,148.00</td><td>6,798</td><td>—</td><td></td></tr><tr><td>4</td><td>2F-3</td><td>Fashion Linq</td><td>ST-4121</td><td>Sewing Thread</td><td>10-Dec-2026</td><td>7,589</td><td>22,273.00</td><td>10,148.00</td><td>10,717</td><td>—</td><td></td></tr><tr><td>5</td><td>1F-12</td><td>Pull&amp;Bear</td><td>ST-4128</td><td>Rib 1x1</td><td>08-Dec-2026</td><td>6,789</td><td>45,041.00</td><td>37,805.00</td><td>8,741</td><td>—</td><td></td></tr><tr><td>6</td><td>1F-5</td><td>Pull&amp;Bear</td><td>ST-4135</td><td>Single Jersey 160 GSM</td><td>12-Dec-2026</td><td>9,879</td><td>34,844.00</td><td>16,277.00</td><td>6,030</td><td>—</td><td></td></tr><tr><td>7</td><td>2F-14</td><td>Piazza Italia</td><td>ST-4142</td><td>Sewing Thread</td><td>04-Dec-2026</td><td>4,781</td><td>19,421.00</td><td>38,428.00</td><td>11,798</td><td>—</td><td></td></tr><tr><td>8</td><td>2F-15</td><td>Deltex</td><td>ST-4149</td><td>Main Label</td><td>05-Dec-2026</td><td>3,163</td><td>16,566.00</td><td>43,261.00</td><td>6,508</td><td>—</td><td></td></tr><tr><td>9</td><td>2F-10</td><td>Fashion Linq</td><td>ST-4156</td><td>Poly Bag</td><td>20-Dec-2026</td><td>2,912</td><td>41,146.00</td><td>15,371.00</td><td>5,761</td><td>—</td><td></td></tr><tr><td>10</td><td>2F-2</td><td>Piazza Italia</td><td>ST-4163</td><td>Rib 1x1</td><td>01-Dec-2026</td><td>1,979</td><td>31,588.00</td><td>16,621.00</td><td>9,561</td><td>—</td><td></td></tr><tr><td>11</td><td>2F-8</td><td>UCM Sportswear</td><td>ST-4170</td><td>Rib 1x1</td><td>03-Dec-2026</td><td>3,291</td><td>5,854.00</td><td>37,133.00</td><td>2,065</td><td>—</td><td></td></tr><tr><td>12</td><td>2F-6</td><td>Deltex</td><td>ST-4177</td><td>Sewing Thread</td><td>19-Dec-2026</td><td>8,883</td><td>4,067.00</td><td>39,938.00</td><td>5,081</td><td>—</td><td></td></tr></tbody>
-</table>
-</div></div>
-</form>
-<template data-row-for="input">
-<tr data-order-id="" data-orig="0" data-text="">
-<td class="rowno c muted"></td>
-<td><select data-field="line_id" data-role="line"><option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><select data-role="buyer"><option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><select data-field="order_id" data-role="style">
-<option value="">— select style —</option>
-<option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><input data-role="item" readonly=""/></td>
-<td class="calc">auto</td>
-<td><input class="num" data-field="today_input" data-role="qty"/></td>
-<td class="calc r" data-cell="total">—</td>
-<td class="calc r">—</td>
-<td class="calc r" data-cell="balance">—</td>
-<td><input data-field="remarks"/></td>
-<td class="c"><button class="btn btn-sm btn-ghost" data-del-row="" type="button">✕</button></td>
-</tr>
-</template>
-<script id="balance-data" type="application/json"></script>
-<div class="bal" hidden="" id="bal">
-<div class="bal-h">
-<b data-bal-title="">Balance</b>
-<button aria-label="Close" class="bal-x" data-bal-close="" type="button">×</button>
-</div>
-<div class="bal-b" data-bal-body=""></div>
+<main class="content">
+<div class="ie" id="ie">
+  <div class="ie-msg" id="ieMsg" role="status" aria-live="polite" hidden></div>
+
+  <section class="ie-box">
+    <div class="ie-bar">
+      <div class="ie-f ie-date"><label for="fFrom">From</label><input type="date" id="fFrom"></div>
+      <div class="ie-f ie-date"><label for="fTo">To</label><input type="date" id="fTo"></div>
+      <div class="ie-f"><label for="fFactory">Factory</label><select id="fFactory"></select></div>
+      <div class="ie-f"><label for="fFloor">Floor</label><select id="fFloor"></select></div>
+      <div class="ie-f"><label for="fLine">Line</label><select id="fLine"></select></div>
+      <div class="ie-f"><label for="fSearch">Search</label><input type="search" id="fSearch" placeholder="Buyer or style…"></div>
+      <button type="button" class="ie-btn" id="ieLoad">Load</button>
+      <p class="ie-sum">Today: <b id="sToday">0</b> pcs · Cumulative: <b id="sAll">0</b></p>
+    </div>
+    <p class="ie-note">Input above the step before it in the style’s flow (total cutting, or e.g. print / embroidery received) is blocked.</p>
+  </section>
+
+  <section class="ie-box ie-acts">
+    <button type="button" class="ie-btn" data-act="entry">+ Add Entry <span data-keys><kbd>Alt</kbd> + <kbd>N</kbd></span></button>
+    <button type="button" class="ie-btn" data-act="row">+ New Row</button>
+    <button type="button" class="ie-btn" data-act="five">+ Add 5 Rows</button>
+    <button type="button" class="ie-btn" data-act="template">Download Template</button>
+    <button type="button" class="ie-btn" data-act="import">Import Excel</button>
+    <button type="button" class="ie-btn" data-act="copy">Copy Previous Day</button>
+    <button type="button" class="ie-btn" data-act="zero">Today → 0</button>
+    <button type="button" class="ie-btn" data-act="save">Save<i id="ieDirty" hidden></i></button>
+    <button type="button" class="ie-btn" data-act="clear">Clear All</button>
+    <input type="file" id="ieFile" accept=".csv,text/csv" hidden>
+  </section>
+
+  <section class="ie-box ie-grid">
+    <div class="ie-top" id="ieTop" aria-hidden="true"><div></div></div>
+    <div class="ie-wrap" id="ieWrap">
+      <table id="ieTable">
+        <thead>
+          <tr><th>#</th><th>Line</th><th>Buyer</th><th>Style</th><th>Item</th><th>Line Input Date</th><th data-num data-tone="a">Today Input</th><th data-num data-tone="b">Total Input</th><th data-num data-tone="b">Total Cut</th><th data-num data-tone="c">Cutting In-hand</th><th>Remarks</th><th><span>Remove</span></th></tr>
+          <tr data-total><th colspan="6">Total</th><td data-num id="tToday">0</td><td data-num id="tInput">0</td><td colspan="4"></td></tr>
+          <tr data-filters></tr>
+        </thead>
+        <tbody id="ieBody"></tbody>
+      </table>
+    </div>
+    <div class="ie-empty" id="ieEmpty" hidden>
+      <button type="button" data-act="row" aria-label="Add a new row">+</button>
+      <b>No data for this selection</b>
+      <p>Use “+ New Row” to start, then press Save.</p>
+    </div>
+  </section>
+
+  <div class="ip" id="ip" hidden>
+    <div class="ip-win" role="dialog" aria-modal="true" aria-labelledby="ipTitle">
+      <header class="ip-head">
+        <i class="fa-solid fa-cube ip-logo" aria-hidden="true"></i>
+        <div class="ip-name"><h2 id="ipTitle">Input Entry</h2><p>Add a new entry and view previous data for the selected line</p></div>
+        <div class="ip-when"><span>Entry date</span><i class="fa-regular fa-calendar" aria-hidden="true"></i><b id="pWhen"></b>
+          <button type="button" data-step="date" data-by="-1" aria-label="Previous entry date">‹</button><button type="button" data-step="date" data-by="1" aria-label="Next entry date">›</button></div>
+        <button type="button" class="ip-x" id="pClose" aria-label="Close">×</button>
+      </header>
+
+      <div class="ip-body">
+        <div class="ip-left">
+          <section class="ip-card">
+            <h3><i class="fa-solid fa-pen" aria-hidden="true"></i> <span id="pFormTitle">Add New Entry</span></h3>
+            <div class="ip-form">
+              <div data-half><label for="pDate">Date <em>*</em></label><input type="date" id="pDate" required></div>
+              <div data-half><label for="pLine">Line <em>*</em></label>
+                <div class="ip-step"><button type="button" data-step="line" data-by="-1" aria-label="Previous line">‹</button><select id="pLine"></select><button type="button" data-step="line" data-by="1" aria-label="Next line">›</button></div></div>
+              <div><label for="pBuyer">Buyer <em>*</em></label><select id="pBuyer"></select></div>
+              <div><label for="pFind">Style <em>*</em> <small>Search or select a style</small></label>
+                <div class="ip-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="pFind" placeholder="Search style…" autocomplete="off"></div>
+                <div class="ip-list" id="pStyles" role="listbox" aria-label="Styles"></div>
+                <div class="ip-desc"><span>Style Description</span><b id="pDesc"></b></div></div>
+              <div><label for="pQty">Today Input (pcs) <em>*</em></label>
+                <div class="ip-qty"><input type="text" id="pQty" inputmode="numeric" autocomplete="off" placeholder="0"><button type="button" id="pCalcBtn" aria-label="Bundle calculator" aria-expanded="false"><i class="fa-solid fa-calculator" aria-hidden="true"></i></button></div>
+                <div class="ip-calc" id="pCalc" hidden>
+                  <label>Bundles<input type="text" id="cBundles" inputmode="numeric"></label>
+                  <label>Pcs per bundle<input type="text" id="cPer" inputmode="numeric"></label>
+                  <label>Loose pcs<input type="text" id="cLoose" inputmode="numeric"></label>
+                </div></div>
+              <div><label for="pRemarks">Remarks</label><textarea id="pRemarks" maxlength="200" rows="2" placeholder="Enter remarks if any…"></textarea><small id="pCount">0/200</small></div>
+            </div>
+          </section>
+          <div class="ip-actions">
+            <p id="pMsg" role="status" aria-live="polite" hidden></p>
+            <button type="button" id="pReset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
+            <button type="button" id="pSheet">+ Add to Sheet</button>
+            <button type="button" id="pSave" data-main>✓ Save Entry</button>
+          </div>
+        </div>
+
+        <div class="ip-right">
+          <section class="ip-card">
+            <h3><i class="fa-regular fa-clipboard" aria-hidden="true"></i> Order Information <small>(selected buyer &amp; style)</small> <mark id="pStatus" hidden>RUNNING</mark></h3>
+            <div id="pOrder"></div>
+          </section>
+          <section class="ip-card">
+            <h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> <span id="pPrevTitle">Previous Entries</span>
+              <div class="ip-navs">
+                <div class="ip-step"><button type="button" data-step="prevDate" data-by="-1" aria-label="Previous day">‹</button><b id="pPrevDate"></b><button type="button" data-step="prevDate" data-by="1" aria-label="Next day">›</button></div>
+                <div class="ip-step"><button type="button" data-step="prevLine" data-by="-1" aria-label="Previous line list">‹</button><b id="pPrevLine"></b><button type="button" data-step="prevLine" data-by="1" aria-label="Next line list">›</button></div>
+              </div></h3>
+            <div class="ip-tools">
+              <div class="ip-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="pQ" placeholder="Search by style or remarks…"></div>
+              <select id="pFilter" aria-label="Style filter"></select>
+              <button type="button" id="pClear"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
+            </div>
+            <div class="ip-scroll"><table><thead><tr><th>#</th><th>Date</th><th>Buyer</th><th>Style</th><th>Line</th><th data-num>Input Qty</th><th>Remarks</th><th>Action</th></tr></thead><tbody id="pRows"></tbody></table></div>
+            <div class="ip-foot"><span id="pInfo"></span><div id="pPages"></div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="ie-dlg" id="ieAsk">
+    <h3 id="askText"></h3>
+    <div class="ie-end">
+      <button type="button" class="ie-btn ie-ghost" id="askNo">Keep rows</button>
+      <button type="button" class="ie-btn" id="askYes">Remove rows</button>
+    </div>
+  </dialog>
 </div>
 </main>
 </div>
@@ -211,5 +219,467 @@
 <script src="../../assets/js/head-colors.js"></script>
 <script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- static data ---------- */
+  var FACTORY = 'Farseeing Knit Composite Ltd.';
+  var LINES = { 'L-01': 'Floor 1', 'L-02': 'Floor 1', 'L-03': 'Floor 1', 'L-04': 'Floor 2', 'L-05': 'Floor 2', 'L-06': 'Floor 2' };
+  var STYLES = {
+    'ST-4100': { buyer: 'Pearltex', item: "Men's T-Shirt", order: 3000, cut: 2890 },
+    'ST-4107': { buyer: 'Piazza Italia', item: 'Polo Shirt', order: 2000, cut: 1870 },
+    'ST-4135': { buyer: 'PEPCO', item: 'Hoodie', order: 1250, cut: 1100 },
+    'ST-4142': { buyer: 'Deltex', item: 'Tank Top', order: 1600, cut: 1500 },
+    '4787': { buyer: '(TAG) PIAZZA ITALIA S.P.A', item: 'T-Shirt', order: 2400, cut: 2300 },
+    '4788': { buyer: '(TAG) PIAZZA ITALIA S.P.A', item: 'Polo Shirt', order: 1800, cut: 1650 },
+    '4789': { buyer: '(TAG) PIAZZA ITALIA S.P.A', item: 'Sweatshirt', order: 1500, cut: 1400 },
+    '4790': { buyer: '(TAG) PIAZZA ITALIA S.P.A', item: 'Jogger', order: 1200, cut: 900 },
+    '4791': { buyer: '(TAG) PIAZZA ITALIA S.P.A', item: 'Tank Top', order: 2000, cut: 1980 }
+  };
+
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function back(n) { var d = new Date(); d.setDate(d.getDate() - n); return iso(d); }
+  var TODAY = back(0), uid = 0, dirty = false, filters = [];
+  function row(date, line, style, qty, remarks) { return { id: ++uid, date: date, line: line, style: style, qty: qty, remarks: remarks || '' }; }
+  var rows = [
+    row(back(1), 'L-01', 'ST-4100', 320), row(back(1), 'L-02', 'ST-4107', 260), row(back(1), 'L-04', 'ST-4135', 180, 'Urgent shipment'),
+    row(back(2), 'L-01', 'ST-4100', 290), row(back(2), 'L-05', 'ST-4142', 240), row(back(3), 'L-02', 'ST-4107', 210)
+  ];
+  var view = { from: TODAY, to: TODAY, floor: '', line: '', q: '' };
+
+  /* ---------- helpers ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function day(d) { var p = d.split('-'); return p[2] + '-' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1] - 1] + '-' + p[0]; }
+  function total(list) { return list.reduce(function (a, r) { return a + r.qty; }, 0); }
+  function options(list, value, first) {
+    return '<option value="">' + first + '</option>' + list.map(function (v) { return '<option' + (v === value ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  }
+  function say(text, bad) {
+    var m = $('ieMsg');
+    m.hidden = !text; m.textContent = text || ''; m.setAttribute('data-bad', bad ? '1' : '0');
+    if (text) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function touch(on) { dirty = on; $('ieDirty').hidden = !on; }
+
+  function visible() {
+    return rows.filter(function (r) {
+      var s = STYLES[r.style];
+      if (r.isNew) return r.date >= view.from && r.date <= view.to;
+      return r.date >= view.from && r.date <= view.to &&
+        (!view.floor || LINES[r.line] === view.floor) && (!view.line || r.line === view.line) &&
+        (!view.q || (r.style + ' ' + (s ? s.buyer : '')).toLowerCase().indexOf(view.q) > -1);
+    });
+  }
+  /* figures worked out from all entries */
+  function calc(r) {
+    var s = STYLES[r.style];
+    if (!s) return { buyer: '—', item: '—', first: day(r.date), input: 0, cut: 0, hand: 0 };
+    var same = rows.filter(function (x) { return x.style === r.style; });
+    var mine = same.filter(function (x) { return x.line === r.line && x.date <= r.date; });
+    var first = mine.reduce(function (a, x) { return x.date < a ? x.date : a; }, r.date);
+    return { buyer: s.buyer, item: s.item, first: day(first), input: total(mine), cut: s.cut, hand: s.cut - total(same) };
+  }
+
+  /* ---------- table ---------- */
+  var HEAD = ['#', 'Line', 'Buyer', 'Style', 'Item', 'Line Input Date', 'Today Input', 'Total Input', 'Total Cut', 'Cutting In-hand', 'Remarks', ''];
+  function td(i, html, extra) { return '<td data-label="' + HEAD[i] + '"' + (extra || '') + '>' + html + '</td>'; }
+  function draw() {
+    var list = visible();
+    $('ieBody').innerHTML = list.map(function (r, i) {
+      return '<tr data-id="' + r.id + '">' + td(0, i + 1) +
+        td(1, '<select data-k="line" aria-label="Line">' + options(Object.keys(LINES), r.line, 'Line') + '</select>') +
+        td(2, '<output data-o="buyer"></output>') +
+        td(3, '<select data-k="style" aria-label="Style">' + options(Object.keys(STYLES), r.style, 'Style') + '</select>') +
+        td(4, '<output data-o="item"></output>') + td(5, '<output data-o="first"></output>') +
+        td(6, '<input type="text" data-k="qty" inputmode="numeric" aria-label="Today input" value="' + (r.qty || '') + '" placeholder="0">', ' data-num') +
+        td(7, '<output data-o="input"></output>', ' data-num') + td(8, '<output data-o="cut"></output>', ' data-num') + td(9, '<output data-o="hand"></output>', ' data-num') +
+        td(10, '<input type="text" data-k="remarks" maxlength="200" aria-label="Remarks" value="' + esc(r.remarks) + '">') +
+        td(11, '<button type="button" data-del aria-label="Remove row ' + (i + 1) + '">×</button>') + '</tr>';
+    }).join('');
+    figures(); filterRows(); sizeTop();
+  }
+  function figures() {
+    var list = visible(), shownInput = {};
+    list.forEach(function (r) {
+      var c = calc(r), tr = $('ieBody').querySelector('[data-id="' + r.id + '"]');
+      if (!tr) return;
+      ['buyer', 'item', 'first', 'input', 'cut', 'hand'].forEach(function (k) {
+        var o = tr.querySelector('[data-o="' + k + '"]');
+        o.textContent = typeof c[k] === 'number' ? fmt(c[k]) : c[k];
+        if (k === 'hand') o.setAttribute('data-bad', c[k] < 0 ? '1' : '0');
+      });
+      tr.querySelector('[data-k="qty"]').setAttribute('aria-invalid', c.hand < 0 ? 'true' : 'false');
+      var key = r.line + r.style;
+      shownInput[key] = Math.max(shownInput[key] || 0, c.input);
+    });
+    var now = total(list), all = Object.keys(shownInput).reduce(function (a, k) { return a + shownInput[k]; }, 0);
+    $('tToday').textContent = $('sToday').textContent = fmt(now);
+    $('tInput').textContent = $('sAll').textContent = fmt(all);
+  }
+  function filterRows() {
+    var shown = 0, trs = Array.from($('ieBody').rows);
+    trs.forEach(function (tr) {
+      var ok = filters.every(function (f, i) {
+        if (!f) return true;
+        var c = tr.cells[i], el = c.querySelector('input, select');
+        return (el ? el.value : c.textContent).toLowerCase().indexOf(f) > -1;
+      });
+      tr.hidden = !ok; if (ok) shown++;
+    });
+    $('ieEmpty').hidden = shown > 0;
+  }
+  function sizeTop() { $('ieTop').firstChild.style.width = $('ieTable').offsetWidth + 'px'; $('ieTop').hidden = $('ieTable').offsetWidth <= $('ieWrap').clientWidth; }
+
+  /* ---------- actions ---------- */
+  function load() {
+    var from = $('fFrom').value || TODAY, to = $('fTo').value || TODAY;
+    if (from > to) return say('“From” date is after “To” date.', true);
+    view = { from: from, to: to, floor: $('fFloor').value, line: $('fLine').value, q: $('fSearch').value.trim().toLowerCase() };
+    say(''); draw();
+  }
+  function add(count) {
+    for (var i = 0; i < count; i++) { var r = row(view.to, view.line, '', 0); r.isNew = true; rows.push(r); }
+    touch(true); draw();
+    var all = $('ieBody').querySelectorAll('[data-k="line"]');
+    if (all.length) all[all.length - count].focus();
+  }
+  function ask(text, yes) {
+    $('askText').textContent = text;
+    $('askYes').onclick = function () { $('ieAsk').close(); yes(); };
+    $('ieAsk').showModal();
+  }
+  function remove(list) { rows = rows.filter(function (r) { return list.indexOf(r) < 0; }); touch(true); draw(); }
+  function blocked() {
+    var bad = visible().filter(function (r) { return r.style && calc(r).hand < 0; });
+    return bad.length ? bad[0].style : '';
+  }
+  function save() {
+    var list = visible();
+    var empty = list.filter(function (r) { return r.isNew && !r.line && !r.style && !r.qty; });
+    rows = rows.filter(function (r) { return empty.indexOf(r) < 0; });
+    list = visible();
+    if (list.some(function (r) { return !r.line || !r.style; })) { draw(); return say('Choose the line and style in every row.', true); }
+    var over = blocked();
+    if (over) { draw(); return say('Input of ' + over + ' is more than its total cut (' + fmt(STYLES[over].cut) + '). Lower the quantity.', true); }
+    list.forEach(function (r) { delete r.isNew; });
+    touch(false); draw(); say('Saved ' + list.length + ' row(s), ' + fmt(total(list)) + ' pcs.');
+  }
+  function copyPrevious() {
+    var earlier = rows.filter(function (r) { return r.date < view.to && r.style; }).map(function (r) { return r.date; }).sort();
+    if (!earlier.length) return say('No earlier day to copy from.', true);
+    var from = earlier[earlier.length - 1], added = 0;
+    rows.filter(function (r) { return r.date === from; }).forEach(function (r) {
+      if (rows.some(function (x) { return x.date === view.to && x.line === r.line && x.style === r.style; })) return;
+      var c = row(view.to, r.line, r.style, 0, r.remarks); c.isNew = true; rows.push(c); added++;
+    });
+    if (added) touch(true);
+    draw(); say(added ? added + ' row(s) copied from ' + day(from) + '. Type today’s quantity, then Save.' : 'Those rows are already here.');
+  }
+
+  /* CSV opens in Excel */
+  function download(name, data) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + data.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n')], { type: 'text/csv' }));
+    a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function parseCsv(text) {
+    var out = [], line = [], v = '', quoted = false;
+    text = text.replace(/^\ufeff/, '');
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (quoted) { if (ch === '"') { if (text[i + 1] === '"') { v += '"'; i++; } else quoted = false; } else v += ch; }
+      else if (ch === '"') quoted = true;
+      else if (ch === ',') { line.push(v); v = ''; }
+      else if (ch === '\n') { line.push(v); out.push(line); line = []; v = ''; }
+      else if (ch !== '\r') v += ch;
+    }
+    if (v || line.length) { line.push(v); out.push(line); }
+    return out;
+  }
+  function importCsv(text) {
+    var added = 0, skipped = 0;
+    parseCsv(text).slice(1).forEach(function (c) {
+      var line = (c[0] || '').trim().toUpperCase(), style = (c[1] || '').trim().toUpperCase(), qty = parseInt(c[2], 10);
+      if (!line && !style) return;
+      if (!LINES[line] || !STYLES[style] || !(qty >= 0)) { skipped++; return; }
+      var r = row(view.to, line, style, qty, (c[3] || '').trim()); r.isNew = true; rows.push(r); added++;
+    });
+    if (added) touch(true);
+    draw(); say(added + ' row(s) imported' + (skipped ? ', ' + skipped + ' skipped (unknown line, style or quantity)' : '') + '. Check and Save.', !added);
+  }
+
+  /* ---------- Add Entry popup ---------- */
+  var P = { style: '', edit: null, prevDate: TODAY, prevLine: '', page: 1, opener: null };
+  var PER = 5, LINE_IDS = Object.keys(LINES), ip = $('ip');
+  function tag(k) { return (/^\d+$/.test(k) ? '#' : '') + k; }
+  $('pDate').max = TODAY;
+  document.body.appendChild(ip);
+
+  function shiftDay(d, n) { var x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + n); var v = iso(x); return v > TODAY ? TODAY : v; }
+  function cycle(list, value, by) { var i = list.indexOf(value); if (i < 0) i = by > 0 ? -1 : 0; return list[(i + by + list.length) % list.length]; }
+  function entryDate() { return $('pDate').value || TODAY; }
+  function given(style) { return total(rows.filter(function (r) { return r.style === style && r !== P.edit; })); }
+  function note(text, bad) { $('pMsg').hidden = !text; $('pMsg').textContent = text || ''; $('pMsg').setAttribute('data-bad', bad ? '1' : '0'); }
+
+  function styleList() {
+    var buyer = $('pBuyer').value, q = $('pFind').value.trim().toLowerCase();
+    if (P.style && q === tag(P.style).toLowerCase()) q = '';
+    var list = Object.keys(STYLES).filter(function (k) { return (!buyer || STYLES[k].buyer === buyer) && tag(k).toLowerCase().indexOf(q) > -1; });
+    $('pStyles').innerHTML = list.length ? list.map(function (k) {
+      return '<button type="button" role="option" aria-selected="' + (k === P.style) + '" data-style="' + esc(k) + '">· ' + esc(tag(k)) + '</button>';
+    }).join('') : '<p>No style found.</p>';
+    var s = STYLES[P.style];
+    $('pDesc').textContent = s ? tag(P.style) + ' — ' + s.item + ' · ' + s.buyer : '';
+  }
+  function pick(k) {
+    P.style = k;
+    if (k) { $('pBuyer').value = STYLES[k].buyer; $('pFind').value = tag(k); } else $('pFind').value = '';
+    styleList(); order(); note('');
+  }
+  function order() {
+    var s = STYLES[P.style];
+    $('pStatus').hidden = !s;
+    if (!s) { $('pOrder').innerHTML = '<p data-hint>Select a line, buyer and style to see the order status.</p>'; return; }
+    var done = given(P.style), before = s.cut - done, now = Number($('pQty').value) || 0;
+    var card = function (tone, icon, label, value) { return '<div data-tone="' + tone + '"><i class="' + icon + '" aria-hidden="true"></i><span>' + label + '</span><b>' + fmt(value) + '</b></div>'; };
+    var cell = function (label, value) { return '<div><span>' + label + '</span><b' + (value < 0 ? ' data-bad="1"' : '') + '>' + fmt(value) + '</b></div>'; };
+    $('pOrder').innerHTML = '<div data-who><div><span>Buyer</span><b>' + esc(s.buyer) + '</b></div><div><span>Style</span><b>' + esc(tag(P.style)) + ' · ' + esc(s.item) + '</b></div></div>' +
+      '<div data-stats>' + card('a', 'fa-regular fa-clipboard', 'Order Qty', s.order) + card('b', 'fa-solid fa-scissors', 'Cut Qty', s.cut) +
+      card('c', 'fa-solid fa-cube', 'Total Input', done) + card('d', 'fa-regular fa-clipboard', 'Input Balance', before) + '</div>' +
+      '<div data-strip>' + cell('Total cutting', s.cut) + cell('Total input', done) + cell('Balance before', before) + cell('This entry', now) + cell('Balance after', before - now) + '</div>';
+  }
+
+  function previous() {
+    var q = $('pQ').value.trim().toLowerCase(), style = $('pFilter').value;
+    var day_ = rows.filter(function (r) { return !r.isNew && r.style && r.date === P.prevDate && (!P.prevLine || r.line === P.prevLine); });
+    var styles = Array.from(new Set(day_.map(function (r) { return r.style; })));
+    if (styles.indexOf(style) < 0) style = '';
+    $('pFilter').innerHTML = options(styles, style, 'All Styles');
+    var list = day_.filter(function (r) { return (!style || r.style === style) && (r.style + ' ' + r.remarks).toLowerCase().indexOf(q) > -1; });
+    var pages = Math.max(1, Math.ceil(list.length / PER));
+    P.page = Math.min(P.page, pages);
+    var start = (P.page - 1) * PER, part = list.slice(start, start + PER);
+    $('pPrevTitle').textContent = 'Previous Entries — ' + day(P.prevDate) + ' (' + (P.prevLine || 'all lines') + ')';
+    $('pPrevDate').textContent = day(P.prevDate);
+    $('pPrevLine').textContent = P.prevLine || 'All lines';
+    ip.querySelector('[data-step="prevDate"][data-by="1"]').disabled = P.prevDate >= TODAY;
+    var cols = ['#', 'Date', 'Buyer', 'Style', 'Line', 'Input Qty', 'Remarks', 'Action'];
+    var cell = function (i, v, extra) { return '<td data-label="' + cols[i] + '"' + (extra || '') + '>' + v + '</td>'; };
+    $('pRows').innerHTML = part.length ? part.map(function (r, i) {
+      return '<tr>' + cell(0, start + i + 1) + cell(1, day(r.date)) + cell(2, esc(STYLES[r.style].buyer)) + cell(3, esc(tag(r.style))) + cell(4, r.line) +
+        cell(5, '<b>' + fmt(r.qty) + '</b>', ' data-num') + cell(6, esc(r.remarks) || '—') +
+        cell(7, '<button type="button" data-edit="' + r.id + '" aria-label="Edit entry"><i class="fa-solid fa-pen"></i></button><button type="button" data-drop="' + r.id + '" aria-label="Delete entry"><i class="fa-solid fa-trash"></i></button>') + '</tr>';
+    }).join('') : '<tr data-none><td colspan="8">No entry saved on this date.</td></tr>';
+    $('pInfo').textContent = 'Showing ' + (list.length ? start + 1 : 0) + ' - ' + (start + part.length) + ' of ' + list.length + ' entries';
+    var nums = '';
+    for (var n = 1; n <= pages; n++) nums += '<button type="button" data-page="' + n + '"' + (n === P.page ? ' aria-current="page"' : '') + '>' + n + '</button>';
+    $('pPages').innerHTML = '<button type="button" data-page="' + (P.page - 1) + '"' + (P.page === 1 ? ' disabled' : '') + ' aria-label="Previous page">‹</button>' + nums +
+      '<button type="button" data-page="' + (P.page + 1) + '"' + (P.page === pages ? ' disabled' : '') + ' aria-label="Next page">›</button>';
+  }
+
+  function header() {
+    $('pWhen').textContent = day(entryDate());
+    ip.querySelector('[data-step="date"][data-by="1"]').disabled = entryDate() >= TODAY;
+  }
+  function setDate(v) {
+    $('pDate').value = v;
+    $('pDate').dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function mode() {
+    $('pFormTitle').textContent = P.edit ? 'Edit Entry' : 'Add New Entry';
+    $('pSave').textContent = P.edit ? '✓ Update Entry' : '✓ Save Entry';
+    $('pSheet').hidden = !!P.edit;
+  }
+  function clearQty() {
+    ['pQty', 'pRemarks', 'cBundles', 'cPer', 'cLoose'].forEach(function (id) { $(id).value = ''; });
+    $('pCount').textContent = '0/200';
+  }
+  function reset() {
+    P.edit = null; clearQty(); $('pLine').value = ''; $('pBuyer').value = '';
+    $('pCalc').hidden = true; $('pCalcBtn').setAttribute('aria-expanded', 'false');
+    pick(''); mode();
+  }
+  function openEntry() {
+    if (!ip.hidden) return;
+    P.opener = document.activeElement;
+    $('pLine').innerHTML = options(LINE_IDS, '', '— line —');
+    $('pBuyer').innerHTML = options(Array.from(new Set(Object.keys(STYLES).map(function (k) { return STYLES[k].buyer; }))), '', '— select buyer —');
+    $('pQ').value = ''; P.prevLine = ''; P.page = 1;
+    ip.hidden = false; document.body.style.overflow = 'hidden';
+    reset(); $('pLine').value = view.line; setDate(view.to);
+    $('pLine').focus();
+  }
+  function closeEntry() {
+    ip.hidden = true; document.body.style.overflow = '';
+    if (P.opener) P.opener.focus();
+  }
+  function submit(toSheet) {
+    var line = $('pLine').value, qty = Number($('pQty').value) || 0, date = entryDate();
+    if (!line) { note('Choose the line.', true); return $('pLine').focus(); }
+    if (!$('pBuyer').value) { note('Choose the buyer.', true); return $('pBuyer').focus(); }
+    if (!P.style) { note('Select a style.', true); return $('pFind').focus(); }
+    if (!qty) { note('Type today’s input quantity.', true); return $('pQty').focus(); }
+    var left = STYLES[P.style].cut - given(P.style);
+    if (qty > left) { note('Only ' + fmt(left) + ' pcs of cutting are in hand.', true); return $('pQty').focus(); }
+    var editing = !!P.edit, r = P.edit || row(date, line, P.style, qty);
+    r.date = date; r.line = line; r.style = P.style; r.qty = qty; r.remarks = $('pRemarks').value.trim();
+    if (!editing) { if (toSheet) { r.isNew = true; touch(true); } rows.push(r); }
+    P.edit = null; P.prevDate = date; clearQty(); mode(); draw(); order(); previous();
+    note(editing ? 'Entry updated.' : toSheet ? 'Added to the sheet. Press Save on the sheet to keep it.' : 'Entry saved: ' + fmt(qty) + ' pcs on ' + line + '.');
+  }
+
+  $('pDate').addEventListener('change', function () {
+    if (!this.value || this.value > TODAY) this.value = TODAY;
+    P.prevDate = this.value; P.page = 1; header(); previous();
+  });
+  $('pBuyer').addEventListener('change', function () { if (P.style && STYLES[P.style].buyer !== this.value) pick(''); else styleList(); });
+  $('pFind').addEventListener('input', function () { if (P.style) { P.style = ''; order(); } styleList(); });
+  $('pFind').addEventListener('keydown', function (e) {
+    var first = $('pStyles').querySelector('[data-style]');
+    if (e.key === 'Enter' && first) { e.preventDefault(); pick(first.getAttribute('data-style')); $('pQty').focus(); }
+  });
+  $('pQty').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 6); order(); note(''); });
+  $('pQty').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(false); } });
+  $('pRemarks').addEventListener('input', function () { $('pCount').textContent = this.value.length + '/200'; });
+  $('pCalcBtn').addEventListener('click', function () {
+    var show = $('pCalc').hidden;
+    $('pCalc').hidden = !show; this.setAttribute('aria-expanded', show);
+    if (show) $('cBundles').focus();
+  });
+  $('pCalc').addEventListener('input', function (e) {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5);
+    var v = Number($('cBundles').value) * Number($('cPer').value) + Number($('cLoose').value);
+    $('pQty').value = v ? String(v).slice(0, 6) : ''; order();
+  });
+  $('pQ').addEventListener('input', function () { P.page = 1; previous(); });
+  $('pFilter').addEventListener('change', function () { P.page = 1; previous(); });
+  $('pClear').addEventListener('click', function () { $('pQ').value = ''; $('pFilter').value = ''; P.prevLine = ''; P.page = 1; previous(); });
+  $('pReset').addEventListener('click', function () { reset(); note(''); });
+  $('pSheet').addEventListener('click', function () { submit(true); });
+  $('pSave').addEventListener('click', function () { submit(false); });
+  $('pClose').addEventListener('click', closeEntry);
+
+  ip.addEventListener('click', function (e) {
+    if (e.target === ip) return closeEntry();
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    var step = b.getAttribute('data-step'), by = Number(b.getAttribute('data-by'));
+    if (step === 'date') return setDate(shiftDay(entryDate(), by));
+    if (step === 'line') { $('pLine').value = cycle(LINE_IDS, $('pLine').value, by); return note(''); }
+    if (step === 'prevDate') { P.prevDate = shiftDay(P.prevDate, by); P.page = 1; return previous(); }
+    if (step === 'prevLine') { P.prevLine = cycle([''].concat(LINE_IDS), P.prevLine, by); P.page = 1; return previous(); }
+    if (b.hasAttribute('data-style')) return pick(b.getAttribute('data-style'));
+    if (b.hasAttribute('data-page')) { P.page = Number(b.getAttribute('data-page')); return previous(); }
+    var id = Number(b.getAttribute('data-edit') || b.getAttribute('data-drop'));
+    if (!id) return;
+    var r = rows.filter(function (x) { return x.id === id; })[0];
+    if (b.hasAttribute('data-drop')) {
+      if (!b.hasAttribute('data-sure')) { b.setAttribute('data-sure', ''); b.textContent = 'Delete?'; return; }
+      rows.splice(rows.indexOf(r), 1);
+      if (P.edit === r) reset();
+      draw(); order(); previous(); return note('Entry deleted.');
+    }
+    P.edit = r; setDate(r.date); $('pLine').value = r.line; pick(r.style);
+    $('pQty').value = r.qty; $('pRemarks').value = r.remarks; $('pCount').textContent = r.remarks.length + '/200';
+    mode(); order(); previous(); $('pQty').focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ip.hidden) return;
+    if (e.key === 'Escape') return closeEntry();
+    if (e.key !== 'Tab') return;
+    var f = Array.from(ip.querySelectorAll('button, input, select, textarea')).filter(function (x) { return !x.disabled && x.offsetParent; });
+    var first = f[0], last = f[f.length - 1];
+    if (!ip.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- events ---------- */
+  var ACT = {
+    entry: openEntry,
+    row: function () { add(1); },
+    five: function () { add(5); },
+    template: function () { download('input-template.csv', [['Line', 'Style', 'Today Input', 'Remarks'], ['L-01', 'ST-4100', 100, '']]); },
+    import: function () { $('ieFile').value = ''; $('ieFile').click(); },
+    copy: copyPrevious,
+    zero: function () { visible().forEach(function (r) { r.qty = 0; }); touch(true); draw(); say('Today input set to 0. Press Save to keep it.'); },
+    save: save,
+    clear: function () { var l = visible(); if (!l.length) return say('There are no rows to clear.'); ask('Remove all ' + l.length + ' row(s) shown here?', function () { remove(l); say('Rows removed.'); }); }
+  };
+  $('ie').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (b) return ACT[b.getAttribute('data-act')]();
+    var del = e.target.closest('[data-del]');
+    if (!del) return;
+    var id = Number(del.closest('tr').getAttribute('data-id')), r = rows.filter(function (x) { return x.id === id; });
+    if (r[0].qty) ask('Remove this row with ' + fmt(r[0].qty) + ' pcs?', function () { remove(r); });
+    else remove(r);
+  });
+  $('ieBody').addEventListener('input', function (e) {
+    var k = e.target.getAttribute('data-k');
+    if (!k) return;
+    var id = Number(e.target.closest('tr').getAttribute('data-id'));
+    var r = rows.filter(function (x) { return x.id === id; })[0];
+    if (k === 'qty') { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); r.qty = Number(e.target.value) || 0; }
+    else r[k] = e.target.value;
+    touch(true); figures();
+  });
+  $('ieBody').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches('[data-k="qty"]')) return;
+    e.preventDefault();
+    var all = Array.from(this.querySelectorAll('[data-k="qty"]')), next = all[all.indexOf(e.target) + 1];
+    if (next) next.focus(); else document.querySelector('[data-act="save"]').focus();
+  });
+
+  var tr = $('ieTable').tHead.querySelector('[data-filters]');
+  tr.innerHTML = HEAD.map(function (h, i) { return '<th><input type="text" placeholder="filter" data-f="' + i + '" aria-label="Filter ' + (h || 'column') + '"></th>'; }).join('');
+  tr.addEventListener('input', function (e) { filters[Number(e.target.getAttribute('data-f'))] = e.target.value.trim().toLowerCase(); filterRows(); });
+
+  $('ieLoad').addEventListener('click', load);
+  $('fSearch').addEventListener('keydown', function (e) { if (e.key === 'Enter') load(); });
+  $('fFloor').addEventListener('change', function () {
+    var floor = this.value;
+    $('fLine').innerHTML = options(Object.keys(LINES).filter(function (l) { return !floor || LINES[l] === floor; }), '', 'All lines');
+  });
+  $('ieFile').addEventListener('change', function () {
+    var file = this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () { importCsv(String(reader.result)); };
+    reader.readAsText(file);
+  });
+  $('askNo').addEventListener('click', function () { $('ieAsk').close(); });
+  document.addEventListener('keydown', function (e) { if (e.altKey && e.code === 'KeyN') { e.preventDefault(); openEntry(); } });
+
+  $('ieTop').addEventListener('scroll', function () { $('ieWrap').scrollLeft = this.scrollLeft; });
+  $('ieWrap').addEventListener('scroll', function () { $('ieTop').scrollLeft = this.scrollLeft; });
+  if (window.ResizeObserver) new ResizeObserver(sizeTop).observe($('ieWrap'));
+
+  /* the header Export button: write the shown values, not every option of a list */
+  var ex = $('stExport');
+  if (ex) ex.onclick = function () {
+    var out = [HEAD.slice(0, 11)];
+    visible().forEach(function (r, i) {
+      var c = calc(r);
+      out.push([i + 1, r.line, c.buyer, r.style, c.item, c.first, r.qty, c.input, c.cut, c.hand, r.remarks]);
+    });
+    download('input-entry.csv', out);
+  };
+
+  $('fFactory').innerHTML = '<option>' + FACTORY + '</option>';
+  $('fFloor').innerHTML = options(Array.from(new Set(Object.values(LINES))), '', 'All floors');
+  $('fLine').innerHTML = options(Object.keys(LINES), '', 'All lines');
+  ['fFrom', 'fTo'].forEach(function (id) { $(id).max = TODAY; $(id).value = TODAY; });
+  /* Today buttons are added by app.js */
+  $('ie').querySelectorAll('.today-btn').forEach(function (b) { b.addEventListener('click', load); });
+  draw();
+})();
+</script>
 </body>
 </html>

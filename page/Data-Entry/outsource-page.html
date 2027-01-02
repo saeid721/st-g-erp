@@ -86,129 +86,195 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Outsourcing Work</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">496</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">69</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">5</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">38,516</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/outsource-page.css" rel="stylesheet"/>
+<div class="os">
+<div class="os-card os-row">
+<label for="from">From</label><button type="button" data-d="from,-1">‹</button><input type="date" id="from" data-dn-ready="1"/><button type="button" data-d="from,1">›</button><button type="button" data-d="from,0">Today</button>
+<label for="to">To</label><button type="button" data-d="to,-1">‹</button><input type="date" id="to" data-dn-ready="1"/><button type="button" data-d="to,1">›</button><button type="button" data-d="to,0">Today</button>
+<label for="fac">Factory</label><select id="fac"><option>Farseeing Knit Composite Ltd.</option><option>Shangu Apparels Ltd.</option></select>
+<label for="floor">Floor</label><select id="floor"><option value="">All floors</option><option>1st Floor</option><option>2nd Floor</option></select>
+<label for="proc">Process</label><select id="proc"><option value="">All processes</option><option>Print</option><option>Embroidery</option><option>Wash</option><option>Smocking</option></select>
+<label for="buyer">Buyer</label><select id="buyer"></select>
+<label for="find">Search</label><input id="find" type="search" placeholder="Buyer, style, vendor, challan"/><button type="button" class="os-dark" data-a="load">Load</button><span class="os-mut" id="sum"></span>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<form class="toolbar no-print" method="get">
-<div class="fld"><label>From</label><input name="from" type="date" value="2026-12-22"/></div>
-<div class="fld"><label>To</label><input max="" name="to" type="date" value="2026-12-22"/></div>
-<div class="fld"><label>Factory</label>
-<select name="factory">
-<option>Shangu Apparels</option><option>Shangu Knit</option></select>
+<div class="os-card os-row os-tools"><button type="button" data-a="open">+ Add Entry · Alt + N</button><button type="button" data-a="row">+ New Row</button><button type="button" data-a="save">Save</button><span class="os-mut" id="msg" role="status">Only styles with outside work in their Process Flow are listed. Send ≤ previous step · Receive ≤ sent.</span></div>
+<div class="os-card os-grid"><table><thead id="head"></thead><tbody id="body"></tbody></table><div class="os-empty" id="empty"><b>No data for this selection</b><br/>Use “+ New Row” to start, then press Save.</div></div>
 </div>
-<div class="fld"><label>Floor</label>
-<select name="floor">
-<option value="">All floors</option>
-<option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option></select>
+<div class="os-pop" id="pop" role="dialog" aria-modal="true" aria-label="Send or receive outside work" hidden>
+<div class="os-win">
+<div class="os-top"><div><small>Outsourcing Work</small><h3>Send / receive outside work</h3></div><button type="button" data-a="close" aria-label="Close">✕</button></div>
+<div class="os-main">
+<div id="form">
+<label for="qDate">Date *</label><div class="os-inline"><button type="button" data-a="dprev">‹</button><input type="date" id="qDate" data-dn-ready="1"/><button type="button" data-a="dnext">›</button></div>
+<label for="qBuyer">Buyer *</label><select id="qBuyer"></select>
+<label for="qStyle">Style * (only styles with outside work)</label><select id="qStyle"></select>
+<fieldset><legend>Process *</legend><div class="os-chips" id="chips"></div></fieldset>
+<div class="os-cols"><div><label for="qVendor">Vendor / factory</label><input id="qVendor" placeholder="e.g. ABC Washing"/></div><div><label for="qChallan">Challan no</label><input id="qChallan"/></div></div>
+<div class="os-cols" data-three><div><label for="qSend">Send (pcs)</label><input id="qSend" type="number" min="0"/></div><div><label for="qRcv">Receive (pcs)</label><input id="qRcv" type="number" min="0"/></div><div><label for="qRej">Reject (pcs)</label><input id="qRej" type="number" min="0"/></div></div>
+<label for="qRem">Remarks</label><input id="qRem"/>
 </div>
-<div class="fld"><label>Process</label>
-<select name="process" onchange="this.form.submit()">
-<option value="">All processes</option>
-<option>Option A</option><option>Option B</option><option>Option C</option></select>
+<div><div id="bal"></div><p class="os-mut" id="err" role="alert"></p></div>
 </div>
-<div class="fld"><label>Buyer</label>
-<select name="buyer" onchange="this.form.submit()">
-<option value="">All buyers</option>
-<option>PEPCO</option><option>Fashion Linq</option><option>Deltex</option><option>UCM Sportswear</option><option>Pearltex</option><option>Piazza Italia</option><option>Reliance</option><option>Pull&amp;Bear</option></select>
-</div>
-<div class="fld"><label>Search</label>
-<input autocomplete="off" data-search="" name="q" placeholder="Buyer, style, vendor, challan…" type="search" value=""/>
-</div>
-<button class="btn btn-primary" type="submit">Load</button>
-<div class="sep"></div>
-<span class="small muted">Sent: <b></b> · Received: <b></b> · Reject: <b></b> pcs</span>
-</form>
-<form action="#" data-grid="outsource" method="post">
-<input name="payload" type="hidden"/>
-<div class="toolbar no-print">
-<span class="small bad">Read-only for your role.</span>
-<div class="spacer"></div>
-<span class="small muted">Only styles with outside work in their <b>Process Flow</b> (Order Sheet) are listed. Send ≤ previous step · Receive ≤ sent.</span>
-</div>
-<div class="card"><div class="tablewrap">
-<table class="grid" data-filterable="" data-grid="outsource" data-stage="outsource">
-<thead><tr>
-<th style="width:36px">#</th>
-<th class="w100">Date</th>
-<th class="w110">Buyer</th>
-<th class="w150">Style</th>
-<th class="w120">Process</th>
-<th class="w110">Vendor</th>
-<th class="w80">Challan</th>
-<th class="w80 r" data-sum="sum">Send</th>
-<th class="w80 r" data-sum="sum">Receive</th>
-<th class="w70 r" data-sum="sum">Reject</th>
-<th class="w80 r">Total Sent</th>
-<th class="w80 r">Total Rcv</th>
-<th class="w80 r">At Vendor</th>
-<th class="w90 r">Left to Send</th>
-<th class="w150">Remarks</th>
-<th style="width:40px"></th>
-</tr></thead>
-<tbody><tr><td>1</td><td>08-Dec-2026</td><td>Deltex</td><td>ST-4100</td><td>518</td><td>Coats BD</td><td>SG-26-1200</td><td>586</td><td>698</td><td>559</td><td>31,398.00</td><td>42,737.00</td><td>Coats BD</td><td>882</td><td>—</td><td></td></tr><tr><td>2</td><td>01-Dec-2026</td><td>UCM Sportswear</td><td>ST-4107</td><td>165</td><td>Square Fashions</td><td>SG-26-1213</td><td>521</td><td>8,264</td><td>680</td><td>21,082.00</td><td>3,825.00</td><td>Envoy Textiles</td><td>854</td><td>—</td><td></td></tr><tr><td>3</td><td>11-Dec-2026</td><td>Fashion Linq</td><td>ST-4114</td><td>366</td><td>Envoy Textiles</td><td>SG-26-1226</td><td>141</td><td>10,322</td><td>140</td><td>15,616.00</td><td>13,933.00</td><td>YKK Bangladesh</td><td>736</td><td>—</td><td></td></tr><tr><td>4</td><td>03-Dec-2026</td><td>PEPCO</td><td>ST-4121</td><td>846</td><td>Coats BD</td><td>SG-26-1239</td><td>387</td><td>10,938</td><td>922</td><td>27,485.00</td><td>46,442.00</td><td>Square Fashions</td><td>688</td><td>—</td><td></td></tr><tr><td>5</td><td>08-Dec-2026</td><td>Pull&amp;Bear</td><td>ST-4128</td><td>783</td><td>YKK Bangladesh</td><td>SG-26-1252</td><td>508</td><td>1,299</td><td>837</td><td>15,142.00</td><td>24,622.00</td><td>Square Fashions</td><td>912</td><td>—</td><td></td></tr><tr><td>6</td><td>16-Dec-2026</td><td>PEPCO</td><td>ST-4135</td><td>25</td><td>Envoy Textiles</td><td>SG-26-1265</td><td>103</td><td>10,091</td><td>234</td><td>30,735.00</td><td>29,169.00</td><td>Envoy Textiles</td><td>919</td><td>—</td><td></td></tr><tr><td>7</td><td>17-Dec-2026</td><td>Pearltex</td><td>ST-4142</td><td>288</td><td>Coats BD</td><td>SG-26-1278</td><td>484</td><td>2,518</td><td>262</td><td>39,844.00</td><td>47,758.00</td><td>Coats BD</td><td>597</td><td>—</td><td></td></tr><tr><td>8</td><td>19-Dec-2026</td><td>Pearltex</td><td>ST-4149</td><td>538</td><td>Envoy Textiles</td><td>SG-26-1291</td><td>638</td><td>3,228</td><td>233</td><td>44,938.00</td><td>31,568.00</td><td>Envoy Textiles</td><td>877</td><td>—</td><td></td></tr><tr><td>9</td><td>08-Dec-2026</td><td>Piazza Italia</td><td>ST-4156</td><td>609</td><td>Coats BD</td><td>SG-26-1304</td><td>828</td><td>9,855</td><td>261</td><td>43,623.00</td><td>25,004.00</td><td>Coats BD</td><td>930</td><td>—</td><td></td></tr><tr><td>10</td><td>11-Dec-2026</td><td>Reliance</td><td>ST-4163</td><td>333</td><td>YKK Bangladesh</td><td>SG-26-1317</td><td>710</td><td>8,514</td><td>171</td><td>42,993.00</td><td>43,643.00</td><td>YKK Bangladesh</td><td>829</td><td>—</td><td></td></tr><tr><td>11</td><td>22-Dec-2026</td><td>Reliance</td><td>ST-4170</td><td>530</td><td>Envoy Textiles</td><td>SG-26-1330</td><td>264</td><td>11,125</td><td>754</td><td>2,320.00</td><td>25,033.00</td><td>Coats BD</td><td>377</td><td>—</td><td></td></tr><tr><td>12</td><td>04-Dec-2026</td><td>PEPCO</td><td>ST-4177</td><td>874</td><td>Envoy Textiles</td><td>SG-26-1343</td><td>445</td><td>10,912</td><td>138</td><td>36,798.00</td><td>9,404.00</td><td>YKK Bangladesh</td><td>597</td><td>—</td><td></td></tr></tbody>
-</table>
+<div class="os-foot"><span class="os-mut">Enter = add to sheet · Save = store · ✕ / Back = close</span><button type="button" data-a="close">Close</button><button type="button" data-a="add">+ Add to sheet</button><button type="button" class="os-pri" data-a="entry">✓ Save</button></div>
 </div></div>
-</form>
-<datalist id="os-vendors"></datalist>
-<template data-row-for="outsource">
-<tr data-order-id="" data-text="">
-<td class="rowno c muted"></td>
-<td><input data-field="date" max="" type="date" value="2026-12-22"/></td>
-<td><select data-role="buyer">
-<option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><select data-field="order_id" data-role="style">
-<option value="">— select style —</option>
-<option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><select data-field="process" data-role="proc">
-<option value="">— process —</option>
-<option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><input data-field="vendor" list="os-vendors"/></td>
-<td><input data-field="challan"/></td>
-<td><input class="num" data-field="send_qty" data-role="qty"/></td>
-<td><input class="num" data-field="rcv_qty"/></td>
-<td><input class="num" data-field="reject_qty"/></td>
-<td class="calc r">—</td><td class="calc r">—</td><td class="calc r">—</td><td class="calc r">—</td>
-<td><input data-field="remarks"/></td>
-<td class="c"><button class="btn btn-sm btn-ghost" data-del-row="" type="button">✕</button></td>
-</tr>
-</template>
-<script id="os-flows" type="application/json"></script>
-<script id="os-procs" type="application/json">null</script>
+<script src="../../assets/js/datepicker.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var TODAY = '2027-01-02';
+  // process: quantity ready from the previous step
+  var S = [
+    { buyer: '(TAG) PIAZZA ITALIA S.P.A', style: '69118', p: { Wash: 10400 } },
+    { buyer: '(TAG) PIAZZA ITALIA S.P.A', style: 'CA112', p: { Print: 10374, Embroidery: 9800 } },
+    { buyer: 'PEPCO', style: 'ST-4121', p: { Print: 6000, Smocking: 4500 } }
+  ];
+  var HEAD = ['#','Date','Buyer','Style','Process','Vendor','Challan','Send','Receive','Reject','Total Sent','Total Rcv','At Vendor','Left to Send','Remarks',''];
+  var rows = [], chosen = '';
+  function n(v) { return Math.max(0, Math.floor(Number(v) || 0)); }
+  function f(v) { return v.toLocaleString('en-US'); }
+  function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function shift(d, k) { var x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + k); return x.toISOString().slice(0, 10); }
+  function nice(d) { return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(/ /g, '-'); }
+  function opts(list, value) { return list.map(function (v) { return '<option' + (v === value ? ' selected' : '') + '>' + v + '</option>'; }).join(''); }
+  function totals(s, p) {
+    var t = { send: 0, rcv: 0, rej: 0 };
+    rows.forEach(function (r) { if (r.s === s && r.p === p && r.fac === $('fac').value) { t.send += r.send; t.rcv += r.rcv; t.rej += r.rej; } });
+    t.at = t.send - t.rcv - t.rej;
+    t.left = S[s].p[p] - t.send;
+    return t;
+  }
+  function invalid(s, p) { var t = totals(s, p); return t.at < 0 ? 'Receive + reject is more than sent.' : t.left < 0 ? 'Send is more than the previous step.' : ''; }
+  function make(o) {
+    return Object.assign({ date: $('to').value || TODAY, fac: $('fac').value, floor: $('floor').value || '1st Floor', s: 0, p: '', vendor: '', challan: '', send: 0, rcv: 0, rej: 0, rem: '', saved: false }, o);
+  }
+  function visible() {
+    var q = $('find').value.toLowerCase();
+    return rows.filter(function (r) {
+      var s = S[r.s];
+      return r.fac === $('fac').value && r.date >= $('from').value && r.date <= $('to').value && (!$('floor').value || r.floor === $('floor').value) && (!$('proc').value || r.p === $('proc').value) && (!$('buyer').value || s.buyer === $('buyer').value) && [s.buyer, s.style, r.vendor, r.challan].join(' ').toLowerCase().indexOf(q) > -1;
+    });
+  }
+  function filter() {
+    var fs = Array.prototype.slice.call(document.querySelectorAll('[data-f]'));
+    Array.prototype.forEach.call($('body').rows, function (tr) {
+      tr.hidden = !fs.every(function (el) {
+        var cell = tr.cells[el.dataset.f], c = cell.querySelector('input,select');
+        return (c ? c.value && c.tagName === 'SELECT' ? c.options[c.selectedIndex].text : c.value : cell.textContent).toLowerCase().indexOf(el.value.toLowerCase()) > -1;
+      });
+    });
+  }
+  function render() {
+    var list = visible(), sum = [0,0,0];
+    $('body').innerHTML = list.map(function (r, x) {
+      var s = S[r.s], i = rows.indexOf(r), t = totals(r.s, r.p);
+      sum[0] += r.send; sum[1] += r.rcv; sum[2] += r.rej;
+      function input(k, type) { return '<td><input type="' + type + '" min="0" data-i="' + i + '" data-k="' + k + '" value="' + esc(r[k] || '') + '" aria-label="' + k + '"></td>'; }
+      return '<tr><td>' + (x + 1) + '</td><td>' + nice(r.date) + '</td><td>' + s.buyer + '</td><td><select data-i="' + i + '" data-k="s" aria-label="Style">' + S.map(function (v, j) { return '<option value="' + j + '"' + (j === r.s ? ' selected' : '') + '>' + v.style + '</option>'; }).join('') + '</select></td><td><select data-i="' + i + '" data-k="p" aria-label="Process">' + opts(Object.keys(s.p), r.p) + '</select></td>' +
+        input('vendor', 'text') + input('challan', 'text') + input('send', 'number') + input('rcv', 'number') + input('rej', 'number') +
+        '<td>' + f(t.send) + '</td><td>' + f(t.rcv) + '</td><td' + (t.at < 0 ? ' data-bad' : '') + '>' + f(t.at) + '</td><td' + (t.left < 0 ? ' data-bad' : '') + '>' + f(t.left) + '</td>' + input('rem', 'text') + '<td><button type="button" data-a="del" data-i="' + i + '" aria-label="Delete">✕</button></td></tr>';
+    }).join('');
+    $('empty').hidden = list.length > 0;
+    var tot = $('head').querySelector('.os-total');
+    sum.forEach(function (v, i) { tot.cells[7 + i].textContent = f(v); });
+    $('sum').textContent = 'Sent: ' + f(sum[0]) + ' · Received: ' + f(sum[1]) + ' · Reject: ' + f(sum[2]) + ' pcs';
+    filter();
+  }
+  function entry() { return make({ date: $('qDate').value, s: +$('qStyle').value, p: chosen, vendor: $('qVendor').value.trim(), challan: $('qChallan').value.trim(), send: n($('qSend').value), rcv: n($('qRcv').value), rej: n($('qRej').value), rem: $('qRem').value.trim() }); }
+  function balance() {
+    if ($('qStyle').value === '' || !chosen) { $('bal').innerHTML = '<div class="os-blank">Select buyer, style and process<br/>to see the balance.</div>'; return; }
+    var s = +$('qStyle').value, t = totals(s, chosen), e = entry();
+    var a = [['Previous step qty', S[s].p[chosen]], ['Total sent', t.send], ['Total received', t.rcv], ['Total reject', t.rej], ['At vendor now', t.at], ['Left to send now', t.left], ['At vendor after', t.at + e.send - e.rcv - e.rej], ['Left to send after', t.left - e.send]];
+    $('bal').innerHTML = '<div class="os-stats">' + a.map(function (x) { return '<p>' + x[0] + '<b' + (x[1] < 0 ? ' data-bad' : '') + '>' + f(x[1]) + '</b></p>'; }).join('') + '</div>';
+  }
+  function chips() {
+    var s = S[$('qStyle').value];
+    $('chips').innerHTML = s ? Object.keys(s.p).map(function (p) { return '<button type="button" data-p="' + p + '" aria-pressed="' + (p === chosen) + '">' + p + '</button>'; }).join('') : '<span class="os-mut">Select a style first.</span>';
+    balance();
+  }
+  function styles() {
+    var b = $('qBuyer').value;
+    $('qStyle').innerHTML = '<option value="">— select style —</option>' + S.map(function (s, i) { return !b || s.buyer === b ? '<option value="' + i + '">' + s.style + '</option>' : ''; }).join('');
+    chosen = ''; chips();
+  }
+  function clearQty() { ['qSend','qRcv','qRej','qRem','qChallan'].forEach(function (id) { $(id).value = ''; }); }
+  function add(saved) {
+    var e = $('qStyle').value === '' ? null : entry(), err = '';
+    if (!e) err = 'Select a style.';
+    else if (!chosen) err = 'Select a process.';
+    else if (!e.send && !e.rcv && !e.rej) err = 'Enter send, receive or reject quantity.';
+    else { e.saved = saved; rows.push(e); err = invalid(e.s, e.p); if (err) rows.pop(); }
+    $('err').textContent = err;
+    if (err) return false;
+    clearQty(); render(); balance();
+    $('err').textContent = saved ? 'Saved.' : 'Added to sheet. Press Save to keep it.';
+    return true;
+  }
+  function hide() { $('pop').hidden = true; document.body.style.overflow = ''; }
+  function close() { if (history.state && history.state.osPop) history.back(); else hide(); }
+  function open() {
+    if (!$('pop').hidden) return;
+    $('qDate').value = $('to').value || TODAY;
+    $('qBuyer').value = ''; $('qVendor').value = ''; $('err').textContent = ''; clearQty(); styles();
+    $('pop').hidden = false; document.body.style.overflow = 'hidden';
+    history.pushState({ osPop: 1 }, '');
+    $('qBuyer').focus();
+  }
+  var ACT = {
+    load: render, open: open, close: close,
+    row: function () { rows.push(make({ p: $('proc').value in S[0].p ? $('proc').value : Object.keys(S[0].p)[0] })); render(); },
+    save: function () {
+      var bad = rows.map(function (r) { return invalid(r.s, r.p); }).filter(Boolean)[0];
+      if (!bad) visible().forEach(function (r) { r.saved = true; });
+      $('msg').textContent = bad ? 'Not saved: ' + bad : 'Saved.';
+    },
+    del: function (b) { rows.splice(+b.dataset.i, 1); render(); },
+    dprev: function () { $('qDate').value = shift($('qDate').value, -1); },
+    dnext: function () { if ($('qDate').value < TODAY) $('qDate').value = shift($('qDate').value, 1); },
+    add: function () { add(false); },
+    entry: function () { if (add(true)) close(); }
+  };
+  $('head').innerHTML = '<tr>' + HEAD.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr><tr class="os-total"><td>TOTAL</td>' + HEAD.slice(1).map(function () { return '<td></td>'; }).join('') + '</tr><tr>' + HEAD.map(function (h, i) { return '<td>' + (h && i ? '<input data-f="' + i + '" placeholder="filter" aria-label="Filter ' + h + '">' : '') + '</td>'; }).join('') + '</tr>';
+  var buyers = S.map(function (s) { return s.buyer; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+  $('buyer').innerHTML = '<option value="">All buyers</option>' + opts(buyers);
+  $('qBuyer').innerHTML = '<option value="">— select buyer —</option>' + opts(buyers);
+  $('from').value = $('to').value = $('to').max = $('qDate').max = TODAY;
+  document.querySelector('main.content').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.a) ACT[b.dataset.a](b);
+    if (b.dataset.p) { chosen = b.dataset.p; chips(); }
+    if (b.dataset.d) {
+      var p = b.dataset.d.split(','), el = $(p[0]), v = +p[1] ? shift(el.value || TODAY, +p[1]) : TODAY;
+      el.value = el.max && v > el.max ? el.max : v;
+      render();
+    }
+  });
+  ['from','to','fac','floor','proc','buyer'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('find').addEventListener('input', render);
+  $('head').addEventListener('input', filter);
+  $('body').addEventListener('change', function (e) {
+    var d = e.target.dataset, r = rows[d.i];
+    if (!r) return;
+    var v = e.target.value;
+    r[d.k] = d.k === 's' || d.k === 'send' || d.k === 'rcv' || d.k === 'rej' ? n(v) : v;
+    if (d.k === 's') r.p = Object.keys(S[r.s].p)[0];
+    r.saved = false;
+    setTimeout(render);
+  });
+  $('qBuyer').addEventListener('change', styles);
+  $('qStyle').addEventListener('change', function () { chosen = ''; chips(); });
+  ['qSend','qRcv','qRej'].forEach(function (id) { $(id).addEventListener('input', balance); });
+  $('form').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'date') { e.preventDefault(); add(false); } });
+  window.addEventListener('popstate', hide);
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey && e.code === 'KeyN') { e.preventDefault(); open(); }
+    if (e.key === 'Escape' && !$('pop').hidden && !e.defaultPrevented && !document.querySelector('.dp-pop.on')) close();
+  });
+  render();
+})();
+</script>
 </main>
 </div>
 </div>

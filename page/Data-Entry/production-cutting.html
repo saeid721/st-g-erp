@@ -75,6 +75,8 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/production-cutting.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,133 +88,331 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Cutting</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">365</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">74</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">31</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">65,362</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
-</div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<form class="toolbar no-print" method="get">
-<div class="fld"><label>From</label><input name="from" type="date" value="2026-12-22"/></div>
-<div class="fld"><label>To</label><input max="" name="to" type="date" value="2026-12-22"/></div>
-<div class="fld"><label>Factory</label>
-<select name="factory" onchange="this.form.querySelector('[name=floor]').value=''; this.form.submit()">
-<option>Shangu Apparels</option><option>Shangu Knit</option></select>
-</div>
-<div class="fld"><label>Floor</label>
-<select name="floor" onchange="this.form.submit()">
-<option value="">All floors</option>
-<option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option></select>
-</div>
-<div class="fld"><label>Buyer</label>
-<select name="buyer" onchange="this.form.submit()">
-<option value="">All buyers</option>
-<option>PEPCO</option><option>Fashion Linq</option><option>Deltex</option><option>UCM Sportswear</option><option>Pearltex</option><option>Piazza Italia</option><option>Reliance</option><option>Pull&amp;Bear</option></select>
-</div>
-<div class="fld"><label>Search</label>
-<input autocomplete="off" data-search="" name="q" placeholder="Buyer or style…" type="search" value=""/>
-</div>
-<button class="btn btn-primary" type="submit">Load</button>
-<div class="sep"></div>
-<span class="small muted">Today: <b data-total="today"></b> pcs
-    · Cumulative: <b data-total="cum">—</b></span>
-<div class="spacer"></div>
-<span class="small muted">Only styles from the Order Sheet can be selected.</span>
-</form>
-<form action="#" data-grid="cutting" method="post">
-<input name="factory" type="hidden" value=""/><input name="floor" type="hidden" value=""/>
-<input name="payload" type="hidden"/>
-<div class="toolbar no-print">
-<span class="small bad">Read-only for your role.</span>
-</div>
-<div class="card"><div class="tablewrap">
-<table class="grid" data-filterable="" data-grid="cutting" data-stage="cutting">
-<thead><tr>
-<th style="width:36px">#</th>
-<th class="w110">Buyer</th>
-<th class="w150">Style</th>
-<th class="w100">Item</th>
-<th class="w80">Lot</th>
-<th class="w80">PO</th>
-<th class="w110">Cut Start</th>
-<th class="w80 r" data-sum="sum">Today Cut</th>
-<th class="w80 r" data-sum="sum">Total Cut</th>
-<th class="w80 r" data-sum="sum">Order +2%</th>
-<th class="w80 r">Balance</th>
-<th class="w150">Remarks</th>
-<th style="width:40px"></th>
-</tr></thead>
-<tbody><tr><td>1</td><td>Pull&amp;Bear</td><td>ST-4100</td><td>Poly Bag</td><td>137</td><td>SG-26-1200</td><td>5,998</td><td>8,565</td><td>45,255.00</td><td>SG-26-1200</td><td>42,072.00</td><td>—</td><td></td></tr><tr><td>2</td><td>Pull&amp;Bear</td><td>ST-4107</td><td>Zipper</td><td>518</td><td>SG-26-1213</td><td>11,904</td><td>2,016</td><td>14,426.00</td><td>SG-26-1213</td><td>5,812.00</td><td>—</td><td></td></tr><tr><td>3</td><td>Reliance</td><td>ST-4114</td><td>Sewing Thread</td><td>17</td><td>SG-26-1226</td><td>8,648</td><td>4,339</td><td>12,860.00</td><td>SG-26-1226</td><td>43,318.00</td><td>—</td><td></td></tr><tr><td>4</td><td>UCM Sportswear</td><td>ST-4121</td><td>Single Jersey 160 GSM</td><td>467</td><td>SG-26-1239</td><td>9,366</td><td>1,411</td><td>20,785.00</td><td>SG-26-1239</td><td>36,589.00</td><td>—</td><td></td></tr><tr><td>5</td><td>Piazza Italia</td><td>ST-4128</td><td>Single Jersey 160 GSM</td><td>478</td><td>SG-26-1252</td><td>6,146</td><td>796</td><td>20,789.00</td><td>SG-26-1252</td><td>15,871.00</td><td>—</td><td></td></tr><tr><td>6</td><td>Piazza Italia</td><td>ST-4135</td><td>Sewing Thread</td><td>158</td><td>SG-26-1265</td><td>6,055</td><td>11,469</td><td>23,153.00</td><td>SG-26-1265</td><td>17,159.00</td><td>—</td><td></td></tr><tr><td>7</td><td>Pearltex</td><td>ST-4142</td><td>Zipper</td><td>56</td><td>SG-26-1278</td><td>4,881</td><td>1,981</td><td>39,932.00</td><td>SG-26-1278</td><td>35,390.00</td><td>—</td><td></td></tr><tr><td>8</td><td>UCM Sportswear</td><td>ST-4149</td><td>Sewing Thread</td><td>94</td><td>SG-26-1291</td><td>4,394</td><td>4,084</td><td>3,525.00</td><td>SG-26-1291</td><td>11,623.00</td><td>—</td><td></td></tr><tr><td>9</td><td>Reliance</td><td>ST-4156</td><td>Sewing Thread</td><td>470</td><td>SG-26-1304</td><td>9,426</td><td>10,241</td><td>5,872.00</td><td>SG-26-1304</td><td>37,320.00</td><td>—</td><td></td></tr><tr><td>10</td><td>UCM Sportswear</td><td>ST-4163</td><td>Main Label</td><td>159</td><td>SG-26-1317</td><td>10,555</td><td>8,211</td><td>17,924.00</td><td>SG-26-1317</td><td>10,469.00</td><td>—</td><td></td></tr><tr><td>11</td><td>Pearltex</td><td>ST-4170</td><td>Single Jersey 160 GSM</td><td>398</td><td>SG-26-1330</td><td>7,610</td><td>7,410</td><td>27,918.00</td><td>SG-26-1330</td><td>20,744.00</td><td>—</td><td></td></tr><tr><td>12</td><td>Piazza Italia</td><td>ST-4177</td><td>Poly Bag</td><td>864</td><td>SG-26-1343</td><td>2,552</td><td>10,863</td><td>22,914.00</td><td>SG-26-1343</td><td>46,154.00</td><td>—</td><td></td></tr></tbody>
-</table>
-</div></div>
-</form>
-<template data-row-for="cutting">
-<tr data-order-id="" data-orig="0" data-text="">
-<td class="rowno c muted"></td>
-<td><select data-role="buyer">
-<option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><select data-field="order_id" data-role="style">
-<option value="">— select style —</option>
-<option>Option A</option><option>Option B</option><option>Option C</option></select></td>
-<td><input data-role="item" readonly=""/></td>
-<td><input data-field="lot"/></td>
-<td><input data-field="po"/></td>
-<td class="calc">auto</td>
-<td><input class="num" data-field="today_cut" data-role="qty"/></td>
-<td class="calc r" data-cell="total">—</td>
-<td class="calc r" data-cell="cap">—</td>
-<td class="calc r" data-cell="balance">—</td>
-<td><input data-field="remarks"/></td>
-<td class="c"><button class="btn btn-sm btn-ghost" data-del-row="" type="button">✕</button></td>
-</tr>
-</template>
-<script id="balance-data" type="application/json"></script>
-<div class="bal" hidden="" id="bal">
-<div class="bal-h">
-<b data-bal-title="">Balance</b>
-<button aria-label="Close" class="bal-x" data-bal-close="" type="button">×</button>
-</div>
-<div class="bal-b" data-bal-body=""></div>
-</div>
-</main>
+<main class="content"><div id="ct">
+<section class="ct-card ct-filter"><div class="ct-f"><label for="from">From</label><div class="ct-date"><button type="button" class="ct-sq" data-step="-1" data-for="from" aria-label="From previous day">‹</button><input id="from" type="date" data-today-btn="1"><button type="button" class="ct-sq" data-step="1" data-for="from" aria-label="From next day">›</button><button type="button" class="ct-today" data-today="from">Today</button></div></div><div class="ct-f"><label for="to">To</label><div class="ct-date"><button type="button" class="ct-sq" data-step="-1" data-for="to" aria-label="To previous day">‹</button><input id="to" type="date" data-today-btn="1"><button type="button" class="ct-sq" data-step="1" data-for="to" aria-label="To next day">›</button><button type="button" class="ct-today" data-today="to">Today</button></div></div>
+<div class="ct-f"><label for="factory">Factory</label><select id="factory"><option>Farseeing Knit Composite Ltd.</option></select></div>
+<div class="ct-f"><label for="floor">Floor</label><select id="floor"><option value="">All floors</option><option>Floor 1</option><option>Floor 2</option><option>Floor 3</option></select></div>
+<div class="ct-f ct-wide"><label for="buyer">Buyer</label><select id="buyer"></select></div>
+<div class="ct-f"><label for="q">Search</label><input id="q" type="search" placeholder="Buyer or style…"></div>
+<button type="button" class="ct-btn" id="load">Load</button><span class="ct-sum">Today: <b id="sToday">0</b> pcs · Cumulative: <b id="sCum">0</b></span><span class="ct-note">Only styles from the Order Sheet can be selected.</span></section>
+<section class="ct-card ct-actions"><button type="button" class="ct-btn" id="add">+ Add Entry <kbd>Alt</kbd> + <kbd>N</kbd></button><button type="button" class="ct-btn" id="one">+ New Row</button><button type="button" class="ct-btn" id="five">+ Add 5 Rows</button><button type="button" class="ct-btn" id="tpl">Download Template</button><button type="button" class="ct-btn" id="imp">Import Excel</button><button type="button" class="ct-btn" id="copy">Copy Previous Day</button><button type="button" class="ct-btn" id="zero">Today → 0</button><button type="button" class="ct-btn" id="save">Save</button><button type="button" class="ct-btn" id="clear">Clear All</button><input id="file" type="file" accept=".csv" hidden></section>
+<section class="ct-card ct-sheet"><div class="ct-top" id="top"><div id="spacer"></div></div><div class="ct-wrap" id="wrap"><table>
+<thead><tr><th>#</th><th>Buyer</th><th>Style</th><th>Item</th><th>Lot</th><th>PO</th><th>Cut Start</th><th>Today Cut</th><th>Total Cut</th><th>Order +2%</th><th>Balance</th><th>Remarks</th><th></th></tr><tr class="ct-total"><th>TOTAL</th><th></th><th></th><th></th><th></th><th></th><th></th><th id="tToday"></th><th id="tCum"></th><th id="tCap"></th><th></th><th></th><th></th></tr>
+<tr class="ct-flt" id="flt"><th></th><th><input data-col="1" placeholder="filter" aria-label="Filter Buyer"></th><th><input data-col="2" placeholder="filter" aria-label="Filter Style"></th><th><input data-col="3" placeholder="filter" aria-label="Filter Item"></th><th><input data-col="4" placeholder="filter" aria-label="Filter Lot"></th><th><input data-col="5" placeholder="filter" aria-label="Filter PO"></th><th><input data-col="6" placeholder="filter" aria-label="Filter Cut Start"></th><th><input data-col="7" placeholder="filter" aria-label="Filter Today Cut"></th><th><input data-col="8" placeholder="filter" aria-label="Filter Total Cut"></th><th><input data-col="9" placeholder="filter" aria-label="Filter Order +2%"></th><th><input data-col="10" placeholder="filter" aria-label="Filter Balance"></th><th><input data-col="11" placeholder="filter" aria-label="Filter Remarks"></th><th></th></tr></thead>
+<tbody id="body"></tbody></table></div>
+<div class="ct-empty" id="empty"><button type="button" id="first" aria-label="Add first row">+</button><b>No data for this selection</b><p id="emptyText">Use “+ New Row” to start, then press Save.</p></div></section>
+<div class="ct-toast" id="toast" role="status" hidden></div>
+</div></main>
 </div>
 </div>
+<div id="ceOv" class="pu-ov em-ov ep-ov" hidden><div class="ep-box" role="dialog" aria-modal="true" aria-labelledby="ceTitle">
+<div class="ep-head"><div class="ep-ico"><i class="fa-solid fa-scissors" aria-hidden="true"></i></div><div class="ep-ttl"><h3 id="ceTitle">Cutting Entry</h3><span id="ceSub">Add a new entry</span></div>
+<div class="ep-dnav"><span>Entry date</span><i class="fa-solid fa-calendar" aria-hidden="true"></i><b id="ceHead"></b><button type="button" id="hPrev" aria-label="Previous day">‹</button><button type="button" id="hNext" aria-label="Next day">›</button></div><button type="button" class="em-x ep-x" id="ceX" aria-label="Close">×</button></div>
+<div class="ep-body"><div class="ep-left"><div class="ep-card ep-formcard"><div class="ep-ch"><span class="ep-chi"><i class="fa-solid fa-pen" aria-hidden="true"></i></span><b id="ceMode">Add New Entry</b></div><div class="ep-form" id="ceForm">
+<div class="ep-f full"><label>Date <i>*</i></label><div class="ep-stepper"><button type="button" id="fPrev" aria-label="Previous day">‹</button><input id="eDate" type="date" data-today-btn="1"><button type="button" id="fNext" aria-label="Next day">›</button></div></div>
+<div class="ep-f full"><label>Buyer <i>*</i></label><select id="eBuyer" data-combo></select></div>
+<div class="ep-f full"><label>Style <i>*</i> <small>Search or select a style</small></label><div class="ep-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="eFind" placeholder="Search style…" autocomplete="off" aria-label="Search style"></div><select id="eStyle" size="5" class="ep-list" data-nocombo aria-label="Style"></select></div>
+<div class="ep-desc"><span>Style Description</span><b id="eDesc"></b></div>
+<div class="ep-f full ep-qty"><label>Today Cut (pcs) <i>*</i></label><div class="ep-qbox"><input id="eQty" inputmode="numeric" autocomplete="off" placeholder="0" title="You can type a sum, e.g. 500+250"><button type="button" class="ep-calc" id="eCalc" aria-label="Work out the sum"><i class="fa-solid fa-calculator" aria-hidden="true"></i></button></div></div>
+<div class="ep-grid"><div class="ep-f "><label>Lot</label><input id="eLot" placeholder="Enter lot number"></div><div class="ep-f "><label>PO</label><input id="ePo" placeholder="Enter PO number"></div></div>
+<div class="ep-f full"><label>Remarks</label><textarea id="eRem" rows="2" maxlength="200" placeholder="Enter remarks if any…"></textarea></div>
+</div></div><div class="ep-foot"><button type="button" class="btn ep-reset" id="eReset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button><button type="button" class="btn em-ok" id="eAdd">＋ Add to Sheet</button><button type="button" class="btn btn-primary em-save" id="eSave">✓ Save Entry</button></div></div>
+<div class="ep-right"><div class="ep-card ep-info"><div class="ep-ch"><span class="ep-chi"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span><b>Order Information <small>(selected buyer &amp; style)</small></b><em class="ep-badge" id="eBadge" hidden>Running</em></div><div class="ep-status" id="eInfo"></div></div>
+<div class="ep-card ep-prev"><div class="ep-ch"><span class="ep-chi"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span><b id="pTitle"></b><div class="ep-pnav"><button type="button" id="pPrev" aria-label="Previous day">‹</button><span class="ep-pdate"><i class="fa-solid fa-calendar" aria-hidden="true"></i><b id="pDate"></b></span><button type="button" id="pNext" aria-label="Next day">›</button></div></div>
+<div class="ep-tools"><div class="ep-search sm"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="pQ" placeholder="Search by style, lot, PO or remarks…" aria-label="Search entries"></div><select id="pStyle" data-nocombo></select><select id="pLot" data-nocombo></select><select id="pPo" data-nocombo></select><button type="button" class="btn ep-preset" id="pReset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button></div>
+<div class="ep-twrap" id="pTable"></div><div class="ep-pager" id="pPager"></div></div></div></div></div></div>
 <script src="../../assets/js/app.js"></script>
 <script src="../../assets/js/premium-ui.js"></script>
 <script src="../../assets/js/head-colors.js"></script>
 <script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/combo.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ORDERS = [["KMART AUSTRALIA LIMITED", "MIDDLE MAN SHIRT", "BOYS L/S SHIRT", 500], ["KMART AUSTRALIA LIMITED", "MIDDLE MAN SHIRT", "BOYS L/S SHIRT", 2000], ["KMART AUSTRALIA LIMITED", "10S19SH521", "MENS L/S SHIRT", 59004], ["KMART AUSTRALIA LIMITED", "10S19TP506", "MENS L/S SHIRT", 26976], ["GDS", "PO18-1571", "LADIES S/S SHIRT", 5346], ["GDS", "AMBER BLOUSE", "LADIES SHORTS", 5346], ["GDS", "FENNA BLOUSE", "LADIES L/S SHIRT", 6266], ["GDS", "PO18 - 1735", "LADIES SHORTS", 4960], ["GDS", "PO18 - 1807", "LADIES SHORTS", 3800], ["JUST GROUP LIMITED", "931825", "(NOT SET)", 9950], ["NEWYORKER", "814047 Mens LS Shirt", "MENS L/S SHIRT", 18700], ["BEST AND LESS PTY LIMITED", "MW18201", "MENS L/S SHIRT", 9997], ["AEQUO- TEX S.L", "802130", "MENS L/S SHIRT", 72000], ["AEQUO- TEX S.L", "801872", "MENS L/S SHIRT", 12000]]; /* buyer, style, item, order qty */
+  /* one line per buyer + style: quantities of repeat orders are added together */
+  ORDERS = ORDERS.reduce(function (list, o) { var x = list.filter(function (y) { return y[0] === o[0] && y[1] === o[1]; })[0]; if (x) x[3] += o[3]; else list.push(o); return list; }, []);
+  var KEY = 'stg-cutting-v1', $ = function (i) { return document.getElementById(i); };
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function shift(s, n) { var d = new Date(s + 'T00:00'); d.setDate(d.getDate() + n); return iso(d); }
+  var TODAY = iso(new Date()), FACTORY = $('factory').value;
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function num(v) { return (+v || 0).toLocaleString('en-US'); }
+  /* static sample: yesterday's cut, used by "Copy Previous Day" */
+  var rows = [3, 4, 5].map(function (n, i) { var o = ORDERS[n]; return { date: shift(TODAY, -1), floor: 'Floor ' + (i + 1), buyer: o[0], style: o[1], lot: 'L-0' + (i + 1), po: '', qty: [450, 380, 275][i], remarks: '' }; });
+  try { rows = JSON.parse(localStorage.getItem(KEY)) || rows; } catch (e) {}
+  var shown = [], dirty = false;
+
+  function say(t, bad) { var m = $('toast'); m.textContent = t; m.hidden = false; m.dataset.bad = bad ? 1 : ''; clearTimeout(say.t); say.t = setTimeout(function () { m.hidden = true; }, 4000); }
+  function order(r) { return ORDERS.filter(function (o) { return o[0] === r.buyer && o[1] === r.style; })[0]; }
+  function calc(r) {
+    var o = order(r), same = o ? rows.filter(function (x) { return x.buyer === r.buyer && x.style === r.style && x.date <= r.date; }) : [];
+    var total = same.reduce(function (t, x) { return t + (+x.qty || 0); }, 0), cap = o ? Math.round(o[3] * 1.02) : 0;
+    return { item: o ? o[2] : '', start: same.reduce(function (a, x) { return +x.qty && (!a || x.date < a) ? x.date : a; }, ''), total: total, cap: cap, bal: cap - total };
+  }
+  function day(s) { return s ? new Date(s + 'T00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-') : '—'; }
+  function options(list, cur, blank) { return '<option value="">' + blank + '</option>' + list.map(function (v) { return '<option' + (v === cur ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join(''); }
+  var BUYERS = ORDERS.map(function (o) { return o[0]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+  $('buyer').innerHTML = options(BUYERS, '', 'All buyers');
+
+  function row(r, n) {
+    var id = rows.indexOf(r), styles = ORDERS.filter(function (o) { return !r.buyer || o[0] === r.buyer; }).map(function (o) { return o[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var td = function (l, h, a) { return '<td data-l="' + l + '"' + (a || '') + '>' + h + '</td>'; };
+    var inp = function (k, l, a) { return '<input data-f="' + k + '" aria-label="' + l + '" value="' + esc(r[k]) + '"' + (a || '') + '>'; };
+    return '<tr data-r="' + id + '">' + td('#', n + 1) +
+      td('Buyer', '<select data-f="buyer" data-combo aria-label="Buyer">' + options(BUYERS, r.buyer, '— buyer —') + '</select>') +
+      td('Style', '<select data-f="style" data-combo aria-label="Style">' + options(styles, r.style, '— style —') + '</select>') +
+      td('Item', '', ' data-c="item"') + td('Lot', inp('lot', 'Lot')) + td('PO', inp('po', 'PO')) + td('Cut Start', '', ' data-c="start"') +
+      td('Today Cut', inp('qty', 'Today cut', ' type="number" min="0" inputmode="numeric"')) +
+      td('Total Cut', '', ' data-c="total"') + td('Order +2%', '', ' data-c="cap"') + td('Balance', '', ' data-c="bal"') +
+      td('Remarks', inp('remarks', 'Remarks')) + '<td><button type="button" class="ct-del" data-del aria-label="Delete row">✕</button></td></tr>';
+  }
+  function update() {
+    var t = 0, cum = 0, cap = 0, seen = {};
+    [].forEach.call($('body').rows, function (tr) {
+      var r = rows[tr.dataset.r], c = calc(r), k = r.buyer + '|' + r.style;
+      var put = function (n, v) { tr.querySelector('[data-c="' + n + '"]').textContent = v; };
+      put('item', c.item || '—'); put('start', day(c.start)); put('total', c.cap ? num(c.total) : '—'); put('cap', c.cap ? num(c.cap) : '—'); put('bal', c.cap ? num(c.bal) : '—');
+      tr.querySelector('[data-c="bal"]').dataset.over = c.bal < 0 ? 1 : '';
+      t += +r.qty || 0;
+      if (c.cap && !seen[k]) { var latest = calc({ buyer: r.buyer, style: r.style, date: $('to').value }); seen[k] = 1; cum += latest.total; cap += latest.cap; }
+    });
+    $('sToday').textContent = $('tToday').textContent = num(t);
+    $('sCum').textContent = $('tCum').textContent = num(cum); $('tCap').textContent = num(cap);
+    $('save').dataset.dirty = dirty ? 1 : '';
+  }
+  function render() {
+    var q = $('q').value.trim().toLowerCase();
+    shown = rows.filter(function (r) {
+      var blank = !r.style;
+      return r.date >= $('from').value && r.date <= $('to').value && (!$('floor').value || r.floor === $('floor').value)
+        && (!$('buyer').value || r.buyer === $('buyer').value) && (blank || !q || (r.buyer + ' ' + r.style).toLowerCase().indexOf(q) > -1);
+    });
+    $('body').innerHTML = shown.map(row).join('');
+    update(); filter();
+    document.querySelector('[data-step="1"][data-for="from"]').disabled = $('from').value >= TODAY;
+    document.querySelector('[data-step="1"][data-for="to"]').disabled = $('to').value >= TODAY;
+  }
+  function filter() {
+    var f = [].map.call($('flt').querySelectorAll('input'), function (i) { return [+i.dataset.col, i.value.trim().toLowerCase()]; }), any = false;
+    [].forEach.call($('body').rows, function (tr) {
+      tr.hidden = !f.every(function (x) {
+        if (!x[1]) return true;
+        var c = tr.cells[x[0]], e = c.querySelector('input,select');
+        return String(e ? e.value : c.textContent).toLowerCase().indexOf(x[1]) > -1;
+      });
+      any = any || !tr.hidden;
+    });
+    $('empty').hidden = any;
+    $('spacer').style.width = $('wrap').scrollWidth + 'px';
+  }
+  function add(n) {
+    $('q').value = ''; [].forEach.call($('flt').querySelectorAll('input'), function (i) { i.value = ''; });
+    var first = rows.length;
+    for (var i = 0; i < n; i++) rows.push({ draft: true, date: $('to').value, floor: $('floor').value || 'Floor 1', buyer: $('buyer').value, style: '', lot: '', po: '', qty: '', remarks: '' });
+    dirty = true; render();
+    var el = $('body').querySelector('[data-r="' + first + '"] [data-f="lot"]');
+    if (el) { el.closest('tr').scrollIntoView({ block: 'nearest' }); if (matchMedia('(pointer:fine)').matches) el.closest('tr').querySelector('select').focus(); }
+  }
+  function store() { try { localStorage.setItem(KEY, JSON.stringify(rows.filter(function (r) { return !r.draft && r.style && +r.qty > 0; }))); } catch (e) {} }
+  function save() {
+    var bad = rows.filter(function (r) { return (r.style || +r.qty) && (!order(r) || !(+r.qty > 0)); });
+    if (bad.length) return say('Every row needs a buyer, style and Today Cut above 0.', true);
+    var over = rows.filter(function (r) { return r.style && calc(r).bal < 0; })[0];
+    if (over) return say(over.style + ' is over the Order +2% limit.', true);
+    rows = rows.filter(function (r) { return r.style; }); rows.forEach(function (r) { delete r.draft; }); dirty = false; store(); render(); say('Saved.');
+  }
+  /* two-step button instead of a browser confirm box */
+  function sure(btn, fn) {
+    if (btn.dataset.sure) { delete btn.dataset.sure; btn.textContent = btn.dataset.text; return fn(); }
+    btn.dataset.sure = 1; btn.dataset.text = btn.textContent; btn.textContent = 'Click again to confirm';
+    setTimeout(function () { if (btn.dataset.sure) { delete btn.dataset.sure; btn.textContent = btn.dataset.text; } }, 3000);
+  }
+  var HEAD = ['Buyer', 'Style', 'Lot', 'PO', 'Today Cut', 'Remarks'], KEYS = ['buyer', 'style', 'lot', 'po', 'qty', 'remarks'];
+  function importCsv(text) {
+    var lines = text.replace(/^\ufeff/, '').split(/\r?\n/).filter(Boolean).map(function (l) { return (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(function (c) { return c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"').trim(); }); });
+    var head = lines.shift() || [], added = 0, skipped = 0;
+    lines.forEach(function (l) {
+      var r = { date: $('to').value, floor: $('floor').value || 'Floor 1' };
+      KEYS.forEach(function (k, i) { r[k] = l[head.indexOf(HEAD[i])] || ''; });
+      if (order(r)) { r.draft = true; rows.push(r); added++; } else skipped++;
+    });
+    dirty = dirty || added > 0; render(); say(added + ' row(s) imported, ' + skipped + ' not in the Order Sheet.', !added);
+  }
+  function on(i, e, f) { $(i).addEventListener(e, f); }
+  function edit(e) {
+    var el = e.target, k = el.dataset.f; if (!k) return;
+    var r = rows[el.closest('tr').dataset.r]; if (r[k] === el.value) return;
+    r[k] = el.value; dirty = true;
+    if (k === 'buyer') { r.style = ''; render(); }
+    else { if (k === 'style' && !r.buyer) { var o = ORDERS.filter(function (x) { return x[1] === r.style; })[0]; if (o) { r.buyer = o[0]; render(); return; } } update(); }
+  }
+  on('body', 'input', edit); on('body', 'change', edit);
+  on('body', 'click', function (e) { var b = e.target.closest('[data-del]'); if (b) { rows.splice(b.closest('tr').dataset.r, 1); dirty = true; render(); say('Row removed. Press Save to keep the change.'); } });
+  on('body', 'keydown', function (e) {
+    if (e.key !== 'Enter' || e.target.dataset.f !== 'qty') return;
+    e.preventDefault(); var next = e.target.closest('tr').nextElementSibling;
+    if (next) next.querySelector('[data-f="qty"]').focus(); else add(1);
+  });
+  ['from', 'to'].forEach(function (id) { $(id).value = TODAY; $(id).max = TODAY; on(id, 'change', function () {
+    if (!this.value) this.value = TODAY;
+    if ($('from').value > $('to').value) $(id === 'from' ? 'to' : 'from').value = this.value;
+    render();
+  }); });
+  document.querySelector('.ct-filter').addEventListener('click', function (e) {
+    var d = e.target.dataset, id = d.for || d.today; if (!id) return;
+    $(id).value = d.today ? TODAY : shift($(id).value, +d.step);
+    $(id).dispatchEvent(new Event('change'));
+  });
+  ['floor', 'buyer', 'factory'].forEach(function (i) { on(i, 'change', render); });
+  on('q', 'input', render); on('load', 'click', render); on('flt', 'input', filter);
+  on('add', 'click', openPop);
+  ['one', 'first'].forEach(function (i) { on(i, 'click', function () { add(1); }); });
+  on('five', 'click', function () { add(5); });
+  on('copy', 'click', function () {
+    var to = $('to').value, prev = rows.filter(function (r) { return r.date < to && r.style; }).map(function (r) { return r.date; }).sort().pop();
+    var list = rows.filter(function (r) { return r.date === prev && !rows.some(function (x) { return x.date === to && x.style === r.style && x.buyer === r.buyer && x.lot === r.lot; }); });
+    if (!list.length) return say('Nothing new to copy from an earlier day.', true);
+    list.forEach(function (r) { rows.push(Object.assign({}, r, { draft: true, date: to, qty: '' })); });
+    dirty = true; render(); say(list.length + ' row(s) copied from ' + day(prev) + '. Enter today’s cut.');
+  });
+  on('zero', 'click', function () { if (!shown.length) return say('No rows to set to 0.', true); sure(this, function () { shown.forEach(function (r) { r.qty = 0; }); dirty = true; render(); }); });
+  on('clear', 'click', function () { if (!shown.length) return say('No rows to clear.', true); sure(this, function () { rows = rows.filter(function (r) { return shown.indexOf(r) < 0; }); dirty = true; render(); say('Rows cleared. Press Save to keep the change.'); }); });
+  on('save', 'click', save);
+  on('tpl', 'click', function () {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + HEAD.join(',') + '\r\n'], { type: 'text/csv' })); a.download = 'cutting-template.csv'; a.click();
+  });
+  on('imp', 'click', function () { $('file').click(); });
+  on('file', 'change', function () { if (this.files[0]) this.files[0].text().then(importCsv); this.value = ''; });
+  document.addEventListener('keydown', function (e) { if (e.altKey && e.code === 'KeyN') { e.preventDefault(); openPop(); } });
+  on('top', 'scroll', function () { $('wrap').scrollLeft = this.scrollLeft; });
+  on('wrap', 'scroll', function () { $('top').scrollLeft = this.scrollLeft; });
+  window.addEventListener('resize', filter);
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  /* ---------- Add Entry pop-up ---------- */
+  var pDay = TODAY, page = 1, editing = null, opener = null;
+  function val(i) { return $(i).value.trim(); }
+  function qtyOf() { var t = val('eQty').replace(/[,\s]/g, ''); return /^\d+(\+\d+)*$/.test(t) ? t.split('+').reduce(function (a, b) { return a + +b; }, 0) : t ? NaN : 0; }
+  function styleList() {
+    var b = $('eBuyer').value, q = val('eFind').toLowerCase(), cur = $('eStyle').value;
+    var list = ORDERS.map(function (o, n) { return [o, n]; }).filter(function (x) { return (!b || x[0][0] === b) && (!q || (x[0][1] + ' ' + x[0][2]).toLowerCase().indexOf(q) > -1); });
+    $('eStyle').innerHTML = list.map(function (x) { return '<option value="' + x[1] + '">' + esc(x[0][1]) + '</option>'; }).join('') || '<option disabled>No style found</option>';
+    $('eStyle').value = cur;
+  }
+  function picked() { return $('eStyle').value === '' ? null : ORDERS[$('eStyle').value]; }
+  function info() {
+    var o = picked(), d = $('eDate').value;
+    $('eBadge').hidden = !o;
+    $('eDesc').textContent = o ? o[1] + ' — ' + o[2] + ' · ' + o[0] : '';
+    if (!o) { $('eInfo').innerHTML = '<p>Select buyer and style to see the order status.</p>'; return; }
+    var mine = rows.filter(function (r) { return r !== editing && r.buyer === o[0] && r.style === o[1]; });
+    var total = mine.reduce(function (t, r) { return t + (+r.qty || 0); }, 0), cap = Math.round(o[3] * 1.02), q = qtyOf() || 0, after = cap - total - q;
+    var last = function (k) { var x = mine.filter(function (r) { return r[k]; }).pop(); return x ? x[k] : '—'; };
+    var card = function (l, v, c, ic) { return '<div class="ep-k ' + c + '">' + (ic ? '<i class="fa-solid fa-' + ic + '"></i>' : '') + '<div><span>' + l + '</span><b>' + esc(v) + '</b></div></div>'; };
+    $('eInfo').innerHTML = '<div class="ep-ob"><div><span>Buyer</span><b>' + esc(o[0]) + '</b></div><div><span>Style</span><b class="st">' + esc(o[1]) + '</b><small>' + esc(o[2]) + '</small></div></div>' +
+      '<div class="ep-cards n5">' + card('Order Qty', num(o[3]), '', 'clipboard-list') + card('Total Cut', num(total), 'blue', 'scissors') + card('Cutting Balance', num(cap - total), 'red', 'clipboard') + card('Lot', last('lot'), '') + card('PO', last('po'), '') + '</div>' +
+      '<div class="em-after ep-after ' + (after < 0 ? 'over' : q ? 'ok' : '') + '">' + [['Order Qty + 2%', cap], ['Total cut', total], ['Balance before', cap - total], ['This entry', q], ['Balance after', after]].map(function (x, n) { return '<div' + (n === 4 ? ' class="big"' : '') + '><span>' + x[0] + '</span><b>' + num(x[1]) + '</b></div>'; }).join('') + '</div>';
+  }
+  function entries() {
+    var day_ = rows.filter(function (r) { return !r.draft && r.style && r.date === pDay; });
+    ['style', 'lot', 'po'].forEach(function (k, n) {
+      var el = $(['pStyle', 'pLot', 'pPo'][n]), cur = el.value;
+      el.innerHTML = options(day_.map(function (r) { return r[k]; }).filter(function (v, x, a) { return v && a.indexOf(v) === x; }), cur, ['All Styles', 'All Lots', 'All POs'][n]);
+    });
+    var q = val('pQ').toLowerCase();
+    var list = day_.filter(function (r) { return (!q || [r.style, r.lot, r.po, r.remarks].join(' ').toLowerCase().indexOf(q) > -1) && (!$('pStyle').value || r.style === $('pStyle').value) && (!$('pLot').value || r.lot === $('pLot').value) && (!$('pPo').value || r.po === $('pPo').value); });
+    var pages = Math.max(1, Math.ceil(list.length / 8)); page = Math.min(page, pages);
+    var from = (page - 1) * 8, part = list.slice(from, from + 8), H = ['#', 'Date', 'Buyer', 'Style', 'Order Qty', 'Cut Qty', 'Lot', 'PO', 'Remarks', 'Action'];
+    $('pTitle').textContent = 'Previous Entries — ' + day(pDay); $('pDate').textContent = day(pDay);
+    $('pTable').innerHTML = '<table><thead><tr>' + H.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + (part.map(function (r, n) {
+      var o = order(r), id = rows.indexOf(r), c = [from + n + 1, day(r.date), r.buyer, r.style, o ? num(o[3]) : '—', num(r.qty), r.lot || '—', r.po || '—', r.remarks || '—'];
+      return '<tr>' + c.map(function (v, x) { return '<td data-l="' + H[x] + '">' + esc(v) + '</td>'; }).join('') + '<td data-l="Action"><button type="button" data-edit="' + id + '" aria-label="Edit"><i class="fa-solid fa-pen"></i></button> <button type="button" data-remove="' + id + '" aria-label="Delete"><i class="fa-solid fa-trash"></i></button></td></tr>';
+    }).join('') || '<tr><td colspan="10">No entry saved on this date.</td></tr>') + '</tbody></table>';
+    var nums = ''; for (var p = 1; p <= pages; p++) nums += '<button type="button" class="ep-pg' + (p === page ? ' on' : '') + '" data-page="' + p + '">' + p + '</button>';
+    $('pPager').innerHTML = '<span>Showing ' + (part.length ? from + 1 : 0) + ' - ' + (from + part.length) + ' of ' + list.length + ' entries</span><span class="ep-pgs"><button type="button" class="ep-pg" data-page="' + Math.max(1, page - 1) + '" aria-label="Previous page">‹</button>' + nums + '<button type="button" class="ep-pg" data-page="' + Math.min(pages, page + 1) + '" aria-label="Next page">›</button></span>';
+  }
+  function setDate(d) {
+    if (!d || d > TODAY) d = TODAY;
+    $('eDate').value = pDay = d; $('ceHead').textContent = day(d); page = 1;
+    $('hNext').disabled = $('fNext').disabled = d >= TODAY;
+    info(); entries();
+  }
+  function clearForm(all) {
+    ['eQty', 'eLot', 'ePo', 'eRem', 'eFind'].forEach(function (i) { $(i).value = ''; });
+    if (all) $('eBuyer').value = '';
+    $('eStyle').value = ''; styleList(); editing = null;
+    $('ceMode').textContent = 'Add New Entry'; $('ceSub').textContent = 'Add a new entry'; $('eAdd').hidden = false; info();
+  }
+  function commit(draft) {
+    var o = picked(), q = qtyOf();
+    if (!o) { $('eFind').focus(); return say('Select a style.', true); }
+    if (!(q > 0)) { $('eQty').focus(); return say('Enter Today Cut above 0, e.g. 500 or 500+250.', true); }
+    var r = { date: $('eDate').value, floor: editing ? editing.floor : $('floor').value || 'Floor 1', buyer: o[0], style: o[1], lot: val('eLot'), po: val('ePo'), qty: q, remarks: val('eRem') };
+    var total = rows.reduce(function (t, x) { return t + (x !== editing && x.buyer === o[0] && x.style === o[1] ? +x.qty || 0 : 0); }, q);
+    if (total > Math.round(o[3] * 1.02)) return say(o[1] + ' would go over the Order +2% limit.', true);
+    if (editing) Object.assign(editing, r); else { r.draft = draft; rows.push(r); }
+    if (r.date < $('from').value) $('from').value = r.date;
+    if (r.date > $('to').value) $('to').value = r.date;
+    if (!draft) store();
+    dirty = rows.some(function (x) { return x.draft; }); pDay = r.date;
+    clearForm(false); entries(); render(); say(draft ? 'Added to the sheet. Press Save on the page to keep it.' : 'Entry saved.');
+  }
+  function openPop() {
+    if (!$('ceOv').hidden) return;
+    opener = document.activeElement; $('eBuyer').innerHTML = options(BUYERS, '', '— select buyer —');
+    $('ceOv').hidden = false; document.body.style.overflow = 'hidden'; clearForm(true); setDate($('to').value);
+    try { history.pushState({ cut: 1 }, ''); } catch (e) {}
+    if (matchMedia('(pointer:fine)').matches) $('eBuyer').focus();
+  }
+  function hidePop() {
+    if ($('ceOv').hidden) return;
+    document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    var dp = document.querySelector('.dp-pop'); if (dp) dp.classList.remove('on');
+    $('ceOv').hidden = true; document.body.style.overflow = ''; if (opener) opener.focus();
+  }
+  function closePop() { if (history.state && history.state.cut) history.back(); else hidePop(); }
+  window.addEventListener('popstate', hidePop);
+  on('ceX', 'click', closePop);
+  [['hPrev', -1], ['hNext', 1], ['fPrev', -1], ['fNext', 1]].forEach(function (x) { on(x[0], 'click', function () { setDate(shift($('eDate').value, x[1])); }); });
+  [['pPrev', -1], ['pNext', 1]].forEach(function (x) { on(x[0], 'click', function () { var d = shift(pDay, x[1]); if (d <= TODAY) { pDay = d; page = 1; entries(); } }); });
+  on('eDate', 'change', function () { setDate(this.value); });
+  on('eBuyer', 'change', function () { $('eStyle').value = ''; styleList(); info(); });
+  on('eFind', 'input', function () { styleList(); info(); });
+  on('eStyle', 'change', info); on('eQty', 'input', info);
+  function sumUp() { var q = qtyOf(); if (q > 0) $('eQty').value = q; info(); }
+  on('eCalc', 'click', sumUp); on('eQty', 'blur', sumUp);
+  on('eReset', 'click', function () { clearForm(true); });
+  on('eAdd', 'click', function () { commit(true); });
+  on('eSave', 'click', function () { commit(false); });
+  on('ceForm', 'keydown', function (e) { if (e.key === 'Enter' && !e.defaultPrevented && e.target.tagName === 'INPUT' && e.target.type !== 'date') { e.preventDefault(); commit(false); } });
+  ['pQ', 'pStyle', 'pLot', 'pPo'].forEach(function (i) { on(i, i === 'pQ' ? 'input' : 'change', function () { page = 1; entries(); }); });
+  on('pReset', 'click', function () { ['pQ', 'pStyle', 'pLot', 'pPo'].forEach(function (i) { $(i).value = ''; }); page = 1; entries(); });
+  on('pPager', 'click', function (e) { var b = e.target.closest('[data-page]'); if (b) { page = +b.dataset.page; entries(); } });
+  on('pTable', 'click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.remove !== undefined) {
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Delete?'; return; }
+      rows.splice(+b.dataset.remove, 1); store(); clearForm(true); entries(); render(); return say('Entry deleted.');
+    }
+    var r = rows[b.dataset.edit]; clearForm(true); editing = r; setDate(r.date);
+    $('eBuyer').value = r.buyer; styleList();
+    $('eStyle').value = ORDERS.indexOf(order(r));
+    $('eQty').value = r.qty; $('eLot').value = r.lot; $('ePo').value = r.po; $('eRem').value = r.remarks;
+    $('ceMode').textContent = 'Edit Entry'; $('ceSub').textContent = 'Editing a saved entry'; $('eAdd').hidden = true; info();
+    $('ceForm').scrollIntoView({ block: 'nearest' }); $('eQty').focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ($('ceOv').hidden) return;
+    if (e.key === 'Escape' && !document.querySelector('.combo, .dp-pop.on')) closePop();
+    if (e.key === 'Tab') {
+      var f = [].filter.call($('ceOv').querySelectorAll('button,input,select,textarea'), function (x) { return x.offsetParent && !x.disabled; });
+      if (document.activeElement === f[e.shiftKey ? 0 : f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    }
+  }, true);
+  render();
+})();
+</script>
 </body>
 </html>

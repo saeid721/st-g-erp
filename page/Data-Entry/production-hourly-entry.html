@@ -75,6 +75,8 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/production-hourly-entry.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,70 +88,85 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Hourly Entry</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">202</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">57</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">15</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">21,033</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content"><div class="he">
+<div class="he-card he-bar">
+<div class="he-date"><span>Date</span><button type="button" class="he-nav" id="prev" aria-label="Previous day">‹</button><input type="date" id="date" data-dn-ready="1" data-today-btn="1" aria-label="Date"><button type="button" class="he-nav" id="next" aria-label="Next day">›</button><button type="button" class="he-nav he-today" id="today">Today</button></div>
+<label>Factory<select id="fac"><option>Farseeing Knit Composite Ltd.</option><option>Shangu Apparels</option><option>Shangu Knit</option></select></label>
+<label>Floor<select id="floor"><option value="">All floors</option><option value="1F">1st Floor</option><option value="2F">2nd Floor</option></select></label>
+<div class="he-now" id="now"><i></i><span>Now: hour <b id="nowH"></b></span></div>
+<div class="he-acts"><button type="button" class="he-btn" id="add">＋ Add line</button><a class="he-btn" href="production-sewing.html">Open Sewing sheet</a></div>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<link href="../../assets/css/hourly-entry.css" rel="stylesheet"/>
-<div class="he" id="he">
-<div class="he-bar no-print">
-<label class="he-fld"><span>Date</span><input id="he-date" max="" type="date" value="2026-12-22"/></label>
-<label class="he-fld"><span>Factory</span><select id="he-factory"><option>Option A</option><option>Option B</option><option>Option C</option></select></label>
-<label class="he-fld"><span>Floor</span><select id="he-floor"><option value="">All floors</option><option>Option A</option><option>Option B</option><option>Option C</option></select></label>
-<div class="he-now" id="he-now"></div>
-<span class="he-spacer"></span>
-<button class="btn btn-sm" id="he-add" type="button">＋ Add line</button>
-<a class="btn btn-sm" href="production-sewing.html">Open Sewing sheet</a>
+<div class="he-card he-note">Type the pieces made in each hour — every change is <b>saved by itself</b> into the Sewing sheet (day output = sum of the hours). Lines with no hourly figures keep using the Sewing sheet's day output, as before. <b>Manpower:</b> OP + HP (morning) counts by itself for every hour <b>8 – 5</b>; from <b>5-6, 6-7 … 11-12</b> each hour takes its own manpower in the small <b>MP</b> box — together they give the total working hour.</div>
+<div class="he-scroll"><table><thead id="head"></thead><tbody id="body"></tbody><tfoot id="foot"></tfoot></table></div>
+<div class="he-empty" id="empty">No line running on this date. Use <b>＋ Add line</b> or the Sewing sheet.</div>
 </div>
-<div class="he-help">
-    Type the pieces made in each hour — every change is <b>saved by itself</b> into the Sewing sheet (day output = sum of the hours).
-    Lines with no hourly figures keep using the Sewing sheet's day output, as before.
-    <b>Manpower:</b> OP + HP (morning) counts by itself for every hour <b>8 – 5</b>; from <b>5-6, 6-7 … 11-12</b> each hour takes its own manpower in the small <b>MP</b> box — together they give the total working hour.
-  </div>
-<div class="he-scroll"><table class="he-t" id="he-t"></table></div>
-<div class="he-empty" hidden="" id="he-empty">No line running on this date. Use <b>＋ Add line</b> or the Sewing sheet.</div>
-</div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Hourly Entry — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>02-Dec-2026</td><td>SG-26-1200</td><td>Pearltex</td><td>ST-4100</td><td>Zipper</td><td>6,268</td><td>6,316.00</td><td>Pending</td></tr><tr><td>2</td><td>21-Dec-2026</td><td>SG-26-1213</td><td>Piazza Italia</td><td>ST-4107</td><td>Zipper</td><td>3,886</td><td>45,932.00</td><td>Completed</td></tr><tr><td>3</td><td>07-Dec-2026</td><td>SG-26-1226</td><td>Piazza Italia</td><td>ST-4114</td><td>Single Jersey 160 GSM</td><td>9,035</td><td>22,971.00</td><td>Pending</td></tr><tr><td>4</td><td>07-Dec-2026</td><td>SG-26-1239</td><td>Pull&amp;Bear</td><td>ST-4121</td><td>Single Jersey 160 GSM</td><td>761</td><td>17,156.00</td><td>Completed</td></tr><tr><td>5</td><td>12-Dec-2026</td><td>SG-26-1252</td><td>Pull&amp;Bear</td><td>ST-4128</td><td>Single Jersey 160 GSM</td><td>8,767</td><td>33,703.00</td><td>Approved</td></tr><tr><td>6</td><td>10-Dec-2026</td><td>SG-26-1265</td><td>Fashion Linq</td><td>ST-4135</td><td>Main Label</td><td>8,071</td><td>2,109.00</td><td>Pending</td></tr><tr><td>7</td><td>10-Dec-2026</td><td>SG-26-1278</td><td>Pull&amp;Bear</td><td>ST-4142</td><td>Single Jersey 160 GSM</td><td>3,262</td><td>14,010.00</td><td>Completed</td></tr><tr><td>8</td><td>07-Dec-2026</td><td>SG-26-1291</td><td>Deltex</td><td>ST-4149</td><td>Sewing Thread</td><td>2,167</td><td>14,920.00</td><td>Completed</td></tr><tr><td>9</td><td>03-Dec-2026</td><td>SG-26-1304</td><td>Deltex</td><td>ST-4156</td><td>Zipper</td><td>11,148</td><td>25,567.00</td><td>Pending</td></tr><tr><td>10</td><td>03-Dec-2026</td><td>SG-26-1317</td><td>Reliance</td><td>ST-4163</td><td>Main Label</td><td>10,694</td><td>3,551.00</td><td>Running</td></tr><tr><td>11</td><td>20-Dec-2026</td><td>SG-26-1330</td><td>Pearltex</td><td>ST-4170</td><td>Zipper</td><td>1,522</td><td>28,710.00</td><td>Completed</td></tr><tr><td>12</td><td>18-Dec-2026</td><td>SG-26-1343</td><td>Reliance</td><td>ST-4177</td><td>Rib 1x1</td><td>2,078</td><td>39,759.00</td><td>Completed</td></tr></tbody></table></div></div></main>
+<div class="he-ov" id="ov" hidden><div class="he-pop" role="dialog" aria-modal="true" aria-label="Add line">
+<div class="he-top">Add line<button type="button" id="close" aria-label="Close">×</button></div>
+<div class="he-form">
+<label>Line<select id="mLine"></select></label><label>Buyer<select id="mBuyer"></select></label><label>Style<select id="mStyle"></select></label>
+<label class="he-third">OP<input type="number" min="0" id="mOp"></label><label class="he-third">HP<input type="number" min="0" id="mHp"></label><label class="he-third">Tgt/hr<input type="number" min="0" id="mTgt"></label>
+<div class="he-msg" id="msg"></div><button type="button" class="he-btn" id="ok">Add line</button>
+</div></div></div>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
 <script src="../../assets/js/premium-ui.js"></script>
 <script src="../../assets/js/head-colors.js"></script>
-<script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
+<script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><script src="../../assets/js/datepicker.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+const LINES=['1F-1','1F-2','1F-5','1F-12','2F-2','2F-3','2F-7','2F-9'];
+const BUYERS=['(TAG) PIAZZA ITALIA S.P.A','UCM Sportswear','Reliance','PEPCO','Fashion Linq','Deltex','Pearltex'];
+const STYLES=Array.from({length:14},(_,i)=>'#'+(4787+i));
+const H=['8-9','9-10','10-11','11-12','12-1','2-3','3-4','4-5','5-6','6-7','7-8','8-9','9-10','10-11','11-12'];
+const START=[8,9,10,11,12,14,15,16,17,18,19,20,21,22,23];
+const $=id=>document.getElementById(id),num=v=>+v||0,sum=a=>a.reduce((s,v)=>s+num(v),0);
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),TODAY=()=>iso(new Date());
+const opts=l=>l.map(x=>`<option>${x}</option>`).join('');
+let rows=[];
+try{rows=JSON.parse(localStorage.getItem('heRows'))||[]}catch(e){}
+const store=()=>{try{localStorage.setItem('heRows',JSON.stringify(rows))}catch(e){}};
+const stamp=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const cur=()=>$('date').value===TODAY()?START.indexOf(new Date().getHours()):-1;
+const view=()=>rows.filter(r=>r.date===$('date').value&&r.fac===$('fac').value&&r.line.startsWith($('floor').value));
+const cls=i=>(i===cur()?' he-cur':'')+(i===5?' he-gap':'');
+const tone=(v,t)=>v===''||!num(t)?'':num(v)>=num(t)?'he-ok':'he-low';
+const inp=(k,v,label,c='')=>`<input type="number" min="0" data-k="${k}" value="${v}" class="${c}" aria-label="${label}">`;
+const workH=r=>8+r.h.slice(8).filter(num).length;
+function head(){$('head').innerHTML='<tr><th>LINE</th><th>BUYER · STYLE</th><th>OP</th><th>HP</th><th>MP<small>8-5 AUTO</small></th><th>TGT/HR</th>'+H.map((h,i)=>`<th class="${cls(i)}">${h}${i>7?'<small>OT</small>':''}</th>`).join('')+'<th>TOTAL</th><th>SAVED</th></tr>';
+ const c=cur();$('now').hidden=c<0;$('nowH').textContent=H[c]||''}
+function draw(){const list=view();head();
+ $('body').innerHTML=list.map(r=>`<tr data-i="${rows.indexOf(r)}"><td data-l="Line">${r.line}</td><td class="he-who" data-l="Buyer · Style"><b>${r.style}</b><small>${r.buyer}</small></td><td data-l="OP">${inp('op',r.op,'OP')}</td><td data-l="HP">${inp('hp',r.hp,'HP')}</td><td data-l="MP" data-mp></td><td data-l="Tgt/hr">${inp('tgt',r.tgt,'Target per hour')}</td>`+
+ r.h.map((v,i)=>`<td data-l="${H[i]}${i>7?' OT':''}" class="${cls(i)}">${inp('h'+i,v,'Output '+H[i],tone(v,r.tgt))}${i>7?`<input type="number" min="0" data-k="m${i-8}" value="${r.mp[i-8]}" class="he-mp" placeholder="MP" aria-label="Manpower ${H[i]}">`:''}</td>`).join('')+
+ `<td data-l="Total" data-total></td><td data-l="Saved"><span class="he-saved">✓ ${r.at}</span> <button type="button" class="he-nav" data-del aria-label="Remove line">×</button></td></tr>`).join('');
+ $('empty').hidden=!!list.length;totals()}
+function totals(){const list=view();
+ [...$('body').rows].forEach(tr=>{const r=rows[tr.dataset.i];tr.querySelector('[data-mp]').textContent=num(r.op)+num(r.hp);tr.querySelector('[data-total]').innerHTML=`<b>${sum(r.h)}</b><br><small>WH ${workH(r)}</small>`;tr.querySelector('.he-saved').textContent='✓ '+r.at});
+ const all=k=>sum(list.map(r=>r[k]));
+ $('foot').innerHTML=list.length?`<tr><td>TOTAL</td><td></td><td data-l="OP">${all('op')}</td><td data-l="HP">${all('hp')}</td><td data-l="MP">${all('op')+all('hp')}</td><td data-l="Tgt/hr">${all('tgt')}</td>`+H.map((h,i)=>`<td data-l="${h}${i>7?' OT':''}" class="${cls(i)}">${sum(list.map(r=>r.h[i]))}</td>`).join('')+`<td data-l="Total">${sum(list.map(r=>sum(r.h)))}</td><td></td></tr>`:''}
+function go(d){$('date').value=d&&d<=TODAY()?d:TODAY();$('next').disabled=$('date').value>=TODAY();draw()}
+const shift=n=>{const d=new Date($('date').value+'T12:00');d.setDate(d.getDate()+n);go(iso(d))};
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>go(TODAY());
+$('date').onchange=()=>go($('date').value);$('fac').onchange=$('floor').onchange=draw;
+$('body').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const tr=e.target.closest('tr'),r=rows[tr.dataset.i],v=e.target.value;
+ if(/^h\d/.test(k))r.h[k.slice(1)]=v;else if(/^m\d/.test(k))r.mp[k.slice(1)]=v;else r[k]=v;
+ r.at=stamp();store();
+ tr.querySelectorAll('[data-k^="h"]').forEach(x=>{if(x.dataset.k!=='hp')x.className=tone(x.value,r.tgt)});totals()});
+$('body').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const td=e.target.closest('td'),n=td.parentNode.nextElementSibling;if(n){e.preventDefault();n.cells[td.cellIndex].querySelector('input')?.focus()}});
+$('body').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b&&confirm('Ei line ta remove korben?')){rows.splice(b.closest('tr').dataset.i,1);store();draw()}});
+const close=()=>{$('ov').hidden=true};
+$('add').onclick=()=>{['mOp','mHp','mTgt'].forEach(i=>$(i).value='');$('msg').textContent='';$('ov').hidden=false;$('mLine').focus()};
+$('close').onclick=close;$('ov').onclick=e=>{if(e.target===$('ov'))close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('ok').onclick=()=>{const line=$('mLine').value,style=$('mStyle').value,date=$('date').value,fac=$('fac').value;
+ if(rows.some(r=>r.date===date&&r.fac===fac&&r.line===line&&r.style===style)){$('msg').textContent='Ei line ar style age theke ache.';return}
+ rows.push({date,fac,line,style,buyer:$('mBuyer').value,op:$('mOp').value,hp:$('mHp').value,tgt:$('mTgt').value,h:Array(15).fill(''),mp:Array(7).fill(''),at:stamp()});
+ if(!line.startsWith($('floor').value))$('floor').value='';store();close();draw()};
+$('mLine').innerHTML=opts(LINES);$('mBuyer').innerHTML=opts(BUYERS);$('mStyle').innerHTML=opts(STYLES);
+$('date').max=TODAY();go(TODAY());setInterval(()=>{if(!$('body').contains(document.activeElement))draw()},60000);
+})();
+</script>
 </body>
 </html>

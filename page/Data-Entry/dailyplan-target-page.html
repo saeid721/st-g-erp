@@ -86,85 +86,159 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Daily Target</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">184</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">75</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">24</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">84,844</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/dailyplan-target-page.css" rel="stylesheet"/>
+<div class="dtp" id="dtp">
+<div class="dtp-card dtp-row">
+<button type="button" data-a="prev" aria-label="Previous day">‹</button><div class="dtp-date"><small>Target date</small><span data-out="date"></span></div><button type="button" data-a="next" aria-label="Next day">›</button>
+<input type="date" id="dDate" data-dn-ready="1"/><button type="button" data-a="today">Today</button>
+<label class="dtp-mut" for="dFactory">Factory</label><select id="dFactory"><option>Farseeing Knit Composite Ltd.</option><option>Shangu Apparels Ltd.</option></select>
+<label class="dtp-mut" for="dFloor">Floor</label><select id="dFloor"><option value="">All floors</option><option>1st Floor</option><option>2nd Floor</option></select>
+<span class="dtp-sp"></span>
+<a class="dtp-btn dtp-dark" href="dailyplan-manpower-page.html">👥 Daily Manpower</a><a class="dtp-btn dtp-dark" href="../Reports/dailyplan-target-report.html">▤ Report</a>
+<button type="button" class="dtp-dark" data-a="cm">⊘ Without CM</button><button type="button" class="dtp-dark" data-a="print">🖨 Print / PDF</button>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div></template>
-<link href="../../assets/css/dailyplan.css" rel="stylesheet"/>
-<div class="dp dp-">
-<form class="bar no-print" method="get" onsubmit="return true">
-<div class="dnav"><button id="dp-prev" title="Previous day" type="button">‹</button>
-<div class="dd"><small>Target date</small></div>
-<button id="dp-next" title="Next day" type="button">›</button></div>
-<input data-dn-ready="1" id="dp-date" max="" type="date" value="2026-12-22"/>
-<button class="btn btn-sm" id="dp-today" type="button">Today</button>
-<input name="date" type="hidden" value=""/>
-<label>Factory</label>
-<select name="factory" onchange="this.form.elements.floor.value='';this.form.submit()">
-<option>Shangu Apparels</option><option>Shangu Knit</option></select>
-<label>Floor</label>
-<select name="floor" onchange="this.form.submit()"><option value="">All floors</option>
-<option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option></select>
-<span class="sp"></span>
-<a class="btn" href="dailyplan-manpower-page.html">👥 Daily Manpower</a>
-<a class="btn" href="../Reports/dailyplan-target-report.html">▤ Report</a>
-<a class="btn" href="dailyplan-target-page.html" title="Same sheet without CM, earning and profit / loss">⊘ Without CM</a>
-<button class="btn btn-primary" onclick="print()" title="A4 portrait · one page" type="button">🖨 Print / PDF</button>
-</form>
-<div class="dts-h">
-<div class="dts-t">
-<div class="co"></div>
-<div class="ti">Daily Target Sheet</div>
-<div class="dt"><span>Target date: <b></b></span><span>Previous day: <b id="dts-pdate">—</b></span>
-<span>Floor: <b>All floors</b></span></div>
+<div class="dtp-banner"><img src="../../assets/images/brand/logo.png" alt="Shangu Group"/><div><h2 data-out="factory"></h2><p>Faridpur, Telihati, Sreepur, Gazipur, Dhaka.</p><span class="dtp-pill">DAILY TARGET SHEET</span><div class="dtp-meta"><span>Target date: <b data-out="date"></b></span><span>Previous day: <b>15-Nov-2026</b></span><span>Floor: <b data-out="floor"></b></span></div></div></div>
+<div class="dtp-card dtp-row">
+<button type="button" class="dtp-dark" data-a="add">+ Add Entry <small>Alt + N</small></button><button type="button" class="dtp-dark" data-a="copy">⧉ Copy Previous Day</button><button type="button" class="dtp-dark" data-a="clear">Clear Copied</button>
+<span class="dtp-mut">Enter / ↑ ↓ move like Excel · paste a column from Excel · Ctrl + S = save</span><span class="dtp-sp"></span><button type="button" class="dtp-dark" data-a="save" id="dSave">✓ Saved</button>
 </div>
+<div class="dtp-kpis" id="dKpis"></div>
+<div class="dtp-card dtp-scroll" id="dSheet"></div>
 </div>
-<div class="kpis no-print">
-<div class="kpi main"><small>Target today</small><b id="k1">—</b><span id="k1s"></span></div>
-<div class="kpi"><small>Target efficiency</small><b id="k2">—</b><span id="k2s"></span></div>
-<div class="kpi cmc"><small>Target CM</small><b id="k3">—</b><span id="k3s"></span></div>
-<div class="kpi cmc"><small>Target P / L</small><b id="k4">—</b><span id="k4s"></span></div>
-<div class="kpi"><small>Manpower</small><b id="k5">—</b><span id="k5s"></span></div>
-<div class="kpi"><small>Prev. day achievement</small><b id="k6">—</b><span id="k6s"></span></div>
+<dialog class="dtp-modal" id="dModal" aria-label="Daily Target entry">
+<div class="dtp-mh"><div><h3>◎ Daily Target</h3><small>Target of the day — efficiency and CM worked out from SMV, CM and manpower</small></div><span>Date 📅 <b data-out="date"></b></span><button type="button" data-a="close" aria-label="Close">✕</button></div>
+<div class="dtp-mb">
+<div><div class="dtp-box"><h4>✎ Add New Entry</h4><div>
+<label for="fLine">Line *</label><div class="dtp-line"><button type="button" data-a="lp" aria-label="Previous line">‹</button><select id="fLine"></select><button type="button" data-a="ln" aria-label="Next line">›</button></div>
+<label for="fBuyer">Buyer *</label><select id="fBuyer"><option value="">— all buyers —</option><option>(TAG) PIAZZA ITALIA S.P.A</option><option>PEPCO</option></select>
+<label for="fSearch">Style *</label><input id="fSearch" type="search" placeholder="Search style..."/><select id="fStyle" size="5" aria-label="Style"></select>
+<label for="fTarget">Today's target (pcs) *</label><input id="fTarget" type="number" min="0" placeholder="0"/>
+<label for="fThr">Target / HR (blank = auto)</label><input id="fThr" type="number" min="0" placeholder="auto"/>
+<label for="fNote">Remarks</label><input id="fNote" placeholder="Remarks if any..."/>
+<div class="dtp-err" id="fErr" role="alert"></div></div></div>
+<div class="dtp-actions"><button type="button" data-a="reset">↺ Reset</button><button type="button" data-a="addrow">+ Add to Sheet</button><button type="button" class="dtp-pri" data-a="saveentry">✓ Save Entry</button></div></div>
+<div><div class="dtp-box"><h4>📋 Target preview (selected line &amp; style)</h4><div id="fPrev"></div></div><div class="dtp-box"><h4>↻ Lines in the sheet</h4><div class="dtp-scroll" id="fList"></div></div></div>
 </div>
-<div class="alerts no-print" id="dp-alerts"></div>
-<div class="card"><div class="gwrap"><table class="g" id="dp-grid"></table></div></div>
-</div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Daily Target — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>19-Dec-2026</td><td>SG-26-1200</td><td>UCM Sportswear</td><td>ST-4100</td><td>Sewing Thread</td><td>10,812</td><td>8,931.00</td><td>Completed</td></tr><tr><td>2</td><td>06-Dec-2026</td><td>SG-26-1213</td><td>Deltex</td><td>ST-4107</td><td>Poly Bag</td><td>8,055</td><td>27,814.00</td><td>Pending</td></tr><tr><td>3</td><td>04-Dec-2026</td><td>SG-26-1226</td><td>Pearltex</td><td>ST-4114</td><td>Single Jersey 160 GSM</td><td>6,406</td><td>33,090.00</td><td>Pending</td></tr><tr><td>4</td><td>02-Dec-2026</td><td>SG-26-1239</td><td>PEPCO</td><td>ST-4121</td><td>Sewing Thread</td><td>5,479</td><td>14,118.00</td><td>Approved</td></tr><tr><td>5</td><td>10-Dec-2026</td><td>SG-26-1252</td><td>Pull&amp;Bear</td><td>ST-4128</td><td>Single Jersey 160 GSM</td><td>3,143</td><td>22,464.00</td><td>Completed</td></tr><tr><td>6</td><td>15-Dec-2026</td><td>SG-26-1265</td><td>Piazza Italia</td><td>ST-4135</td><td>Sewing Thread</td><td>3,254</td><td>37,738.00</td><td>Approved</td></tr><tr><td>7</td><td>02-Dec-2026</td><td>SG-26-1278</td><td>PEPCO</td><td>ST-4142</td><td>Zipper</td><td>8,454</td><td>6,703.00</td><td>Running</td></tr><tr><td>8</td><td>19-Dec-2026</td><td>SG-26-1291</td><td>Pearltex</td><td>ST-4149</td><td>Single Jersey 160 GSM</td><td>11,069</td><td>33,238.00</td><td>Completed</td></tr><tr><td>9</td><td>16-Dec-2026</td><td>SG-26-1304</td><td>UCM Sportswear</td><td>ST-4156</td><td>Poly Bag</td><td>5,772</td><td>1,744.00</td><td>Running</td></tr><tr><td>10</td><td>03-Dec-2026</td><td>SG-26-1317</td><td>Pearltex</td><td>ST-4163</td><td>Main Label</td><td>10,549</td><td>43,969.00</td><td>Running</td></tr><tr><td>11</td><td>21-Dec-2026</td><td>SG-26-1330</td><td>UCM Sportswear</td><td>ST-4170</td><td>Single Jersey 160 GSM</td><td>2,771</td><td>3,013.00</td><td>Approved</td></tr><tr><td>12</td><td>13-Dec-2026</td><td>SG-26-1343</td><td>Deltex</td><td>ST-4177</td><td>Sewing Thread</td><td>6,527</td><td>13,372.00</td><td>Pending</td></tr></tbody></table></div></div></main>
+</dialog>
+<script src="../../assets/js/datepicker.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var LINES = [['1F-1','1st Floor',32,6],['1F-2','1st Floor',30,5],['2F-1','2nd Floor',34,7]];
+  var STYLES = [['CA110 · PO 71829 · BIANCO/BLU/CELESTE/NERO',0,6.5,.42],['CA117 · PO 97101 · MORO/BIANCO',0,7.2,.48],['#4787',0,0,0],['#4788',0,0,0],['#4789',0,0,0],['PP-2201 · NAVY',1,5.4,.35]];
+  var BUYERS = ['(TAG) PIAZZA ITALIA S.P.A','PEPCO'];
+  var HOURS = 10, CPM = .0331, rows = [], noCm = false;
+  var now = '2027-01-02';
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function shift(s, n) { var d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
+  function nice(s) { return new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(/ /g, '-'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  var date = $('dDate');
+  date.value = now; date.max = shift(now, 1);
+  function calc(r) {
+    var l = LINES[r.line], s = STYLES[r.style], mp = l[2] + l[3], min = mp * HOURS * 60;
+    return { mp: mp, op: l[2], hp: l[3], min: min, smin: r.target * s[2], cm: r.target * s[3], cost: min * CPM,
+      eff: r.target * s[2] / min * 100, thr: r.thr || Math.ceil(r.target / HOURS) };
+  }
+  function visible() {
+    var f = $('dFloor').value;
+    return rows.filter(function (r) { return r.date === date.value && r.factory === $('dFactory').value && (!f || LINES[r.line][1] === f); });
+  }
+  function dirty() { $('dSave').textContent = '● Save changes'; }
+  function render() {
+    var list = visible(), t = { q: 0, smin: 0, min: 0, cm: 0, cost: 0, mp: 0, op: 0, hp: 0 };
+    list.forEach(function (r) { var c = calc(r); t.q += r.target; ['smin','min','cm','cost','mp','op','hp'].forEach(function (k) { t[k] += c[k]; }); });
+    var out = { date: nice(date.value), factory: $('dFactory').value, floor: $('dFloor').value || 'All floors' };
+    document.querySelectorAll('[data-out]').forEach(function (e) { e.textContent = out[e.dataset.out]; });
+    var pl = t.cm - t.cost;
+    var k = [['Target today', t.q + ' pcs', list.length + ' line(s)'], ['Target efficiency', (t.min ? t.smin / t.min * 100 : 0).toFixed(1) + '%', Math.round(t.smin) + ' of ' + t.min + ' min']];
+    if (!noCm) k.push(['Target CM', '$' + t.cm.toFixed(2), 'cost $' + t.cost.toFixed(2) + ' · CPM ' + CPM], ['Target P / L', (pl < 0 ? '−' : '+') + '$' + Math.abs(pl).toFixed(2), 'target CM − cost']);
+    k.push(['Manpower', t.mp + ' MP', 'OP ' + t.op + ' · HP ' + t.hp], ['Prev. day achievement', '—', 'prev. day: 0 of 0 pcs']);
+    $('dKpis').innerHTML = k.map(function (x) { return '<div class="dtp-card"><small>' + x[0] + '</small><b>' + x[1] + '</b><span>' + x[2] + '</span></div>'; }).join('');
+    $('dSheet').innerHTML = list.length ? '<table><thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>MP</th><th>Target</th><th>Target/HR</th><th>Eff.</th>' + (noCm ? '' : '<th>CM $</th>') + '<th>Remarks</th><th></th></tr></thead><tbody>' +
+      list.map(function (r) {
+        var c = calc(r), i = rows.indexOf(r);
+        return '<tr><td>' + LINES[r.line][0] + '</td><td>' + BUYERS[STYLES[r.style][1]] + '</td><td>' + STYLES[r.style][0] + '</td><td>' + c.mp + '</td><td><input data-i="' + i + '" data-k="target" inputmode="numeric" value="' + r.target + '"></td><td><input data-i="' + i + '" data-k="thr" inputmode="numeric" value="' + c.thr + '"></td><td>' + c.eff.toFixed(1) + '%</td>' + (noCm ? '' : '<td>' + c.cm.toFixed(2) + '</td>') + '<td>' + esc(r.note) + '</td><td><button type="button" data-a="del" data-i="' + i + '" aria-label="Delete">✕</button></td></tr>';
+      }).join('') + '</tbody></table>'
+      : '<div class="dtp-empty"><b>No line on ' + nice(date.value) + ' yet.</b>Press<b>Copy Previous Day</b>to bring the lines and styles of 15-Nov-2026, or<b>+ Add Entry</b></div>';
+    $('fList').innerHTML = list.length ? '<table><tr><th>Line</th><th>Style</th><th>Target</th></tr>' + list.map(function (r) { return '<tr><td>' + LINES[r.line][0] + '</td><td>' + STYLES[r.style][0] + '</td><td>' + r.target + '</td></tr>'; }).join('') + '</table>' : 'Nothing in the sheet yet.';
+  }
+  function styles() {
+    var b = $('fBuyer').value, q = $('fSearch').value.toLowerCase(), keep = $('fStyle').value;
+    $('fStyle').innerHTML = STYLES.map(function (s, i) { return (!b || BUYERS[s[1]] === b) && s[0].toLowerCase().indexOf(q) > -1 ? '<option value="' + i + '">' + s[0] + (b ? '' : ' — ' + BUYERS[s[1]]) + '</option>' : ''; }).join('');
+    $('fStyle').value = keep; preview();
+  }
+  function entry() {
+    return { date: date.value, factory: $('dFactory').value, line: +$('fLine').value, style: +$('fStyle').value, target: +$('fTarget').value || 0, thr: +$('fThr').value || 0, note: $('fNote').value };
+  }
+  function preview() {
+    if ($('fLine').value === '' || $('fStyle').value === '') { $('fPrev').innerHTML = 'Select a line and a style.'; return; }
+    var r = entry(), c = calc(r), s = STYLES[r.style], q = r.target;
+    var p = [['SMV', s[2].toFixed(2)], ['CM $', s[3].toFixed(2)], ['Manpower', c.mp], ['Prev. day', 'new'], ['Prev. achv / eff', '— · —'], ['OP / HP', c.op + ' / ' + c.hp], ['Target / HR', q ? c.thr : '—'], ['Target eff.', q ? c.eff.toFixed(1) + '%' : '—'], ['Target CM $', q ? c.cm.toFixed(2) : '—']];
+    $('fPrev').innerHTML = '<div class="dtp-prev">' + p.map(function (x) { return '<p>' + x[0] + '<b>' + x[1] + '</b></p>'; }).join('') + '</div>';
+  }
+  function reset() { ['fLine','fBuyer','fSearch','fTarget','fThr','fNote'].forEach(function (id) { $(id).value = ''; }); $('fStyle').value = ''; $('fErr').textContent = ''; styles(); }
+  function add() {
+    var r = entry(), err = $('fLine').value === '' ? 'Select a line.' : $('fStyle').value === '' ? 'Select a style.' : r.target <= 0 ? "Enter today's target." : '';
+    $('fErr').textContent = err;
+    if (err) return false;
+    rows.push(r); dirty(); reset(); render(); return true;
+  }
+  function open() { reset(); render(); if (!$('dModal').open) $('dModal').showModal(); }
+  function save() { $('dSave').textContent = '✓ Saved'; }
+  function step(n) { var s = $('fLine'); s.selectedIndex = (s.selectedIndex + n + s.length) % s.length; preview(); }
+  var ACT = {
+    prev: function () { date.value = shift(date.value, -1); render(); },
+    next: function () { if (date.value < date.max) date.value = shift(date.value, 1); render(); },
+    today: function () { date.value = now; render(); },
+    cm: function (b) { noCm = !noCm; b.textContent = noCm ? '$ With CM' : '⊘ Without CM'; render(); },
+    print: function () { window.print(); },
+    add: open, save: save, reset: reset, addrow: add,
+    close: function () { $('dModal').close(); },
+    saveentry: function () { if (add()) { save(); $('dModal').close(); } },
+    lp: function () { step(-1); }, ln: function () { step(1); },
+    copy: function () {
+      if (visible().some(function (r) { return r.copied; })) return;
+      [[0,0,450],[1,1,400],[2,5,600]].forEach(function (x) { rows.push({ date: date.value, factory: $('dFactory').value, line: x[0], style: x[1], target: x[2], thr: 0, note: '', copied: true }); });
+      dirty(); render();
+    },
+    clear: function () { var v = visible(); rows = rows.filter(function (r) { return !(r.copied && v.indexOf(r) > -1); }); dirty(); render(); },
+    del: function (b) { rows.splice(+b.dataset.i, 1); dirty(); render(); }
+  };
+  document.querySelector('main.content').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) ACT[b.dataset.a](b); });
+  $('fLine').innerHTML = '<option value="">— line —</option>' + LINES.map(function (l, i) { return '<option value="' + i + '">' + l[0] + ' · ' + l[1] + '</option>'; }).join('');
+  ['dDate','dFactory','dFloor'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('fBuyer').addEventListener('change', styles); $('fSearch').addEventListener('input', styles);
+  ['fLine','fStyle','fTarget','fThr'].forEach(function (id) { $(id).addEventListener('input', preview); });
+  $('dSheet').addEventListener('change', function (e) { var d = e.target.dataset; if (d.k) { rows[d.i][d.k] = Math.max(0, +e.target.value || 0); dirty(); render(); } });
+  function column(k) { return Array.prototype.slice.call($('dSheet').querySelectorAll('input[data-k="' + k + '"]')); }
+  $('dSheet').addEventListener('keydown', function (e) {
+    var k = e.target.dataset.k, n = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!k || !n) return;
+    e.preventDefault();
+    var at = column(k).indexOf(e.target);
+    e.target.blur();
+    var next = column(k)[at + n] || column(k)[at];
+    next.focus(); next.select();
+  });
+  $('dSheet').addEventListener('paste', function (e) {
+    var k = e.target.dataset.k, vals = e.clipboardData.getData('text').trim().split(/\r?\n/);
+    if (!k || vals.length < 2) return;
+    e.preventDefault();
+    var all = column(k), at = all.indexOf(e.target);
+    vals.forEach(function (v, n) { var el = all[at + n]; if (el) rows[el.dataset.i][k] = Math.max(0, parseInt(v.replace(/,/g, ''), 10) || 0); });
+    dirty(); render();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey && e.code === 'KeyN') { e.preventDefault(); open(); }
+    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS') { e.preventDefault(); save(); }
+  });
+  render();
+})();
+</script>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>

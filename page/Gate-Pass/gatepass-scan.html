@@ -75,6 +75,7 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/gate-pass-scan.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,7 +87,31 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Gate Scan</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">649</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">62</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">37</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">59,079</b></div></div><div class="card"><h3 style="padding:12px 16px;margin:0">Gate Scan — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>13-Dec-2026</td><td>SG-26-1200</td><td>Reliance</td><td>ST-4100</td><td>Zipper</td><td>11,034</td><td>2,877.00</td><td>Approved</td></tr><tr><td>2</td><td>19-Dec-2026</td><td>SG-26-1213</td><td>Pull&amp;Bear</td><td>ST-4107</td><td>Zipper</td><td>11,984</td><td>29,781.00</td><td>Completed</td></tr><tr><td>3</td><td>16-Dec-2026</td><td>SG-26-1226</td><td>Deltex</td><td>ST-4114</td><td>Single Jersey 160 GSM</td><td>7,706</td><td>27,258.00</td><td>Completed</td></tr><tr><td>4</td><td>05-Dec-2026</td><td>SG-26-1239</td><td>PEPCO</td><td>ST-4121</td><td>Main Label</td><td>4,307</td><td>14,323.00</td><td>Completed</td></tr><tr><td>5</td><td>18-Dec-2026</td><td>SG-26-1252</td><td>PEPCO</td><td>ST-4128</td><td>Main Label</td><td>5,316</td><td>37,497.00</td><td>Running</td></tr><tr><td>6</td><td>13-Dec-2026</td><td>SG-26-1265</td><td>Pull&amp;Bear</td><td>ST-4135</td><td>Single Jersey 160 GSM</td><td>1,975</td><td>15,664.00</td><td>Approved</td></tr><tr><td>7</td><td>19-Dec-2026</td><td>SG-26-1278</td><td>PEPCO</td><td>ST-4142</td><td>Single Jersey 160 GSM</td><td>8,641</td><td>6,983.00</td><td>Pending</td></tr><tr><td>8</td><td>19-Dec-2026</td><td>SG-26-1291</td><td>Pull&amp;Bear</td><td>ST-4149</td><td>Single Jersey 160 GSM</td><td>11,657</td><td>14,296.00</td><td>Running</td></tr><tr><td>9</td><td>16-Dec-2026</td><td>SG-26-1304</td><td>PEPCO</td><td>ST-4156</td><td>Poly Bag</td><td>11,821</td><td>28,589.00</td><td>Pending</td></tr><tr><td>10</td><td>14-Dec-2026</td><td>SG-26-1317</td><td>PEPCO</td><td>ST-4163</td><td>Main Label</td><td>2,884</td><td>22,203.00</td><td>Running</td></tr><tr><td>11</td><td>07-Dec-2026</td><td>SG-26-1330</td><td>PEPCO</td><td>ST-4170</td><td>Rib 1x1</td><td>9,329</td><td>19,200.00</td><td>Running</td></tr><tr><td>12</td><td>03-Dec-2026</td><td>SG-26-1343</td><td>Piazza Italia</td><td>ST-4177</td><td>Zipper</td><td>4,678</td><td>44,712.00</td><td>Running</td></tr></tbody></table></div></div></main>
+<main class="content">
+<section id="gsc">
+<div class="gsc-top">
+<div><h2 class="gsc-title">Gate Scan</h2><p class="gsc-sub">Check a pass, then let the goods out or receive them back.</p></div>
+</div>
+<div class="gsc-grid">
+<div class="gsc-col">
+<div class="gsc-card">
+<div class="gsc-view" aria-hidden="true"><i class="fa-solid fa-qrcode"></i></div>
+<div class="gsc-search"><input class="gsc-field" id="gscInput" type="text" autocomplete="off" enterkeyhint="search" aria-label="Gate pass number" placeholder="Scan QR or type pass no"><button class="gsc-btn" id="gscFind" type="button"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Find</button></div>
+<p class="gsc-hint">A phone camera opens the pass straight from the QR code. A USB scanner types into this box. Press Esc to clear.</p>
+</div>
+<div class="gsc-card gsc-pass" id="gscResult" aria-live="polite" hidden></div>
+</div>
+<div class="gsc-col">
+<div class="gsc-chips">
+<button class="gsc-chip" type="button" data-list="approved" aria-pressed="true"><b>0</b>Approved, waiting at gate</button>
+<button class="gsc-chip" type="button" data-list="outside" aria-pressed="false"><b>0</b>Returnable outside</button>
+<button class="gsc-chip" type="button" data-list="overdue" aria-pressed="false"><b>0</b>Overdue</button>
+</div>
+<div class="gsc-card"><h3 class="gsc-h" id="gscHead"></h3><div class="gsc-list" id="gscList"></div></div>
+</div>
+</div>
+</section>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
@@ -94,5 +119,102 @@
 <script src="../../assets/js/head-colors.js"></script>
 <script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TODAY = '2026-12-22';
+  function P(no, state, party, item, qty, vehicle, due) { return { no: no, state: state, party: party, item: item, qty: qty, vehicle: vehicle, due: due }; }
+  var PASSES = [
+    P('GP-26-0101', 'approved', 'Deltex', 'Single Jersey 160 GSM', '1,250 kg', 'DM-TA 11-4521', '2026-12-28'),
+    P('GP-26-0102', 'approved', 'PEPCO', 'Finished garments', '4,800 pcs', 'DM-MA 14-2207', ''),
+    P('GP-26-0097', 'outside', 'Sub-contractor: print unit', 'Cut panels', '2,000 pcs', 'DM-NA 17-9034', '2026-12-26'),
+    P('GP-26-0088', 'outside', 'Machine workshop', 'Sewing machine motor', '3 pcs', 'By hand', '2026-12-18'),
+    P('GP-26-0104', 'pending', 'Supplier return', 'Zipper', '600 pcs', 'DM-TA 13-7710', '')
+  ];
+  var LABEL = { approved: 'Approved, waiting at gate', outside: 'Outside, to be returned', overdue: 'Overdue', pending: 'Not approved', out: 'Gone out', returned: 'Returned' };
+  var HEADS = { approved: 'Waiting at gate', outside: 'Outside, to come back', overdue: 'Overdue returns' };
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('gsc'), input = $('gscInput'), box = $('gscResult'), listBox = $('gscList');
+  var chips = root.querySelectorAll('[data-list]'), tab = 'approved';
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function state(p) { return p.state === 'outside' && p.due && p.due < TODAY ? 'overdue' : p.state; }
+  function matches(p, key) { return key === 'outside' ? p.state === 'outside' : state(p) === key; }
+  function date(d) { return d ? d.split('-').reverse().join('-') : 'Not returnable'; }
+  function reveal() { if (window.innerWidth < 1100) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+
+  function render() {
+    var typed = input.value.trim().toLowerCase();
+    var rows = PASSES.filter(function (p) { return typed ? (p.no + ' ' + p.party + ' ' + p.vehicle).toLowerCase().indexOf(typed) > -1 : matches(p, tab); });
+    chips.forEach(function (c) {
+      c.querySelector('b').textContent = PASSES.filter(function (p) { return matches(p, c.dataset.list); }).length;
+      c.setAttribute('aria-pressed', String(!typed && c.dataset.list === tab));
+    });
+    $('gscHead').textContent = typed ? 'Matching passes' : HEADS[tab];
+    listBox.replaceChildren();
+    if (!rows.length) listBox.append(el('p', 'gsc-empty', typed ? 'No pass matches what you typed.' : 'Nothing here right now.'));
+    rows.forEach(function (p) {
+      var b = el('button', 'gsc-row'), arrow = el('i', 'fa-solid fa-chevron-right'); b.type = 'button';
+      b.append(el('strong', '', p.no), el('small', '', p.party + ', ' + p.qty + ', ' + p.vehicle), arrow);
+      b.onclick = function () { show(p); reveal(); };
+      listBox.append(b);
+    });
+  }
+
+  function ticket(s, title, badge) {
+    var head = el('div', 'gsc-head');
+    head.append(el('h3', 'gsc-no', title), el('span', 'gsc-badge', badge));
+    box.replaceChildren(head); box.dataset.state = s; box.hidden = false;
+  }
+
+  function show(p, note) {
+    var s = state(p), info = el('dl', 'gsc-info');
+    ticket(s, p.no, LABEL[s]);
+    [['Party', p.party], ['Item', p.item], ['Quantity', p.qty], ['Vehicle', p.vehicle], ['Return by', date(p.due)]].forEach(function (r) {
+      var d = el('div'); d.append(el('dt', '', r[0]), el('dd', '', r[1])); info.append(d);
+    });
+    box.append(info);
+    var action = p.state === 'approved' ? 'Allow gate out' : p.state === 'outside' ? 'Receive back' : '';
+    if (action) {
+      var b = el('button', 'gsc-btn gsc-full', action), timer; b.type = 'button';
+      b.onclick = function () {
+        if (!b.dataset.armed) {                      /* second tap confirms, so a stray touch moves no goods */
+          b.dataset.armed = '1'; b.textContent = 'Tap again to confirm';
+          timer = setTimeout(function () { delete b.dataset.armed; b.textContent = action; }, 4000);
+          return;
+        }
+        clearTimeout(timer);
+        var going = p.state === 'approved';
+        p.state = going ? (p.due ? 'outside' : 'out') : 'returned';
+        show(p, going ? 'Gate out recorded.' : 'Return recorded.'); render(); input.focus();
+      };
+      box.append(b);
+    }
+    if (p.state === 'pending') box.append(el('p', 'gsc-msg', 'Hold the goods. This pass is not approved yet.'));
+    if (note) box.append(el('p', 'gsc-msg', note));
+  }
+
+  function find(raw) {
+    var v = String(raw || '').trim(), m = v.match(/[?&]no=([^&#]+)/);   /* a scanner may type the whole QR link */
+    if (m) v = decodeURIComponent(m[1]);
+    if (!v) { input.focus(); return; }
+    var p = PASSES.filter(function (x) { return x.no.toLowerCase() === v.toLowerCase(); })[0];
+    if (p) show(p);
+    else { ticket('missing', v, 'Not found'); box.append(el('p', 'gsc-msg', 'Check the number and scan again.')); }
+    input.value = ''; render(); reveal();
+  }
+
+  $('gscFind').addEventListener('click', function () { find(input.value); });
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); find(input.value); }
+    if (e.key === 'Escape') { input.value = ''; box.hidden = true; render(); }
+  });
+  chips.forEach(function (c) { c.addEventListener('click', function () { tab = c.dataset.list; input.value = ''; render(); }); });
+  render();
+  var q = new URLSearchParams(location.search).get('no');
+  if (q) find(q); else if (window.matchMedia('(pointer:fine)').matches) input.focus();
+})();
+</script>
 </body>
 </html>

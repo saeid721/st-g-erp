@@ -75,6 +75,14 @@
 </script>
 <link href="../../assets/css/ref-theme.css" rel="stylesheet"/><link href="../../assets/fa/css/all.min.css" rel="stylesheet"/><link href="../../assets/css/chrome.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/copyright-footer.css">
 <link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/production-line-input.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/production-line-input.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/production-line-input.css" rel="stylesheet"/>
+<link href="../../assets/css/datepicker.css" rel="stylesheet"/>
+<link href="../../assets/css/production-line-input.css" rel="stylesheet"/>
 </head>
 <body>
 <script>try { if (localStorage.getItem('sbHidden') === '1') document.body.classList.add('sb-hidden'); } catch (e) {}</script>
@@ -86,62 +94,83 @@
 
 
 <button aria-label="Menu" class="st-ic" id="stMenu" type="button"><i class="fa-solid fa-bars"></i></button><div class="st-badge"><i class="fa-solid fa-table-columns"></i></div><div class="st-title"><h1>Sewing Input</h1><small>Demo data · as of 22-Dec-2026</small></div><div class="st-dots"><button data-t="indigo" style="--c:#111" title="indigo" type="button"></button><button data-t="blue" style="--c:#1d4ed8" title="blue" type="button"></button><button data-t="navy" style="--c:#14284b" title="navy" type="button"></button><button data-t="emerald" style="--c:#166534" title="emerald" type="button"></button><button data-t="teal" style="--c:#0f766e" title="teal" type="button"></button><button data-t="rose" style="--c:#8b1c2c" title="rose" type="button"></button><button data-t="violet" style="--c:#5b21b6" title="violet" type="button"></button></div><button class="st-btn" id="stSearch" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><button aria-label="Full screen" class="st-ic box" id="stFull" type="button"><i class="fa-solid fa-expand"></i></button><div class="st-user"><i>SY</i><span><b>System Administrator</b><small>Admin</small></span></div><a class="st-btn" href="../Authentication/login.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a><button class="st-btn print" id="stPrint" type="button"><i class="fa-solid fa-print"></i><span>Print</span></button><button class="st-btn" id="stExport" type="button"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button></header>
-<main class="content"><div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #2f6fed"><div style="font-size:12px;opacity:.65">Total records</div><b style="font-size:24px">668</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #12a150"><div style="font-size:12px;opacity:.65">Approved / Done</div><b style="font-size:24px">55</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #f08c00"><div style="font-size:12px;opacity:.65">Pending</div><b style="font-size:24px">40</b></div><div class="card" style="padding:14px 18px;flex:1;min-width:170px;border-top:3px solid #7044e0"><div style="font-size:12px;opacity:.65">This month</div><b style="font-size:24px">8,591</b></div></div>
-<style>
-.pk-only{display:none}
-@media print{
-  html.pk .pk-only{display:block}
-  html.pk body{background:#fff;color:#111}
-  html.pk .sidebar,html.pk .topbar,html.pk .no-print,html.pk .flash,html.pk nav.sis,html.pk .pk-hide,
-  html.pk button,html.pk .btn,html.pk .pager,html.pk .pagination,html.pk .flt-kept{display:none!important}
-  html.pk .main{margin:0!important;padding:0!important;width:auto!important}
-  html.pk .content{padding:0!important;margin:0!important;max-width:none!important}
-  html.pk .card,html.pk .card-b{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px!important;background:#fff!important}
-  html.pk .tablewrap{max-height:none!important;overflow:visible!important}
-  html.pk table{font-size:8.2pt!important;border-collapse:collapse!important;width:100%!important}
-  html.pk table th,html.pk table td{padding:2px 4px!important;border:1px solid #b9c0c8!important;color:#111!important;background:#fff!important;
-    position:static!important;box-shadow:none!important}
-  html.pk table thead th{background:#eceff3!important;font-weight:700!important}
-  html.pk thead{display:table-header-group}html.pk tr{break-inside:avoid;page-break-inside:avoid}
-  html.pk a{color:#111!important;text-decoration:none!important}
-  html.pk input,html.pk select,html.pk textarea{border:0!important;background:transparent!important;-webkit-appearance:none;appearance:none;
-    box-shadow:none!important;color:#111!important;padding:0!important}
-  html.pk .pk-head,html.pk-brand .pk-head{display:flex!important;align-items:flex-start;gap:10px;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px}
-  html.pk .pk-head img,html.pk-brand .pk-head img{width:88px;height:34px;object-fit:contain}
-  html.pk .pk-head .g,html.pk-brand .pk-head .g{font:bold 14pt Arial}html.pk .pk-head .a,html.pk-brand .pk-head .a{font-size:7.5pt;color:#333}
-  html.pk .pk-head .t,html.pk-brand .pk-head .t{font:bold 12pt Arial;margin-top:3px}html.pk .pk-head .s,html.pk-brand .pk-head .s{font-size:8.5pt;color:#333}
-  html.pk .pk-head .r,html.pk-brand .pk-head .r{margin-left:auto;text-align:right;font-size:7.5pt;color:#333}
-  html.pk .pk-flt{font-size:8pt;color:#222;margin:0 0 5px}
-  html.pk .pk-sign{display:grid!important;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;break-inside:avoid;page-break-inside:avoid}
-  html.pk .pk-sign div{border-top:1px solid #111;padding-top:3px;text-align:center;font-size:8.5pt;font-weight:600}
-}
-</style>
-<div class="pk-only pk-head" style="display:none">
-<img alt="ST G-ERP" src="../../assets/images/brand/shangu-report.jpg"/>
-<div><div class="g">ST G-ERP</div><div class="a">Shangu Valley, House - 5/A, Road - 33, Sector - 7, Uttara, Dhaka- 1230</div>
-<div class="t" id="pkTitle"></div><div class="s" id="pkSub"></div></div>
-<div class="r">Printed <span id="pkWhen"></span><br/>by System Administrator</div>
+<main class="content">
+<div class="si" id="si">
+  <div class="si-msg" id="siMsg" role="status" aria-live="polite" hidden></div>
+
+  <section class="si-box">
+    <div class="si-hd">
+      <h2>Line Input <small id="siSaved"></small></h2>
+      <div class="si-acts">
+        <a class="si-btn" href="production-input-entry.html">Input Sheet</a>
+        <a class="si-btn" href="../Registers/registers-register-input.html">Input Register</a>
+        <button type="button" class="si-btn" id="siPrint" hidden>Print Challan</button>
+        <button type="button" class="si-btn si-danger" id="siVoid" hidden>Cancel Input</button>
+        <button type="button" class="si-btn" id="siNew">New</button>
+        <button type="button" class="si-btn si-main" id="siSave">Save</button>
+      </div>
+    </div>
+    <div class="si-form">
+      <label><span>Input Date <em>*</em></span><input type="date" id="fDate"></label>
+      <label><span>Prod. Unit</span><select id="fUnit"></select></label>
+      <label><span>Line Name <em>*</em></span><select id="fLine"></select></label>
+      <label><span>Job No <em>*</em></span><input type="text" id="fJob" list="siJobs" autocomplete="off" placeholder="Type and press Enter"><datalist id="siJobs"></datalist></label>
+      <label><span>Buyer</span><select id="fBuyer"></select></label>
+      <label><span>Style</span><select id="fStyle"></select></label>
+      <label><span>PO No <em>*</em></span><select id="fPo"></select></label>
+      <label><span>Colour <em>*</em></span><select id="fColour"></select></label>
+      <label><span>GMT Item</span><output id="oItem">—</output></label>
+      <label><span>Del Date</span><output id="oDel">—</output></label>
+      <label><span>PCD</span><output id="oPcd">—</output></label>
+      <label><span>Lot</span><output id="oLot">—</output></label>
+      <label><span>Line Input ID</span><output id="oId">auto on Save</output></label>
+      <label><span>Step before input</span><output id="oStep">—</output></label>
+      <label data-wide><span>Remarks</span><input type="text" id="fRemarks" maxlength="300"></label>
+    </div>
+  </section>
+
+  <section class="si-kpis" id="siKpis" aria-label="Quantity summary"></section>
+
+  <div class="si-cols">
+    <section class="si-box">
+      <div class="si-hd">
+        <h2>PO &amp; Colour wise, by size</h2>
+        <div class="si-acts" id="siTabs" role="tablist">
+          <button type="button" class="si-btn si-main" role="tab" aria-selected="true" data-tab="size">Type size quantity</button>
+          <button type="button" class="si-btn" role="tab" aria-selected="false" data-tab="scan">Scan bundle cards</button>
+        </div>
+      </div>
+      <div id="siSizes"></div>
+      <div id="siScan" hidden>
+        <label class="si-code"><span>Bundle card</span><input type="text" id="fCode" autocomplete="off" placeholder="Scan or type the card and press Enter"></label>
+        <p class="si-note" id="siScanHint"></p>
+        <div id="siCards"></div>
+      </div>
+    </section>
+
+    <div>
+      <section class="si-box">
+        <div class="si-hd"><h2 id="siListTitle">Line Input List</h2></div>
+        <div class="si-scroll" id="siList"></div>
+        <p class="si-note">Click a row to open it.</p>
+      </section>
+      <section class="si-box" id="siLinesBox" hidden>
+        <div class="si-hd"><h2>This job on the lines</h2></div>
+        <div class="si-scroll" id="siLines"></div>
+      </section>
+    </div>
+  </div>
+
+  <dialog class="si-dlg" id="siDlg">
+    <h3 id="siDlgTitle">Cancel input</h3>
+    <label><span>Reason for cancelling</span><input type="text" id="fWhy" maxlength="200"></label>
+    <div class="si-acts">
+      <button type="button" class="si-btn" id="siKeep">Keep input</button>
+      <button type="button" class="si-btn si-main" id="siDoVoid">Cancel input</button>
+    </div>
+  </dialog>
 </div>
-<div class="pk-only pk-flt" id="pkFlt"></div>
-<template id="pkSignT"><div class="pk-only pk-sign"><div>Prepared by</div><div>Supervisor / In-charge</div><div>Production Manager</div><div>Approved by</div></div></template>
-<style>
-.ck{color:#111;font-size:14px}.ck *{box-sizing:border-box}.ck .bx{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:15px 17px;margin-bottom:13px}.ck .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ck h3{font-size:16.5px;font-weight:700;margin:0 auto 0 0}
-.ck .b{background:#fff;color:#111;border:1px solid #111;border-radius:8px;padding:8px 15px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.ck .b.k,.ck a.b.k{background:#111!important;color:#fff!important}.ck td.w{white-space:normal;text-align:left}.ck td.w .b{margin:1px 0}.ck .b:disabled{opacity:.45;cursor:default}.ck .b.sm{padding:4px 10px;font-size:13px}
-.ck .g{display:grid;gap:11px 14px;margin-top:12px;grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}.ck label{display:block;font-size:12px;font-weight:600;color:#4b5563}.ck input,.ck select{width:100%;border:1px solid #9ca3af;border-radius:7px;padding:7px 9px;font-size:14px;font-weight:600;color:#111;background:#fff;height:37px;margin-top:4px}.ck input:disabled,.ck select:disabled,.ck .ro{background:#f3f4f6;border-color:#e5e7eb;font-weight:500}
-.ck .ro{border:1px solid #e5e7eb;border-radius:7px;padding:8px 10px;height:37px;margin-top:4px;color:#111;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:13px}.ck .kp>div{border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:11px 15px}.ck .kp b{display:block;font-size:22px;margin:2px 0}.ck .kp span{color:#6b7280;font-size:12.5px}
-.ck .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ck .two.w{grid-template-columns:5fr 4fr}.ck .sc{overflow-x:auto}
-.ck table{border-collapse:collapse;width:100%;margin-top:11px}.ck th,.ck td{border:1px solid #e5e7eb;padding:7px 9px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ck th{background:#f3f4f6;color:#374151;font-size:12.5px;text-align:center;position:static}.ck td.a{text-align:left}.ck td input{margin:0;height:32px;text-align:right;min-width:52px;padding:5px 7px}.ck td.a input{text-align:left}.ck tr.tt td{background:#002060;color:#fff;font-weight:700}
-.ck .ok{color:#047857;font-weight:700}.ck .bad{color:#b91c1c;font-weight:700}.ck .s{color:#6b7280;font-size:12.5px}.ck .pk{position:relative}.ck .dd{position:absolute;z-index:60;top:64px;left:0;width:520px;max-height:340px;overflow:auto;background:#fff;border:1px solid #9ca3af;border-radius:9px;box-shadow:0 10px 28px rgba(0,0,0,.16)}.ck .dd div{padding:8px 12px;cursor:pointer;border-bottom:1px solid #f1f3f5}.ck .dd div:hover{background:#f3f4f6}
-.ck .bar{height:26px;display:flex;border-radius:7px;overflow:hidden;margin:12px 0 5px;font-size:12px;font-weight:700;color:#fff}.ck .bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}.ck .msg{padding:10px 14px;border-radius:9px;margin-bottom:12px;font-weight:600;border:1px solid}.ck .msg.e{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.ck .msg.g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-.ck .msg.g{display:block;margin-top:0}.ck .kp b span{font-size:inherit;color:inherit}.ck .kp b span.ok{color:#047857}.ck .kp b span.bad{color:#b91c1c}
-.ck .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
-@media(max-width:1100px){.ck .two,.ck .two.w{grid-template-columns:1fr}.ck .g{grid-template-columns:repeat(3,minmax(0,1fr))}.ck .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ck .dd{width:90vw;max-width:520px}}
-</style>
-<style>.ck .kp.k7{grid-template-columns:repeat(7,minmax(0,1fr))}.ck .kp.k7 b{font-size:19px}.ck tr.in td{background:#fffbeb}.ck tr.in td input{border:1.5px solid #111;font-weight:700;max-width:110px}.ck tr.pick{cursor:pointer}.ck tr.pick:hover td{background:#f3f4f6}.ck tr.on td{background:#eef2ff}.ck .two.w{grid-template-columns:5fr 3fr}.ck .two>div{min-width:0}.ck .sd td,.ck .sd th{white-space:normal;padding:6px 7px;font-size:13px}
-@media(max-width:1100px){.ck .kp.k7{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
-<div class="ck" id="ck"></div>
-<div class="card"><h3 style="padding:12px 16px;margin:0">Sewing Input — list</h3><div class="tablewrap"><table class="grid compact"><thead><tr><th>#</th><th>Date</th><th>Ref No</th><th>Buyer</th><th>Style</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>08-Dec-2026</td><td>SG-26-1200</td><td>Pearltex</td><td>ST-4100</td><td>Sewing Thread</td><td>4,171</td><td>23,737.00</td><td>Completed</td></tr><tr><td>2</td><td>19-Dec-2026</td><td>SG-26-1213</td><td>Piazza Italia</td><td>ST-4107</td><td>Sewing Thread</td><td>6,345</td><td>2,979.00</td><td>Running</td></tr><tr><td>3</td><td>17-Dec-2026</td><td>SG-26-1226</td><td>UCM Sportswear</td><td>ST-4114</td><td>Sewing Thread</td><td>7,201</td><td>40,458.00</td><td>Approved</td></tr><tr><td>4</td><td>17-Dec-2026</td><td>SG-26-1239</td><td>Piazza Italia</td><td>ST-4121</td><td>Main Label</td><td>5,554</td><td>29,653.00</td><td>Approved</td></tr><tr><td>5</td><td>01-Dec-2026</td><td>SG-26-1252</td><td>Fashion Linq</td><td>ST-4128</td><td>Single Jersey 160 GSM</td><td>8,215</td><td>27,252.00</td><td>Completed</td></tr><tr><td>6</td><td>03-Dec-2026</td><td>SG-26-1265</td><td>PEPCO</td><td>ST-4135</td><td>Main Label</td><td>11,374</td><td>8,927.00</td><td>Approved</td></tr><tr><td>7</td><td>14-Dec-2026</td><td>SG-26-1278</td><td>Deltex</td><td>ST-4142</td><td>Rib 1x1</td><td>8,620</td><td>20,953.00</td><td>Approved</td></tr><tr><td>8</td><td>18-Dec-2026</td><td>SG-26-1291</td><td>Reliance</td><td>ST-4149</td><td>Single Jersey 160 GSM</td><td>5,783</td><td>17,168.00</td><td>Approved</td></tr><tr><td>9</td><td>10-Dec-2026</td><td>SG-26-1304</td><td>Fashion Linq</td><td>ST-4156</td><td>Poly Bag</td><td>5,541</td><td>42,894.00</td><td>Running</td></tr><tr><td>10</td><td>08-Dec-2026</td><td>SG-26-1317</td><td>Deltex</td><td>ST-4163</td><td>Zipper</td><td>4,787</td><td>22,298.00</td><td>Pending</td></tr><tr><td>11</td><td>10-Dec-2026</td><td>SG-26-1330</td><td>Fashion Linq</td><td>ST-4170</td><td>Rib 1x1</td><td>10,958</td><td>30,804.00</td><td>Approved</td></tr><tr><td>12</td><td>01-Dec-2026</td><td>SG-26-1343</td><td>UCM Sportswear</td><td>ST-4177</td><td>Zipper</td><td>5,074</td><td>9,545.00</td><td>Running</td></tr></tbody></table></div></div></main>
+</main>
 </div>
 </div>
 <script src="../../assets/js/app.js"></script>
@@ -149,5 +178,1385 @@
 <script src="../../assets/js/head-colors.js"></script>
 <script src="../../assets/js/demo.js"></script><script src="../../assets/js/chrome.js"></script><footer class="copyright-footer" aria-label="Copyright information"><span>&copy; 2026 ST G-ERP &middot; Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- static data ---------- */
+  var UNITS = ['Unit 1', 'Unit 2'];
+  var LINES = [['L-01', 'Unit 1'], ['L-02', 'Unit 1'], ['L-03', 'Unit 1'], ['L-04', 'Unit 2'], ['L-05', 'Unit 2'], ['L-06', 'Unit 2']];
+  /* size rows: [size, order, cut, input before] */
+  var JOBS = {
+    'SG-26-1200': { buyer: 'Pearltex', style: 'ST-4100', item: "Men's T-Shirt", step: 'Cutting', pos: {
+      'PO-88120': {
+        'Navy': { del: '2027-02-18', pcd: '2026-12-20', lot: 'L-01', plan: 1500, sizes: [['S', 400, 380, 150], ['M', 800, 760, 300], ['L', 900, 870, 320], ['XL', 600, 590, 200], ['XXL', 300, 290, 80]] },
+        'White': { del: '2027-02-18', pcd: '2026-12-22', lot: 'L-02', plan: 900, sizes: [['S', 250, 250, 60], ['M', 500, 480, 120], ['L', 550, 520, 140], ['XL', 350, 330, 90], ['XXL', 150, 140, 30]] } },
+      'PO-88121': {
+        'Black': { del: '2027-03-05', pcd: '2027-01-02', lot: 'L-03', plan: 1200, sizes: [['S', 300, 200, 0], ['M', 600, 420, 0], ['L', 700, 510, 0], ['XL', 450, 300, 0]] } } } },
+    'SG-26-1213': { buyer: 'Piazza Italia', style: 'ST-4107', item: 'Polo Shirt', step: 'Print', pos: {
+      'PI-5521': { 'Red': { del: '2027-02-25', pcd: '2026-12-28', lot: 'L-07', plan: 1100, sizes: [['M', 700, 640, 200], ['L', 800, 760, 250], ['XL', 500, 470, 120]] } } } },
+    'SG-26-1226': { buyer: 'PEPCO', style: 'ST-4135', item: 'Hoodie', step: 'Cutting', pos: {
+      'PC-7710': { 'Grey Melange': { del: '2027-03-12', pcd: '2027-01-05', lot: 'L-11', plan: 800, sizes: [['98', 300, 260, 40], ['104', 350, 330, 60], ['110', 350, 300, 50], ['116', 250, 210, 20]] } } } }
+  };
+  var docs = [
+    { id: 'LI-2612-0041', date: '2026-12-31', line: 'L-01', job: 'SG-26-1200', po: 'PO-88120', colour: 'Navy', sizes: { S: 40, M: 80, L: 90, XL: 60, XXL: 20 }, remarks: '' },
+    { id: 'LI-2612-0042', date: '2026-12-31', line: 'L-04', job: 'SG-26-1213', po: 'PI-5521', colour: 'Red', sizes: { M: 100, L: 120, XL: 60 }, remarks: 'Urgent shipment' },
+    { id: 'LI-2612-0039', date: '2026-12-30', line: 'L-02', job: 'SG-26-1226', po: 'PC-7710', colour: 'Grey Melange', sizes: { '98': 40, '104': 60, '110': 50, '116': 20 }, remarks: '' }
+  ];
+  var CARDS = { 'BC-1001': ['SG-26-1200', 'PO-88120', 'Navy', 'C-18', 1, 'M', 25], 'BC-1002': ['SG-26-1200', 'PO-88120', 'Navy', 'C-18', 2, 'L', 25],
+    'BC-1003': ['SG-26-1200', 'PO-88120', 'White', 'C-19', 1, 'S', 20], 'BC-2001': ['SG-26-1213', 'PI-5521', 'Red', 'C-07', 4, 'XL', 30] };
+  var nextNo = 43, cardInputs = [];
+
+  var now = new Date();
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  var TODAY = iso(now), START = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+
+  var S = { job: '', po: '', colour: '', qty: {}, doc: null, tab: 'size', scan: [] };
+  var narrow = window.matchMedia('(max-width: 767px)');
+
+  /* ---------- helpers ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(n) { return n == null ? '—' : n.toLocaleString('en-US'); }
+  function day(d) { if (!d) return '—'; var p = d.split('-'); return p[2] + '-' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1] - 1] + '-' + p[0]; }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function options(sel, list, value, first) {
+    sel.innerHTML = '<option value="">' + esc(first) + '</option>' + list.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+    sel.value = value || '';
+  }
+  function say(text, bad) {
+    var m = $('siMsg');
+    m.hidden = !text; m.textContent = text || '';
+    m.setAttribute('data-bad', bad ? '1' : '0');
+    if (text) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function job() { return JOBS[S.job] || null; }
+  function cell() { var j = job(); return j && j.pos[S.po] && j.pos[S.po][S.colour] || null; }
+
+  /* quantity already given, including entries saved in this visit; the open entry is left out */
+  function used(size, line) {
+    var base = 0, c = cell();
+    if (!line) c.sizes.forEach(function (r) { if (r[0] === size) base = r[3]; });
+    var extra = docs.filter(function (d) {
+      return d.isNew && d !== S.doc && d.job === S.job && d.po === S.po && d.colour === S.colour && (!line || d.line === line);
+    }).reduce(function (a, d) { return a + (d.sizes[size] || 0); }, 0);
+    return base + extra;
+  }
+  function rows() {
+    var c = cell();
+    if (!c) return [];
+    return c.sizes.map(function (r) { var before = used(r[0]); return { size: r[0], order: r[1], cut: r[2], before: before, bal: Math.max(0, r[2] - before) }; });
+  }
+  function typed() { return sum(rows().map(function (r) { return S.qty[r.size] || 0; })); }
+
+  /* ---------- form ---------- */
+  function fillForm() {
+    var j = job(), lk = !!S.doc, unit = $('fUnit').value, line = $('fLine').value, buyer = $('fBuyer').value;
+    if (j) buyer = j.buyer;
+    options($('fUnit'), UNITS, unit, 'All units');
+    options($('fLine'), LINES.filter(function (l) { return !unit || l[1] === unit; }).map(function (l) { return l[0]; }), line, 'Choose');
+    options($('fBuyer'), Array.from(new Set(Object.keys(JOBS).map(function (k) { return JOBS[k].buyer; }))), buyer, 'Choose');
+    var styles = Object.keys(JOBS).filter(function (k) { return JOBS[k].buyer === buyer; });
+    var st = $('fStyle');
+    st.innerHTML = '<option value="">' + (buyer ? 'Choose' : 'Choose the buyer first') + '</option>' +
+      styles.map(function (k) { return '<option value="' + k + '">' + esc(JOBS[k].style + ' · ' + k) + '</option>'; }).join('');
+    st.value = S.job;
+    options($('fPo'), j ? Object.keys(j.pos) : [], S.po, j ? 'Choose' : '—');
+    options($('fColour'), j && S.po ? Object.keys(j.pos[S.po]) : [], S.colour, S.po ? 'Choose' : '—');
+    $('fJob').value = S.job;
+    var c = cell();
+    $('oItem').textContent = j ? j.item : '—';
+    $('oDel').textContent = day(c && c.del);
+    $('oPcd').textContent = day(c && c.pcd);
+    $('oLot').textContent = c ? c.lot : '—';
+    $('oId').textContent = S.doc ? S.doc.id : 'auto on Save';
+    $('oStep').textContent = j ? j.step : '—';
+    ['fDate', 'fUnit', 'fLine', 'fJob', 'fBuyer', 'fStyle', 'fPo', 'fColour'].forEach(function (id) { $(id).disabled = lk; });
+    $('siSaved').textContent = S.doc ? S.doc.id + ', saved' : '';
+    $('siPrint').hidden = $('siVoid').hidden = !S.doc;
+    $('siTabs').hidden = lk;
+  }
+  function setJob(k) {
+    S.job = k; S.po = ''; S.colour = ''; S.qty = {}; S.scan = [];
+    var j = job();
+    if (j) { var pos = Object.keys(j.pos); if (pos.length === 1) S.po = pos[0]; pickColour(); }
+  }
+  function pickColour() {
+    var j = job(), list = j && S.po ? Object.keys(j.pos[S.po]) : [];
+    S.colour = list.length === 1 ? list[0] : '';
+  }
+
+  /* ---------- panels ---------- */
+  function kpis() {
+    var c = cell(), R = rows(), line = $('fLine').value;
+    var gmt = c && sum(R.map(function (r) { return r.order; })), cut = c && sum(R.map(function (r) { return r.cut; }));
+    var pre = c && sum(R.map(function (r) { return r.before; }));
+    var preLine = c && line ? docs.filter(function (d) { return d !== S.doc && d.job === S.job && d.po === S.po && d.colour === S.colour && d.line === line; })
+      .reduce(function (a, d) { return a + sum(Object.values(d.sizes)); }, 0) : null;
+    var t = c ? typed() : 0;
+    var list = [
+      ['GMT Qty (PO, colour)', gmt], ['Cutting Qty', cut], ['Pre Input Qty', pre],
+      ['Balance', c ? cut - pre - t : null, 'cut − input'], ['Plan Qty', c ? c.plan : null, 'of this line'],
+      ['Pre Line Input Qty', preLine], ['Plan Balance', c ? c.plan - (preLine || 0) - t : null]
+    ];
+    $('siKpis').innerHTML = list.map(function (k) {
+      return '<div' + (k[1] < 0 ? ' data-bad="1"' : '') + '><span>' + k[0] + '</span><b>' + (c ? fmt(k[1]) : '—') + '</b><small>' + (k[2] || '') + '</small></div>';
+    }).join('');
+  }
+
+  function box(r) {
+    return '<input type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Input today, size ' + esc(r.size) + '" data-size="' + esc(r.size) + '" value="' + (S.qty[r.size] || '') + '" placeholder="0">';
+  }
+  function sizes() {
+    var R = rows();
+    if (!R.length) { $('siSizes').innerHTML = '<p class="si-note">Give the Job No, or choose Buyer, Style, PO and Colour. The sizes come here.</p>'; return; }
+    var line = $('fLine').value, html;
+    var tools = '<div class="si-tools"><strong>' + esc(S.po + ' · ' + S.colour) + '</strong><button type="button" class="si-btn si-sm" data-fill="1">Fill balance</button><button type="button" class="si-btn si-sm" data-fill="0">Clear qty</button></div>';
+    if (narrow.matches) {
+      html = '<div class="si-cards">' + R.map(function (r) {
+        return '<div><header><b>' + esc(r.size) + '</b><span>After <output data-after="' + esc(r.size) + '"></output></span></header>' +
+          '<dl><dt>Order</dt><dd>' + fmt(r.order) + '</dd><dt>Cut</dt><dd>' + fmt(r.cut) + '</dd><dt>Before</dt><dd>' + fmt(r.before) + '</dd><dt>Balance</dt><dd>' + fmt(r.bal) + '</dd></dl>' + box(r) + '</div>';
+      }).join('') + '</div><p class="si-total">Input today <b data-total></b> pcs</p>';
+    } else {
+      var tr = function (label, key) {
+        return '<tr><th scope="row">' + label + '</th>' + R.map(function (r) { return '<td>' + fmt(r[key]) + '</td>'; }).join('') + '<td><b>' + fmt(sum(R.map(function (r) { return r[key]; }))) + '</b></td></tr>';
+      };
+      html = '<div class="si-scroll"><table><thead><tr><th>Size</th>' + R.map(function (r) { return '<th>' + esc(r.size) + '</th>'; }).join('') + '<th>Total</th></tr></thead><tbody>' +
+        tr('Order', 'order') + tr('Cut (ready for input)', 'cut') + tr('Input before, all lines', 'before') + tr('Balance to input', 'bal') +
+        '<tr data-entry><th scope="row">Input today' + (line ? ', line ' + line : '') + '</th>' + R.map(function (r) { return '<td>' + box(r) + '</td>'; }).join('') + '<td><b data-total></b></td></tr>' +
+        '<tr><th scope="row">Balance after</th>' + R.map(function (r) { return '<td><output data-after="' + esc(r.size) + '"></output></td>'; }).join('') + '<td><output data-after-total></output></td></tr></tbody></table></div>';
+    }
+    $('siSizes').innerHTML = tools + html + '<p class="si-note">A size cannot go above its Balance to input.</p>';
+    after();
+  }
+  function after() {
+    var R = rows(), root = $('siSizes');
+    R.forEach(function (r) {
+      var left = r.bal - (S.qty[r.size] || 0);
+      var o = root.querySelector('[data-after="' + r.size + '"]'), i = root.querySelector('[data-size="' + r.size + '"]');
+      if (o) { o.textContent = fmt(left); o.setAttribute('data-bad', left < 0 ? '1' : '0'); }
+      if (i) i.setAttribute('aria-invalid', left < 0 ? 'true' : 'false');
+    });
+    var t = root.querySelector('[data-total]'), a = root.querySelector('[data-after-total]');
+    if (t) t.textContent = fmt(typed());
+    if (a) a.textContent = fmt(sum(R.map(function (r) { return r.bal; })) - typed());
+  }
+
+  function scan() {
+    var ready = !!(S.job && $('fLine').value);
+    $('fCode').disabled = !ready;
+    $('siScanHint').textContent = ready ? 'Demo cards: BC-1001, BC-1002, BC-1003, BC-2001' : 'Choose the line and the job first.';
+    $('siCards').innerHTML = !ready ? '' : '<div class="si-scroll"><table><thead><tr><th>Card</th><th>PO</th><th>Colour</th><th>Cut No</th><th>Bundle</th><th>Size</th><th>Qty</th><th></th></tr></thead><tbody>' +
+      (S.scan.length ? S.scan.map(function (code, i) {
+        var c = CARDS[code];
+        return '<tr><th scope="row">' + code + '</th><td>' + c.slice(1, 6).join('</td><td>') + '</td><td>' + c[6] + '</td><td><button type="button" class="si-btn si-sm" data-remove="' + i + '" aria-label="Remove ' + code + '">×</button></td></tr>';
+      }).join('') : '<tr><td colspan="8" data-empty>No card scanned yet.</td></tr>') +
+      '</tbody><tfoot><tr><th colspan="6">' + S.scan.length + ' bundles</th><td>' + fmt(sum(S.scan.map(function (k) { return CARDS[k][6]; }))) + '</td><td></td></tr></tfoot></table></div>';
+  }
+
+  function list() {
+    var date = $('fDate').value, R = docs.filter(function (d) { return d.date === date; });
+    $('siListTitle').textContent = 'Line Input List, ' + day(date);
+    $('siList').innerHTML = '<table><thead><tr><th>Input ID</th><th>Line</th><th>Job No</th><th>PO</th><th>Colour</th><th>Qty</th></tr></thead><tbody>' +
+      (R.length ? R.map(function (d) {
+        return '<tr tabindex="0" data-doc="' + d.id + '"' + (S.doc === d ? ' aria-current="true"' : '') + '><td>' + d.id + '</td><td>' + d.line + '</td><td>' + d.job + '</td><td>' + esc(d.po) + '</td><td>' + esc(d.colour) + '</td><td>' + fmt(sum(Object.values(d.sizes))) + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" data-empty>No input on this date yet.</td></tr>') + '</tbody>' +
+      (R.length ? '<tfoot><tr><th colspan="5">Total of the day</th><td>' + fmt(sum(R.map(function (d) { return sum(Object.values(d.sizes)); }))) + '</td></tr></tfoot>' : '') + '</table>';
+
+    var mine = docs.filter(function (d) { return d.job === S.job; }), by = {};
+    mine.forEach(function (d) { by[d.line] = by[d.line] || { first: d.date, qty: 0 }; if (d.date < by[d.line].first) by[d.line].first = d.date; by[d.line].qty += sum(Object.values(d.sizes)); });
+    $('siLinesBox').hidden = !cell();
+    $('siLines').innerHTML = '<table><thead><tr><th>Line</th><th>First input</th><th>Input</th></tr></thead><tbody>' +
+      (mine.length ? Object.keys(by).sort().map(function (l) { return '<tr><td>' + l + '</td><td>' + day(by[l].first) + '</td><td>' + fmt(by[l].qty) + '</td></tr>'; }).join('') : '<tr><td colspan="3" data-empty>No line has this job yet.</td></tr>') + '</tbody></table>';
+  }
+
+  function draw() { fillForm(); kpis(); sizes(); scan(); list(); }
+
+  /* ---------- actions ---------- */
+  function fresh() {
+    S.doc = null; S.scan = []; setJob('');
+    ['fUnit', 'fLine', 'fBuyer'].forEach(function (id) { $(id).value = ''; });
+    $('fRemarks').value = '';
+  }
+  function open(id) {
+    var d = docs.filter(function (x) { return x.id === id; })[0];
+    if (!d) return;
+    setTab('size'); setJob(d.job);
+    S.doc = d; S.po = d.po; S.colour = d.colour; S.qty = Object.assign({}, d.sizes);
+    $('fUnit').value = '';
+    fillForm(); $('fLine').value = d.line; $('fRemarks').value = d.remarks;
+    say(''); draw();
+  }
+  function add(data) {
+    var id = 'LI-' + data.date.slice(2, 4) + data.date.slice(5, 7) + '-' + String(nextNo++).padStart(4, '0');
+    var d = Object.assign({ id: id, isNew: true }, data);
+    docs.push(d);
+    return d;
+  }
+  function save() {
+    var date = $('fDate').value, line = $('fLine').value, remarks = $('fRemarks').value.trim();
+    if (!date) return say('Choose the input date.', true);
+    if (!line) { say('Choose the line.', true); return $('fLine').focus(); }
+
+    if (S.tab === 'scan' && !S.doc) {
+      if (!S.scan.length) return say('Scan at least one card.', true);
+      var groups = {};
+      S.scan.forEach(function (code) {
+        var c = CARDS[code], k = c[1] + '|' + c[2];
+        groups[k] = groups[k] || { date: date, line: line, job: c[0], po: c[1], colour: c[2], sizes: {}, remarks: remarks };
+        groups[k].sizes[c[5]] = (groups[k].sizes[c[5]] || 0) + c[6];
+        cardInputs.push(code);
+      });
+      Object.keys(groups).forEach(function (k) { add(groups[k]); });
+      var n = S.scan.length; S.scan = []; draw();
+      return say(n + ' bundles given to line ' + line + '.');
+    }
+
+    if (!cell()) return say('Give the Job No, PO and colour first.', true);
+    var R = rows();
+    if (!typed()) return say('Type a quantity for at least one size.', true);
+    var over = R.filter(function (r) { return (S.qty[r.size] || 0) > r.bal; });
+    if (over.length) return say('More than the balance in size ' + over.map(function (r) { return r.size; }).join(', ') + '. Lower the quantity.', true);
+
+    var data = { date: date, line: line, job: S.job, po: S.po, colour: S.colour, sizes: Object.assign({}, S.qty), remarks: remarks };
+    var total = typed();
+    if (S.doc) { Object.assign(S.doc, data, { isNew: true }); }
+    else S.doc = add(data);
+    draw();
+    say('Input ' + S.doc.id + ' saved: ' + fmt(total) + ' pcs.');
+  }
+  function setTab(t) {
+    S.tab = t;
+    $('siTabs').querySelectorAll('[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === t;
+      b.classList.toggle('si-main', on); b.setAttribute('aria-selected', on);
+    });
+    $('siSizes').hidden = t !== 'size'; $('siScan').hidden = t !== 'scan';
+  }
+
+  /* ---------- events ---------- */
+  $('fDate').addEventListener('change', function () { say(''); list(); });
+  $('fUnit').addEventListener('change', draw);
+  $('fLine').addEventListener('change', function () {
+    var v = this.value, l = LINES.filter(function (x) { return x[0] === v; })[0];
+    if (l) { $('fUnit').value = l[1]; fillForm(); $('fLine').value = v; }
+    say(''); draw();
+  });
+  function findJob() {
+    var v = $('fJob').value.trim().toUpperCase();
+    if (v === S.job) return;
+    if (v && !JOBS[v]) return say('Job No ' + v + ' is not found. Try SG-26-1200.', true);
+    say(''); setJob(v); draw();
+  }
+  $('fJob').addEventListener('change', findJob);
+  $('fJob').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); findJob(); } });
+  $('fBuyer').addEventListener('change', function () { say(''); setJob(''); draw(); });
+  $('fStyle').addEventListener('change', function () { say(''); setJob(this.value); draw(); });
+  $('fPo').addEventListener('change', function () { S.po = this.value; S.qty = {}; pickColour(); draw(); });
+  $('fColour').addEventListener('change', function () { S.colour = this.value; S.qty = {}; draw(); });
+
+  $('siSizes').addEventListener('input', function (e) {
+    var s = e.target.getAttribute('data-size');
+    if (s == null) return;
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    S.qty[s] = Number(e.target.value) || 0;
+    after(); kpis();
+  });
+  $('siSizes').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches('[data-size]')) return;
+    e.preventDefault();
+    var all = Array.from(this.querySelectorAll('[data-size]')), next = all[all.indexOf(e.target) + 1];
+    if (next) next.focus(); else $('siSave').focus();
+  });
+  $('siSizes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fill]');
+    if (!b) return;
+    S.qty = {};
+    if (b.getAttribute('data-fill') === '1') rows().forEach(function (r) { S.qty[r.size] = r.bal; });
+    sizes(); kpis();
+  });
+
+  $('siTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]');
+    if (!b) return;
+    setTab(b.getAttribute('data-tab')); say('');
+    if (S.tab === 'scan' && !$('fCode').disabled) $('fCode').focus();
+  });
+  $('fCode').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var code = this.value.trim().toUpperCase(); this.value = '';
+    if (!code) return;
+    if (!CARDS[code]) return say('Card ' + code + ' is not found.', true);
+    if (S.scan.indexOf(code) > -1 || cardInputs.indexOf(code) > -1) return say('Card ' + code + ' is already used.', true);
+    if (CARDS[code][0] !== S.job) return say('Card ' + code + ' belongs to Job ' + CARDS[code][0] + ', not to this job.', true);
+    say(''); S.scan.push(code); scan();
+  });
+  $('siCards').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-remove]');
+    if (b) { S.scan.splice(Number(b.getAttribute('data-remove')), 1); scan(); }
+  });
+
+  $('siList').addEventListener('click', function (e) { var r = e.target.closest('[data-doc]'); if (r) open(r.getAttribute('data-doc')); });
+  $('siList').addEventListener('keydown', function (e) { var r = e.target.closest('[data-doc]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(r.getAttribute('data-doc')); } });
+
+  $('siSave').addEventListener('click', save);
+  $('siNew').addEventListener('click', function () { fresh(); say(''); draw(); });
+  $('siPrint').addEventListener('click', function () { window.print(); });
+  $('siVoid').addEventListener('click', function () { $('fWhy').value = ''; $('siDlgTitle').textContent = 'Cancel input ' + S.doc.id; $('siDlg').showModal(); });
+  $('siKeep').addEventListener('click', function () { $('siDlg').close(); });
+  $('siDoVoid').addEventListener('click', function () {
+    if (!$('fWhy').value.trim()) return $('fWhy').focus();
+    var id = S.doc.id;
+    docs.splice(docs.indexOf(S.doc), 1); $('siDlg').close(); fresh(); draw();
+    say('Input ' + id + ' cancelled.');
+  });
+
+  narrow.addEventListener('change', sizes);
+
+  $('siJobs').innerHTML = Object.keys(JOBS).map(function (k) { return '<option value="' + k + '">'; }).join('');
+  $('fDate').max = TODAY;
+  $('fDate').value = START;
+  $('fDate').required = false;
+  draw();
+})();
+</script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- static data ---------- */
+  var UNITS = ['Unit 1', 'Unit 2'];
+  var LINES = [['L-01', 'Unit 1'], ['L-02', 'Unit 1'], ['L-03', 'Unit 1'], ['L-04', 'Unit 2'], ['L-05', 'Unit 2'], ['L-06', 'Unit 2']];
+  /* size rows: [size, order, cut, input before] */
+  var JOBS = {
+    'SG-26-1200': { buyer: 'Pearltex', style: 'ST-4100', item: "Men's T-Shirt", step: 'Cutting', pos: {
+      'PO-88120': {
+        'Navy': { del: '2027-02-18', pcd: '2026-12-20', lot: 'L-01', plan: 1500, sizes: [['S', 400, 380, 150], ['M', 800, 760, 300], ['L', 900, 870, 320], ['XL', 600, 590, 200], ['XXL', 300, 290, 80]] },
+        'White': { del: '2027-02-18', pcd: '2026-12-22', lot: 'L-02', plan: 900, sizes: [['S', 250, 250, 60], ['M', 500, 480, 120], ['L', 550, 520, 140], ['XL', 350, 330, 90], ['XXL', 150, 140, 30]] } },
+      'PO-88121': {
+        'Black': { del: '2027-03-05', pcd: '2027-01-02', lot: 'L-03', plan: 1200, sizes: [['S', 300, 200, 0], ['M', 600, 420, 0], ['L', 700, 510, 0], ['XL', 450, 300, 0]] } } } },
+    'SG-26-1213': { buyer: 'Piazza Italia', style: 'ST-4107', item: 'Polo Shirt', step: 'Print', pos: {
+      'PI-5521': { 'Red': { del: '2027-02-25', pcd: '2026-12-28', lot: 'L-07', plan: 1100, sizes: [['M', 700, 640, 200], ['L', 800, 760, 250], ['XL', 500, 470, 120]] } } } },
+    'SG-26-1226': { buyer: 'PEPCO', style: 'ST-4135', item: 'Hoodie', step: 'Cutting', pos: {
+      'PC-7710': { 'Grey Melange': { del: '2027-03-12', pcd: '2027-01-05', lot: 'L-11', plan: 800, sizes: [['98', 300, 260, 40], ['104', 350, 330, 60], ['110', 350, 300, 50], ['116', 250, 210, 20]] } } } }
+  };
+  var docs = [
+    { id: 'LI-2612-0041', date: '2026-12-31', line: 'L-01', job: 'SG-26-1200', po: 'PO-88120', colour: 'Navy', sizes: { S: 40, M: 80, L: 90, XL: 60, XXL: 20 }, remarks: '' },
+    { id: 'LI-2612-0042', date: '2026-12-31', line: 'L-04', job: 'SG-26-1213', po: 'PI-5521', colour: 'Red', sizes: { M: 100, L: 120, XL: 60 }, remarks: 'Urgent shipment' },
+    { id: 'LI-2612-0039', date: '2026-12-30', line: 'L-02', job: 'SG-26-1226', po: 'PC-7710', colour: 'Grey Melange', sizes: { '98': 40, '104': 60, '110': 50, '116': 20 }, remarks: '' }
+  ];
+  var CARDS = { 'BC-1001': ['SG-26-1200', 'PO-88120', 'Navy', 'C-18', 1, 'M', 25], 'BC-1002': ['SG-26-1200', 'PO-88120', 'Navy', 'C-18', 2, 'L', 25],
+    'BC-1003': ['SG-26-1200', 'PO-88120', 'White', 'C-19', 1, 'S', 20], 'BC-2001': ['SG-26-1213', 'PI-5521', 'Red', 'C-07', 4, 'XL', 30] };
+  var nextNo = 43, cardInputs = [];
+
+  var now = new Date();
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  var TODAY = iso(now), START = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+
+  var S = { job: '', po: '', colour: '', qty: {}, doc: null, tab: 'size', scan: [] };
+  var narrow = window.matchMedia('(max-width: 767px)');
+
+  /* ---------- helpers ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(n) { return n == null ? '—' : n.toLocaleString('en-US'); }
+  function day(d) { if (!d) return '—'; var p = d.split('-'); return p[2] + '-' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1] - 1] + '-' + p[0]; }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function options(sel, list, value, first) {
+    sel.innerHTML = '<option value="">' + esc(first) + '</option>' + list.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+    sel.value = value || '';
+  }
+  function say(text, bad) {
+    var m = $('siMsg');
+    m.hidden = !text; m.textContent = text || '';
+    m.setAttribute('data-bad', bad ? '1' : '0');
+    if (text) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function job() { return JOBS[S.job] || null; }
+  function cell() { var j = job(); return j && j.pos[S.po] && j.pos[S.po][S.colour] || null; }
+
+  /* quantity already given, including entries saved in this visit; the open entry is left out */
+  function used(size, line) {
+    var base = 0, c = cell();
+    if (!line) c.sizes.forEach(function (r) { if (r[0] === size) base = r[3]; });
+    var extra = docs.filter(function (d) {
+      return d.isNew && d !== S.doc && d.job === S.job && d.po === S.po && d.colour === S.colour && (!line || d.line === line);
+    }).reduce(function (a, d) { return a + (d.sizes[size] || 0); }, 0);
+    return base + extra;
+  }
+  function rows() {
+    var c = cell();
+    if (!c) return [];
+    return c.sizes.map(function (r) { var before = used(r[0]); return { size: r[0], order: r[1], cut: r[2], before: before, bal: Math.max(0, r[2] - before) }; });
+  }
+  function typed() { return sum(rows().map(function (r) { return S.qty[r.size] || 0; })); }
+
+  /* ---------- form ---------- */
+  function fillForm() {
+    var j = job(), lk = !!S.doc, unit = $('fUnit').value, line = $('fLine').value, buyer = $('fBuyer').value;
+    if (j) buyer = j.buyer;
+    options($('fUnit'), UNITS, unit, 'All units');
+    options($('fLine'), LINES.filter(function (l) { return !unit || l[1] === unit; }).map(function (l) { return l[0]; }), line, 'Choose');
+    options($('fBuyer'), Array.from(new Set(Object.keys(JOBS).map(function (k) { return JOBS[k].buyer; }))), buyer, 'Choose');
+    var styles = Object.keys(JOBS).filter(function (k) { return JOBS[k].buyer === buyer; });
+    var st = $('fStyle');
+    st.innerHTML = '<option value="">' + (buyer ? 'Choose' : 'Choose the buyer first') + '</option>' +
+      styles.map(function (k) { return '<option value="' + k + '">' + esc(JOBS[k].style + ' · ' + k) + '</option>'; }).join('');
+    st.value = S.job;
+    options($('fPo'), j ? Object.keys(j.pos) : [], S.po, j ? 'Choose' : '—');
+    options($('fColour'), j && S.po ? Object.keys(j.pos[S.po]) : [], S.colour, S.po ? 'Choose' : '—');
+    $('fJob').value = S.job;
+    var c = cell();
+    $('oItem').textContent = j ? j.item : '—';
+    $('oDel').textContent = day(c && c.del);
+    $('oPcd').textContent = day(c && c.pcd);
+    $('oLot').textContent = c ? c.lot : '—';
+    $('oId').textContent = S.doc ? S.doc.id : 'auto on Save';
+    $('oStep').textContent = j ? j.step : '—';
+    ['fDate', 'fUnit', 'fLine', 'fJob', 'fBuyer', 'fStyle', 'fPo', 'fColour'].forEach(function (id) { $(id).disabled = lk; });
+    $('siSaved').textContent = S.doc ? S.doc.id + ', saved' : '';
+    $('siPrint').hidden = $('siVoid').hidden = !S.doc;
+    $('siTabs').hidden = lk;
+  }
+  function setJob(k) {
+    S.job = k; S.po = ''; S.colour = ''; S.qty = {}; S.scan = [];
+    var j = job();
+    if (j) { var pos = Object.keys(j.pos); if (pos.length === 1) S.po = pos[0]; pickColour(); }
+  }
+  function pickColour() {
+    var j = job(), list = j && S.po ? Object.keys(j.pos[S.po]) : [];
+    S.colour = list.length === 1 ? list[0] : '';
+  }
+
+  /* ---------- panels ---------- */
+  function kpis() {
+    var c = cell(), R = rows(), line = $('fLine').value;
+    var gmt = c && sum(R.map(function (r) { return r.order; })), cut = c && sum(R.map(function (r) { return r.cut; }));
+    var pre = c && sum(R.map(function (r) { return r.before; }));
+    var preLine = c && line ? docs.filter(function (d) { return d !== S.doc && d.job === S.job && d.po === S.po && d.colour === S.colour && d.line === line; })
+      .reduce(function (a, d) { return a + sum(Object.values(d.sizes)); }, 0) : null;
+    var t = c ? typed() : 0;
+    var list = [
+      ['GMT Qty (PO, colour)', gmt], ['Cutting Qty', cut], ['Pre Input Qty', pre],
+      ['Balance', c ? cut - pre - t : null, 'cut − input'], ['Plan Qty', c ? c.plan : null, 'of this line'],
+      ['Pre Line Input Qty', preLine], ['Plan Balance', c ? c.plan - (preLine || 0) - t : null]
+    ];
+    $('siKpis').innerHTML = list.map(function (k) {
+      return '<div' + (k[1] < 0 ? ' data-bad="1"' : '') + '><span>' + k[0] + '</span><b>' + (c ? fmt(k[1]) : '—') + '</b><small>' + (k[2] || '') + '</small></div>';
+    }).join('');
+  }
+
+  function box(r) {
+    return '<input type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Input today, size ' + esc(r.size) + '" data-size="' + esc(r.size) + '" value="' + (S.qty[r.size] || '') + '" placeholder="0">';
+  }
+  function sizes() {
+    var R = rows();
+    if (!R.length) { $('siSizes').innerHTML = '<p class="si-note">Give the Job No, or choose Buyer, Style, PO and Colour. The sizes come here.</p>'; return; }
+    var line = $('fLine').value, html;
+    var tools = '<div class="si-tools"><strong>' + esc(S.po + ' · ' + S.colour) + '</strong><button type="button" class="si-btn si-sm" data-fill="1">Fill balance</button><button type="button" class="si-btn si-sm" data-fill="0">Clear qty</button></div>';
+    if (narrow.matches) {
+      html = '<div class="si-cards">' + R.map(function (r) {
+        return '<div><header><b>' + esc(r.size) + '</b><span>After <output data-after="' + esc(r.size) + '"></output></span></header>' +
+          '<dl><dt>Order</dt><dd>' + fmt(r.order) + '</dd><dt>Cut</dt><dd>' + fmt(r.cut) + '</dd><dt>Before</dt><dd>' + fmt(r.before) + '</dd><dt>Balance</dt><dd>' + fmt(r.bal) + '</dd></dl>' + box(r) + '</div>';
+      }).join('') + '</div><p class="si-total">Input today <b data-total></b> pcs</p>';
+    } else {
+      var tr = function (label, key) {
+        return '<tr><th scope="row">' + label + '</th>' + R.map(function (r) { return '<td>' + fmt(r[key]) + '</td>'; }).join('') + '<td><b>' + fmt(sum(R.map(function (r) { return r[key]; }))) + '</b></td></tr>';
+      };
+      html = '<div class="si-scroll"><table><thead><tr><th>Size</th>' + R.map(function (r) { return '<th>' + esc(r.size) + '</th>'; }).join('') + '<th>Total</th></tr></thead><tbody>' +
+        tr('Order', 'order') + tr('Cut (ready for input)', 'cut') + tr('Input before, all lines', 'before') + tr('Balance to input', 'bal') +
+        '<tr data-entry><th scope="row">Input today' + (line ? ', line ' + line : '') + '</th>' + R.map(function (r) { return '<td>' + box(r) + '</td>'; }).join('') + '<td><b data-total></b></td></tr>' +
+        '<tr><th scope="row">Balance after</th>' + R.map(function (r) { return '<td><output data-after="' + esc(r.size) + '"></output></td>'; }).join('') + '<td><output data-after-total></output></td></tr></tbody></table></div>';
+    }
+    $('siSizes').innerHTML = tools + html + '<p class="si-note">A size cannot go above its Balance to input.</p>';
+    after();
+  }
+  function after() {
+    var R = rows(), root = $('siSizes');
+    R.forEach(function (r) {
+      var left = r.bal - (S.qty[r.size] || 0);
+      var o = root.querySelector('[data-after="' + r.size + '"]'), i = root.querySelector('[data-size="' + r.size + '"]');
+      if (o) { o.textContent = fmt(left); o.setAttribute('data-bad', left < 0 ? '1' : '0'); }
+      if (i) i.setAttribute('aria-invalid', left < 0 ? 'true' : 'false');
+    });
+    var t = root.querySelector('[data-total]'), a = root.querySelector('[data-after-total]');
+    if (t) t.textContent = fmt(typed());
+    if (a) a.textContent = fmt(sum(R.map(function (r) { return r.bal; })) - typed());
+  }
+
+  function scan() {
+    var ready = !!(S.job && $('fLine').value);
+    $('fCode').disabled = !ready;
+    $('siScanHint').textContent = ready ? 'Demo cards: BC-1001, BC-1002, BC-1003, BC-2001' : 'Choose the line and the job first.';
+    $('siCards').innerHTML = !ready ? '' : '<div class="si-scroll"><table><thead><tr><th>Card</th><th>PO</th><th>Colour</th><th>Cut No</th><th>Bundle</th><th>Size</th><th>Qty</th><th></th></tr></thead><tbody>' +
+      (S.scan.length ? S.scan.map(function (code, i) {
+        var c = CARDS[code];
+        return '<tr><th scope="row">' + code + '</th><td>' + c.slice(1, 6).join('</td><td>') + '</td><td>' + c[6] + '</td><td><button type="button" class="si-btn si-sm" data-remove="' + i + '" aria-label="Remove ' + code + '">×</button></td></tr>';
+      }).join('') : '<tr><td colspan="8" data-empty>No card scanned yet.</td></tr>') +
+      '</tbody><tfoot><tr><th colspan="6">' + S.scan.length + ' bundles</th><td>' + fmt(sum(S.scan.map(function (k) { return CARDS[k][6]; }))) + '</td><td></td></tr></tfoot></table></div>';
+  }
+
+  function list() {
+    var date = $('fDate').value, R = docs.filter(function (d) { return d.date === date; });
+    $('siListTitle').textContent = 'Line Input List, ' + day(date);
+    $('siList').innerHTML = '<table><thead><tr><th>Input ID</th><th>Line</th><th>Job No</th><th>PO</th><th>Colour</th><th>Qty</th></tr></thead><tbody>' +
+      (R.length ? R.map(function (d) {
+        return '<tr tabindex="0" data-doc="' + d.id + '"' + (S.doc === d ? ' aria-current="true"' : '') + '><td>' + d.id + '</td><td>' + d.line + '</td><td>' + d.job + '</td><td>' + esc(d.po) + '</td><td>' + esc(d.colour) + '</td><td>' + fmt(sum(Object.values(d.sizes))) + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" data-empty>No input on this date yet.</td></tr>') + '</tbody>' +
+      (R.length ? '<tfoot><tr><th colspan="5">Total of the day</th><td>' + fmt(sum(R.map(function (d) { return sum(Object.values(d.sizes)); }))) + '</td></tr></tfoot>' : '') + '</table>';
+
+    var mine = docs.filter(function (d) { return d.job === S.job; }), by = {};
+    mine.forEach(function (d) { by[d.line] = by[d.line] || { first: d.date, qty: 0 }; if (d.date < by[d.line].first) by[d.line].first = d.date; by[d.line].qty += sum(Object.values(d.sizes)); });
+    $('siLinesBox').hidden = !cell();
+    $('siLines').innerHTML = '<table><thead><tr><th>Line</th><th>First input</th><th>Input</th></tr></thead><tbody>' +
+      (mine.length ? Object.keys(by).sort().map(function (l) { return '<tr><td>' + l + '</td><td>' + day(by[l].first) + '</td><td>' + fmt(by[l].qty) + '</td></tr>'; }).join('') : '<tr><td colspan="3" data-empty>No line has this job yet.</td></tr>') + '</tbody></table>';
+  }
+
+  function draw() { fillForm(); kpis(); sizes(); scan(); list(); }
+
+  /* ---------- actions ---------- */
+  function fresh() {
+    S.doc = null; S.scan = []; setJob('');
+    ['fUnit', 'fLine', 'fBuyer'].forEach(function (id) { $(id).value = ''; });
+    $('fRemarks').value = '';
+  }
+  function open(id) {
+    var d = docs.filter(function (x) { return x.id === id; })[0];
+    if (!d) return;
+    setTab('size'); setJob(d.job);
+    S.doc = d; S.po = d.po; S.colour = d.colour; S.qty = Object.assign({}, d.sizes);
+    $('fUnit').value = '';
+    fillForm(); $('fLine').value = d.line; $('fRemarks').value = d.remarks;
+    say(''); draw();
+  }
+  function add(data) {
+    var id = 'LI-' + data.date.slice(2, 4) + data.date.slice(5, 7) + '-' + String(nextNo++).padStart(4, '0');
+    var d = Object.assign({ id: id, isNew: true }, data);
+    docs.push(d);
+    return d;
+  }
+  function save() {
+    var date = $('fDate').value, line = $('fLine').value, remarks = $('fRemarks').value.trim();
+    if (!date) return say('Choose the input date.', true);
+    if (!line) { say('Choose the line.', true); return $('fLine').focus(); }
+
+    if (S.tab === 'scan' && !S.doc) {
+      if (!S.scan.length) return say('Scan at least one card.', true);
+      var groups = {};
+      S.scan.forEach(function (code) {
+        var c = CARDS[code], k = c[1] + '|' + c[2];
+        groups[k] = groups[k] || { date: date, line: line, job: c[0], po: c[1], colour: c[2], sizes: {}, remarks: remarks };
+        groups[k].sizes[c[5]] = (groups[k].sizes[c[5]] || 0) + c[6];
+        cardInputs.push(code);
+      });
+      Object.keys(groups).forEach(function (k) { add(groups[k]); });
+      var n = S.scan.length; S.scan = []; draw();
+      return say(n + ' bundles given to line ' + line + '.');
+    }
+
+    if (!cell()) return say('Give the Job No, PO and colour first.', true);
+    var R = rows();
+    if (!typed()) return say('Type a quantity for at least one size.', true);
+    var over = R.filter(function (r) { return (S.qty[r.size] || 0) > r.bal; });
+    if (over.length) return say('More than the balance in size ' + over.map(function (r) { return r.size; }).join(', ') + '. Lower the quantity.', true);
+
+    var data = { date: date, line: line, job: S.job, po: S.po, colour: S.colour, sizes: Object.assign({}, S.qty), remarks: remarks };
+    var total = typed();
+    if (S.doc) { Object.assign(S.doc, data, { isNew: true }); }
+    else S.doc = add(data);
+    draw();
+    say('Input ' + S.doc.id + ' saved: ' + fmt(total) + ' pcs.');
+  }
+  function setTab(t) {
+    S.tab = t;
+    $('siTabs').querySelectorAll('[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === t;
+      b.classList.toggle('si-main', on); b.setAttribute('aria-selected', on);
+    });
+    $('siSizes').hidden = t !== 'size'; $('siScan').hidden = t !== 'scan';
+  }
+
+  /* ---------- events ---------- */
+  $('fDate').addEventListener('change', function () { say(''); list(); });
+  $('fUnit').addEventListener('change', draw);
+  $('fLine').addEventListener('change', function () {
+    var v = this.value, l = LINES.filter(function (x) { return x[0] === v; })[0];
+    if (l) { $('fUnit').value = l[1]; fillForm(); $('fLine').value = v; }
+    say(''); draw();
+  });
+  function findJob() {
+    var v = $('fJob').value.trim().toUpperCase();
+    if (v === S.job) return;
+    if (v && !JOBS[v]) return say('Job No ' + v + ' is not found. Try SG-26-1200.', true);
+    say(''); setJob(v); draw();
+  }
+  $('fJob').addEventListener('change', findJob);
+  $('fJob').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); findJob(); } });
+  $('fBuyer').addEventListener('change', function () { say(''); setJob(''); draw(); });
+  $('fStyle').addEventListener('change', function () { say(''); setJob(this.value); draw(); });
+  $('fPo').addEventListener('change', function () { S.po = this.value; S.qty = {}; pickColour(); draw(); });
+  $('fColour').addEventListener('change', function () { S.colour = this.value; S.qty = {}; draw(); });
+
+  $('siSizes').addEventListener('input', function (e) {
+    var s = e.target.getAttribute('data-size');
+    if (s == null) return;
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    S.qty[s] = Number(e.target.value) || 0;
+    after(); kpis();
+  });
+  $('siSizes').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches('[data-size]')) return;
+    e.preventDefault();
+    var all = Array.from(this.querySelectorAll('[data-size]')), next = all[all.indexOf(e.target) + 1];
+    if (next) next.focus(); else $('siSave').focus();
+  });
+  $('siSizes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fill]');
+    if (!b) return;
+    S.qty = {};
+    if (b.getAttribute('data-fill') === '1') rows().forEach(function (r) { S.qty[r.size] = r.bal; });
+    sizes(); kpis();
+  });
+
+  $('siTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]');
+    if (!b) return;
+    setTab(b.getAttribute('data-tab')); say('');
+    if (S.tab === 'scan' && !$('fCode').disabled) $('fCode').focus();
+  });
+  $('fCode').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var code = this.value.trim().toUpperCase(); this.value = '';
+    if (!code) return;
+    if (!CARDS[code]) return say('Card ' + code + ' is not found.', true);
+    if (S.scan.indexOf(code) > -1 || cardInputs.indexOf(code) > -1) return say('Card ' + code + ' is already used.', true);
+    if (CARDS[code][0] !== S.job) return say('Card ' + code + ' belongs to Job ' + CARDS[code][0] + ', not to this job.', true);
+    say(''); S.scan.push(code); scan();
+  });
+  $('siCards').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-remove]');
+    if (b) { S.scan.splice(Number(b.getAttribute('data-remove')), 1); scan(); }
+  });
+
+  $('siList').addEventListener('click', function (e) { var r = e.target.closest('[data-doc]'); if (r) open(r.getAttribute('data-doc')); });
+  $('siList').addEventListener('keydown', function (e) { var r = e.target.closest('[data-doc]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(r.getAttribute('data-doc')); } });
+
+  $('siSave').addEventListener('click', save);
+  $('siNew').addEventListener('click', function () { fresh(); say(''); draw(); });
+  $('siPrint').addEventListener('click', function () { window.print(); });
+  $('siVoid').addEventListener('click', function () { $('fWhy').value = ''; $('siDlgTitle').textContent = 'Cancel input ' + S.doc.id; $('siDlg').showModal(); });
+  $('siKeep').addEventListener('click', function () { $('siDlg').close(); });
+  $('siDoVoid').addEventListener('click', function () {
+    if (!$('fWhy').value.trim()) return $('fWhy').focus();
+    var id = S.doc.id;
+    docs.splice(docs.indexOf(S.doc), 1); $('siDlg').close(); fresh(); draw();
+    say('Input ' + id + ' cancelled.');
+  });
+
+  narrow.addEventListener('change', sizes);
+
+  $('siJobs').innerHTML = Object.keys(JOBS).map(function (k) { return '<option value="' + k + '">'; }).join('');
+  $('fDate').max = TODAY;
+  $('fDate').value = START;
+  $('fDate').required = false;
+  draw();
+})();
+</script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- static data ---------- */
+  var UNITS = ['Unit 1', 'Unit 2'];
+  var LINES = [['L-01', 'Unit 1'], ['L-02', 'Unit 1'], ['L-03', 'Unit 1'], ['L-04', 'Unit 2'], ['L-05', 'Unit 2'], ['L-06', 'Unit 2']];
+  /* size rows: [size, order, cut, input before] */
+  var JOBS = {
+    'SG-26-1200': { buyer: 'Pearltex', style: 'ST-4100', item: "Men's T-Shirt", step: 'Cutting', pos: {
+      'PO-88120': {
+        'Navy': { del: '2027-02-18', pcd: '2026-12-20', lot: 'L-01', plan: 1500, sizes: [['S', 400, 380, 150], ['M', 800, 760, 300], ['L', 900, 870, 320], ['XL', 600, 590, 200], ['XXL', 300, 290, 80]] },
+        'White': { del: '2027-02-18', pcd: '2026-12-22', lot: 'L-02', plan: 900, sizes: [['S', 250, 250, 60], ['M', 500, 480, 120], ['L', 550, 520, 140], ['XL', 350, 330, 90], ['XXL', 150, 140, 30]] } },
+      'PO-88121': {
+        'Black': { del: '2027-03-05', pcd: '2027-01-02', lot: 'L-03', plan: 1200, sizes: [['S', 300, 200, 0], ['M', 600, 420, 0], ['L', 700, 510, 0], ['XL', 450, 300, 0]] } } } },
+    'SG-26-1213': { buyer: 'Piazza Italia', style: 'ST-4107', item: 'Polo Shirt', step: 'Print', pos: {
+      'PI-5521': { 'Red': { del: '2027-02-25', pcd: '2026-12-28', lot: 'L-07', plan: 1100, sizes: [['M', 700, 640, 200], ['L', 800, 760, 250], ['XL', 500, 470, 120]] } } } },
+    'SG-26-1226': { buyer: 'PEPCO', style: 'ST-4135', item: 'Hoodie', step: 'Cutting', pos: {
+      'PC-7710': { 'Grey Melange': { del: '2027-03-12', pcd: '2027-01-05', lot: 'L-11', plan: 800, sizes: [['98', 300, 260, 40], ['104', 350, 330, 60], ['110', 350, 300, 50], ['116', 250, 210, 20]] } } } }
+  };
+  var docs = [
+    { id: 'LI-2612-0041', date: '2026-12-31', line: 'L-01', job: 'SG-26-1200', po: 'PO-88120', colour: 'Navy', sizes: { S: 40, M: 80, L: 90, XL: 60, XXL: 20 }, remarks: '' },
+    { id: 'LI-2612-0042', date: '2026-12-31', line: 'L-04', job: 'SG-26-1213', po: 'PI-5521', colour: 'Red', sizes: { M: 100, L: 120, XL: 60 }, remarks: 'Urgent shipment' },
+    { id: 'LI-2612-0039', date: '2026-12-30', line: 'L-02', job: 'SG-26-1226', po: 'PC-7710', colour: 'Grey Melange', sizes: { '98': 40, '104': 60, '110': 50, '116': 20 }, remarks: '' }
+  ];
+  var CARDS = { 'BC-1001': ['SG-26-1200', 'PO-88120', 'Navy', 'C-18', 1, 'M', 25], 'BC-1002': ['SG-26-1200', 'PO-88120', 'Navy', 'C-18', 2, 'L', 25],
+    'BC-1003': ['SG-26-1200', 'PO-88120', 'White', 'C-19', 1, 'S', 20], 'BC-2001': ['SG-26-1213', 'PI-5521', 'Red', 'C-07', 4, 'XL', 30] };
+  var nextNo = 43, cardInputs = [];
+
+  var now = new Date();
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  var TODAY = iso(now), START = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+
+  var S = { job: '', po: '', colour: '', qty: {}, doc: null, tab: 'size', scan: [] };
+  var narrow = window.matchMedia('(max-width: 767px)');
+
+  /* ---------- helpers ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(n) { return n == null ? '—' : n.toLocaleString('en-US'); }
+  function day(d) { if (!d) return '—'; var p = d.split('-'); return p[2] + '-' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1] - 1] + '-' + p[0]; }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function options(sel, list, value, first) {
+    sel.innerHTML = '<option value="">' + esc(first) + '</option>' + list.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+    sel.value = value || '';
+  }
+  function say(text, bad) {
+    var m = $('siMsg');
+    m.hidden = !text; m.textContent = text || '';
+    m.setAttribute('data-bad', bad ? '1' : '0');
+    if (text) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function job() { return JOBS[S.job] || null; }
+  function cell() { var j = job(); return j && j.pos[S.po] && j.pos[S.po][S.colour] || null; }
+
+  /* quantity already given, including entries saved in this visit; the open entry is left out */
+  function used(size, line) {
+    var base = 0, c = cell();
+    if (!line) c.sizes.forEach(function (r) { if (r[0] === size) base = r[3]; });
+    var extra = docs.filter(function (d) {
+      return d.isNew && d !== S.doc && d.job === S.job && d.po === S.po && d.colour === S.colour && (!line || d.line === line);
+    }).reduce(function (a, d) { return a + (d.sizes[size] || 0); }, 0);
+    return base + extra;
+  }
+  function rows() {
+    var c = cell();
+    if (!c) return [];
+    return c.sizes.map(function (r) { var before = used(r[0]); return { size: r[0], order: r[1], cut: r[2], before: before, bal: Math.max(0, r[2] - before) }; });
+  }
+  function typed() { return sum(rows().map(function (r) { return S.qty[r.size] || 0; })); }
+
+  /* ---------- form ---------- */
+  function fillForm() {
+    var j = job(), lk = !!S.doc, unit = $('fUnit').value, line = $('fLine').value, buyer = $('fBuyer').value;
+    if (j) buyer = j.buyer;
+    options($('fUnit'), UNITS, unit, 'All units');
+    options($('fLine'), LINES.filter(function (l) { return !unit || l[1] === unit; }).map(function (l) { return l[0]; }), line, 'Choose');
+    options($('fBuyer'), Array.from(new Set(Object.keys(JOBS).map(function (k) { return JOBS[k].buyer; }))), buyer, 'Choose');
+    var styles = Object.keys(JOBS).filter(function (k) { return JOBS[k].buyer === buyer; });
+    var st = $('fStyle');
+    st.innerHTML = '<option value="">' + (buyer ? 'Choose' : 'Choose the buyer first') + '</option>' +
+      styles.map(function (k) { return '<option value="' + k + '">' + esc(JOBS[k].style + ' · ' + k) + '</option>'; }).join('');
+    st.value = S.job;
+    options($('fPo'), j ? Object.keys(j.pos) : [], S.po, j ? 'Choose' : '—');
+    options($('fColour'), j && S.po ? Object.keys(j.pos[S.po]) : [], S.colour, S.po ? 'Choose' : '—');
+    $('fJob').value = S.job;
+    var c = cell();
+    $('oItem').textContent = j ? j.item : '—';
+    $('oDel').textContent = day(c && c.del);
+    $('oPcd').textContent = day(c && c.pcd);
+    $('oLot').textContent = c ? c.lot : '—';
+    $('oId').textContent = S.doc ? S.doc.id : 'auto on Save';
+    $('oStep').textContent = j ? j.step : '—';
+    ['fDate', 'fUnit', 'fLine', 'fJob', 'fBuyer', 'fStyle', 'fPo', 'fColour'].forEach(function (id) { $(id).disabled = lk; });
+    $('siSaved').textContent = S.doc ? S.doc.id + ', saved' : '';
+    $('siPrint').hidden = $('siVoid').hidden = !S.doc;
+    $('siTabs').hidden = lk;
+  }
+  function setJob(k) {
+    S.job = k; S.po = ''; S.colour = ''; S.qty = {}; S.scan = [];
+    var j = job();
+    if (j) { var pos = Object.keys(j.pos); if (pos.length === 1) S.po = pos[0]; pickColour(); }
+  }
+  function pickColour() {
+    var j = job(), list = j && S.po ? Object.keys(j.pos[S.po]) : [];
+    S.colour = list.length === 1 ? list[0] : '';
+  }
+
+  /* ---------- panels ---------- */
+  function kpis() {
+    var c = cell(), R = rows(), line = $('fLine').value;
+    var gmt = c && sum(R.map(function (r) { return r.order; })), cut = c && sum(R.map(function (r) { return r.cut; }));
+    var pre = c && sum(R.map(function (r) { return r.before; }));
+    var preLine = c && line ? docs.filter(function (d) { return d !== S.doc && d.job === S.job && d.po === S.po && d.colour === S.colour && d.line === line; })
+      .reduce(function (a, d) { return a + sum(Object.values(d.sizes)); }, 0) : null;
+    var t = c ? typed() : 0;
+    var list = [
+      ['GMT Qty (PO, colour)', gmt], ['Cutting Qty', cut], ['Pre Input Qty', pre],
+      ['Balance', c ? cut - pre - t : null, 'cut − input'], ['Plan Qty', c ? c.plan : null, 'of this line'],
+      ['Pre Line Input Qty', preLine], ['Plan Balance', c ? c.plan - (preLine || 0) - t : null]
+    ];
+    $('siKpis').innerHTML = list.map(function (k) {
+      return '<div' + (k[1] < 0 ? ' data-bad="1"' : '') + '><span>' + k[0] + '</span><b>' + (c ? fmt(k[1]) : '—') + '</b><small>' + (k[2] || '') + '</small></div>';
+    }).join('');
+  }
+
+  function box(r) {
+    return '<input type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Input today, size ' + esc(r.size) + '" data-size="' + esc(r.size) + '" value="' + (S.qty[r.size] || '') + '" placeholder="0">';
+  }
+  function sizes() {
+    var R = rows();
+    if (!R.length) { $('siSizes').innerHTML = '<p class="si-note">Give the Job No, or choose Buyer, Style, PO and Colour. The sizes come here.</p>'; return; }
+    var line = $('fLine').value, html;
+    var tools = '<div class="si-tools"><strong>' + esc(S.po + ' · ' + S.colour) + '</strong><button type="button" class="si-btn si-sm" data-fill="1">Fill balance</button><button type="button" class="si-btn si-sm" data-fill="0">Clear qty</button></div>';
+    if (narrow.matches) {
+      html = '<div class="si-cards">' + R.map(function (r) {
+        return '<div><header><b>' + esc(r.size) + '</b><span>After <output data-after="' + esc(r.size) + '"></output></span></header>' +
+          '<dl><dt>Order</dt><dd>' + fmt(r.order) + '</dd><dt>Cut</dt><dd>' + fmt(r.cut) + '</dd><dt>Before</dt><dd>' + fmt(r.before) + '</dd><dt>Balance</dt><dd>' + fmt(r.bal) + '</dd></dl>' + box(r) + '</div>';
+      }).join('') + '</div><p class="si-total">Input today <b data-total></b> pcs</p>';
+    } else {
+      var tr = function (label, key) {
+        return '<tr><th scope="row">' + label + '</th>' + R.map(function (r) { return '<td>' + fmt(r[key]) + '</td>'; }).join('') + '<td><b>' + fmt(sum(R.map(function (r) { return r[key]; }))) + '</b></td></tr>';
+      };
+      html = '<div class="si-scroll"><table><thead><tr><th>Size</th>' + R.map(function (r) { return '<th>' + esc(r.size) + '</th>'; }).join('') + '<th>Total</th></tr></thead><tbody>' +
+        tr('Order', 'order') + tr('Cut (ready for input)', 'cut') + tr('Input before, all lines', 'before') + tr('Balance to input', 'bal') +
+        '<tr data-entry><th scope="row">Input today' + (line ? ', line ' + line : '') + '</th>' + R.map(function (r) { return '<td>' + box(r) + '</td>'; }).join('') + '<td><b data-total></b></td></tr>' +
+        '<tr><th scope="row">Balance after</th>' + R.map(function (r) { return '<td><output data-after="' + esc(r.size) + '"></output></td>'; }).join('') + '<td><output data-after-total></output></td></tr></tbody></table></div>';
+    }
+    $('siSizes').innerHTML = tools + html + '<p class="si-note">A size cannot go above its Balance to input.</p>';
+    after();
+  }
+  function after() {
+    var R = rows(), root = $('siSizes');
+    R.forEach(function (r) {
+      var left = r.bal - (S.qty[r.size] || 0);
+      var o = root.querySelector('[data-after="' + r.size + '"]'), i = root.querySelector('[data-size="' + r.size + '"]');
+      if (o) { o.textContent = fmt(left); o.setAttribute('data-bad', left < 0 ? '1' : '0'); }
+      if (i) i.setAttribute('aria-invalid', left < 0 ? 'true' : 'false');
+    });
+    var t = root.querySelector('[data-total]'), a = root.querySelector('[data-after-total]');
+    if (t) t.textContent = fmt(typed());
+    if (a) a.textContent = fmt(sum(R.map(function (r) { return r.bal; })) - typed());
+  }
+
+  function scan() {
+    var ready = !!(S.job && $('fLine').value);
+    $('fCode').disabled = !ready;
+    $('siScanHint').textContent = ready ? 'Demo cards: BC-1001, BC-1002, BC-1003, BC-2001' : 'Choose the line and the job first.';
+    $('siCards').innerHTML = !ready ? '' : '<div class="si-scroll"><table><thead><tr><th>Card</th><th>PO</th><th>Colour</th><th>Cut No</th><th>Bundle</th><th>Size</th><th>Qty</th><th></th></tr></thead><tbody>' +
+      (S.scan.length ? S.scan.map(function (code, i) {
+        var c = CARDS[code];
+        return '<tr><th scope="row">' + code + '</th><td>' + c.slice(1, 6).join('</td><td>') + '</td><td>' + c[6] + '</td><td><button type="button" class="si-btn si-sm" data-remove="' + i + '" aria-label="Remove ' + code + '">×</button></td></tr>';
+      }).join('') : '<tr><td colspan="8" data-empty>No card scanned yet.</td></tr>') +
+      '</tbody><tfoot><tr><th colspan="6">' + S.scan.length + ' bundles</th><td>' + fmt(sum(S.scan.map(function (k) { return CARDS[k][6]; }))) + '</td><td></td></tr></tfoot></table></div>';
+  }
+
+  function list() {
+    var date = $('fDate').value, R = docs.filter(function (d) { return d.date === date; });
+    $('siListTitle').textContent = 'Line Input List, ' + day(date);
+    $('siList').innerHTML = '<table><thead><tr><th>Input ID</th><th>Line</th><th>Job No</th><th>PO</th><th>Colour</th><th>Qty</th></tr></thead><tbody>' +
+      (R.length ? R.map(function (d) {
+        return '<tr tabindex="0" data-doc="' + d.id + '"' + (S.doc === d ? ' aria-current="true"' : '') + '><td>' + d.id + '</td><td>' + d.line + '</td><td>' + d.job + '</td><td>' + esc(d.po) + '</td><td>' + esc(d.colour) + '</td><td>' + fmt(sum(Object.values(d.sizes))) + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" data-empty>No input on this date yet.</td></tr>') + '</tbody>' +
+      (R.length ? '<tfoot><tr><th colspan="5">Total of the day</th><td>' + fmt(sum(R.map(function (d) { return sum(Object.values(d.sizes)); }))) + '</td></tr></tfoot>' : '') + '</table>';
+
+    var mine = docs.filter(function (d) { return d.job === S.job; }), by = {};
+    mine.forEach(function (d) { by[d.line] = by[d.line] || { first: d.date, qty: 0 }; if (d.date < by[d.line].first) by[d.line].first = d.date; by[d.line].qty += sum(Object.values(d.sizes)); });
+    $('siLinesBox').hidden = !cell();
+    $('siLines').innerHTML = '<table><thead><tr><th>Line</th><th>First input</th><th>Input</th></tr></thead><tbody>' +
+      (mine.length ? Object.keys(by).sort().map(function (l) { return '<tr><td>' + l + '</td><td>' + day(by[l].first) + '</td><td>' + fmt(by[l].qty) + '</td></tr>'; }).join('') : '<tr><td colspan="3" data-empty>No line has this job yet.</td></tr>') + '</tbody></table>';
+  }
+
+  function draw() { fillForm(); kpis(); sizes(); scan(); list(); }
+
+  /* ---------- actions ---------- */
+  function fresh() {
+    S.doc = null; S.scan = []; setJob('');
+    ['fUnit', 'fLine', 'fBuyer'].forEach(function (id) { $(id).value = ''; });
+    $('fRemarks').value = '';
+  }
+  function open(id) {
+    var d = docs.filter(function (x) { return x.id === id; })[0];
+    if (!d) return;
+    setTab('size'); setJob(d.job);
+    S.doc = d; S.po = d.po; S.colour = d.colour; S.qty = Object.assign({}, d.sizes);
+    $('fUnit').value = '';
+    fillForm(); $('fLine').value = d.line; $('fRemarks').value = d.remarks;
+    say(''); draw();
+  }
+  function add(data) {
+    var id = 'LI-' + data.date.slice(2, 4) + data.date.slice(5, 7) + '-' + String(nextNo++).padStart(4, '0');
+    var d = Object.assign({ id: id, isNew: true }, data);
+    docs.push(d);
+    return d;
+  }
+  function save() {
+    var date = $('fDate').value, line = $('fLine').value, remarks = $('fRemarks').value.trim();
+    if (!date) return say('Choose the input date.', true);
+    if (!line) { say('Choose the line.', true); return $('fLine').focus(); }
+
+    if (S.tab === 'scan' && !S.doc) {
+      if (!S.scan.length) return say('Scan at least one card.', true);
+      var groups = {};
+      S.scan.forEach(function (code) {
+        var c = CARDS[code], k = c[1] + '|' + c[2];
+        groups[k] = groups[k] || { date: date, line: line, job: c[0], po: c[1], colour: c[2], sizes: {}, remarks: remarks };
+        groups[k].sizes[c[5]] = (groups[k].sizes[c[5]] || 0) + c[6];
+        cardInputs.push(code);
+      });
+      Object.keys(groups).forEach(function (k) { add(groups[k]); });
+      var n = S.scan.length; S.scan = []; draw();
+      return say(n + ' bundles given to line ' + line + '.');
+    }
+
+    if (!cell()) return say('Give the Job No, PO and colour first.', true);
+    var R = rows();
+    if (!typed()) return say('Type a quantity for at least one size.', true);
+    var over = R.filter(function (r) { return (S.qty[r.size] || 0) > r.bal; });
+    if (over.length) return say('More than the balance in size ' + over.map(function (r) { return r.size; }).join(', ') + '. Lower the quantity.', true);
+
+    var data = { date: date, line: line, job: S.job, po: S.po, colour: S.colour, sizes: Object.assign({}, S.qty), remarks: remarks };
+    var total = typed();
+    if (S.doc) { Object.assign(S.doc, data, { isNew: true }); }
+    else S.doc = add(data);
+    draw();
+    say('Input ' + S.doc.id + ' saved: ' + fmt(total) + ' pcs.');
+  }
+  function setTab(t) {
+    S.tab = t;
+    $('siTabs').querySelectorAll('[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === t;
+      b.classList.toggle('si-main', on); b.setAttribute('aria-selected', on);
+    });
+    $('siSizes').hidden = t !== 'size'; $('siScan').hidden = t !== 'scan';
+  }
+
+  /* ---------- events ---------- */
+  $('fDate').addEventListener('change', function () { say(''); list(); });
+  $('fUnit').addEventListener('change', draw);
+  $('fLine').addEventListener('change', function () {
+    var v = this.value, l = LINES.filter(function (x) { return x[0] === v; })[0];
+    if (l) { $('fUnit').value = l[1]; fillForm(); $('fLine').value = v; }
+    say(''); draw();
+  });
+  function findJob() {
+    var v = $('fJob').value.trim().toUpperCase();
+    if (v === S.job) return;
+    if (v && !JOBS[v]) return say('Job No ' + v + ' is not found. Try SG-26-1200.', true);
+    say(''); setJob(v); draw();
+  }
+  $('fJob').addEventListener('change', findJob);
+  $('fJob').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); findJob(); } });
+  $('fBuyer').addEventListener('change', function () { say(''); setJob(''); draw(); });
+  $('fStyle').addEventListener('change', function () { say(''); setJob(this.value); draw(); });
+  $('fPo').addEventListener('change', function () { S.po = this.value; S.qty = {}; pickColour(); draw(); });
+  $('fColour').addEventListener('change', function () { S.colour = this.value; S.qty = {}; draw(); });
+
+  $('siSizes').addEventListener('input', function (e) {
+    var s = e.target.getAttribute('data-size');
+    if (s == null) return;
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    S.qty[s] = Number(e.target.value) || 0;
+    after(); kpis();
+  });
+  $('siSizes').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches('[data-size]')) return;
+    e.preventDefault();
+    var all = Array.from(this.querySelectorAll('[data-size]')), next = all[all.indexOf(e.target) + 1];
+    if (next) next.focus(); else $('siSave').focus();
+  });
+  $('siSizes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fill]');
+    if (!b) return;
+    S.qty = {};
+    if (b.getAttribute('data-fill') === '1') rows().forEach(function (r) { S.qty[r.size] = r.bal; });
+    sizes(); kpis();
+  });
+
+  $('siTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]');
+    if (!b) return;
+    setTab(b.getAttribute('data-tab')); say('');
+    if (S.tab === 'scan' && !$('fCode').disabled) $('fCode').focus();
+  });
+  $('fCode').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var code = this.value.trim().toUpperCase(); this.value = '';
+    if (!code) return;
+    if (!CARDS[code]) return say('Card ' + code + ' is not found.', true);
+    if (S.scan.indexOf(code) > -1 || cardInputs.indexOf(code) > -1) return say('Card ' + code + ' is already used.', true);
+    if (CARDS[code][0] !== S.job) return say('Card ' + code + ' belongs to Job ' + CARDS[code][0] + ', not to this job.', true);
+    say(''); S.scan.push(code); scan();
+  });
+  $('siCards').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-remove]');
+    if (b) { S.scan.splice(Number(b.getAttribute('data-remove')), 1); scan(); }
+  });
+
+  $('siList').addEventListener('click', function (e) { var r = e.target.closest('[data-doc]'); if (r) open(r.getAttribute('data-doc')); });
+  $('siList').addEventListener('keydown', function (e) { var r = e.target.closest('[data-doc]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(r.getAttribute('data-doc')); } });
+
+  $('siSave').addEventListener('click', save);
+  $('siNew').addEventListener('click', function () { fresh(); say(''); draw(); });
+  $('siPrint').addEventListener('click', function () { window.print(); });
+  $('siVoid').addEventListener('click', function () { $('fWhy').value = ''; $('siDlgTitle').textContent = 'Cancel input ' + S.doc.id; $('siDlg').showModal(); });
+  $('siKeep').addEventListener('click', function () { $('siDlg').close(); });
+  $('siDoVoid').addEventListener('click', function () {
+    if (!$('fWhy').value.trim()) return $('fWhy').focus();
+    var id = S.doc.id;
+    docs.splice(docs.indexOf(S.doc), 1); $('siDlg').close(); fresh(); draw();
+    say('Input ' + id + ' cancelled.');
+  });
+
+  narrow.addEventListener('change', sizes);
+
+  $('siJobs').innerHTML = Object.keys(JOBS).map(function (k) { return '<option value="' + k + '">'; }).join('');
+  $('fDate').max = TODAY;
+  $('fDate').value = START;
+  $('fDate').required = false;
+  draw();
+})();
+</script>
+<script src="../../assets/js/datepicker.js"></script>
+<script src="../../assets/js/date-nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- static data ---------- */
+  var UNITS = ['Unit 1', 'Unit 2'];
+  var LINES = [['L-01', 'Unit 1'], ['L-02', 'Unit 1'], ['L-03', 'Unit 1'], ['L-04', 'Unit 2'], ['L-05', 'Unit 2'], ['L-06', 'Unit 2']];
+  /* size rows: [size, order, cut, input before] */
+  var JOBS = {
+    'SG-26-1200': { buyer: 'Pearltex', style: 'ST-4100', item: "Men's T-Shirt", step: 'Cutting', pos: {
+      'PO-88120': {
+        'Navy': { del: '2027-02-18', pcd: '2026-12-20', lot: 'L-01', plan: 1500, sizes: [['S', 400, 380, 150], ['M', 800, 760, 300], ['L', 900, 870, 320], ['XL', 600, 590, 200], ['XXL', 300, 290, 80]] },
+        'White': { del: '2027-02-18', pcd: '2026-12-22', lot: 'L-02', plan: 900, sizes: [['S', 250, 250, 60], ['M', 500, 480, 120], ['L', 550, 520, 140], ['XL', 350, 330, 90], ['XXL', 150, 140, 30]] } },
+      'PO-88121': {
+        'Black': { del: '2027-03-05', pcd: '2027-01-02', lot: 'L-03', plan: 1200, sizes: [['S', 300, 200, 0], ['M', 600, 420, 0], ['L', 700, 510, 0], ['XL', 450, 300, 0]] } } } },
+    'SG-26-1213': { buyer: 'Piazza Italia', style: 'ST-4107', item: 'Polo Shirt', step: 'Print', pos: {
+      'PI-5521': { 'Red': { del: '2027-02-25', pcd: '2026-12-28', lot: 'L-07', plan: 1100, sizes: [['M', 700, 640, 200], ['L', 800, 760, 250], ['XL', 500, 470, 120]] } } } },
+    'SG-26-1226': { buyer: 'PEPCO', style: 'ST-4135', item: 'Hoodie', step: 'Cutting', pos: {
+      'PC-7710': { 'Grey Melange': { del: '2027-03-12', pcd: '2027-01-05', lot: 'L-11', plan: 800, sizes: [['98', 300, 260, 40], ['104', 350, 330, 60], ['110', 350, 300, 50], ['116', 250, 210, 20]] } } } }
+  };
+  var docs = [
+    { id: 'LI-2612-0041', date: '2026-12-31', line: 'L-01', job: 'SG-26-1200', po: 'PO-88120', colour: 'Navy', sizes: { S: 40, M: 80, L: 90, XL: 60, XXL: 20 }, remarks: '' },
+    { id: 'LI-2612-0042', date: '2026-12-31', line: 'L-04', job: 'SG-26-1213', po: 'PI-5521', colour: 'Red', sizes: { M: 100, L: 120, XL: 60 }, remarks: 'Urgent shipment' },
+    { id: 'LI-2612-0039', date: '2026-12-30', line: 'L-02', job: 'SG-26-1226', po: 'PC-7710', colour: 'Grey Melange', sizes: { '98': 40, '104': 60, '110': 50, '116': 20 }, remarks: '' }
+  ];
+  var CARDS = { 'BC-1001': ['SG-26-1200', 'PO-88120', 'Navy', 'C-18', 1, 'M', 25], 'BC-1002': ['SG-26-1200', 'PO-88120', 'Navy', 'C-18', 2, 'L', 25],
+    'BC-1003': ['SG-26-1200', 'PO-88120', 'White', 'C-19', 1, 'S', 20], 'BC-2001': ['SG-26-1213', 'PI-5521', 'Red', 'C-07', 4, 'XL', 30] };
+  var nextNo = 43, cardInputs = [];
+
+  var now = new Date();
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  var TODAY = iso(now), START = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+
+  var S = { job: '', po: '', colour: '', qty: {}, doc: null, tab: 'size', scan: [] };
+  var narrow = window.matchMedia('(max-width: 767px)');
+
+  /* ---------- helpers ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(n) { return n == null ? '—' : n.toLocaleString('en-US'); }
+  function day(d) { if (!d) return '—'; var p = d.split('-'); return p[2] + '-' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1] - 1] + '-' + p[0]; }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function options(sel, list, value, first) {
+    sel.innerHTML = '<option value="">' + esc(first) + '</option>' + list.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+    sel.value = value || '';
+  }
+  function say(text, bad) {
+    var m = $('siMsg');
+    m.hidden = !text; m.textContent = text || '';
+    m.setAttribute('data-bad', bad ? '1' : '0');
+    if (text) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function job() { return JOBS[S.job] || null; }
+  function cell() { var j = job(); return j && j.pos[S.po] && j.pos[S.po][S.colour] || null; }
+
+  /* quantity already given, including entries saved in this visit; the open entry is left out */
+  function used(size, line) {
+    var base = 0, c = cell();
+    if (!line) c.sizes.forEach(function (r) { if (r[0] === size) base = r[3]; });
+    var extra = docs.filter(function (d) {
+      return d.isNew && d !== S.doc && d.job === S.job && d.po === S.po && d.colour === S.colour && (!line || d.line === line);
+    }).reduce(function (a, d) { return a + (d.sizes[size] || 0); }, 0);
+    return base + extra;
+  }
+  function rows() {
+    var c = cell();
+    if (!c) return [];
+    return c.sizes.map(function (r) { var before = used(r[0]); return { size: r[0], order: r[1], cut: r[2], before: before, bal: Math.max(0, r[2] - before) }; });
+  }
+  function typed() { return sum(rows().map(function (r) { return S.qty[r.size] || 0; })); }
+
+  /* ---------- form ---------- */
+  function fillForm() {
+    var j = job(), lk = !!S.doc, unit = $('fUnit').value, line = $('fLine').value, buyer = $('fBuyer').value;
+    if (j) buyer = j.buyer;
+    options($('fUnit'), UNITS, unit, 'All units');
+    options($('fLine'), LINES.filter(function (l) { return !unit || l[1] === unit; }).map(function (l) { return l[0]; }), line, 'Choose');
+    options($('fBuyer'), Array.from(new Set(Object.keys(JOBS).map(function (k) { return JOBS[k].buyer; }))), buyer, 'Choose');
+    var styles = Object.keys(JOBS).filter(function (k) { return JOBS[k].buyer === buyer; });
+    var st = $('fStyle');
+    st.innerHTML = '<option value="">' + (buyer ? 'Choose' : 'Choose the buyer first') + '</option>' +
+      styles.map(function (k) { return '<option value="' + k + '">' + esc(JOBS[k].style + ' · ' + k) + '</option>'; }).join('');
+    st.value = S.job;
+    options($('fPo'), j ? Object.keys(j.pos) : [], S.po, j ? 'Choose' : '—');
+    options($('fColour'), j && S.po ? Object.keys(j.pos[S.po]) : [], S.colour, S.po ? 'Choose' : '—');
+    $('fJob').value = S.job;
+    var c = cell();
+    $('oItem').textContent = j ? j.item : '—';
+    $('oDel').textContent = day(c && c.del);
+    $('oPcd').textContent = day(c && c.pcd);
+    $('oLot').textContent = c ? c.lot : '—';
+    $('oId').textContent = S.doc ? S.doc.id : 'auto on Save';
+    $('oStep').textContent = j ? j.step : '—';
+    ['fDate', 'fUnit', 'fLine', 'fJob', 'fBuyer', 'fStyle', 'fPo', 'fColour'].forEach(function (id) { $(id).disabled = lk; });
+    $('siSaved').textContent = S.doc ? S.doc.id + ', saved' : '';
+    $('siPrint').hidden = $('siVoid').hidden = !S.doc;
+    $('siTabs').hidden = lk;
+  }
+  function setJob(k) {
+    S.job = k; S.po = ''; S.colour = ''; S.qty = {}; S.scan = [];
+    var j = job();
+    if (j) { var pos = Object.keys(j.pos); if (pos.length === 1) S.po = pos[0]; pickColour(); }
+  }
+  function pickColour() {
+    var j = job(), list = j && S.po ? Object.keys(j.pos[S.po]) : [];
+    S.colour = list.length === 1 ? list[0] : '';
+  }
+
+  /* ---------- panels ---------- */
+  function kpis() {
+    var c = cell(), R = rows(), line = $('fLine').value;
+    var gmt = c && sum(R.map(function (r) { return r.order; })), cut = c && sum(R.map(function (r) { return r.cut; }));
+    var pre = c && sum(R.map(function (r) { return r.before; }));
+    var preLine = c && line ? docs.filter(function (d) { return d !== S.doc && d.job === S.job && d.po === S.po && d.colour === S.colour && d.line === line; })
+      .reduce(function (a, d) { return a + sum(Object.values(d.sizes)); }, 0) : null;
+    var t = c ? typed() : 0;
+    var list = [
+      ['GMT Qty (PO, colour)', gmt], ['Cutting Qty', cut], ['Pre Input Qty', pre],
+      ['Balance', c ? cut - pre - t : null, 'cut − input'], ['Plan Qty', c ? c.plan : null, 'of this line'],
+      ['Pre Line Input Qty', preLine], ['Plan Balance', c ? c.plan - (preLine || 0) - t : null]
+    ];
+    $('siKpis').innerHTML = list.map(function (k) {
+      return '<div' + (k[1] < 0 ? ' data-bad="1"' : '') + '><span>' + k[0] + '</span><b>' + (c ? fmt(k[1]) : '—') + '</b><small>' + (k[2] || '') + '</small></div>';
+    }).join('');
+  }
+
+  function box(r) {
+    return '<input type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Input today, size ' + esc(r.size) + '" data-size="' + esc(r.size) + '" value="' + (S.qty[r.size] || '') + '" placeholder="0">';
+  }
+  function sizes() {
+    var R = rows();
+    if (!R.length) { $('siSizes').innerHTML = '<p class="si-note">Give the Job No, or choose Buyer, Style, PO and Colour. The sizes come here.</p>'; return; }
+    var line = $('fLine').value, html;
+    var tools = '<div class="si-tools"><strong>' + esc(S.po + ' · ' + S.colour) + '</strong><button type="button" class="si-btn si-sm" data-fill="1">Fill balance</button><button type="button" class="si-btn si-sm" data-fill="0">Clear qty</button></div>';
+    if (narrow.matches) {
+      html = '<div class="si-cards">' + R.map(function (r) {
+        return '<div><header><b>' + esc(r.size) + '</b><span>After <output data-after="' + esc(r.size) + '"></output></span></header>' +
+          '<dl><dt>Order</dt><dd>' + fmt(r.order) + '</dd><dt>Cut</dt><dd>' + fmt(r.cut) + '</dd><dt>Before</dt><dd>' + fmt(r.before) + '</dd><dt>Balance</dt><dd>' + fmt(r.bal) + '</dd></dl>' + box(r) + '</div>';
+      }).join('') + '</div><p class="si-total">Input today <b data-total></b> pcs</p>';
+    } else {
+      var tr = function (label, key) {
+        return '<tr><th scope="row">' + label + '</th>' + R.map(function (r) { return '<td>' + fmt(r[key]) + '</td>'; }).join('') + '<td><b>' + fmt(sum(R.map(function (r) { return r[key]; }))) + '</b></td></tr>';
+      };
+      html = '<div class="si-scroll"><table><thead><tr><th>Size</th>' + R.map(function (r) { return '<th>' + esc(r.size) + '</th>'; }).join('') + '<th>Total</th></tr></thead><tbody>' +
+        tr('Order', 'order') + tr('Cut (ready for input)', 'cut') + tr('Input before, all lines', 'before') + tr('Balance to input', 'bal') +
+        '<tr data-entry><th scope="row">Input today' + (line ? ', line ' + line : '') + '</th>' + R.map(function (r) { return '<td>' + box(r) + '</td>'; }).join('') + '<td><b data-total></b></td></tr>' +
+        '<tr><th scope="row">Balance after</th>' + R.map(function (r) { return '<td><output data-after="' + esc(r.size) + '"></output></td>'; }).join('') + '<td><output data-after-total></output></td></tr></tbody></table></div>';
+    }
+    $('siSizes').innerHTML = tools + html + '<p class="si-note">A size cannot go above its Balance to input.</p>';
+    after();
+  }
+  function after() {
+    var R = rows(), root = $('siSizes');
+    R.forEach(function (r) {
+      var left = r.bal - (S.qty[r.size] || 0);
+      var o = root.querySelector('[data-after="' + r.size + '"]'), i = root.querySelector('[data-size="' + r.size + '"]');
+      if (o) { o.textContent = fmt(left); o.setAttribute('data-bad', left < 0 ? '1' : '0'); }
+      if (i) i.setAttribute('aria-invalid', left < 0 ? 'true' : 'false');
+    });
+    var t = root.querySelector('[data-total]'), a = root.querySelector('[data-after-total]');
+    if (t) t.textContent = fmt(typed());
+    if (a) a.textContent = fmt(sum(R.map(function (r) { return r.bal; })) - typed());
+  }
+
+  function scan() {
+    var ready = !!(S.job && $('fLine').value);
+    $('fCode').disabled = !ready;
+    $('siScanHint').textContent = ready ? 'Demo cards: BC-1001, BC-1002, BC-1003, BC-2001' : 'Choose the line and the job first.';
+    $('siCards').innerHTML = !ready ? '' : '<div class="si-scroll"><table><thead><tr><th>Card</th><th>PO</th><th>Colour</th><th>Cut No</th><th>Bundle</th><th>Size</th><th>Qty</th><th></th></tr></thead><tbody>' +
+      (S.scan.length ? S.scan.map(function (code, i) {
+        var c = CARDS[code];
+        return '<tr><th scope="row">' + code + '</th><td>' + c.slice(1, 6).join('</td><td>') + '</td><td>' + c[6] + '</td><td><button type="button" class="si-btn si-sm" data-remove="' + i + '" aria-label="Remove ' + code + '">×</button></td></tr>';
+      }).join('') : '<tr><td colspan="8" data-empty>No card scanned yet.</td></tr>') +
+      '</tbody><tfoot><tr><th colspan="6">' + S.scan.length + ' bundles</th><td>' + fmt(sum(S.scan.map(function (k) { return CARDS[k][6]; }))) + '</td><td></td></tr></tfoot></table></div>';
+  }
+
+  function list() {
+    var date = $('fDate').value, R = docs.filter(function (d) { return d.date === date; });
+    $('siListTitle').textContent = 'Line Input List, ' + day(date);
+    $('siList').innerHTML = '<table><thead><tr><th>Input ID</th><th>Line</th><th>Job No</th><th>PO</th><th>Colour</th><th>Qty</th></tr></thead><tbody>' +
+      (R.length ? R.map(function (d) {
+        return '<tr tabindex="0" data-doc="' + d.id + '"' + (S.doc === d ? ' aria-current="true"' : '') + '><td>' + d.id + '</td><td>' + d.line + '</td><td>' + d.job + '</td><td>' + esc(d.po) + '</td><td>' + esc(d.colour) + '</td><td>' + fmt(sum(Object.values(d.sizes))) + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" data-empty>No input on this date yet.</td></tr>') + '</tbody>' +
+      (R.length ? '<tfoot><tr><th colspan="5">Total of the day</th><td>' + fmt(sum(R.map(function (d) { return sum(Object.values(d.sizes)); }))) + '</td></tr></tfoot>' : '') + '</table>';
+
+    var mine = docs.filter(function (d) { return d.job === S.job; }), by = {};
+    mine.forEach(function (d) { by[d.line] = by[d.line] || { first: d.date, qty: 0 }; if (d.date < by[d.line].first) by[d.line].first = d.date; by[d.line].qty += sum(Object.values(d.sizes)); });
+    $('siLinesBox').hidden = !cell();
+    $('siLines').innerHTML = '<table><thead><tr><th>Line</th><th>First input</th><th>Input</th></tr></thead><tbody>' +
+      (mine.length ? Object.keys(by).sort().map(function (l) { return '<tr><td>' + l + '</td><td>' + day(by[l].first) + '</td><td>' + fmt(by[l].qty) + '</td></tr>'; }).join('') : '<tr><td colspan="3" data-empty>No line has this job yet.</td></tr>') + '</tbody></table>';
+  }
+
+  function draw() { fillForm(); kpis(); sizes(); scan(); list(); }
+
+  /* ---------- actions ---------- */
+  function fresh() {
+    S.doc = null; S.scan = []; setJob('');
+    ['fUnit', 'fLine', 'fBuyer'].forEach(function (id) { $(id).value = ''; });
+    $('fRemarks').value = '';
+  }
+  function open(id) {
+    var d = docs.filter(function (x) { return x.id === id; })[0];
+    if (!d) return;
+    setTab('size'); setJob(d.job);
+    S.doc = d; S.po = d.po; S.colour = d.colour; S.qty = Object.assign({}, d.sizes);
+    $('fUnit').value = '';
+    fillForm(); $('fLine').value = d.line; $('fRemarks').value = d.remarks;
+    say(''); draw();
+  }
+  function add(data) {
+    var id = 'LI-' + data.date.slice(2, 4) + data.date.slice(5, 7) + '-' + String(nextNo++).padStart(4, '0');
+    var d = Object.assign({ id: id, isNew: true }, data);
+    docs.push(d);
+    return d;
+  }
+  function save() {
+    var date = $('fDate').value, line = $('fLine').value, remarks = $('fRemarks').value.trim();
+    if (!date) return say('Choose the input date.', true);
+    if (!line) { say('Choose the line.', true); return $('fLine').focus(); }
+
+    if (S.tab === 'scan' && !S.doc) {
+      if (!S.scan.length) return say('Scan at least one card.', true);
+      var groups = {};
+      S.scan.forEach(function (code) {
+        var c = CARDS[code], k = c[1] + '|' + c[2];
+        groups[k] = groups[k] || { date: date, line: line, job: c[0], po: c[1], colour: c[2], sizes: {}, remarks: remarks };
+        groups[k].sizes[c[5]] = (groups[k].sizes[c[5]] || 0) + c[6];
+        cardInputs.push(code);
+      });
+      Object.keys(groups).forEach(function (k) { add(groups[k]); });
+      var n = S.scan.length; S.scan = []; draw();
+      return say(n + ' bundles given to line ' + line + '.');
+    }
+
+    if (!cell()) return say('Give the Job No, PO and colour first.', true);
+    var R = rows();
+    if (!typed()) return say('Type a quantity for at least one size.', true);
+    var over = R.filter(function (r) { return (S.qty[r.size] || 0) > r.bal; });
+    if (over.length) return say('More than the balance in size ' + over.map(function (r) { return r.size; }).join(', ') + '. Lower the quantity.', true);
+
+    var data = { date: date, line: line, job: S.job, po: S.po, colour: S.colour, sizes: Object.assign({}, S.qty), remarks: remarks };
+    var total = typed();
+    if (S.doc) { Object.assign(S.doc, data, { isNew: true }); }
+    else S.doc = add(data);
+    draw();
+    say('Input ' + S.doc.id + ' saved: ' + fmt(total) + ' pcs.');
+  }
+  function setTab(t) {
+    S.tab = t;
+    $('siTabs').querySelectorAll('[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === t;
+      b.classList.toggle('si-main', on); b.setAttribute('aria-selected', on);
+    });
+    $('siSizes').hidden = t !== 'size'; $('siScan').hidden = t !== 'scan';
+  }
+
+  /* ---------- events ---------- */
+  $('fDate').addEventListener('change', function () { say(''); list(); });
+  $('fUnit').addEventListener('change', draw);
+  $('fLine').addEventListener('change', function () {
+    var v = this.value, l = LINES.filter(function (x) { return x[0] === v; })[0];
+    if (l) { $('fUnit').value = l[1]; fillForm(); $('fLine').value = v; }
+    say(''); draw();
+  });
+  function findJob() {
+    var v = $('fJob').value.trim().toUpperCase();
+    if (v === S.job) return;
+    if (v && !JOBS[v]) return say('Job No ' + v + ' is not found. Try SG-26-1200.', true);
+    say(''); setJob(v); draw();
+  }
+  $('fJob').addEventListener('change', findJob);
+  $('fJob').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); findJob(); } });
+  $('fBuyer').addEventListener('change', function () { say(''); setJob(''); draw(); });
+  $('fStyle').addEventListener('change', function () { say(''); setJob(this.value); draw(); });
+  $('fPo').addEventListener('change', function () { S.po = this.value; S.qty = {}; pickColour(); draw(); });
+  $('fColour').addEventListener('change', function () { S.colour = this.value; S.qty = {}; draw(); });
+
+  $('siSizes').addEventListener('input', function (e) {
+    var s = e.target.getAttribute('data-size');
+    if (s == null) return;
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    S.qty[s] = Number(e.target.value) || 0;
+    after(); kpis();
+  });
+  $('siSizes').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches('[data-size]')) return;
+    e.preventDefault();
+    var all = Array.from(this.querySelectorAll('[data-size]')), next = all[all.indexOf(e.target) + 1];
+    if (next) next.focus(); else $('siSave').focus();
+  });
+  $('siSizes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fill]');
+    if (!b) return;
+    S.qty = {};
+    if (b.getAttribute('data-fill') === '1') rows().forEach(function (r) { S.qty[r.size] = r.bal; });
+    sizes(); kpis();
+  });
+
+  $('siTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]');
+    if (!b) return;
+    setTab(b.getAttribute('data-tab')); say('');
+    if (S.tab === 'scan' && !$('fCode').disabled) $('fCode').focus();
+  });
+  $('fCode').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var code = this.value.trim().toUpperCase(); this.value = '';
+    if (!code) return;
+    if (!CARDS[code]) return say('Card ' + code + ' is not found.', true);
+    if (S.scan.indexOf(code) > -1 || cardInputs.indexOf(code) > -1) return say('Card ' + code + ' is already used.', true);
+    if (CARDS[code][0] !== S.job) return say('Card ' + code + ' belongs to Job ' + CARDS[code][0] + ', not to this job.', true);
+    say(''); S.scan.push(code); scan();
+  });
+  $('siCards').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-remove]');
+    if (b) { S.scan.splice(Number(b.getAttribute('data-remove')), 1); scan(); }
+  });
+
+  $('siList').addEventListener('click', function (e) { var r = e.target.closest('[data-doc]'); if (r) open(r.getAttribute('data-doc')); });
+  $('siList').addEventListener('keydown', function (e) { var r = e.target.closest('[data-doc]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(r.getAttribute('data-doc')); } });
+
+  $('siSave').addEventListener('click', save);
+  $('siNew').addEventListener('click', function () { fresh(); say(''); draw(); });
+  $('siPrint').addEventListener('click', function () { window.print(); });
+  $('siVoid').addEventListener('click', function () { $('fWhy').value = ''; $('siDlgTitle').textContent = 'Cancel input ' + S.doc.id; $('siDlg').showModal(); });
+  $('siKeep').addEventListener('click', function () { $('siDlg').close(); });
+  $('siDoVoid').addEventListener('click', function () {
+    if (!$('fWhy').value.trim()) return $('fWhy').focus();
+    var id = S.doc.id;
+    docs.splice(docs.indexOf(S.doc), 1); $('siDlg').close(); fresh(); draw();
+    say('Input ' + id + ' cancelled.');
+  });
+
+  narrow.addEventListener('change', sizes);
+
+  $('siJobs').innerHTML = Object.keys(JOBS).map(function (k) { return '<option value="' + k + '">'; }).join('');
+  $('fDate').max = TODAY;
+  $('fDate').value = START;
+  $('fDate').required = false;
+  draw();
+})();
+</script>
 </body>
 </html>

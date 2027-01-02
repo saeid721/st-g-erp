@@ -1,0 +1,110 @@
+/* Sewing Input — content area only (header, sidebar and footer are not touched) */
+.si { --si-ac: var(--th, #111); --si-line: #e5e7eb; --si-ink: #111827; --si-mute: #6b7280; --si-soft: #f3f4f6; --si-bad: #b91c1c; color: var(--si-ink); font-size: 14px; min-width: 0; }
+.si *, .si *::before, .si *::after { box-sizing: border-box; }
+.si [hidden] { display: none !important; }
+
+.si .si-box { background: #fff; border: 1px solid var(--si-line); border-radius: 14px; padding: 16px; margin-bottom: 14px; min-width: 0; }
+.si .si-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.si .si-hd h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.si .si-hd h2 small { font-size: 12.5px; font-weight: 600; color: var(--si-mute); margin-left: 6px; }
+.si .si-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.si .si-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 7px 16px; margin: 0; border: 1px solid #111; border-radius: 9px; background: #fff; color: #111; font: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
+.si .si-btn:hover { background: var(--si-soft); color: #111; }
+.si .si-btn.si-main { background: var(--si-ac); border-color: var(--si-ac); color: #fff; }
+.si .si-btn.si-main:hover { box-shadow: 0 6px 16px -6px var(--si-ac); }
+.si .si-btn.si-danger { border-color: #fecaca; color: var(--si-bad); }
+.si .si-btn.si-sm { min-height: 30px; padding: 4px 11px; font-size: 13px; border-color: #d1d5db; }
+.si :is(.si-btn, input, select, tr[data-doc]):focus-visible { outline: 2px solid var(--si-ac); outline-offset: 2px; }
+
+.si .si-form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 14px; margin-top: 14px; }
+.si label { display: flex; flex-direction: column; gap: 5px; margin: 0; min-width: 0; }
+.si label[data-wide] { grid-column: span 4; }
+.si label > span { font-size: 12.5px; font-weight: 600; color: #4b5563; }
+.si label em { color: var(--si-bad); font-style: normal; }
+.si :is(input[type=text], input[type=date], select, output[id]) { width: 100%; height: 40px; margin: 0; padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 9px; background-color: #fff; color: var(--si-ink); font: inherit; font-weight: 500; }
+.si :is(input, select):focus { border-color: var(--si-ac); }
+.si :is(input, select):disabled, .si output[id] { background-color: var(--si-soft); border-color: var(--si-line); }
+.si output[id] { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 22px; }
+.si label > :is(.dn-wrap, .dn-box, .dn) { width: 100%; }
+.si label input[type=date] { flex: 1 1 0; min-width: 0; }
+
+.si .si-kpis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.si .si-kpis > div { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--si-line); border-radius: 14px; padding: 12px 15px; min-width: 0; }
+.si .si-kpis span, .si .si-kpis small { color: var(--si-mute); font-size: 12.5px; }
+.si .si-kpis b { font-size: 22px; font-variant-numeric: tabular-nums; margin: 3px 0; }
+.si .si-kpis small { min-height: 18px; margin-top: auto; }
+.si .si-kpis [data-bad] b { color: var(--si-bad); }
+
+.si .si-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 14px; align-items: start; }
+.si .si-note { margin: 10px 0 0; color: var(--si-mute); font-size: 13px; }
+.si .si-code { max-width: 500px; margin-top: 14px; }
+.si .si-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.si .si-tools strong { margin-right: auto; }
+
+.si .si-scroll { overflow-x: auto; margin-top: 10px; -webkit-overflow-scrolling: touch; }
+.si table { width: 100%; margin: 0; border-collapse: collapse; }
+.si table th, .si table td { border: 1px solid var(--si-line); padding: 8px 9px; font-size: 13.5px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; position: static; }
+.si table thead th, .si table tfoot :is(th, td) { background: var(--si-soft); color: #374151; font-weight: 700; }
+.si table tbody th { text-align: left; font-weight: 600; background: #fff; color: var(--si-ink); }
+.si table td[data-empty] { text-align: left; color: var(--si-ink); }
+.si table tr[data-entry] > * { background: #fffbeb; }
+.si table input[type=text] { min-width: 62px; height: 34px; padding: 5px 7px; text-align: right; font-weight: 700; }
+.si tr[data-doc] { cursor: pointer; }
+.si tr[data-doc]:hover td { background: var(--si-soft); }
+.si tr[aria-current] td { background: #eef2ff; font-weight: 600; }
+.si input[aria-invalid=true] { border-color: var(--si-bad) !important; background-color: #fef2f2 !important; color: var(--si-bad) !important; }
+.si output[data-after] { font-weight: 700; color: #047857; }
+.si output[data-bad="1"] { color: var(--si-bad); }
+
+.si .si-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.si .si-cards > div { border: 1px solid var(--si-line); border-radius: 12px; padding: 10px; }
+.si .si-cards header { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
+.si .si-cards header b { font-size: 18px; }
+.si .si-cards dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin: 8px 0; font-size: 12.5px; }
+.si .si-cards dt { font-weight: 400; color: var(--si-mute); }
+.si .si-cards dd { margin: 0; text-align: right; font-weight: 600; }
+.si .si-cards input { text-align: center; font-weight: 700; }
+.si .si-total { margin: 12px 0 0; text-align: right; }
+.si .si-total b { font-size: 20px; }
+
+.si .si-msg { padding: 11px 15px; margin-bottom: 12px; border: 1px solid #a7f3d0; border-radius: 10px; background: #ecfdf5; color: #047857; font-weight: 600; }
+.si .si-msg[data-bad="1"] { border-color: #fecaca; background: #fef2f2; color: var(--si-bad); }
+.si .si-dlg { width: min(420px, 92vw); border: 0; border-radius: 16px; padding: 20px; box-shadow: 0 30px 80px rgba(15, 23, 42, .35); }
+.si .si-dlg::backdrop { background: rgba(15, 23, 42, .45); }
+.si .si-dlg h3 { margin: 0 0 12px; font-size: 17px; }
+.si .si-dlg .si-acts { justify-content: flex-end; margin-top: 14px; }
+
+@media (max-width: 1600px) {
+  .si .si-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1280px) {
+  .si .si-cols { grid-template-columns: minmax(0, 1fr); }
+  .si .si-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .si label[data-wide] { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .si .si-box { padding: 12px; }
+  .si .si-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .si label:first-child { grid-column: 1 / -1; }
+  .si .si-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .si .si-kpis > div:last-child { grid-column: 1 / -1; }
+  .si .si-hd > .si-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .si .si-btn { min-height: 42px; padding: 7px 10px; }
+  .si :is(input[type=text], input[type=date], select, output[id]) { font-size: 16px; height: 44px; }
+}
+@media (max-width: 340px) {
+  .si .si-form { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .si .si-acts, .si .si-tools button, .si .si-msg, .si .si-cols > div:last-child { display: none !important; }
+  .si .si-cols { grid-template-columns: 1fr; }
+  .si .si-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .si .si-box, .si .si-kpis > div { break-inside: avoid; }
+}
+
+/* global app.js adds a second "Today" button; the calendar already has one */
+.si .today-btn { display: none !important; }
+.si table, .si table thead, .si table thead tr, .si table thead th { border-top-color: var(--si-line) !important; border-top-width: 1px !important; box-shadow: none !important; }
+.si table th { text-transform: none; letter-spacing: 0; }
+.si table :is(th, td) { border-color: var(--si-line) !important; border-width: 1px !important; }
