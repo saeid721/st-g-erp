@@ -1,0 +1,51 @@
+.wp{--line:#e4eaf3;--mut:#64748b;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;color:#0f172a}
+.wp *{box-sizing:border-box}
+.wp-card{background:#fff;border:1px solid var(--line);border-radius:14px;min-width:0}
+.wp-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px}
+.wp-filter>div{display:flex;gap:6px;align-items:center;min-width:0}
+.wp label{font-size:12.5px;font-weight:700;color:#475569}
+.wp input,.wp select{height:36px;min-width:0;max-width:100%;padding:0 9px;border:1px solid #d7dfe9;border-radius:8px;background:#fff;color:#0f172a;font:inherit;font-size:13px}
+.wp button{min-height:36px;padding:0 13px;border:1px solid #d7dfe9;border-radius:9px;background:#fff;color:#0f172a;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer}
+.wp .wp-dark{background:#111;border-color:#111;color:#fff}
+.wp [hidden]{display:none}
+.wp :focus-visible{outline:2px solid #4f46e5;outline-offset:1px}
+.wp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.wp-kpis>div{padding:10px 14px;border-top:3px solid var(--c,#4f46e5);font-size:12.5px;font-weight:600;color:#475569;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.wp-kpis>div:nth-child(2){--c:#0d9488}
+.wp-kpis>div:nth-child(3){--c:#7c3aed}
+.wp-kpis>div:nth-child(4){--c:#d97706}
+.wp-kpis>div:nth-child(5){--c:#0891b2}
+.wp-kpis>div:nth-child(6){--c:#e11d48}
+.wp-kpis b{display:block;font-size:21px;color:#0f172a}
+.wp-grid{overflow:auto;max-height:68vh}
+.wp table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+.wp th,.wp td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+.wp th{background:#fff;text-transform:uppercase;font-size:12px;color:#475569;border-top:2px solid #111}
+.wp [data-num]{text-align:right}
+.wp th[data-num]{border-top-color:#0f766e}
+.wp tbody tr:hover{background:#f8fafc}
+.wp-total td{background:#eef2ff;font-weight:800;color:#312e81}
+.wp thead input{width:100%;min-width:64px;background:#f1f5f9}
+.wp-empty{padding:18px;text-align:center;font-size:13px;color:var(--mut)}
+@media(max-width:767px){.wp-filter>div{flex:1 1 100%}.wp-filter>div input,.wp-filter>div select{flex:1}.wp-filter>div label{width:52px}.wp-filter>button{flex:1}.wp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wp-note{margin-left:auto;font-size:12px;color:var(--mut)}
+.wp [data-buyer]{white-space:normal;min-width:130px}
+.wp td button,.wp-modal td input{font-weight:800}
+.wp td button{min-height:0;padding:0;border:0;border-bottom:1px dashed #94a3b8;border-radius:0;background:none}
+.wp td button:hover{color:#1d4ed8;border-color:#1d4ed8}
+.wp-pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;font-size:12.5px;color:var(--mut)}
+.wp-pager span{margin-right:auto}
+.wp .wp-pager button:disabled{opacity:.4;cursor:not-allowed}
+.wp-modal{width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:16px;color:#0f172a;overflow:auto}
+.wp-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(4px)}
+.wp-modal header{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 18px;color:#fff;background:linear-gradient(100deg,#0f766e,#0d9488)}
+.wp-modal h3{margin:0;font-size:18px;color:#fff}
+.wp-modal header button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#0f172a;cursor:pointer}
+.wp-modal section{padding:14px 18px;overflow:auto}
+.wp-modal table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+.wp-modal th,.wp-modal td{padding:7px 8px;border:1px solid #e4eaf3;text-align:right}
+.wp-modal th:first-child,.wp-modal td:first-child{text-align:left}
+.wp-modal tr[data-in]{background:#f0fdfa}
+.wp-modal td input{width:88px;height:32px;padding:0 6px;text-align:right;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff}
+@media(max-width:767px){.wp-note{margin:0;flex-basis:100%}}
+@media print{@page{size:A4 landscape}.st-side,.st-head,.copyright-footer,.wp-filter,.wp-pager,.wp-modal,.wp thead tr:last-child{display:none!important}.main{margin:0!important}.wp-grid{max-height:none;overflow:visible}.wp table{font-size:8pt}.wp th,.wp td{padding:2px 4px}}
